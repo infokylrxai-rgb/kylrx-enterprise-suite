@@ -287,9 +287,12 @@ app.get('/reset-browser-data', (req, res) => {
 // into the project root at deploy time. Render's Secret Files do exactly that: a secret added
 // as serviceAccount.json lands in the static root and was served publicly. Anything shaped like
 // a key or a service account is now refused wherever it appears, whatever it is called.
+// The dots are escaped: unescaped, ".(der)$" matched any path ending in "der", so the server
+// refused /api/workflow-builder (bui-l-der) with a 404 and the Workflow Builder could not list
+// workflows. Only real file extensions are matched now.
 const STATIC_BLOCKED_SECRETS = new RegExp(
-    String.raw`(^|/)(service[-_]?account|[^/]*-adminsdk-[^/]*|credentials?|secrets?|[^/]*private[^/]*key[^/]*)[^/]*.json$`
-    + String.raw`|.(pem|key|p12|pfx|crt|cer|der|jks|keystore|ppk)$`, 'i');
+    String.raw`(^|/)(service[-_]?account|[^/]*-adminsdk-[^/]*|credentials?|secrets?|[^/]*private[^/]*key[^/]*)[^/]*\.json$`
+    + String.raw`|\.(pem|key|p12|pfx|crt|cer|der|jks|keystore|ppk)$`, 'i');
 
 // The signup page and its script are served only while public signup is enabled. Leaving the
 // form reachable after closing the API just produces a form that fails on submit.

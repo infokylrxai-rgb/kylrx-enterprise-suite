@@ -9,6 +9,60 @@
  * Dark is the default for a first visit, as the brief specifies. Once a person chooses,
  * their choice is remembered on this device.
  */
+/*
+ * API calls wait for the sign-in token.
+ *
+ * firebase-config.js adds the signed-in user's token to every same-origin /api/ call by
+ * wrapping fetch, and marks itself with window.__kylrxTenantFetch. It loads as a module
+ * (top-level await on the web config), so it is installed after DOMContentLoaded. Pages
+ * whose plain scripts start calling the API on DOMContentLoaded - the Workflow Builder,
+ * Automation Builder, Notification Center, Alert Builder, Assignment Matrix, Bulk Trigger
+ * and the goals pages - sent those first calls without a token, the server refused them
+ * with 401, and the pages showed no data or their built-in samples.
+ *
+ * Here, a /api/ call made before the wrapper exists waits for it (at most 10s, and only on
+ * a page that has module scripts, where it can arrive), then goes out through it.
+ */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || typeof window.fetch !== 'function' || window.__kylrxFetchWaits) return;
+  window.__kylrxFetchWaits = true;
+  var nativeFetch = window.fetch.bind(window);
+  var gaveUp = false;
+  var waiting = null;
+  function isOwnApi(input) {
+    try {
+      var raw = typeof input === 'string' ? input : (input instanceof URL ? input.href : input && input.url);
+      var u = new URL(raw, window.location.href);
+      return u.origin === window.location.origin && u.pathname.indexOf('/api/') === 0;
+    } catch (_) { return false; }
+  }
+  function tokenWrapperReady() {
+    if (!waiting) {
+      waiting = new Promise(function (resolve) {
+        var started = Date.now();
+        (function check() {
+          if (window.__kylrxTenantFetch) return resolve();
+          if (Date.now() - started > 10000) { gaveUp = true; return resolve(); }
+          setTimeout(check, 25);
+        })();
+      });
+    }
+    return waiting;
+  }
+  function waitingFetch(input, init) {
+    if (window.__kylrxTenantFetch || gaveUp || !isOwnApi(input) || !document.querySelector('script[type="module"]')) {
+      return nativeFetch(input, init);
+    }
+    return tokenWrapperReady().then(function () {
+      // the wrapper wraps this function, so call it, not this, once it is in place
+      var current = window.fetch;
+      return (current !== waitingFetch && window.__kylrxTenantFetch ? current : nativeFetch)(input, init);
+    });
+  }
+  window.fetch = waitingFetch;
+})();
+
 (function () {
   'use strict';
 

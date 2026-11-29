@@ -47,6 +47,8 @@ window.getActiveOrgId = getActiveOrgId;   // as the real firebase-config.js does
 // A small in-memory database: writes are kept and read back, and the one write the
 // security rules forbid to browsers (counters) is refused, as production refuses it.
 const store = new Map();
+const writes = (window.__kylrxWrites = window.__kylrxWrites || JSON.parse(sessionStorage.getItem('__kylrxWrites') || '[]'));   // every write, for replaying against the real rules (WRITES_OUT)
+const log = (op, path, data) => { writes.push({ op, path, data: JSON.parse(JSON.stringify(data === undefined ? null : data)) }); try { sessionStorage.setItem('__kylrxWrites', JSON.stringify(writes)); } catch (_) {} };
 const parentOf = (p) => p.split('/').slice(0, -1).join('/');
 const docSnap = (path) => ({ id: path.split('/').pop(), ref: { path }, exists: () => store.has(path), data: () => store.get(path), get: (k) => (store.get(path) || {})[k] });
 const querySnap = (col) => { const docs = [...store.keys()].filter(p => parentOf(p) === col).map(docSnap); return { empty: !docs.length, docs, size: docs.length, forEach: (fn) => docs.forEach(fn), docChanges: () => [] }; };
@@ -57,15 +59,24 @@ export const whereMyOrg = () => ({}); export const query = (x) => x; export cons
 export const getDocs = async (ref) => querySnap(ref && ref.path);
 export const getDoc = async (ref) => docSnap(ref && ref.path);
 export const onSnapshot = (t, next) => { setTimeout(() => next(t && t.type === 'document' ? docSnap(t.path) : querySnap(t && t.path))); return () => {}; };
-export const setDoc = async (ref, data, opts) => { refuse(ref.path); store.set(ref.path, opts && opts.merge ? { ...(store.get(ref.path) || {}), ...data } : data); };
-export const addDoc = async (ref, data) => { const id = 'id' + store.size; store.set(ref.path + '/' + id, data); return { id }; };
-export const updateDoc = async (ref, data) => { refuse(ref.path); store.set(ref.path, { ...(store.get(ref.path) || {}), ...data }); };
-export const deleteDoc = async (ref) => { store.delete(ref.path); };
+export const setDoc = async (ref, data, opts) => { log(opts && opts.merge ? 'merge' : 'set', ref.path, data); refuse(ref.path); store.set(ref.path, opts && opts.merge ? { ...(store.get(ref.path) || {}), ...data } : data); };
+export const addDoc = async (ref, data) => { const id = 'id' + store.size; log('set', ref.path + '/' + id, data); store.set(ref.path + '/' + id, data); return { id }; };
+export const updateDoc = async (ref, data) => { log('update', ref.path, data); refuse(ref.path); store.set(ref.path, { ...(store.get(ref.path) || {}), ...data }); };
+export const deleteDoc = async (ref) => { log('delete', ref.path); store.delete(ref.path); };
 export const serverTimestamp = () => null; export const arrayUnion = (...a) => a; export const arrayRemove = (...a) => a;
-export const registerListener = () => {}; export const runTransaction = async () => {}; export const writeBatch = () => ({ set() {}, update() {}, commit: async () => {} });
+export const registerListener = () => {}; export const runTransaction = async () => {}; export const writeBatch = () => { const ops = []; const b = { set(r, d, o) { ops.push(() => setDoc(r, d, o)); return b; }, update(r, d) { ops.push(() => updateDoc(r, d)); return b; }, delete(r) { ops.push(() => deleteDoc(r)); return b; }, commit: async () => { for (const op of ops) await op(); } }; return b; };
 export default {};
 `;
-const AUTH_STUB = `export function onAuthStateChanged(a, cb) { cb(a && a.currentUser); return () => {}; } export function signOut() { return Promise.resolve(); } export function getAuth() { return {}; }`;
+// The write log so far; the longest one seen is kept, since a save that leaves the page can be
+// read mid-navigation (it throws) or from a page that has not logged anything yet.
+let writesSeen = 0;
+async function saveWrites(tab) {
+  try {
+    const w = await tab.evaluate(() => window.__kylrxWrites || JSON.parse(sessionStorage.getItem('__kylrxWrites') || '[]'));
+    if (w.length >= writesSeen) { writesSeen = w.length; fs.writeFileSync(process.env.WRITES_OUT, JSON.stringify(w, null, 1)); }
+  } catch (_) {}
+}
+const AUTH_STUB =`export function onAuthStateChanged(a, cb) { cb(a && a.currentUser); return () => {}; } export function signOut() { return Promise.resolve(); } export function getAuth() { return {}; }`;
 
 (async () => {
   const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] });
@@ -132,9 +143,12 @@ const AUTH_STUB = `export function onAuthStateChanged(a, cb) { cb(a && a.current
         if (!found) { clicks.push({ sel, said: 'BUTTON NOT FOUND' }); continue; }
         await tab.click(sel); await new Promise(r => setTimeout(r, 2500));
         let said;
-        try { said = await tab.evaluate(() => { const o = document.getElementById('customAlertOverlay'); const t = (document.getElementById('customAlertTitle') || {}).textContent || ''; const m = (document.getElementById('customAlertMsg') || {}).textContent || ''; const vis = o && getComputedStyle(o).display !== 'none' && getComputedStyle(o).visibility !== 'hidden' && getComputedStyle(o).opacity !== '0'; if (o) { o.style.display = 'none'; o.classList.remove('active', 'show'); } return vis ? t + ' | ' + m.replace(/s+/g, ' ').slice(0, 160) : '(no message)'; });; } catch (e) { said = "(page navigated to " + tab.url() + ")"; }
+        try { said = await tab.evaluate(() => { const o = document.getElementById('customAlertOverlay'); const t = (document.getElementById('customAlertTitle') || {}).textContent || ''; const m = (document.getElementById('customAlertMsg') || {}).textContent || ''; const vis = o && getComputedStyle(o).display !== 'none' && getComputedStyle(o).visibility !== 'hidden' && getComputedStyle(o).opacity !== '0'; if (o) { o.style.display = 'none'; o.classList.remove('active', 'show'); } return vis ? t + ' | ' + m.replace(/\s+/g, ' ').slice(0, 160) : '(no message)'; });; } catch (e) { said = "(page navigated to " + tab.url() + ")"; }
         clicks.push({ sel, said }); console.log('CLICK ' + sel + ' => ' + said);
+        // WRITES_OUT=<file>: every write so far, saved after each click so a save that leaves the page keeps its writes
+        if (process.env.WRITES_OUT) await saveWrites(tab);
       }
+      if (process.env.WRITES_OUT) { await new Promise(r => setTimeout(r, 3000)); await saveWrites(tab); }
       global.__clicks = clicks;
       if (process.env.EVAL_AFTER) { try { console.log('EVAL:', JSON.stringify(await tab.evaluate(process.env.EVAL_AFTER))); } catch (e) { console.log('EVAL failed:', e.message); } }
       upload = await tab.evaluate(() => {

@@ -1,0 +1,392 @@
+[
+ {
+  "op": "merge",
+  "path": "organizations/orgA",
+  "data": {
+   "Legal_Name": "Kylrx Technologies Pvt. Ltd.",
+   "Display_Name": "Kylrx AI",
+   "Organization_Type": "Private Limited",
+   "Industry": "Technology & HR Automation",
+   "Website": "https://kylrx.ai",
+   "Official_Email": "info@kylrx.ai",
+   "Official_Phone": "+91 80 4123 4567",
+   "Country": "India",
+   "State": "Karnataka",
+   "City": "Bengaluru",
+   "PIN_Code": "560103",
+   "Registered_Address": "Outer Ring Road, Bellandur, Bengaluru, Karnataka 560103",
+   "Corporate_Address": "Outer Ring Road, Bellandur, Bengaluru, Karnataka 560103",
+   "Time_Zone": "Asia/Kolkata",
+   "Currency": "INR",
+   "Financial_Year_Start": "04-01",
+   "PAN": "AAACK1234F",
+   "TAN": "BLRK12345D",
+   "CIN_or_LLPIN": "U72200KA2026PTC123456",
+   "GSTIN": "29AAACK1234F1Z5",
+   "Logo_URL": "https://kylrx.ai/logo.jpg",
+   "legalName": "Kylrx Technologies Pvt. Ltd.",
+   "displayName": "Kylrx AI",
+   "organizationType": "Private Limited",
+   "industry": "Technology & HR Automation",
+   "website": "https://kylrx.ai",
+   "officialEmail": "info@kylrx.ai",
+   "officialPhone": "+91 80 4123 4567",
+   "country": "India",
+   "state": "Karnataka",
+   "city": "Bengaluru",
+   "pinCode": "560103",
+   "registeredAddress": "Outer Ring Road, Bellandur, Bengaluru, Karnataka 560103",
+   "corporateAddress": "Outer Ring Road, Bellandur, Bengaluru, Karnataka 560103",
+   "timezone": "Asia/Kolkata",
+   "currency": "INR",
+   "financialYearStart": "04-01",
+   "pan": "AAACK1234F",
+   "tan": "BLRK12345D",
+   "cinOrLlpin": "U72200KA2026PTC123456",
+   "gstin": "29AAACK1234F1Z5",
+   "logoUrl": "https://kylrx.ai/logo.jpg",
+   "orgId": "orgA",
+   "orgConfigured": true,
+   "initialEmployeeIdProvisioned": true,
+   "setupSource": "Bulk Spreadsheet Upload",
+   "configuredAt": null,
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/locations/LOC-BLR",
+  "data": {
+   "locationCode": "LOC-BLR",
+   "locationName": "Bangalore Tech Park",
+   "state": "Karnataka",
+   "country": "India",
+   "isHeadquarters": true,
+   "isActive": true,
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "command_centers/orgA__DEPT_ENG",
+  "data": {
+   "name": "QA & Engineering",
+   "departmentName": "QA & Engineering",
+   "departmentCode": "DEPT_ENG",
+   "unitId": "DEPT_ENG",
+   "costCenterCode": "CC_ENG_01",
+   "targetType": "Employee Suite",
+   "status": "Live",
+   "subDepartments": [],
+   "apps": [],
+   "config": {},
+   "icon": "building-2",
+   "activeUsers": 0,
+   "aiInsights": 0,
+   "source": "bulk_import",
+   "lastModified": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/designations/DES-SE",
+  "data": {
+   "designationCode": "DES-SE",
+   "designationName": "Software Engineer",
+   "departmentCode": "ENG",
+   "isActive": true,
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/business_units/BU-TECH",
+  "data": {
+   "businessUnitCode": "BU-TECH",
+   "businessUnitName": "Technology & Product Engineering",
+   "headEmployeeId": "EMP0001",
+   "headEmployeeName": "EMP0001",
+   "isActive": true,
+   "allowedEmployeeTypes": [
+    "FULL_TIME",
+    "CONTRACT"
+   ],
+   "createdAt": null,
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/cost_centers/CC_ENG_01",
+  "data": {
+   "costCenterCode": "CC_ENG_01",
+   "costCenterName": "QA & Engineering Operations",
+   "ownerEmployeeId": "EMP0002",
+   "ownerEmployeeName": "Vikram Malhotra",
+   "ownerDesignation": "Chief Executive Officer (CEO)",
+   "isActive": true,
+   "createdAt": null,
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/sub_departments/SUB_QA_AUTO",
+  "data": {
+   "subDepartmentCode": "SUB_QA_AUTO",
+   "subDepartmentName": "QA & Automation",
+   "headEmployeeId": "EMP0002",
+   "headEmployeeName": "Vikram Malhotra",
+   "costCenterCode": "CC_ENG_01",
+   "isActive": true,
+   "createdAt": null,
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/employee_types/CAT_FT_REG",
+  "data": {
+   "categoryCode": "CAT_FT_REG",
+   "categoryName": "Full-Time Regular",
+   "employmentType": "Permanent",
+   "workerType": "White Collar",
+   "probationDays": 180,
+   "noticePeriodDays": 60,
+   "isActive": true,
+   "createdAt": null,
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/shifts/SH_GEN_01",
+  "data": {
+   "shiftCode": "SH_GEN_01",
+   "shiftName": "General Corporate Shift",
+   "startTime": "09:30",
+   "endTime": "18:30",
+   "breakMinutes": 60,
+   "graceInMinutes": 15,
+   "graceOutMinutes": 15,
+   "halfDayMinutes": 240,
+   "fullDayMinutes": 480,
+   "isNightShift": false,
+   "isOvertimeEligible": true,
+   "weeklyOffPattern": "Sun",
+   "isActive": true,
+   "createdAt": null,
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/attendance_policies/POL_STD_CORP",
+  "data": {
+   "attendancePolicyCode": "POL_STD_CORP",
+   "policyName": "Standard Corporate Policy",
+   "lateAfterMinutes": 15,
+   "earlyLeavingGraceMinute": 10,
+   "absentAfterHours": 4,
+   "regularizationAllowed": true,
+   "regularizationWindowDays": 7,
+   "wfhAllowed": true,
+   "otMinimumMinutes": 60,
+   "otApprovalRequired": true,
+   "geoFenceRequired": false,
+   "ipRestricted": false,
+   "isActive": true,
+   "createdAt": null,
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/payroll_components/BASIC",
+  "data": {
+   "componentCode": "BASIC",
+   "componentName": "Basic Salary",
+   "componentType": "Earning",
+   "calculationMethod": "Flat_Amount",
+   "defaultValueOrPercentage": 50000,
+   "percentageBasis": null,
+   "isTaxable": true,
+   "isPfApplicable": true,
+   "isEsiApplicable": true,
+   "isPtApplicable": true,
+   "isTdsApplicable": true,
+   "prorateOnLop": true,
+   "isActive": true,
+   "createdAt": null,
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/statutory_rules/COMP_PF",
+  "data": {
+   "complianceCode": "COMP_PF",
+   "complianceName": "Employees Provident Fund (EPF & EPS)",
+   "isApplicable": true,
+   "registrationNumber": "KN/BNG/0012345/000",
+   "state": "All India",
+   "effectiveFrom": "2026-01-01",
+   "wageCeiling": 15000,
+   "employeeContributionRate": 12,
+   "employerContributionRate": 12,
+   "dueDateDay": 15,
+   "isActive": true,
+   "orgId": "orgA",
+   "createdAt": null,
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/roles/ROLE_SUPER_ADMIN",
+  "data": {
+   "targetType": "BASE_ROLE",
+   "roleCode": "ROLE_SUPER_ADMIN",
+   "employeeId": null,
+   "roleName": "Super Administrator",
+   "description": "Unrestricted organization governance, security, and enterprise configuration",
+   "scopeLevel": "Global",
+   "modules": {
+    "employee": "Full",
+    "attendance": "Full",
+    "leave": "Full",
+    "payroll": "Full",
+    "recruitment": "Full",
+    "assets": "Full",
+    "reports": "Full",
+    "organizationSetup": "Full"
+   },
+   "isActive": true,
+   "isImmutable": true,
+   "sourceRow": 2,
+   "createdAt": null,
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/user_permission_overrides/EMP0001",
+  "data": {
+   "targetType": "EMPLOYEE_OVERRIDE",
+   "roleCode": "EMP0001",
+   "employeeId": "EMP0001",
+   "roleName": "Head of Engineering Override",
+   "description": "Elevated business-unit oversight with asset allocation and report export rights",
+   "scopeLevel": "Business_Unit",
+   "modules": {
+    "employee": "View",
+    "attendance": "Approve",
+    "leave": "Approve",
+    "payroll": "None",
+    "recruitment": "Edit",
+    "assets": "Allocate",
+    "reports": "Export",
+    "organizationSetup": "None"
+   },
+   "isActive": true,
+   "isImmutable": false,
+   "sourceRow": 9,
+   "createdAt": null,
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/workflows/WF_LEAVE_STD",
+  "data": {
+   "workflowCode": "WF_LEAVE_STD",
+   "module": "Leave",
+   "transactionType": "Leave_Application",
+   "isActive": true,
+   "steps": [
+    {
+     "stepNo": 1,
+     "approverType": "Reporting_Manager",
+     "approverEmployeeId": null,
+     "approverRoleCode": null,
+     "slaHours": 24,
+     "isMandatory": true
+    },
+    {
+     "stepNo": 2,
+     "approverType": "Role_Based",
+     "approverEmployeeId": null,
+     "approverRoleCode": "ROLE_HR_EXEC",
+     "slaHours": 48,
+     "isMandatory": true
+    }
+   ],
+   "totalSteps": 2,
+   "createdAt": null,
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/employee_pf_details/EMP0001",
+  "data": {
+   "employeeId": "EMP0001",
+   "organizationId": "orgA",
+   "isPfApplicable": true,
+   "uan": "100904829102",
+   "currentMemberId": "KNBNG00123450000010023",
+   "previousUan": "100802341290",
+   "previousMemberId": "DLCPM00987650000004521",
+   "epfoEstablishmentId": "KN/BNG/0012345/000",
+   "dateOfPfJoining": "2026-01-01",
+   "dateOfPfExit": null,
+   "isEpsApplicable": true,
+   "isEdliApplicable": true,
+   "kyc": {
+    "overallStatus": "VERIFIED",
+    "aadhaarKyc": "VERIFIED",
+    "panKyc": "VERIFIED",
+    "bankKyc": "VERIFIED"
+   },
+   "uanStatus": "ACTIVE",
+   "verification": {
+    "status": "SUCCESS",
+    "officialSource": "Decentro Fabric",
+    "verifiedAt": "2026-11-29T04:03:11.571Z"
+   },
+   "updatedAt": null
+  }
+ },
+ {
+  "op": "merge",
+  "path": "organizations/orgA/employee_gratuity_details/EMP0001",
+  "data": {
+   "employeeId": "EMP0001",
+   "organizationId": "orgA",
+   "isGratuityApplicable": true,
+   "dateOfJoining": "2020-01-15",
+   "dateOfExit": null,
+   "continuousServiceYears": 6.7,
+   "eligibilityStatus": "VESTED",
+   "wages": {
+    "lastDrawnBasic": 60000,
+    "lastDrawnDa": 0,
+    "eligibleSalary": 60000
+   },
+   "completedYearsForGratuity": 7,
+   "accruedGratuityAmount": 242307.69,
+   "calculationBasis": "15/26 Formula",
+   "schemePolicyName": "LIC Group Gratuity Cash Accumulation",
+   "nomineeStatus": "VERIFIED",
+   "settlement": {
+    "paymentStatus": "ACCRUING",
+    "paymentDate": null,
+    "paymentReference": null,
+    "decentroDisbursementId": null
+   },
+   "statutoryCeiling": 2000000,
+   "createdAt": "2026-11-29T04:03:11.639Z",
+   "updatedAt": null
+  }
+ }
+]
