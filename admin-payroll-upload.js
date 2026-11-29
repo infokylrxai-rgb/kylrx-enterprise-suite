@@ -85,7 +85,12 @@ window.downloadTemplate = downloadTemplate;
 function copyExcelHeaders() {
     const headers = STANDARD_COLUMNS.map(c => c.name);
     const textToCopy = headers.join('\t');
-    navigator.clipboard.writeText(textToCopy).then(() => {
+    // The clipboard API is missing or refused in some browsers and settings; copy through a
+    // hidden text box instead of failing with "Cannot read properties of undefined".
+    const copied = (navigator.clipboard && typeof navigator.clipboard.writeText === 'function')
+        ? navigator.clipboard.writeText(textToCopy).catch(() => copyWithTextBox(textToCopy))
+        : copyWithTextBox(textToCopy);
+    copied.then(() => {
         const btn = document.getElementById('btnCopyHeaders');
         if (btn) {
             const originalHtml = btn.innerHTML;
@@ -102,9 +107,25 @@ function copyExcelHeaders() {
         }
     }).catch(err => {
         console.error('Failed to copy headers:', err);
+        if (window.showToast) window.showToast('Could not copy - select the column names in the template instead.', true);
     });
 }
 window.copyExcelHeaders = copyExcelHeaders;
+
+function copyWithTextBox(text) {
+    return new Promise((resolve, reject) => {
+        const box = document.createElement('textarea');
+        box.value = text;
+        box.setAttribute('readonly', '');
+        box.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+        document.body.appendChild(box);
+        box.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        box.remove();
+        if (ok) resolve(); else reject(new Error('copy was refused'));
+    });
+}
 
 function cleanString(str) {
     if (str === undefined || str === null) return "";

@@ -1,0 +1,1114 @@
+[
+ {
+  "path": "organizations/org_a/config/admin_custom_apps",
+  "doc": true,
+  "constraints": [],
+  "pages": [
+   "admin-alert-builder.html",
+   "admin-analytics-builder.html",
+   "admin-asset-management.html",
+   "admin-analysis.html",
+   "admin-assignment-matrix.html",
+   "admin-automation-builder.html",
+   "admin-bank-approvals.html",
+   "admin-attendance-monitor.html",
+   "admin-bank-transfer.html",
+   "admin-conversion-hub.html",
+   "admin-central-dashboard.html",
+   "admin-dashboard-builder.html",
+   "admin-exit-management.html",
+   "admin-document-templates.html",
+   "admin-dashboard.html",
+   "admin-hr-console.html",
+   "admin-inactivity-monitor.html",
+   "admin-manager-change.html",
+   "admin-leave-management.html",
+   "admin-message.html",
+   "admin-notification-center.html",
+   "admin-notifications.html",
+   "admin-onboarding-ai.html",
+   "admin-onboarding-config.html",
+   "admin-onboarding-upload.html",
+   "admin-payroll-disbursement.html",
+   "admin-payroll-documents.html",
+   "admin-payroll-upload.html",
+   "admin-policy-center.html",
+   "admin-settings.html",
+   "admin-statutory-compliance.html",
+   "admin-workflow-builder.html",
+   "bulk-trigger-dashboard.html",
+   "controls-acceptance-hub.html",
+   "operational-dashboard.html",
+   "payroll-account-views.html",
+   "tvc-dashboard.html"
+  ]
+ },
+ {
+  "path": "users",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "admin-assignment-matrix.html",
+   "admin-bank-transfer.html",
+   "admin-conversion-hub.html",
+   "admin-dashboard-builder.html",
+   "admin-dashboard.html",
+   "admin-pms.html",
+   "hrms-dashboard.html",
+   "manager-console.html",
+   "manager-dashboard.html",
+   "manager-documents.html",
+   "manager-performance.html",
+   "manager-security.html",
+   "manager-support.html",
+   "manager-workforce.html"
+  ]
+ },
+ {
+  "path": "employees",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "admin-assignment-matrix.html",
+   "admin-dashboard.html",
+   "admin-pms.html",
+   "manager-performance.html"
+  ]
+ },
+ {
+  "path": "bank_verifications",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "status",
+    "op": "in",
+    "value": [
+     "Under Review",
+     "Resubmitted"
+    ]
+   }
+  ],
+  "pages": [
+   "admin-bank-approvals.html"
+  ]
+ },
+ {
+  "path": "users/u1",
+  "doc": true,
+  "constraints": [],
+  "pages": [
+   "admin-attendance-monitor.html",
+   "admin-dashboard-builder.html",
+   "admin-dashboard.html",
+   "admin-onboarding-upload.html",
+   "employee-appraisal.html",
+   "employee-calendar.html",
+   "employee-dashboard.html",
+   "employee-docs.html",
+   "employee-leave.html",
+   "employee-message.html",
+   "employee-notifications.html",
+   "employee-policy.html",
+   "hrms-calendar.html",
+   "hrms-dashboard.html",
+   "hrms-settings.html",
+   "hrms-workflow-builder.html",
+   "manager-assets.html",
+   "manager-attendance.html",
+   "manager-calendar.html",
+   "manager-console.html",
+   "manager-dashboard.html",
+   "manager-documents.html",
+   "manager-performance.html",
+   "manager-policy.html",
+   "manager-security.html",
+   "manager-support.html",
+   "manager-workforce.html",
+   "onboarding-wizard.html",
+   "payroll-disbursement.html",
+   "statutory-compliance.html"
+  ]
+ },
+ {
+  "path": "organizations/org_a",
+  "doc": true,
+  "constraints": [],
+  "pages": [
+   "admin-bank-transfer.html",
+   "admin-onboarding-upload.html",
+   "admin-organization-setup.html"
+  ]
+ },
+ {
+  "path": "activities",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "admin-central-dashboard.html"
+  ]
+ },
+ {
+  "path": "ai_insights",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "admin-dashboard-builder.html",
+   "admin-dashboard.html"
+  ]
+ },
+ {
+  "path": "command_centers",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "admin-dashboard-builder.html",
+   "admin-dashboard.html",
+   "admin-policy-center.html",
+   "hrms-dashboard.html",
+   "hrms-message.html",
+   "hrms-notification.html",
+   "manager-analysis.html",
+   "manager-console.html",
+   "manager-dashboard.html",
+   "manager-documents.html",
+   "manager-message.html",
+   "manager-notification.html",
+   "manager-performance.html",
+   "manager-security.html",
+   "manager-support.html",
+   "manager-workforce.html"
+  ]
+ },
+ {
+  "path": "attendance",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "admin-dashboard.html",
+   "hrms-dashboard.html",
+   "manager-attendance.html",
+   "manager-console.html",
+   "manager-dashboard.html",
+   "manager-documents.html",
+   "manager-performance.html",
+   "manager-support.html",
+   "manager-workforce.html"
+  ]
+ },
+ {
+  "path": "messages",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "orgId",
+    "op": "==",
+    "value": "org_a"
+   },
+   {
+    "kind": "where",
+    "field": "receiverId",
+    "op": "==",
+    "value": "hr_support"
+   },
+   {
+    "kind": "where",
+    "field": "read",
+    "op": "==",
+    "value": false
+   }
+  ],
+  "pages": [
+   "admin-dashboard.html",
+   "admin-message.html",
+   "employee-dashboard.html"
+  ]
+ },
+ {
+  "path": "notifications",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "orgId",
+    "op": "==",
+    "value": "org_a"
+   },
+   {
+    "kind": "orderBy",
+    "field": "timestamp",
+    "dir": "desc"
+   },
+   {
+    "kind": "limit",
+    "n": 60
+   }
+  ],
+  "pages": [
+   "admin-dashboard.html",
+   "admin-message.html",
+   "admin-notifications.html",
+   "employee-notifications.html"
+  ]
+ },
+ {
+  "path": "users",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "status",
+    "op": "==",
+    "value": "Invitation Sent"
+   }
+  ],
+  "pages": [
+   "admin-dashboard.html",
+   "hrms-dashboard.html"
+  ]
+ },
+ {
+  "path": "users",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "email",
+    "op": "in",
+    "value": [
+     "admin@example.com",
+     "admin@example.com"
+    ]
+   }
+  ],
+  "pages": [
+   "admin-dashboard.html",
+   "hrms-dashboard.html"
+  ]
+ },
+ {
+  "path": "performance_snapshots",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "orderBy",
+    "field": "timestamp",
+    "dir": "desc"
+   },
+   {
+    "kind": "limit",
+    "n": 7
+   }
+  ],
+  "pages": [
+   "admin-dashboard.html"
+  ]
+ },
+ {
+  "path": "activityStatus",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "orderBy",
+    "field": "lastUpdated",
+    "dir": "desc"
+   },
+   {
+    "kind": "limit",
+    "n": 10
+   }
+  ],
+  "pages": [
+   "admin-dashboard.html",
+   "hrms-message.html",
+   "hrms-notification.html",
+   "manager-analysis.html",
+   "manager-console.html",
+   "manager-dashboard.html",
+   "manager-documents.html",
+   "manager-message.html",
+   "manager-notification.html",
+   "manager-performance.html",
+   "manager-security.html",
+   "manager-support.html",
+   "manager-workforce.html"
+  ]
+ },
+ {
+  "path": "payroll_profiles",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "admin-dashboard.html"
+  ]
+ },
+ {
+  "path": "alertEvents",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "orderBy",
+    "field": "timestamp",
+    "dir": "desc"
+   },
+   {
+    "kind": "limit",
+    "n": 15
+   }
+  ],
+  "pages": [
+   "admin-dashboard.html",
+   "manager-support.html"
+  ]
+ },
+ {
+  "path": "employee_eods",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "admin-dashboard.html"
+  ]
+ },
+ {
+  "path": "departments",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "admin-dashboard.html",
+   "admin-policy-center.html",
+   "hrms-dashboard.html"
+  ]
+ },
+ {
+  "path": "organizations/org_a/business_units",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "admin-dashboard.html",
+   "admin-onboarding-upload.html",
+   "admin-settings.html"
+  ]
+ },
+ {
+  "path": "users",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "orgId",
+    "op": "==",
+    "value": "org_a"
+   }
+  ],
+  "pages": [
+   "admin-dashboard.html",
+   "admin-message.html",
+   "admin-onboarding-upload.html",
+   "admin-settings.html",
+   "employee-message.html"
+  ]
+ },
+ {
+  "path": "users",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "role",
+    "op": "==",
+    "value": "employee"
+   }
+  ],
+  "pages": [
+   "admin-dashboard.html",
+   "hrms-dashboard.html",
+   "manager-assets.html",
+   "manager-attendance.html",
+   "manager-calendar.html",
+   "manager-policy.html"
+  ]
+ },
+ {
+  "path": "manager_change_requests",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "status",
+    "op": "==",
+    "value": "Pending"
+   }
+  ],
+  "pages": [
+   "admin-manager-change.html",
+   "hrms-dashboard.html"
+  ]
+ },
+ {
+  "path": "command_centers",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "orgId",
+    "op": "==",
+    "value": "org_a"
+   }
+  ],
+  "pages": [
+   "admin-message.html"
+  ]
+ },
+ {
+  "path": "department_teams",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "orgId",
+    "op": "==",
+    "value": "org_a"
+   }
+  ],
+  "pages": [
+   "admin-message.html"
+  ]
+ },
+ {
+  "path": "onboarding_config/global_onboarding_flow",
+  "doc": true,
+  "constraints": [],
+  "pages": [
+   "admin-onboarding-config.html",
+   "hrms-dashboard.html",
+   "onboarding-wizard.html"
+  ]
+ },
+ {
+  "path": "payroll_documents",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "orderBy",
+    "field": "createdAt",
+    "dir": "desc"
+   },
+   {
+    "kind": "limit",
+    "n": 50
+   }
+  ],
+  "pages": [
+   "admin-payroll-disbursement.html",
+   "admin-payroll-documents.html",
+   "admin-statutory-compliance.html"
+  ]
+ },
+ {
+  "path": "pms_cycles",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "admin-pms.html",
+   "employee-appraisal.html",
+   "manager-performance.html",
+   "pms.html"
+  ]
+ },
+ {
+  "path": "pms_reviews",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "admin-pms.html",
+   "manager-performance.html"
+  ]
+ },
+ {
+  "path": "policy_audit",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "admin-policy-center.html"
+  ]
+ },
+ {
+  "path": "policies",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "admin-policy-center.html"
+  ]
+ },
+ {
+  "path": "system_config/general",
+  "doc": true,
+  "constraints": [],
+  "pages": [
+   "admin-settings.html",
+   "employee-calendar.html",
+   "hrms-calendar.html",
+   "manager-calendar.html",
+   "onboarding-wizard.html"
+  ]
+ },
+ {
+  "path": "pms_cycles",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "status",
+    "op": "==",
+    "value": "active"
+   },
+   {
+    "kind": "limit",
+    "n": 1
+   }
+  ],
+  "pages": [
+   "employee-appraisal.html",
+   "manager-performance.html",
+   "pms.html"
+  ]
+ },
+ {
+  "path": "pms_tasks",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "cycleId",
+    "op": "==",
+    "value": "Q2-2026"
+   },
+   {
+    "kind": "where",
+    "field": "employeeId",
+    "op": "==",
+    "value": "u1"
+   }
+  ],
+  "pages": [
+   "employee-appraisal.html"
+  ]
+ },
+ {
+  "path": "assets",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "assignedTo",
+    "op": "==",
+    "value": "u1"
+   }
+  ],
+  "pages": [
+   "employee-assets.html",
+   "manager-assets.html"
+  ]
+ },
+ {
+  "path": "attendance",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "userId",
+    "op": "==",
+    "value": "u1"
+   }
+  ],
+  "pages": [
+   "employee-attendance-log.html",
+   "manager-attendance.html"
+  ]
+ },
+ {
+  "path": "bank_verifications/u1",
+  "doc": true,
+  "constraints": [],
+  "pages": [
+   "employee-bank-task.html"
+  ]
+ },
+ {
+  "path": "holidays",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "employee-calendar.html",
+   "hrms-calendar.html",
+   "manager-calendar.html"
+  ]
+ },
+ {
+  "path": "holidays",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "orgId",
+    "op": "==",
+    "value": "org_a"
+   },
+   {
+    "kind": "where",
+    "field": "date",
+    "op": "==",
+    "value": "2026-11-29"
+   }
+  ],
+  "pages": [
+   "employee-dashboard.html"
+  ]
+ },
+ {
+  "path": "holidays",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "orgId",
+    "op": "==",
+    "value": "org_a"
+   },
+   {
+    "kind": "where",
+    "field": "date",
+    "op": ">=",
+    "value": "2026-11-28"
+   },
+   {
+    "kind": "orderBy",
+    "field": "date",
+    "dir": "asc"
+   },
+   {
+    "kind": "limit",
+    "n": 5
+   }
+  ],
+  "pages": [
+   "employee-dashboard.html"
+  ]
+ },
+ {
+  "path": "notifications",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "targetUid",
+    "op": "in",
+    "value": [
+     "u1",
+     "global"
+    ]
+   },
+   {
+    "kind": "limit",
+    "n": 30
+   }
+  ],
+  "pages": [
+   "employee-dashboard.html"
+  ]
+ },
+ {
+  "path": "employee_apps/u1",
+  "doc": true,
+  "constraints": [],
+  "pages": [
+   "employee-dashboard.html"
+  ]
+ },
+ {
+  "path": "users",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "orgId",
+    "op": "==",
+    "value": "org_a"
+   },
+   {
+    "kind": "where",
+    "field": "department",
+    "op": "==",
+    "value": "General"
+   }
+  ],
+  "pages": [
+   "employee-dashboard.html"
+  ]
+ },
+ {
+  "path": "attendance/u1_2026-11-29",
+  "doc": true,
+  "constraints": [],
+  "pages": [
+   "employee-dashboard.html"
+  ]
+ },
+ {
+  "path": "payroll_documents",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "orgId",
+    "op": "==",
+    "value": "org_a"
+   },
+   {
+    "kind": "where",
+    "field": "employeeId",
+    "op": "==",
+    "value": "u1"
+   },
+   {
+    "kind": "orderBy",
+    "field": "createdAt",
+    "dir": "desc"
+   }
+  ],
+  "pages": [
+   "employee-docs.html"
+  ]
+ },
+ {
+  "path": "leave_requests",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "uid",
+    "op": "==",
+    "value": "u1"
+   }
+  ],
+  "pages": [
+   "employee-leave.html"
+  ]
+ },
+ {
+  "path": "messages",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "orgId",
+    "op": "==",
+    "value": "org_a"
+   },
+   {
+    "kind": "where",
+    "field": "chatId",
+    "op": "in",
+    "value": [
+     "hr_support_u1",
+     "u1_hr_support",
+     "hr_support_u1",
+     "ADMIN_GLOBAL_u1",
+     "u1_ADMIN_GLOBAL"
+    ]
+   },
+   {
+    "kind": "limit",
+    "n": 60
+   }
+  ],
+  "pages": [
+   "employee-message.html"
+  ]
+ },
+ {
+  "path": "typing_indicators/hr_support_u1",
+  "doc": true,
+  "constraints": [],
+  "pages": [
+   "employee-message.html"
+  ]
+ },
+ {
+  "path": "legal_entities",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "hrms-dashboard.html"
+  ]
+ },
+ {
+  "path": "business_units",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "hrms-dashboard.html"
+  ]
+ },
+ {
+  "path": "bank_approvals",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "hrms-dashboard.html"
+  ]
+ },
+ {
+  "path": "system_configs/employee_code_format",
+  "doc": true,
+  "constraints": [],
+  "pages": [
+   "hrms-dashboard.html"
+  ]
+ },
+ {
+  "path": "employee_eods",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "status",
+    "op": "==",
+    "value": "Pending Review"
+   },
+   {
+    "kind": "limit",
+    "n": 50
+   }
+  ],
+  "pages": [
+   "hrms-dashboard.html",
+   "manager-dashboard.html",
+   "manager-support.html"
+  ]
+ },
+ {
+  "path": "candidates",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "orderBy",
+    "field": "createdAt",
+    "dir": "desc"
+   }
+  ],
+  "pages": [
+   "hrms-dashboard.html",
+   "manager-console.html"
+  ]
+ },
+ {
+  "path": "users",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "onboardingStatus",
+    "op": "==",
+    "value": "Hold"
+   }
+  ],
+  "pages": [
+   "hrms-dashboard.html"
+  ]
+ },
+ {
+  "path": "command_centers",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "name",
+    "op": "==",
+    "value": "General"
+   }
+  ],
+  "pages": [
+   "manager-console.html",
+   "manager-dashboard.html",
+   "manager-documents.html",
+   "manager-performance.html",
+   "manager-security.html",
+   "manager-support.html",
+   "manager-workforce.html"
+  ]
+ },
+ {
+  "path": "departments",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "name",
+    "op": "==",
+    "value": "General"
+   }
+  ],
+  "pages": [
+   "manager-console.html",
+   "manager-dashboard.html",
+   "manager-documents.html",
+   "manager-performance.html",
+   "manager-security.html",
+   "manager-support.html",
+   "manager-workforce.html"
+  ]
+ },
+ {
+  "path": "users",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "orgId",
+    "op": "==",
+    "value": "org_a"
+   },
+   {
+    "kind": "where",
+    "field": "role",
+    "op": "==",
+    "value": "manager"
+   }
+  ],
+  "pages": [
+   "manager-dashboard.html",
+   "manager-support.html"
+  ]
+ },
+ {
+  "path": "pms_tasks",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "manager-performance.html"
+  ]
+ },
+ {
+  "path": "payroll_runs",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "period",
+    "op": "==",
+    "value": "September 2026"
+   }
+  ],
+  "pages": [
+   "payroll-disbursement.html"
+  ]
+ },
+ {
+  "path": "employees",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "wagePeriod",
+    "op": "==",
+    "value": "September 2026"
+   }
+  ],
+  "pages": [
+   "payroll-disbursement.html"
+  ]
+ },
+ {
+  "path": "validation_issues",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "resolved_at",
+    "op": "==",
+    "value": null
+   }
+  ],
+  "pages": [
+   "payroll-disbursement.html"
+  ]
+ },
+ {
+  "path": "payment_batches",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "period",
+    "op": "==",
+    "value": "September 2026"
+   }
+  ],
+  "pages": [
+   "payroll-disbursement.html"
+  ]
+ },
+ {
+  "path": "payroll_disbursement_batches",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "where",
+    "field": "period",
+    "op": "==",
+    "value": "September 2026"
+   }
+  ],
+  "pages": [
+   "payroll-disbursement.html"
+  ]
+ },
+ {
+  "path": "payroll_runs",
+  "doc": false,
+  "constraints": [
+   {
+    "kind": "orderBy",
+    "field": "timestamp",
+    "dir": "desc"
+   }
+  ],
+  "pages": [
+   "statutory-compliance.html"
+  ]
+ },
+ {
+  "path": "esic_compliance_batches",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "statutory-compliance.html"
+  ]
+ },
+ {
+  "path": "gratuity_settlements",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "statutory-compliance.html"
+  ]
+ },
+ {
+  "path": "nps_compliance_batches",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "statutory-compliance.html"
+  ]
+ },
+ {
+  "path": "statutory_exceptions",
+  "doc": false,
+  "constraints": [],
+  "pages": [
+   "statutory-compliance.html"
+  ]
+ }
+]

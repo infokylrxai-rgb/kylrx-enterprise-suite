@@ -803,7 +803,18 @@
             ['1', '2', '3', '4'].forEach(n => { const h = document.querySelector(`.stat-box:nth-child(${n}) h3`); if (h) h.textContent = '–'; });
 
             // This organization's leave data, refreshed every 30 s and after each save
-            subscribeOverview((data) => {
+            subscribeOverview((raw) => {
+                // A part missing from the answer (no leave yet, no policies saved) is drawn as
+                // empty; it used to stop the whole render (and month changes) with an error.
+                const r = raw || {};
+                const arr = (v) => (Array.isArray(v) ? v : []);
+                const data = {
+                    ...r,
+                    stats: { onLeaveToday: 0, onLeaveYesterday: 0, pendingApprovals: 0, overdue: 0, wfhToday: 0, monthlyAccrual: 0, ...(r.stats || {}) },
+                    pending: arr(r.pending), policies: arr(r.policies), leaveTypes: arr(r.leaveTypes),
+                    departments: arr(r.departments), deptWeekOffs: r.deptWeekOffs || {},
+                    holidays: arr(r.holidays), approved: arr(r.approved), weeklyOff: r.weeklyOff || ''
+                };
                 renderStats(data.stats);
                 renderQueue(data.pending);
                 currentPolicies = data.policies;

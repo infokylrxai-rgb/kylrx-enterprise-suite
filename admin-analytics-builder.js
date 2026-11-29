@@ -361,7 +361,17 @@ async function applyQueryAndRender() {
 /**
  * Render Chart and Statistics in Live Canvas
  */
-function renderPreviewResults(data) {
+function renderPreviewResults(raw) {
+    // A result missing a part (no records for this source yet) is drawn as an empty chart
+    // with zero totals; it used to stop with "Cannot read properties of undefined".
+    const r = raw || {};
+    const data = {
+        ...r,
+        query: { dataSourceName: activeSource, metricName: activeMetric, grouping: activeGrouping || '', unit: '', filtersApplied: {}, ...(r.query || {}) },
+        chartData: r.chartData || { labels: [], datasets: [] },
+        summary: { total: 0, average: 0, max: 0, groupCount: 0, recordsScanned: 0, ...(r.summary || {}) }
+    };
+    data.query.grouping = String(data.query.grouping || '');
     const { query, chartData, summary } = data;
 
     // Header updates

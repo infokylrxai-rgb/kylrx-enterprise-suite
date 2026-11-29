@@ -572,8 +572,11 @@ const cache = { disbursement: [], batch: [], exceptions: [], compliance: [], rec
 async function loadBackendData() {
   const refEl = document.getElementById('last-refresh');
   try {
-    overview = (await api('/overview')).data;
-    Object.keys(cache).forEach(k => { cache[k] = overview[k] || []; });
+    // parts missing from the answer (no review yet, no KPIs) are drawn as empty, not a crash
+    const o = ((await api('/overview')) || {}).data || {};
+    const rv = o.review || {};
+    overview = { ...o, review: { score: 0, label: 'No data', summary: '', ...rv, findings: Array.isArray(rv.findings) ? rv.findings : [] }, kpis: { disbursed: 0, settled: 0, openExceptions: 0, discrepancy: 0, ...(o.kpis || {}) }, generatedAt: o.generatedAt || Date.now() };
+    Object.keys(cache).forEach(k => { cache[k] = Array.isArray(overview[k]) ? overview[k] : []; });
     const status = await getWriteStatus();
     if (refEl) refEl.textContent = `${status.localTestDatabase ? 'Local test DB' : 'Firebase'} · ${new Date(overview.generatedAt).toLocaleTimeString('en-IN')}`;
     renderReview();

@@ -171,9 +171,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Auto-load first workflow if available, else new workflow
     if (state.workflows.length > 0) {
         await loadWorkflow(state.workflows[0].id);
-    } else {
-        newWorkflow();
     }
+    // nothing loaded (empty list, or the first workflow could not be read): start a new one,
+    // so Save, Validate, Test Run and the Flows panel always have a workflow to work on
+    if (!state.currentWorkflow) newWorkflow();
 });
 
 // ─── API CALLS ───
@@ -297,7 +298,7 @@ function renderWorkflowList() {
 
     state.workflows.forEach(wf => {
         const item = document.createElement('div');
-        item.className = `workflow-item ${state.currentWorkflow.id === wf.id ? 'active' : ''}`;
+        item.className = `workflow-item ${state.currentWorkflow && state.currentWorkflow.id === wf.id ? 'active' : ''}`;
         item.innerHTML = `
             <div class="workflow-item-header">
                 <div class="workflow-item-name">${wf.name}</div>
@@ -1602,8 +1603,10 @@ function setupToolbarEvents() {
             });
             const json = await res.json();
             if (json.success) {
-                state.currentWorkflow = json.workflow;
-                showToast(`Workflow "${json.workflow.name}" saved successfully!`, 'success');
+                // keep the open workflow if the answer does not carry it back; replacing it with
+                // nothing broke Validate, Test Run and Publish until the page was reloaded
+                if (json.workflow) state.currentWorkflow = json.workflow;
+                showToast(`Workflow "${state.currentWorkflow.name}" saved successfully!`, 'success');
                 await loadWorkflowsList();
                 await fetchStats();
             } else {

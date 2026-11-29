@@ -32,73 +32,29 @@ function extract(src, name) {
   throw new Error('unterminated ' + name);
 }
 
-/** A DOM just big enough to render the notice into and read it back. */
-function fakeDocument() {
-  const appended = [];
-  const make = (tag) => {
-    const node = {
-      tag, children: [], style: {}, attributes: {}, textContent: '', listeners: {},
-      setAttribute(k, v) { this.attributes[k] = v; },
-      addEventListener(type, fn) { this.listeners[type] = fn; },
-      append(...kids) { this.children.push(...kids); },
-      remove() { const i = appended.indexOf(this); if (i > -1) appended.splice(i, 1); }
-    };
-    Object.defineProperty(node.style, 'cssText', { writable: true, value: '' });
-    return node;
-  };
-  return {
-    readyState: 'complete',
-    body: { appendChild: (n) => appended.push(n) },
-    createElement: make,
-    appended
-  };
-}
-
-function loadNotice() {
-  const document = fakeDocument();
-  // eslint-disable-next-line no-new-func
-  const show = new Function('document', 'window',
-    'let _dataNoticeShown = false;\n' + extract(config, 'showDataUnavailableNotice') + '\nreturn showDataUnavailableNotice;'
-  )(document, { location: { reload() {} } });
-  return { show, document };
-}
-
-describe('a refused read is shown to the person, not rendered as empty', () => {
+/*
+ * A refused read used to raise a floating banner on the page ("Some information on this page
+ * couldn't be loaded..."). The client asked for it to be removed (2026-11-29): a refused read
+ * is logged once, with what was refused, and never silently - but not as a banner.
+ * tests/page-reads.rules.test.mjs checks that no page's reads are refused in the first place.
+ */
+describe('a refused read is recorded, not announced as a banner', () => {
   it('the permission event has a listener', () => {
     assert.match(config, /addEventListener\('firestore-permission-denied', showDataUnavailableNotice\)/);
   });
 
-  it('it renders a visible alert', () => {
-    const { show, document } = loadNotice();
-    show();
-    assert.equal(document.appended.length, 1, 'expected one notice on the page');
-    const bar = document.appended[0];
-    assert.equal(bar.attributes.role, 'alert', 'screen readers must announce it');
-    assert.match(bar.children[0].textContent, /couldn't be loaded/);
+  it('it logs what was refused, once per collection, and puts nothing on the page', () => {
+    const logged = [];
+    const fn = new Function('_origConsoleError', 'document',
+      ['const _refusedLogged = new Set();', extract(config, 'showDataUnavailableNotice'), 'return showDataUnavailableNotice;'].join('\n')
+    )({ call: (_c, msg) => logged.push(msg) }, { body: { appendChild() { throw new Error('a banner was added'); } }, createElement() { throw new Error('a banner was built'); } });
+    fn({ detail: { target: 'payroll_runs' } }); fn({ detail: { target: 'payroll_runs' } }); fn({ detail: { target: 'statutory_exceptions' } });
+    assert.equal(logged.length, 2);
+    assert.match(logged[0], /payroll_runs/);
   });
 
-  it('it offers a retry and a way to dismiss it', () => {
-    const { show, document } = loadNotice();
-    show();
-    const [, retry, close] = document.appended[0].children;
-    assert.equal(retry.textContent, 'Retry');
-    assert.equal(close.attributes['aria-label'], 'Dismiss');
-    close.listeners.click();
-    assert.equal(document.appended.length, 0, 'dismissing removes it');
-  });
-
-  it('it appears once, however many reads fail', () => {
-    const { show, document } = loadNotice();
-    show(); show(); show();
-    assert.equal(document.appended.length, 1);
-  });
-
-  it('it tells the person nothing internal', () => {
-    // Which collection failed and why is detail for the console, not the screen.
-    const { show, document } = loadNotice();
-    show();
-    const text = document.appended[0].children[0].textContent;
-    assert.doesNotMatch(text, /permission|firestore|collection|orgId/i);
+  it('the banner is gone from every page', () => {
+    assert.doesNotMatch(config, /couldn't be loaded, so parts of it may look empty/);
   });
 });
 
