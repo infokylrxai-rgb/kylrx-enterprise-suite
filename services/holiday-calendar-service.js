@@ -729,7 +729,7 @@
                             <span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #ec4899, #be185d); color: white;">📅</span>
                             Holiday Calendars & Location Governance
                         </h2>
-                        <p style="font-size: 0.85rem; color: var(--k-muted); margin: 0;">PRD Sections 1, 4, 15, & 16: Configure regional office closures, optional floating quotas, and attendance/payroll interlocks.</p>
+                        <p style="font-size: 0.85rem; color: var(--k-muted); margin: 0;">Configure regional office closures, optional floating quotas, and attendance/payroll interlocks.</p>
                     </div>
                     <div style="display: flex; gap: 10px; align-items: center;">
                         <button type="button" class="btn" id="btnAdminAddHoliday" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 12px; background: #4f46e5; color: white; font-weight: 700; border: none; cursor: pointer; font-size: 0.85rem; box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.25);">

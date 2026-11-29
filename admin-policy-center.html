@@ -499,11 +499,14 @@
             }
         };
 
+        // .modal-overlay is transparent until .active: showing it without the class left an
+        // invisible layer over the page that swallowed every click.
         window.toggleFirebaseDetailsModal = () => {
             const modal = document.getElementById('firebaseDetailsModal');
             if (!modal) return;
             const isVisible = modal.style.display === 'flex';
             modal.style.display = isVisible ? 'none' : 'flex';
+            modal.classList.toggle('active', !isVisible);
             if (window.lucide) lucide.createIcons();
         };
 

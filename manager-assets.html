@@ -484,7 +484,7 @@
             </button>
             <button id="tabBtnGoals" onclick="switchAssetsTab('goals')" class="assets-main-tab">
                 <i data-lucide="target" style="width: 18px; height: 18px;"></i>
-                <span>Manager Goal Management (PRD §1.1)</span>
+                <span>Manager Goal Management</span>
                 <span id="tabGoalsCountBadge" style="background: var(--k-accent-soft); color: var(--k-accent-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; font-weight: 800;">3</span>
             </button>
         </div>
@@ -526,7 +526,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                     <div>
                         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
-                            <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin: 0;">Manager Goals & Objectives (PRD §1.1)</h2>
+                            <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin: 0;">Manager Goals & Objectives</h2>
                             <span style="background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; text-transform: uppercase;">Manager Workspace</span>
                         </div>
                         <p style="font-size: 0.875rem; color: var(--text-muted); margin: 0;">Create and manage strategic department goals with outcome definitions, quantitative/milestone measurement, scheduling, active progress tracking, lifecycle controls, and complete audit history.</p>
@@ -1102,7 +1102,7 @@
                 if (navGoalsLink) navGoalsLink.classList.add('active');
                 if (navAssetsLink) navAssetsLink.classList.remove('active');
                 if (mainHeading) mainHeading.textContent = 'Strategic Goal Management';
-                if (subHeading) subHeading.textContent = 'Create, measure, schedule, track and manage departmental strategic goals (PRD §1.1)';
+                if (subHeading) subHeading.textContent = 'Create, measure, schedule, track and manage departmental strategic goals';
                 if (window.history && window.history.replaceState) {
                     const url = new URL(window.location);
                     url.hash = 'goals';

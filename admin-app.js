@@ -103,7 +103,7 @@ function initDashboard() {
     renderWidgets();
     renderConfigToggles();
     setLayout(state.config.layout || 'grid');
-    setTheme(state.config.theme || 'light');
+    // the system theme is applied app-wide before paint by kylrx-theme-init.js
 }
 
 function renderWidgets() {
@@ -571,15 +571,15 @@ function setLayout(mode) {
 }
 window.setLayout = setLayout;
 
+/*
+ * System themes are app-wide now (kylrx-theme-init.js, window.KylrxTheme). This used to write
+ * light values into --card and --bg on every load - "Solid White" by default - so in the dark
+ * theme the dashboard's cards were light grey under light text (contrast 1.4:1). Kept for
+ * anything that still calls it; the old names map to the matching system theme.
+ */
 function setTheme(theme) {
-    state.config.theme = theme;
-    if (theme === 'glass') {
-        document.documentElement.style.setProperty('--card', 'rgba(255, 255, 255, 0.4)');
-        document.documentElement.style.setProperty('--bg', 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)');
-    } else {
-        document.documentElement.style.setProperty('--card', 'rgba(255, 255, 255, 0.8)');
-        document.documentElement.style.setProperty('--bg', '#ffffff');
-    }
+    const id = { light: 'white', glass: 'glass' }[theme] || theme;
+    if (window.KylrxTheme) window.KylrxTheme.set(id);
 }
 window.setTheme = setTheme;
 
@@ -833,10 +833,12 @@ function startAIInsightsStream() {
 
                 container.innerHTML = insights.map(ins => {
                     const color = ins.type === 'warning' ? 'var(--accent)' : (ins.type === 'danger' ? 'var(--danger)' : 'var(--primary)');
+                    // the border takes the fill colour; text needs the darker text shade to be readable on light themes
+                    const textColor = ins.type === 'warning' ? 'var(--k-info-text)' : (ins.type === 'danger' ? 'var(--k-danger-text)' : 'var(--k-accent-text)');
                     const bg = ins.type === 'warning' ? 'rgba(245, 158, 11, 0.1)' : (ins.type === 'danger' ? 'rgba(239, 68, 68, 0.1)' : 'var(--primary-light)');
                     return `
                         <div style="padding: 12px; background: ${bg}; border-radius: 12px; border-left: 4px solid ${color};">
-                            <div style="font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; color: ${color};">${ins.title}</div>
+                            <div style="font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; color: ${textColor};">${ins.title}</div>
                             <p style="font-size: 0.75rem; color: var(--text-muted);">${ins.message}</p>
                         </div>
                     `;
@@ -848,11 +850,13 @@ function startAIInsightsStream() {
                 const data = doc.data();
                 const type = data.type || 'info';
                 const color = type === 'warning' ? 'var(--accent)' : (type === 'danger' ? 'var(--danger)' : 'var(--primary)');
+                // the border takes the fill colour; text needs the darker text shade to be readable on light themes
+                const textColor = type === 'warning' ? 'var(--k-info-text)' : (type === 'danger' ? 'var(--k-danger-text)' : 'var(--k-accent-text)');
                 const bg = type === 'warning' ? 'rgba(245, 158, 11, 0.1)' : (type === 'danger' ? 'rgba(239, 68, 68, 0.1)' : 'var(--primary-light)');
                 
                 return `
                     <div style="padding: 12px; background: ${bg}; border-radius: 12px; border-left: 4px solid ${color};">
-                        <div style="font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; color: ${color};">${data.title || 'Insight'}</div>
+                        <div style="font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; color: ${textColor};">${data.title || 'Insight'}</div>
                         <p style="font-size: 0.75rem; color: var(--text-muted);">${data.message}</p>
                     </div>
                 `;
@@ -1468,7 +1472,7 @@ function renderEmployeeTableRows(employees) {
             </td>
             <td>
                 <div style="display: flex; gap: 8px;">
-                    <button class="btn-action" onclick="window.ManagerAssignmentController ? window.ManagerAssignmentController.openAssignmentModal('${escapeHtml(emp.id)}') : (window.openEditModal && window.openEditModal('${escapeHtml(emp.id)}'))" title="Assign L1/L2 Managers (PRD §14)" style="color: #6366f1;">
+                    <button class="btn-action" onclick="window.ManagerAssignmentController ? window.ManagerAssignmentController.openAssignmentModal('${escapeHtml(emp.id)}') : (window.openEditModal && window.openEditModal('${escapeHtml(emp.id)}'))" title="Assign L1/L2 Managers" style="color: #6366f1;">
                         <i data-lucide="git-pull-request" size="14"></i>
                     </button>
                     ${emp.invite_status === 'pending' ? `
@@ -1952,12 +1956,7 @@ function setupEventListeners() {
         });
     });
 
-    // Theme toggle buttons (data-theme attribute)
-    document.querySelectorAll('.theme-toggle').forEach(el => {
-        el.addEventListener('click', () => {
-            window.setTheme(el.dataset.theme);
-        });
-    });
+    // System themes: the .kylrx-theme-picker in the panel is wired by kylrx-theme-init.js
 
     // ── Top-bar Buttons ────────────────────────────────────────────────────────
     // Bulk Onboarding button → redirects to admin-onboarding-upload.html
@@ -2348,7 +2347,7 @@ function setupEventListeners() {
         if (window.KylrxBuRules && typeof window.KylrxBuRules.isCombinationValid === 'function') {
             const check = window.KylrxBuRules.isCombinationValid(data.businessUnitCode, data.employeeType);
             if (!check.valid) {
-                showError('Eligibility Constraint (PRD §10)', check.error || 'The selected Business Unit is not eligible for this Employee Type.');
+                showError('Eligibility Constraint', check.error || 'The selected Business Unit is not eligible for this Employee Type.');
                 return;
             }
         }

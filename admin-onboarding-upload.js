@@ -2441,7 +2441,7 @@ async function executeBusinessUnitIngest(buDocs) {
     } else {
         window.showCustomAlert(
             "Business Units Ingested",
-            `Successfully ingested all ${ingestedCount} Business Units into Cloud Firestore under organizations/${orgId}/business_units matching PRD Sections 1 & 10!`,
+            `Successfully ingested all ${ingestedCount} Business Units into Cloud Firestore under organizations/${orgId}/business_units!`,
             "success"
         );
     }
@@ -2670,7 +2670,7 @@ async function executeCostCenterIngest(ccDocs) {
     } else {
         window.showCustomAlert(
             "Cost Centers Ingested",
-            `Successfully ingested all ${ingestedCount} Cost Centers into Cloud Firestore under organizations/${orgId}/cost_centers matching PRD Sections 1, 10 & 13!`,
+            `Successfully ingested all ${ingestedCount} Cost Centers into Cloud Firestore under organizations/${orgId}/cost_centers!`,
             "success"
         );
     }
@@ -2973,7 +2973,7 @@ async function executeSubDepartmentIngest(subDocs) {
     } else {
         window.showCustomAlert(
             "Sub-Departments Ingested",
-            `Successfully ingested all ${ingestedCount} Sub-Departments into Cloud Firestore under organizations/${orgId}/sub_departments matching PRD Sections 1, 10 & 13!`,
+            `Successfully ingested all ${ingestedCount} Sub-Departments into Cloud Firestore under organizations/${orgId}/sub_departments!`,
             "success"
         );
     }
@@ -3278,7 +3278,7 @@ async function executeShiftIngest(shiftDocs) {
     } else {
         window.showCustomAlert(
             "Shifts Ingested",
-            `Successfully ingested all ${ingestedCount} Shift policies into Cloud Firestore under organizations/${orgId}/shifts matching PRD Sections 1, 13 & 16!`,
+            `Successfully ingested all ${ingestedCount} Shift policies into Cloud Firestore under organizations/${orgId}/shifts!`,
             "success"
         );
     }
@@ -3433,7 +3433,7 @@ function renderParsedPolicyPreview(fileName, sheetName, records, errors = []) {
         policyParseResultTitle.textContent = `Attendance Rules & Policies (${records.length} Policies Detected)`;
     }
     if (policyParseResultMeta) {
-        policyParseResultMeta.textContent = `Source: ${fileName} • Sheet: ${sheetName} • Conforming strictly to PRD §§ 1, 15 & 16`;
+        policyParseResultMeta.textContent = `Source: ${fileName} • Sheet: ${sheetName} • Conforming strictly to`;
     }
 
     if (policyValidationStatusBadge) {
@@ -3702,7 +3702,7 @@ async function executeEmployeeTypeIngest(typeDocs) {
     } else {
         window.showCustomAlert(
             "Employee Types Ingested",
-            `Successfully ingested all ${ingestedCount} Employee Categories into Cloud Firestore under organizations/${orgId}/employee_types matching PRD Sections 1, 10 & 13!`,
+            `Successfully ingested all ${ingestedCount} Employee Categories into Cloud Firestore under organizations/${orgId}/employee_types!`,
             "success"
         );
     }
@@ -3869,7 +3869,7 @@ async function executeEmployeeFinanceIngest(financeDocs) {
     } else {
         window.showCustomAlert(
             "Employee Finance Ingested",
-            `Successfully ingested all ${ingestedCount} Employee Finance & Statutory records into Cloud Firestore under organizations/${orgId}/employee_finance matching PRD Sections 1, 4 & 13! Cashfree payout registry initialized.`,
+            `Successfully ingested all ${ingestedCount} Employee Finance & Statutory records into Cloud Firestore under organizations/${orgId}/employee_finance! Cashfree payout registry initialized.`,
             "success"
         );
     }
@@ -4028,7 +4028,7 @@ async function executeEpfoMasterIngest(epfoDocs) {
     } else {
         window.showCustomAlert(
             "EPFO Master Ingested",
-            `Successfully ingested all ${ingestedCount} EPFO Statutory Master profiles into Cloud Firestore under organizations/${orgId}/employee_pf_details matching PRD Sections 1, 4, 11 & 13!`,
+            `Successfully ingested all ${ingestedCount} EPFO Statutory Master profiles into Cloud Firestore under organizations/${orgId}/employee_pf_details!`,
             "success"
         );
     }
@@ -4267,7 +4267,7 @@ async function executeEsicMasterIngest(esicDocs) {
     } else {
         window.showCustomAlert(
             "ESIC Master Ingested",
-            `Successfully ingested all ${ingestedCount} ESIC Statutory Master profiles into Cloud Firestore under organizations/${orgId}/employee_esic_details matching PRD Sections 1, 4, 11 & 13!`,
+            `Successfully ingested all ${ingestedCount} ESIC Statutory Master profiles into Cloud Firestore under organizations/${orgId}/employee_esic_details!`,
             "success"
         );
     }
@@ -4512,7 +4512,7 @@ async function executePtMasterIngest(ptDocs) {
     } else {
         window.showCustomAlert(
             "PT Master Ingested",
-            `Successfully ingested all ${ingestedCount} Professional Tax Statutory Master profiles into Cloud Firestore under organizations/${orgId}/employee_pt_details matching PRD Sections 1, 4, 11 & 13!`,
+            `Successfully ingested all ${ingestedCount} Professional Tax Statutory Master profiles into Cloud Firestore under organizations/${orgId}/employee_pt_details!`,
             "success"
         );
     }
@@ -4738,7 +4738,7 @@ async function executeLwfMasterIngest(lwfDocs) {
     } else {
         window.showCustomAlert(
             "LWF Master Ingested",
-            `Successfully ingested all ${ingestedCount} Labour Welfare Fund Statutory Master profiles into Cloud Firestore under organizations/${orgId}/employee_lwf_details matching PRD Sections 1, 4, 11 & 13!`,
+            `Successfully ingested all ${ingestedCount} Labour Welfare Fund Statutory Master profiles into Cloud Firestore under organizations/${orgId}/employee_lwf_details!`,
             "success"
         );
     }
@@ -4976,7 +4976,7 @@ async function executeNpsMasterIngest(npsDocs) {
     } else {
         window.showCustomAlert(
             "NPS Master Ingested",
-            `Successfully ingested all ${ingestedCount} National Pension System Statutory Master profiles into Cloud Firestore under organizations/${orgId}/employee_nps_details matching PRD Sections 1, 4, 11 & 13!`,
+            `Successfully ingested all ${ingestedCount} National Pension System Statutory Master profiles into Cloud Firestore under organizations/${orgId}/employee_nps_details!`,
             "success"
         );
     }
@@ -5254,7 +5254,7 @@ async function executeGratuityMasterIngest(gratuityDocs) {
     } else {
         window.showCustomAlert(
             "Gratuity Master Ingested",
-            `Successfully ingested all ${ingestedCount} Payment of Gratuity Act, 1972 Statutory Master profiles into Cloud Firestore under organizations/${orgId}/employee_gratuity_details matching PRD Sections 1, 4, 11 & 13!`,
+            `Successfully ingested all ${ingestedCount} Payment of Gratuity Act, 1972 Statutory Master profiles into Cloud Firestore under organizations/${orgId}/employee_gratuity_details!`,
             "success"
         );
     }
@@ -5568,7 +5568,7 @@ async function executeSalaryStructureIngest(salaryDocs) {
     } else {
         window.showCustomAlert(
             "Salary Structures Ingested",
-            `Successfully ingested all ${ingestedCount} Salary Structure revisions into Cloud Firestore under organizations/${orgId}/salary_structures matching PRD Sections 1 & 4! Dynamic compensation rules and version control active.`,
+            `Successfully ingested all ${ingestedCount} Salary Structure revisions into Cloud Firestore under organizations/${orgId}/salary_structures! Dynamic compensation rules and version control active.`,
             "success"
         );
     }
@@ -5634,7 +5634,7 @@ async function executePolicyIngest(policyDocs) {
     } else {
         window.showCustomAlert(
             "Policies Ingested",
-            `Successfully ingested all ${ingestedCount} Attendance Policies into Cloud Firestore under organizations/${orgId}/attendance_policies matching PRD Sections 1, 15 & 16!`,
+            `Successfully ingested all ${ingestedCount} Attendance Policies into Cloud Firestore under organizations/${orgId}/attendance_policies!`,
             "success"
         );
     }
@@ -6122,7 +6122,7 @@ async function executeHolidayCalendarIngest(holidayDocs) {
     } else {
         window.showCustomAlert(
             "Holiday Calendars Ingested",
-            `Successfully ingested all ${ingestedCount} Holiday closures into Cloud Firestore under organizations/${orgId}/holiday_calendars/{calendarCode}/holidays matching PRD Sections 1, 4, 15, & 16! Location-based attendance and payroll interlocks are active.`,
+            `Successfully ingested all ${ingestedCount} Holiday closures into Cloud Firestore under organizations/${orgId}/holiday_calendars/{calendarCode}/holidays! Location-based attendance and payroll interlocks are active.`,
             "success"
         );
     }
@@ -6257,7 +6257,7 @@ async function executeStatutoryComplianceIngest(statutoryDocs) {
     } else {
         window.showCustomAlert(
             "Statutory Policies Ingested",
-            `Successfully ingested all ${ingestedCount} Statutory Compliance rules into Cloud Firestore under organizations/${orgId}/statutory_rules matching PRD Sections 1, 4, 11, & 13! Dynamic payroll deductions and due date alerts are activated.`,
+            `Successfully ingested all ${ingestedCount} Statutory Compliance rules into Cloud Firestore under organizations/${orgId}/statutory_rules! Dynamic payroll deductions and due date alerts are activated.`,
             "success"
         );
     }
@@ -6368,7 +6368,7 @@ function renderParsedRolePermissionPreview(fileName, sheetName, records, firesto
         rolePermissionParseResultTitle.textContent = `'${sheetName}' Sheet Parsed (${records.length} Profiles)`;
     }
     if (rolePermissionParseResultMeta) {
-        rolePermissionParseResultMeta.textContent = `File: ${fileName} • 13 Attributes Schema Adhered (PRD §§ 1, 14, 17, & 18)`;
+        rolePermissionParseResultMeta.textContent = `File: ${fileName} • 13 Attributes Schema Adhered`;
     }
 
     if (rolePermissionValidationStatusBadge) {
@@ -6483,7 +6483,7 @@ async function executeRolePermissionIngest(roleDocs) {
     } else {
         window.showCustomAlert(
             "RBAC Profiles Ingested",
-            `Successfully ingested all ${rolesIngested} Base Roles and ${overridesIngested} Employee Overrides into Cloud Firestore under organizations/${orgId} matching PRD Sections 1, 14, 17, & 18! Real-time UI element gating is active.`,
+            `Successfully ingested all ${rolesIngested} Base Roles and ${overridesIngested} Employee Overrides into Cloud Firestore under organizations/${orgId}! Real-time UI element gating is active.`,
             "success"
         );
     }
@@ -6592,7 +6592,7 @@ function renderParsedWorkflowRulesPreview(fileName, sheetName, records, workflow
         workflowRulesParseResultTitle.textContent = `'${sheetName}' Sheet Parsed (${records.length} Step Rows, ${workflowDocs.length} Workflows)`;
     }
     if (workflowRulesParseResultMeta) {
-        workflowRulesParseResultMeta.textContent = `File: ${fileName} • 10 Attributes Schema Adhered (PRD §§ 1, 9, 12, 14, & 18)`;
+        workflowRulesParseResultMeta.textContent = `File: ${fileName} • 10 Attributes Schema Adhered`;
     }
 
     if (workflowValidationStatusBadge) {
@@ -6702,7 +6702,7 @@ async function executeWorkflowRulesIngest(workflowDocs) {
     } else {
         window.showCustomAlert(
             "Workflow Rules Ingested",
-            `Successfully ingested all ${ingestedCount} multi-step workflow configurations into Cloud Firestore under organizations/${orgId}/workflows matching PRD Sections 1, 9, 12, 14, & 18! Dynamic approval router is active.`,
+            `Successfully ingested all ${ingestedCount} multi-step workflow configurations into Cloud Firestore under organizations/${orgId}/workflows! Dynamic approval router is active.`,
             "success"
         );
     }
@@ -6850,7 +6850,7 @@ function renderParsedPayrollComponentPreview(fileName, sheetName, records, fires
         payrollComponentsParseResultTitle.textContent = `'${sheetName}' Sheet Parsed (${records.length} Components)`;
     }
     if (payrollComponentsParseResultMeta) {
-        payrollComponentsParseResultMeta.textContent = `File: ${fileName} • 13 Attributes Schema Adhered (PRD §§ 1 & 4)`;
+        payrollComponentsParseResultMeta.textContent = `File: ${fileName} • 13 Attributes Schema Adhered`;
     }
 
     if (payrollComponentsValidationStatusBadge) {
@@ -6964,7 +6964,7 @@ async function executePayrollComponentIngest(componentDocs) {
     } else {
         window.showCustomAlert(
             "Payroll Components Ingested",
-            `Successfully ingested all ${ingestedCount} payroll components into Cloud Firestore under organizations/${orgId}/payroll_components matching PRD Sections 1 & 4! Calculation engine and catalog updated.`,
+            `Successfully ingested all ${ingestedCount} payroll components into Cloud Firestore under organizations/${orgId}/payroll_components! Calculation engine and catalog updated.`,
             "success"
         );
     }

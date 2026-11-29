@@ -99,7 +99,7 @@
                     </div>
                     <div>
                         <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">Labour Welfare Fund (LWF) Statutory Profile</h4>
-                        <p style="margin: 2px 0 0 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.85);">PRD §§ 1, 4, 11 &amp; 13 • 10-Attribute State Frequency Deduction &amp; Remittance Engine</p>
+                        <p style="margin: 2px 0 0 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.85);">amp; 13 • 10-Attribute State Frequency Deduction &amp; Remittance Engine</p>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
@@ -256,7 +256,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <span style="font-size: 0.74rem; font-weight: 800; color: var(--k-accent-text); display: flex; align-items: center; gap: 6px;">
                             <i data-lucide="info" style="width: 14px; height: 14px; color: var(--k-accent-text);"></i>
-                            PRD §4 &amp; §11 State-Specific LWF Deduction Rules
+                            amp; §11 State-Specific LWF Deduction Rules
                         </span>
                         <span id="calloutActiveRuleBadge" style="font-size: 0.7rem; font-weight: 700; color: var(--k-accent-text); background: var(--k-accent-soft); padding: 2px 8px; border-radius: 6px;">
                             Scheduled Months: ${deductionMonths.map(m => ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]).join(', ')}

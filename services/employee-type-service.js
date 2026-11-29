@@ -828,7 +828,7 @@
                         </div>
                         <div>
                             <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--k-text);">${isEdit ? 'Edit Employee Category' : 'Create Employee Category'}</h3>
-                            <p style="margin: 0; font-size: 0.8rem; color: var(--k-muted);">PRD §§ 1, 10, &amp; 13: Schema, Tenure Days &amp; BU Gating</p>
+                            <p style="margin: 0; font-size: 0.8rem; color: var(--k-muted);">Schema, Tenure Days &amp; BU Gating</p>
                         </div>
                     </div>
                     <button type="button" id="closeTypeModalBtn" style="background: none; border: none; font-size: 1.5rem; color: var(--k-muted); cursor: pointer; padding: 4px;">&times;</button>
@@ -978,7 +978,7 @@
                 <div style="padding: 1.25rem 1.5rem; background: var(--k-subtle); border-bottom: 1px solid var(--k-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
                     <div>
                         <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--k-text);">Employee Types &amp; Categories</h3>
-                        <p style="margin: 4px 0 0; font-size: 0.8rem; color: var(--k-muted);">PRD §§ 1, 10, &amp; 13: Configured Categories, Standard Tenure Days &amp; BU Interlocks</p>
+                        <p style="margin: 4px 0 0; font-size: 0.8rem; color: var(--k-muted);">Configured Categories, Standard Tenure Days &amp; BU Interlocks</p>
                     </div>
                     <button type="button" id="btnAddEmployeeCategory" style="padding: 8px 16px; background: var(--k-accent); color: var(--k-on-accent); border: none; border-radius: 10px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 10px rgba(59,130,246,0.25);">
                         <span>+ Add Employee Category</span>

@@ -933,7 +933,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--k-border); padding-bottom: 1rem; margin-bottom: 1.25rem;">
                     <div>
                         <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;" id="buModalTitle">Add Business Unit</h2>
-                        <p style="font-size: 0.8rem; color: var(--k-muted); margin: 3px 0 0;">Ingest and store business unit matching PRD Sections 1 & 10</p>
+                        <p style="font-size: 0.8rem; color: var(--k-muted); margin: 3px 0 0;">Ingest and store business unit</p>
                     </div>
                     <button type="button" onclick="window.KylrxBuRules.closeBuModal()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--k-muted);">
                         &times;
@@ -996,7 +996,7 @@
                     <!-- PRD §10: Permitted Employee Types -->
                     <div style="margin-bottom: 1.5rem; background: var(--k-subtle); padding: 12px 16px; border-radius: 14px; border: 1px solid var(--k-border);">
                         <label style="display: block; font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; margin-bottom: 8px;">
-                            Permitted Employee Types (PRD Section 10)
+                            Permitted Employee Types
                         </label>
                         <div id="buModalTypesContainer" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
                     </div>

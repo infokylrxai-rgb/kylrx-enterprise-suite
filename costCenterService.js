@@ -675,7 +675,7 @@
                             Cost Center Management Console
                         </h3>
                         <p style="color: var(--k-muted); font-size: 0.85rem; margin-top: 4px; margin-bottom: 0;">
-                            Configure organizational budget units and payroll attribution matching PRD Sections 1, 10, &amp; 13.
+                            Configure organizational budget units and payroll attribution
                         </p>
                     </div>
                     <div style="display: flex; gap: 0.75rem;">

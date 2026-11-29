@@ -158,7 +158,7 @@ class QuickActionsControllerClass {
             completedCount: 3,
             inProgressCount: 1,
             tasks: [
-                { id: "T-101", project: "Enterprise Suite Core", title: "Review PRD §15 in-page Quick Action submodules", hours: "3.0h", status: "Completed", done: true },
+                { id: "T-101", project: "Enterprise Suite Core", title: "Review in-page Quick Action submodules", hours: "3.0h", status: "Completed", done: true },
                 { id: "T-102", project: "Payroll Disbursement Engine", title: "Verify bank transfer batch authorization schema", hours: "2.0h", status: "Completed", done: true },
                 { id: "T-103", project: "AI Command Hub", title: "Check anomaly triggers & inactivity radar telemetry", hours: "1.5h", status: "Completed", done: true },
                 { id: "T-104", project: "Operations & Statutory", title: "Audit monthly Form 16 Part A/B digital signatures", hours: "1.0h", status: "In Progress", done: false }
@@ -266,10 +266,10 @@ class QuickActionsControllerClass {
             <div class="quick-actions-header">
                 <div class="quick-actions-title-wrap">
                     <h3 class="quick-actions-title">
-                        <i data-lucide="zap" style="color: var(--qa-primary); width: 18px; height: 18px;"></i>
+                        <i data-lucide="zap" style="color: var(--k-accent-text); width: 18px; height: 18px;"></i>
                         Quick Actions
                     </h3>
-                    <span class="quick-actions-badge">PRD §15</span>
+                    
                 </div>
                 <span class="quick-actions-role-pill">
                     ${role === "admin" ? "Super Admin Access" : role === "manager" ? "Manager Oversight" : "Self-Service"}
@@ -579,7 +579,7 @@ class QuickActionsControllerClass {
         const docTitle = doc.title;
         const certContent = 
 `================================================================================
-KYLRX ENTERPRISE SUITE - CERTIFIED OFFICIAL DOCUMENT REPOSITORY (PRD §15)
+KYLRX ENTERPRISE SUITE - CERTIFIED OFFICIAL DOCUMENT REPOSITORY
 ================================================================================
 
 DOCUMENT IDENTIFIER: ${doc.id}
@@ -598,7 +598,7 @@ ${doc.summary}
 CRYPTOGRAPHIC INTEGRITY & AUDIT TRAIL:
 SHA-256 Digest:     7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069
 Digital Timestamp:  ${new Date().toISOString()}
-Compliance Scope:   PRD Section 15 Employee Self-Service & Statutory Regulations
+Compliance Scope:   Employee Self-Service & Statutory Regulations
 Status:             AUTHENTICATED & DIGITALLY SEALED
 ================================================================================
 `;
@@ -1265,115 +1265,117 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
         }
     }
 
-    renderJobDetailsView(empId) {
+    /**
+     * The signed-in employee's own job details (or the given employee's, for staff).
+     *
+     * This used to crash on an undefined empName, so Job Details did nothing on the employee
+     * dashboard - and behind the crash was a fixed made-up profile ("Super Administrator /
+     * Head of Enterprise Technology", invented managers, a sample UAN, PAN and Aadhaar) that
+     * would have been shown to every employee. It now reads the record from users/{id}.
+     */
+    async renderJobDetailsView(empId) {
         const container = document.getElementById("qaJobDetailsBody");
         if (!container) return;
+        const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        const none = '<span style="color: var(--k-muted); font-weight: 600;">Not on record</span>';
+        const show = (v) => (v == null || String(v).trim() === "" ? none : esc(v));
+        container.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--k-muted);">Loading job details...</div>';
+
+        let emp = null;
+        const managers = {};
+        try {
+            const fb = await import("./firebase-config.js");
+            await (fb.tenantReady || Promise.resolve());
+            const uid = fb.auth && fb.auth.currentUser ? fb.auth.currentUser.uid : null;
+            const id = empId && empId !== "EMP0001" ? empId : uid;
+            if (id) {
+                const snap = await fb.getDoc(fb.doc(fb.db, "users", id));
+                if (snap.exists()) emp = { id, ...snap.data() };
+            }
+            // the reporting line: L1 is the employee's manager, L2 that manager's manager
+            const nameOf = async (mid) => {
+                if (!mid) return null;
+                try {
+                    const m = await fb.getDoc(fb.doc(fb.db, "users", mid));
+                    return m.exists() ? { id: mid, ...m.data() } : { id: mid };
+                } catch (_) { return { id: mid }; }
+            };
+            if (emp) {
+                managers.l1 = await nameOf(emp.reportingManagerId);
+                managers.l2 = managers.l1 ? await nameOf(managers.l1.reportingManagerId) : null;
+            }
+        } catch (e) {
+            console.warn("[QuickActionsController] job details:", e.message);
+        }
+
+        if (!emp) {
+            container.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--k-muted);">Your job details could not be loaded. Please try again, or ask HR to check your employee record.</div>';
+            return;
+        }
+
+        const name = emp.name || emp.fullName || emp.displayName || "";
+        const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("") || "?";
+        const joined = emp.joiningDate || emp.dateOfJoining || "";
+        const joinedText = joined ? (isNaN(new Date(joined)) ? joined : new Date(joined).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })) : "";
+        const mgrName = (m) => (m ? (m.name || m.fullName || m.id) : null);
+        const mgrRole = (m) => (m && m.designation) || "";
+        const status = String(emp.status || emp.employmentStatus || "Active");
+        const aadhaar = emp.aadhaarLast ? "•••• •••• " + String(emp.aadhaarLast).slice(-4) : "";
 
         container.innerHTML = `
             <div style="background: var(--k-surface); border-radius: 16px; border: 1px solid var(--qa-border); padding: 1.5rem; display: flex; align-items: center; gap: 1.25rem;">
-                <div style="width: 58px; height: 58px; border-radius: 16px; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: var(--k-on-accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.4rem; box-shadow: 0 4px 12px rgba(37,99,235,0.25);">
-                    NB
-                </div>
-                <div style="flex: 1;">
-                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-                        <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--k-text);">${this.escapeHtml ? this.escapeHtml(empName || "") : (empName || "")}</h3>
-                        <span style="background: var(--k-success-soft); color: var(--k-success-text); font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid var(--k-success-border);">Active &amp; Confirmed</span>
+                <div style="width: 58px; height: 58px; border-radius: 16px; background: var(--k-accent); color: var(--k-on-accent); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; font-weight: 800;">${esc(initials)}</div>
+                <div style="flex: 1; min-width: 0;">
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap;">
+                        <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--k-text);">${show(name)}</h3>
+                        <span style="background: var(--k-success-soft); color: var(--k-success-text); font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid var(--k-success-border);">${esc(status)}</span>
                     </div>
-                    <p style="margin: 0; font-size: 0.85rem; color: var(--k-muted); font-weight: 600;">Super Administrator / Head of Enterprise Technology • ID: ${empId}</p>
+                    <p style="margin: 0; font-size: 0.85rem; color: var(--k-muted); font-weight: 600;">${show(emp.designation)} • ID: ${esc(emp.employeeId || emp.id)}</p>
                 </div>
             </div>
 
             <div class="qa-stat-grid">
                 <div class="qa-stat-card">
                     <span class="qa-stat-label">Department</span>
-                    <span style="font-size: 1.05rem; font-weight: 800; color: var(--k-text);">Executive IT</span>
-                    <span class="qa-stat-sub">HQ Bangalore (BLR-01)</span>
+                    <span style="font-size: 1.05rem; font-weight: 800; color: var(--k-text);">${show(emp.departmentName || emp.department)}</span>
+                    <span class="qa-stat-sub">${show(emp.locationName || emp.locationCode || emp.location)}</span>
                 </div>
                 <div class="qa-stat-card">
                     <span class="qa-stat-label">Employment Type</span>
-                    <span style="font-size: 1.05rem; font-weight: 800; color: var(--k-text);">Permanent Full-Time</span>
-                    <span class="qa-stat-sub">Joined 15 Aug 2024</span>
+                    <span style="font-size: 1.05rem; font-weight: 800; color: var(--k-text);">${show(emp.employeeTypeName || emp.employmentType || emp.employeeType)}</span>
+                    <span class="qa-stat-sub">${joinedText ? "Joined " + esc(joinedText) : none}</span>
                 </div>
                 <div class="qa-stat-card">
-                    <span class="qa-stat-label">Compensation Tier</span>
-                    <span style="font-size: 1.05rem; font-weight: 800; color: var(--k-accent-text);">Executive L6</span>
-                    <span class="qa-stat-sub">Annual Grade A+</span>
+                    <span class="qa-stat-label">Business Unit</span>
+                    <span style="font-size: 1.05rem; font-weight: 800; color: var(--k-text);">${show(emp.businessUnitName || emp.businessUnitCode)}</span>
+                    <span class="qa-stat-sub">${emp.costCenterCode ? "Cost centre " + esc(emp.costCenterCode) : none}</span>
                 </div>
             </div>
 
-            <!-- Reporting Hierarchy (PRD §14) -->
-            <div class="qa-table-card">
-                <div class="qa-table-title">
-                    <span>Organizational Reporting Hierarchy (PRD §14)</span>
-                    <span class="qa-pill-status info">Direct Line</span>
+            <div class="qa-section-card">
+                <div class="qa-section-title">
+                    <span>Reporting Line</span>
                 </div>
                 <table class="qa-table">
-                    <thead>
-                        <tr>
-                            <th>Tier</th>
-                            <th>Designation</th>
-                            <th>Assigned Manager</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
+                    <thead><tr><th>Level</th><th>Manager</th><th>Designation</th></tr></thead>
                     <tbody>
-                        <tr>
-                            <td style="font-weight: 700;">L1 Manager</td>
-                            <td>Chief Technology Officer (CTO)</td>
-                            <td style="font-weight: 700; color: var(--k-accent-text);">Dr. Arvind Subramanian</td>
-                            <td><span class="qa-pill-status success">Active Approver</span></td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 700;">L2 Manager</td>
-                            <td>Chief Executive Officer (CEO)</td>
-                            <td style="font-weight: 700; color: var(--k-accent-text);">Executive Board Council</td>
-                            <td><span class="qa-pill-status success">Escalation Approver</span></td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 700;">HRBP Lead</td>
-                            <td>Principal HR Business Partner</td>
-                            <td style="font-weight: 700; color: var(--k-accent-text);">Deepika R (People Ops)</td>
-                            <td><span class="qa-pill-status info">Compliance Lead</span></td>
-                        </tr>
+                        <tr><td style="font-weight: 700;">L1 (direct)</td><td style="font-weight: 700;">${show(mgrName(managers.l1))}</td><td>${show(mgrRole(managers.l1))}</td></tr>
+                        <tr><td style="font-weight: 700;">L2 (skip level)</td><td style="font-weight: 700;">${show(mgrName(managers.l2))}</td><td>${show(mgrRole(managers.l2))}</td></tr>
                     </tbody>
                 </table>
             </div>
 
-            <!-- Statutory Identifiers (PRD §13) -->
-            <div class="qa-table-card">
-                <div class="qa-table-title">
-                    <span>Statutory Compliance & Government Registrations (PRD §13)</span>
-                    <span class="qa-pill-status success">Verified Vault</span>
+            <div class="qa-section-card">
+                <div class="qa-section-title">
+                    <span>Statutory Registrations</span>
                 </div>
                 <table class="qa-table">
-                    <thead>
-                        <tr>
-                            <th>Statutory Item</th>
-                            <th>Identifier / Reg Number</th>
-                            <th>Linkage Status</th>
-                        </tr>
-                    </thead>
+                    <thead><tr><th>Item</th><th>Number</th></tr></thead>
                     <tbody>
-                        <tr>
-                            <td style="font-weight: 700;">EPFO UAN</td>
-                            <td style="font-family: monospace; font-weight: 700; color: var(--k-text);">100904829104</td>
-                            <td><span class="qa-pill-status success">EPFO Portal Synced</span></td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 700;">ESIC IP Number</td>
-                            <td style="font-family: monospace; font-weight: 700; color: var(--k-text);">1102948291</td>
-                            <td><span class="qa-pill-status success">ESIC Covered</span></td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 700;">PAN Identifier</td>
-                            <td style="font-family: monospace; font-weight: 700; color: var(--k-text);">ABCDE1234F</td>
-                            <td><span class="qa-pill-status success">Income Tax Verified</span></td>
-                        </tr>
-                        <tr>
-                            <td style="font-weight: 700;">Aadhaar Verification</td>
-                            <td style="font-family: monospace; font-weight: 700; color: var(--k-text);">•••• •••• 9842</td>
-                            <td><span class="qa-pill-status success">UIDAI e-KYC Linked</span></td>
-                        </tr>
+                        <tr><td style="font-weight: 700;">EPFO UAN</td><td style="font-family: monospace; font-weight: 700;">${show(emp.uan)}</td></tr>
+                        <tr><td style="font-weight: 700;">ESIC IP Number</td><td style="font-family: monospace; font-weight: 700;">${show(emp.esicIp || emp.esicNumber)}</td></tr>
+                        <tr><td style="font-weight: 700;">PAN</td><td style="font-family: monospace; font-weight: 700;">${show(emp.pan)}</td></tr>
+                        <tr><td style="font-weight: 700;">Aadhaar</td><td style="font-family: monospace; font-weight: 700;">${show(aadhaar)}</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -1694,9 +1696,9 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
 
             <!-- Drawer Footer: In-place vault expansion, NO external page navigation -->
             <div style="padding: 1rem 1.75rem; border-top: 1px solid var(--qa-border); background: var(--k-surface); display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.72rem; color: var(--qa-text-muted); font-weight: 600;">PRD §15 Verified Vault</span>
+                <span style="font-size: 0.72rem; color: var(--qa-text-muted); font-weight: 600;">Verified Vault</span>
                 <button onclick="window.QuickActionsController.showAllDocumentsInVault()" 
-                    style="background: none; border: none; color: var(--qa-primary); font-size: 0.78rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                    style="background: none; border: none; color: var(--k-accent-text); font-size: 0.78rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px;">
                     <span>View All 9 Records</span>
                     <i data-lucide="layers" style="width: 14px; height: 14px;"></i>
                 </button>
@@ -1708,7 +1710,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
             <div class="qa-preview-card">
                 <div class="qa-preview-header">
                     <div style="display: flex; align-items: center; gap: 8px;">
-                        <i data-lucide="file-check" style="color: var(--qa-primary); width: 20px; height: 20px;"></i>
+                        <i data-lucide="file-check" style="color: var(--k-accent-text); width: 20px; height: 20px;"></i>
                         <h3 id="qaPreviewTitle" style="font-size: 1.1rem; font-weight: 800; margin: 0; color: var(--qa-text-main);">Document Preview</h3>
                     </div>
                     <button class="qa-drawer-close" onclick="window.QuickActionsController.closePreview()" title="Close Preview">
@@ -2066,7 +2068,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
                             <i data-lucide="briefcase" style="width: 22px; height: 22px;"></i>
                         </div>
                         <div class="qa-modal-title-text">
-                            <h3>Job &amp; Statutory Details (PRD §13/§14)</h3>
+                            <h3>Job &amp; Statutory Details</h3>
                             <p>Official employment profile, multi-tier manager hierarchy &amp; compliance numbers</p>
                         </div>
                     </div>

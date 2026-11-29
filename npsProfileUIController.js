@@ -93,7 +93,7 @@
                     </div>
                     <div>
                         <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">National Pension System (NPS) Statutory Profile</h4>
-                        <p style="margin: 2px 0 0 0; font-size: 0.72rem; color: #ffffff;">PRD §§ 1, 4, 11 &amp; 13 • Section 80CCD Tax Relief &amp; CRA Subscriber Reporting Engine</p>
+                        <p style="margin: 2px 0 0 0; font-size: 0.72rem; color: #ffffff;">amp; 13 • Section 80CCD Tax Relief &amp; CRA Subscriber Reporting Engine</p>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">

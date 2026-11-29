@@ -448,7 +448,7 @@
                 <!-- Compensation Architecture Banner -->
                 <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">PRD §1 &amp; §4 Specs</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">amp; §4 Specs</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">9 Strict Attributes</p>
                     </div>
                     <div>

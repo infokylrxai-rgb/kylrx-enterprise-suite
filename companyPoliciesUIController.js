@@ -79,7 +79,7 @@
                     <div>
                         <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0; display: flex; align-items: center; gap: 10px;">
                             <span>⚖️ Company Policies & Digital Compliance</span>
-                            <span style="font-size: 0.72rem; font-weight: 700; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 6px;">PRD §1, §10, §13, §17 & §18</span>
+                            <span style="font-size: 0.72rem; font-weight: 700; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 6px;"></span>
                         </h2>
                         <p style="font-size: 0.82rem; color: var(--k-muted); margin: 4px 0 0 0;">
                             Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: var(--k-accent-text); font-weight: 700;">organizations/{orgId}/policies/{policyCode}</code>
@@ -163,7 +163,7 @@
                     <div class="kpm-header">
                         <div>
                             <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;" id="polEditorModalTitle">Configure Policy</h2>
-                            <p style="font-size: 0.78rem; color: var(--k-muted); margin: 2px 0 0 0;">PRD §1 & §13 Policy Architecture</p>
+                            <p style="font-size: 0.78rem; color: var(--k-muted); margin: 2px 0 0 0;">Policy Architecture</p>
                         </div>
                         <button class="kpm-close-btn" onclick="window.KylrxCompanyPoliciesUIController.closePolicyEditorModal()">✕</button>
                     </div>
