@@ -42,8 +42,30 @@ async function fromServer() {
     }
 }
 
+/*
+ * Every page waited for this request before any of its scripts could run - on every visit -
+ * because it sits under a top-level await that everything importing firebase-config.js
+ * shares. The config is public (see above) and changes only when the host is repointed, so
+ * the last answer is kept in the browser: a returning visit starts at once with it, and the
+ * request still goes out in the background to keep the copy current.
+ */
+const SAVED_KEY = 'kylrx_web_config';
+function savedConfig() {
+    try {
+        const v = JSON.parse(localStorage.getItem(SAVED_KEY) || 'null');
+        return v && v.apiKey && v.projectId && !Object.values(v).some(x => String(x).includes('CHANGE_ME')) ? v : null;
+    } catch (_) { return null; }
+}
+async function fromServerAndSave() {
+    const cfg = await fromServer();
+    if (cfg) { try { localStorage.setItem(SAVED_KEY, JSON.stringify(cfg)); } catch (_) { /* storage blocked: the next visit asks again */ } }
+    return cfg;
+}
+const saved = local ? null : savedConfig();
+if (saved) fromServerAndSave();          // refresh the copy; this visit does not wait for it
+
 // Local override wins, so development never makes this request and its behaviour is unchanged.
-export const firebaseWebConfig = local || (await fromServer()) || placeholders;
+export const firebaseWebConfig = local || saved || (await fromServerAndSave()) || placeholders;
 
 /** True once the placeholders have been replaced */
 export const isFirebaseWebConfigSet = () => !Object.values(firebaseWebConfig).some(v => String(v).includes('CHANGE_ME'));

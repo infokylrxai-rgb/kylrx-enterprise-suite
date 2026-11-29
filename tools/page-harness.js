@@ -45,7 +45,12 @@ function templatesFixture() {
 // a missing one is a module SyntaxError that stops the page, which would be the stand-in's
 // fault, not the page's.
 const FIREBASE_STUB = `
-const user = { uid: 'u1', email: 'admin@example.com', getIdToken: async () => 't', getIdTokenResult: async () => ({ claims: { orgId: 'org_a', role: 'super_admin' } }) };
+// The real module awaits its web config (a fetch) before anything that imports it runs, so
+// page scripts start after DOMContentLoaded. The stand-in waits too, or pages that only work
+// when they start early look fine here and hang in production.
+await new Promise(r => setTimeout(r, Number(sessionStorage.getItem('__kylrxConfigDelay') || 400)));
+window.__kylrxTenantFetch = true;   // as the real module: API calls go out once it has loaded
+const user ={ uid: 'u1', email: 'admin@example.com', getIdToken: async () => 't', getIdTokenResult: async () => ({ claims: { orgId: 'org_a', role: 'super_admin' } }) };
 export const auth = { currentUser: user, onAuthStateChanged: (cb) => { cb(user); return () => {}; } };
 export const db = {};
 export const storage = {};

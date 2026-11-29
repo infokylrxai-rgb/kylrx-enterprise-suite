@@ -1,7 +1,7 @@
 /**
  * bank_transfers: one record per transfer from the Bank Transfer page (they used to overwrite
- * the employee's bank-account verification). Staff submit, someone other than the submitter
- * approves, the employee sees their own, nobody deletes, other organisations see nothing.
+ * the employee's bank-account verification). Staff submit and approve (the submitter may
+ * approve their own), the employee sees their own, nobody deletes, other organisations see nothing.
  *
  * Run: npm run test:bank-transfers  (Firestore emulator)
  */
@@ -42,8 +42,11 @@ describe('bank transfers', () => {
     await assertFails(addDoc(collection(hr(), 'bank_transfers'), { ...transfer('hr_a'), status: 'Approved' })); // not pre-approved
   });
   it('an employee cannot submit one', () => assertFails(addDoc(collection(emp(), 'bank_transfers'), transfer('emp_a'))));
-  it('the submitter cannot approve their own transfer', () => assertFails(updateDoc(doc(sa(), 'bank_transfers', 't1'), { status: 'Approved' })));
-  it('another administrator can approve it', () => assertSucceeds(updateDoc(doc(sa2(), 'bank_transfers', 't1'), { status: 'Approved' })));
+  // the submitting admin may approve their own transfer (client's choice, 2026-11-29)
+  it('the submitter can approve their own transfer', () => assertSucceeds(updateDoc(doc(sa(), 'bank_transfers', 't1'), { status: 'Approved' })));
+  it('another administrator can approve it too', () => assertSucceeds(updateDoc(doc(sa2(), 'bank_transfers', 't1'), { status: 'Approved' })));
+  it('an employee cannot approve one', () => assertFails(updateDoc(doc(emp(), 'bank_transfers', 't1'), { status: 'Approved' })));
+  it('nobody rewrites who submitted it', () => assertFails(updateDoc(doc(sa2(), 'bank_transfers', 't1'), { submittedBy: 'sa_a2' })));
   it('the employee sees their own transfer; another employee does not', async () => {
     await assertSucceeds(getDoc(doc(emp(), 'bank_transfers', 't1')));
     await assertFails(getDoc(doc(empOther(), 'bank_transfers', 't1')));
