@@ -932,18 +932,21 @@
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok || !data.success) throw new Error(data.message || data.error || `HTTP ${res.status}`);
 
-                _state.users = data.users;
+                // a list missing from the answer is an empty list, not a crash (Grid, List and the
+                // panels all read these arrays)
+                const list = (v) => (Array.isArray(v) ? v : []);
+                _state.users = list(data.users);
 
                 _state.activity = {};
-                data.activity.forEach(a => { _state.activity[a.id] = a; });
+                list(data.activity).forEach(a => { _state.activity[a.id] = a; });
 
                 _state.attendance = {};
-                data.attendance.forEach(a => {
+                list(data.attendance).forEach(a => {
                     if (String(a.id).includes(today)) _state.attendance[a.userId || a.id.split('_')[0]] = a;
                 });
 
                 const deduped = {};
-                data.adminSessions.forEach(sess => {
+                list(data.adminSessions).forEach(sess => {
                     const key = sess.name || sess.id;
                     if (!deduped[key] || sess.status === 'Active') deduped[key] = sess;
                 });

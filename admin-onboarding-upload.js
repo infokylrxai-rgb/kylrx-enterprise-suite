@@ -481,8 +481,13 @@ function setupAuthWatcher() {
  * Checks Firestore organizations/{orgId} to see if orgConfigured: true is set
  */
 async function checkExistingOrganizationStatus() {
+    // Runs on DOMContentLoaded and again once sign-in has resolved; before that there is no
+    // organisation to look up (doc(db, "organizations", undefined) throws).
+    const orgId = state.orgId || getActiveOrgId();
+    if (!orgId) return;
+    state.orgId = orgId;
     try {
-        const orgRef = doc(db, "organizations", state.orgId);
+        const orgRef = doc(db, "organizations", orgId);
         const orgSnap = await getDoc(orgRef);
 
         if (orgSnap.exists()) {

@@ -87,7 +87,16 @@ async function showSaveNotice() {
 
 async function refreshDashboard() {
     try {
-        overview = await api('/overview');
+        // An answer missing a part (no people yet, no rules saved) is drawn as empty, not a crash:
+        // the filters and Empty Trash read overview.counts / .people / .rules directly.
+        const o = (await api('/overview')) || {};
+        overview = {
+            ...o,
+            counts: { pending: 0, suspended: 0, trash: 0, undelivered: 0, ...(o.counts || {}) },
+            rules: { thresholdSuspendHours: 3, thresholdTrashDays: 2, trashRetentionDays: 30, emailReminders: true, escalations: true, ...(o.rules || {}) },
+            people: Array.isArray(o.people) ? o.people.map(p => ({ ...p, risk: p.risk || { level: 'low' } })) : [],
+            logs: Array.isArray(o.logs) ? o.logs : []
+        };
         renderAll();
     } catch (err) {
         const list = document.getElementById('inactivityList');

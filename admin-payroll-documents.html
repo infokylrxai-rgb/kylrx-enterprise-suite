@@ -1195,7 +1195,13 @@
             const tbody = document.getElementById('complianceTableBody');
             if (tbody) tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding: 2rem; color: var(--text-muted);">Loading statutory data from Firebase...</td></tr>';
             try {
-                const data = await complianceApi(`/overview${period ? `?period=${encodeURIComponent(period)}` : ''}`);
+                const raw = (await complianceApi(`/overview${period ? `?period=${encodeURIComponent(period)}` : ''}`)) || {};
+                // every statutory head the cards read, zero when the answer has none for it;
+                // a missing list or head used to stop the whole section with an error
+                const HEADS = ['pf', 'esic', 'pt', 'tds', 'gratuity', 'nps'];
+                const heads = Array.isArray(raw.heads) ? raw.heads : [];
+                for (const key of HEADS) if (!heads.some(x => x && x.key === key)) heads.push({ key, label: key.toUpperCase(), total: 0, members: 0, status: 'NOT GENERATED', processed: false });
+                const data = { ...raw, periods: Array.isArray(raw.periods) ? raw.periods : [], heads };
                 complianceData = data;
 
                 const select = document.getElementById('compliancePeriod');

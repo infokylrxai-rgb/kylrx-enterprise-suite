@@ -68,12 +68,21 @@ const metadata = { hasPendingWrites: false, fromCache: false };
 const docSnap = (path) => ({ id: path.split('/').pop(), ref: { path }, metadata, exists: () => store.has(path), data: () => store.get(path), get: (k) => (store.get(path) || {})[k] });
 const querySnap = (col) => { const docs = [...store.keys()].filter(p => parentOf(p) === col).map(docSnap); return { empty: !docs.length, docs, size: docs.length, metadata, forEach: (fn) => docs.forEach(fn), docChanges: () => [] }; };
 const refuse = (path) => { if (/\\/counters\\//.test(path)) { const e = new Error('Missing or insufficient permissions.'); e.code = 'permission-denied'; throw e; } };
-export const collection = (_db, ...p) => ({ path: p.join('/'), type: 'collection' });
-export const doc = (_db, ...p) => ({ path: p.join('/'), id: p[p.length - 1], type: 'document' });
-export const whereMyOrg = () => ({}); export const query = (x) => x; export const where = () => ({}); export const orderBy = () => ({}); export const limit = () => ({});
-export const getDocs = async (ref) => querySnap(ref && ref.path);
-export const getDoc = async (ref) => docSnap(ref && ref.path);
-export const onSnapshot = (t, next) => { setTimeout(() => next(t && t.type === 'document' ? docSnap(t.path) : querySnap(t && t.path))); return () => {}; };
+// references: collection/doc may start from another reference (doc(colRef, id), collection(docRef, 'sub'))
+const joinPath = (base, p) => [base && base.path, ...p].filter(Boolean).join('/');
+export const collection = (base, ...p) => ({ path: joinPath(base, p), type: 'collection', constraints: [] });
+export const doc = (base, ...p) => { const path = joinPath(base, p); return { path, id: path.split('/').pop(), type: 'document' }; };
+export const where = (field, op, value) => ({ kind: 'where', field: String(field), op, value: JSON.parse(JSON.stringify(value === undefined ? null : value)) });
+export const orderBy = (field, dir) => ({ kind: 'orderBy', field: String(field), dir: dir || 'asc' });
+export const limit = (n) => ({ kind: 'limit', n });
+export const whereMyOrg = () => where('orgId', '==', 'org_a');
+export const query = (ref, ...c) => ({ path: ref.path, type: 'query', constraints: [...(ref.constraints || []), ...c.filter(x => x && x.kind)] });
+// every read, for replaying against the real security rules (READS_OUT)
+const reads = (window.__kylrxReads = window.__kylrxReads || JSON.parse(sessionStorage.getItem('__kylrxReads') || '[]'));
+const logRead = (how, t) => { if (!t || !t.path) return; reads.push({ how, path: t.path, doc: t.type === 'document', constraints: t.constraints || [], page: location.pathname }); try { sessionStorage.setItem('__kylrxReads', JSON.stringify(reads)); } catch (_) {} };
+export const getDocs = async (ref) => { logRead('getDocs', ref); return querySnap(ref && ref.path); };
+export const getDoc = async (ref) => { logRead('getDoc', ref); return docSnap(ref && ref.path); };
+export const onSnapshot = (t, next) => { logRead('onSnapshot', t); setTimeout(() => next(t && t.type === 'document' ? docSnap(t.path) : querySnap(t && t.path))); return () => {}; };
 export const setDoc = async (ref, data, opts) => { log(opts && opts.merge ? 'merge' : 'set', ref.path, data); refuse(ref.path); store.set(ref.path, opts && opts.merge ? { ...(store.get(ref.path) || {}), ...data } : data); };
 export const addDoc = async (ref, data) => { const id = 'id' + store.size; log('set', ref.path + '/' + id, data); store.set(ref.path + '/' + id, data); return { id }; };
 export const updateDoc = async (ref, data) => { log('update', ref.path, data); refuse(ref.path); store.set(ref.path, { ...(store.get(ref.path) || {}), ...data }); };

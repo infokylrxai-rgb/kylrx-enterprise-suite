@@ -150,10 +150,55 @@ function safeDocHtml(html) {
         .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"');
 }
 
+/*
+ * Templates appear at once. The page used to wait for the server - a second or more, far
+ * longer after the host had been idle - behind a spinner. Now it draws the last list it
+ * loaded for this organisation (or, on a first visit, the standard set shipped in
+ * assets/document-templates-standard.js) straight away, then refreshes from the server in
+ * the background and redraws only if something changed. A slow or failed refresh leaves the
+ * templates on screen instead of replacing them with an error.
+ */
+// The organisation comes from the verified sign-in (firebase-config.js), never from storage:
+// on a shared computer a stored id could belong to the previous person's organisation.
+const signedInOrg = () => (typeof window.getActiveOrgId === 'function' && window.getActiveOrgId()) || null;
+const TEMPLATE_CACHE_KEY = (orgId) => 'kylrx_doc_templates:' + orgId;
+function standardTemplates() {
+    return Array.isArray(window.KYLRX_STANDARD_TEMPLATES) ? window.KYLRX_STANDARD_TEMPLATES : null;
+}
+// this organisation's last loaded list, once sign-in has said which organisation it is
+function savedTemplates() {
+    const org = signedInOrg();
+    if (!org) return null;
+    try {
+        const v = JSON.parse(localStorage.getItem(TEMPLATE_CACHE_KEY(org)) || 'null');
+        if (Array.isArray(v) && v.length) return v;
+    } catch (_) { /* no storage, or nothing saved yet */ }
+    return null;
+}
+// one formatter for every card's date; building one per card cost ~0.5ms each
+const DATE_IN = new Intl.DateTimeFormat('en-IN');
+
+function showTemplates(list) {
+    allTemplates = list;
+    renderStats(allTemplates);
+    filterTemplates();
+    // the gating rules sit further down the page: drawn right after the first paint
+    setTimeout(() => renderGatingRules(allTemplates), 0);
+}
+
 async function loadTemplates() {
     const grid = document.getElementById('template-grid');
-    if (grid && !allTemplates.length) {
-        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="spinner" style="margin:0 auto 8px;"></div><p style="font-size:0.85rem;color:var(--k-muted);">Loading templates from Firebase…</p></div>';
+    const saved = savedTemplates();
+    if (saved && JSON.stringify(saved) !== JSON.stringify(allTemplates)) showTemplates(saved);
+    if (!allTemplates.length) {
+        const first = standardTemplates();
+        if (first) {
+            const t0 = performance.now();
+            showTemplates(first);
+            window.__kylrxTemplatesShownMs = performance.now() - t0;
+        } else if (grid) {
+            grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="spinner" style="margin:0 auto 8px;"></div><p style="font-size:0.85rem;color:var(--k-muted);">Loading templates…</p></div>';
+        }
     }
     try {
         const json = await apiCall('/document-templates', {
@@ -162,12 +207,13 @@ async function loadTemplates() {
                 if (msg && !allTemplates.length) msg.textContent = 'Still loading - the server is waking up, this can take a few seconds…';
             }
         });
-        allTemplates = Array.isArray(json.data) ? json.data : [];
-        renderStats(allTemplates);
-        filterTemplates();
-        renderGatingRules(allTemplates);
+        const live = Array.isArray(json.data) ? json.data : [];
+        const org = signedInOrg();
+        if (org) { try { localStorage.setItem(TEMPLATE_CACHE_KEY(org), JSON.stringify(live)); } catch (_) { /* storage full or blocked: the next visit starts from the standard set */ } }
+        if (JSON.stringify(live) !== JSON.stringify(allTemplates)) showTemplates(live);
     } catch (err) {
         console.error('[DOCS] Could not load templates:', err);
+        if (allTemplates.length) return;   // the saved list stays on screen; the next visit tries again
         if (grid) grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><h3 style="font-size:1.05rem;font-weight:700;color:var(--k-danger-text);">Could not load templates</h3><p style="font-size:0.85rem;color:var(--k-muted);">${escapeHtmlTpl(err.message)}</p><button class="btn btn-secondary btn-sm" style="margin-top:10px;" onclick="loadTemplates()">Try again</button></div>`;
     }
 }
@@ -295,7 +341,7 @@ function renderTemplateGrid(templates) {
             <div class="template-card-footer">
                 <div class="template-version-info">
                     <span>${escapeHtmlTpl(latestVersion?.versionNumber || 'v1.0')}</span> · ${t.versions?.length || 1} version${(t.versions?.length || 1) > 1 ? 's' : ''}
-                    ${approvedVersion ? ` · Active since ${new Date(approvedVersion.effectiveFrom).toLocaleDateString('en-IN')}` : ''}
+                    ${approvedVersion ? ` · Active since ${DATE_IN.format(new Date(approvedVersion.effectiveFrom))}` : ''}
                 </div>
                 <div class="template-actions" onclick="event.stopPropagation()">
                     <button class="btn btn-secondary btn-sm" onclick="previewTemplate('${t.key}')" title="Preview Document">
@@ -309,7 +355,8 @@ function renderTemplateGrid(templates) {
         </div>`;
     }).join('');
 
-    if (window.renderLucideIcons) window.renderLucideIcons(grid);
+    // the cards' text is on screen now; their icons are drawn on the next frame
+    if (window.renderLucideIcons) requestAnimationFrame(() => window.renderLucideIcons(grid));
 }
 
 function filterTemplates() {
@@ -1723,3 +1770,15 @@ function escapeHtmlTpl(str) {
         .replace(/'/g, '&#039;');
 }
 
+
+// Draw the standard templates as soon as this script has run: the grid is already in the page
+// above it, and waiting for DOMContentLoaded put every other start-up task first. The
+// DOMContentLoaded handler then refreshes the list from the server.
+if (document.getElementById('template-grid') && !allTemplates.length) {
+    const saved = standardTemplates();
+    if (saved) {
+        const t0 = performance.now();
+        showTemplates(saved);
+        window.__kylrxTemplatesShownMs = performance.now() - t0;
+    }
+}
