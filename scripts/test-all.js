@@ -11,7 +11,8 @@ const EMULATOR_ONLY = new Set([
     'tests/storage-rules.test.mjs',
     'tests/tenant-read-scoping.rules.test.mjs',
     'tests/onboarding-writes.rules.test.mjs',
-    'tests/page-reads.rules.test.mjs'
+    'tests/page-reads.rules.test.mjs',
+    'tests/bank-transfers.rules.test.mjs'
 ]);
 
 const args = process.argv.slice(2);

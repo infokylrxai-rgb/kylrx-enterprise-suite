@@ -109,15 +109,17 @@ describe('the auditor role in the Firestore rules', () => {
   it('still guards exactly the same write rules as before', () => {
     const count = (re) => (rules.match(re) || []).length;
     assert.equal(count(/allow (write|create|update|delete)[^;]*canAccessAdmin\(\)/g), 47);
-    assert.equal(count(/allow (write|create|update|delete)[^;]*canAccessStaff\(\)/g), 6);
+    // +2 (2026-11-29): bank_transfers create and update - staff submit and review transfers
+    assert.equal(count(/allow (write|create|update|delete)[^;]*canAccessStaff\(\)/g), 8);
     assert.equal(count(/allow (write|create|update|delete)[^;]*isStaff\(\)/g), 16);
-    assert.equal(count(/allow (write|create|update|delete)[^;]*(canAccessAdmin|canAccessStaff|isStaff)\(\)/g), 68);
+    assert.equal(count(/allow (write|create|update|delete)[^;]*(canAccessAdmin|canAccessStaff|isStaff)\(\)/g), 70);
   });
 
   it('left no read rule behind on a helper that also guards writes', () => {
     const stragglers = (rules.match(/allow read:[^;]*(canAccessAdmin|canAccessStaff)\(\)/g) || []);
     assert.equal(stragglers.length, 0, 'every staff/admin read rule should now use canView()');
-    assert.equal((rules.match(/allow read:[^;]*canView()/g) || []).length, 15);
+    // +1 (2026-11-29): bank_transfers read, which an auditor may view
+    assert.equal((rules.match(/allow read:[^;]*canView()/g) || []).length, 16);
   });
 });
 

@@ -531,6 +531,16 @@
           </button>
         </form>
       </div>
+
+      <!-- Where submitted transfers go: listed here with their status (bank_transfers) -->
+      <section id="recentTransfers" style="margin-top: 1.5rem; background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 0.75rem;">
+          <h2 style="font-size: 1.125rem; font-weight: 800; margin: 0; color: var(--k-text);">Recent transfers</h2>
+          <a href="admin-bank-approvals.html" style="font-size: 0.875rem; font-weight: 700; color: var(--k-accent-text); text-decoration: none;">Open Bank Approvals &rarr;</a>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--k-muted); margin: 0 0 0.75rem;">Submitted transfers wait here as "Under Review" until an administrator other than the submitter approves or rejects them in Bank Approvals.</p>
+        <div id="recentTransfersList" style="font-size: 0.875rem; color: var(--k-muted);">Loading…</div>
+      </section>
     </main>
   </div><!-- /.dashboard-container -->
 
@@ -560,7 +570,44 @@
       // Never falls back to the vendor's name: "your organisation" is vague but honest.
       const signerName = () => orgDisplayName || 'your organisation';
       loadOrgDisplayName();
-    import { collection, getDocs, setDoc, doc, serverTimestamp, addDoc } from "./firebase-config.js";
+    import { collection, getDocs, setDoc, doc, serverTimestamp, addDoc, query } from "./firebase-config.js";
+
+    // ── Recent transfers: this organisation's bank_transfers, newest first ─────────────
+    const STATUS_STYLE = {
+      'Under Review': 'background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border);',
+      'Approved': 'background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border);',
+      'Rejected': 'background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border);'
+    };
+    const escT = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const whenOf = (t) => (t && typeof t.toDate === 'function' ? t.toDate() : (t ? new Date(t) : null));
+    async function loadRecentTransfers() {
+      const box = document.getElementById('recentTransfersList');
+      if (!box) return;
+      try {
+        // scoped to the organisation by firebase-config.js; sorted here (no composite index needed)
+        const snap = await getDocs(query(collection(db, 'bank_transfers')));
+        const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (whenOf(b.submittedAt) || 0) - (whenOf(a.submittedAt) || 0)).slice(0, 20);
+        if (!rows.length) { box.textContent = 'No transfers submitted yet.'; return; }
+        box.innerHTML = '<div style="overflow-x:auto;"><table style="width:100%; border-collapse: collapse; font-size: 0.875rem;">' +
+          '<thead><tr style="text-align:left; color: var(--k-muted);"><th style="padding:8px;">Employee</th><th style="padding:8px;">Amount</th><th style="padding:8px;">Bank</th><th style="padding:8px;">Submitted</th><th style="padding:8px;">Status</th></tr></thead><tbody>' +
+          rows.map(t => {
+            const when = whenOf(t.submittedAt);
+            return '<tr style="border-top: 1px solid var(--k-border); color: var(--k-text);">' +
+              '<td style="padding:8px; font-weight:700;">' + escT(t.employeeName || t.employeeId) + '</td>' +
+              '<td style="padding:8px;">&#8377;' + escT(Number(t.amount || 0).toLocaleString('en-IN')) + '</td>' +
+              '<td style="padding:8px;">' + escT(t.bankName) + ' &middot; ' + escT(String(t.accountNum || '').slice(-4).padStart(8, '•')) + '</td>' +
+              '<td style="padding:8px;">' + escT(when ? when.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '—') + '</td>' +
+              '<td style="padding:8px;"><span style="padding:2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; ' + (STATUS_STYLE[t.status] || STATUS_STYLE['Under Review']) + '">' + escT(t.status || 'Under Review') + '</span>' +
+              (t.status === 'Rejected' && t.rejectionReason ? '<div style="font-size:0.75rem; color: var(--k-muted); margin-top:2px;">' + escT(t.rejectionReason) + '</div>' : '') + '</td></tr>';
+          }).join('') + '</tbody></table></div>';
+      } catch (err) {
+        console.error('[BANK TRANSFER] Could not load recent transfers:', err);
+        box.textContent = 'Recent transfers could not be loaded: ' + err.message;
+      }
+    }
+    window.loadRecentTransfers = loadRecentTransfers;
+    loadRecentTransfers();
     import { onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
 
     // Initialise Lucide icons
@@ -770,19 +817,27 @@
       }
 
       try {
-        const verificationRef = doc(db, 'bank_verifications', payload.employeeId);
-        await setDoc(verificationRef, {
+        /*
+         * A transfer is its own record in bank_transfers. It used to be written into
+         * bank_verifications/{employeeId} - the employee's bank-account verification - which put
+         * an approved account back to "Under Review" and replaced its details with these, and the
+         * transfer itself appeared nowhere as a transfer. It is listed below ("Recent transfers")
+         * and on Bank Approvals, where someone other than the submitter approves it.
+         */
+        const recipientSel = document.getElementById('recipient');
+        await addDoc(collection(db, 'bank_transfers'), {
+            employeeId: payload.employeeId,
+            employeeName: recipientSel.options[recipientSel.selectedIndex] ? recipientSel.options[recipientSel.selectedIndex].text : '',
             bankName: payload.bankName,
             accountNum: payload.accountNum,
-            routingCode: payload.ifsc, // IFSC serves as routingCode
             ifsc: payload.ifsc,
             amount: Number(payload.amount),
-            employeeId: payload.employeeId,
             emailMessage: payload.emailMessage || '',
             status: 'Under Review',
+            submittedBy: auth.currentUser ? auth.currentUser.uid : '',
             submittedAt: serverTimestamp(),
             updatedAt: serverTimestamp()
-        }, { merge: true });
+        });
 
         // Add transaction entry to Audit Logs
         await addDoc(collection(db, 'audit_logs'), {
@@ -835,9 +890,10 @@ ${payload.emailMessage}`
           }
         }
 
-        showCustomAlert('Submission Successful', 'Bank transfer has been successfully submitted to Firebase for verification.', 'success');
+        showCustomAlert('Transfer Submitted for Approval', 'The transfer is waiting for approval. It is listed under Recent transfers on this page, and in Bank Approvals, where an administrator other than you approves or rejects it. No money moves until it is approved and paid out.', 'success');
         document.getElementById('bankTransferForm').reset();
         document.getElementById('recipientInfo').style.display = 'none';
+        loadRecentTransfers();
       } catch (err) {
         console.error('Firestore submission error:', err);
         showCustomAlert('Submission Failed', 'Failed to connect to Firebase database. ' + err.message, 'error');

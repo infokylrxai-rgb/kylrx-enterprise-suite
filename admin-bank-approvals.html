@@ -280,6 +280,13 @@
                     <p>Fetching verification requests...</p>
                 </div>
             </div>
+
+            <!-- Bank transfers submitted from the Bank Transfer page (bank_transfers) -->
+            <section style="margin-top: 2rem;">
+                <h2 style="font-size: 1.125rem; font-weight: 800; margin: 0 0 4px; color: var(--k-text);">Bank transfers awaiting approval</h2>
+                <p style="font-size: 0.8rem; color: var(--k-muted); margin: 0 0 0.75rem;">Submitted on the Bank Transfer page. Whoever submitted a transfer cannot approve it; another administrator does.</p>
+                <div id="transferApprovalsList" style="font-size: 0.875rem; color: var(--k-muted);">Loading…</div>
+            </section>
         </main>
     </div>
 
@@ -329,6 +336,57 @@
         import { db, onSnapshot, registerListener } from "./firebase-config.js";
         import { collection, query, where, getDocs } from "./firebase-config.js";
         import { processBankApproval } from "./bank-verification-service.js";
+        import { auth, doc as tDoc, updateDoc as tUpdateDoc, serverTimestamp as tNow } from "./firebase-config.js";
+
+        // ── Bank transfers awaiting approval (bank_transfers) ──────────────────────────
+        const escT = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        async function loadTransferApprovals() {
+            const box = document.getElementById('transferApprovalsList');
+            if (!box) return;
+            try {
+                const snap = await getDocs(query(collection(db, 'bank_transfers'), where('status', '==', 'Under Review')));
+                const me = auth.currentUser ? auth.currentUser.uid : null;
+                const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                if (!rows.length) { box.textContent = 'No bank transfers are waiting for approval.'; return; }
+                box.innerHTML = rows.map(t => {
+                    const mine = me && t.submittedBy === me;
+                    return '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:12px 14px; margin-bottom:8px; border:1px solid var(--k-border); border-radius:12px; background: var(--k-surface); color: var(--k-text);">' +
+                        '<div style="flex:1; min-width:220px;"><div style="font-weight:800;">' + escT(t.employeeName || t.employeeId) + ' &middot; &#8377;' + escT(Number(t.amount || 0).toLocaleString('en-IN')) + '</div>' +
+                        '<div style="font-size:0.8rem; color: var(--k-muted);">' + escT(t.bankName) + ' &middot; account ending ' + escT(String(t.accountNum || '').slice(-4)) + ' &middot; IFSC ' + escT(t.ifsc) + '</div></div>' +
+                        (mine
+                            ? '<span style="font-size:0.8rem; color: var(--k-muted);">Submitted by you - another administrator approves it</span>'
+                            : '<input id="reason-' + t.id + '" placeholder="Reason, if rejecting" style="padding:6px 10px; border-radius:8px; border:1px solid var(--k-border-strong); background: var(--k-subtle); color: var(--k-text); font-size:0.8rem;">' +
+                              '<button class="btn btn-outline" data-transfer="' + escT(t.id) + '" data-decision="Rejected">Reject</button>' +
+                              '<button class="btn btn-primary" data-transfer="' + escT(t.id) + '" data-decision="Approved">Approve</button>') +
+                        '</div>';
+                }).join('');
+            } catch (err) {
+                console.error('[BANK APPROVALS] Could not load bank transfers:', err);
+                box.textContent = 'Bank transfers could not be loaded: ' + err.message;
+            }
+        }
+        window.decideTransfer = async (id, status) => {
+            const reason = (document.getElementById('reason-' + id) || {}).value || '';
+            if (status === 'Rejected' && !reason.trim()) { window.showCustomAlert('Reason Needed', 'Type why the transfer is rejected, so the person who submitted it knows what to correct.', 'error'); return; }
+            try {
+                await tUpdateDoc(tDoc(db, 'bank_transfers', id), {
+                    status, reviewedBy: auth.currentUser ? auth.currentUser.uid : '', reviewedAt: tNow(), updatedAt: tNow(),
+                    ...(status === 'Rejected' ? { rejectionReason: reason.trim() } : {})
+                });
+                window.showCustomAlert(status === 'Approved' ? 'Transfer Approved' : 'Transfer Rejected', status === 'Approved' ? 'The transfer is approved and shows as Approved on the Bank Transfer page.' : 'The transfer is rejected; the reason shows on the Bank Transfer page.', 'success');
+                loadTransferApprovals();
+            } catch (err) {
+                console.error('[BANK APPROVALS] Could not update the transfer:', err);
+                window.showCustomAlert('Not Saved', 'The transfer could not be updated: ' + err.message, 'error');
+            }
+        };
+        document.addEventListener('click', (e) => {
+            const b = e.target && e.target.closest ? e.target.closest('[data-transfer][data-decision]') : null;
+            if (b) window.decideTransfer(b.getAttribute('data-transfer'), b.getAttribute('data-decision'));
+        });
+        window.loadTransferApprovals = loadTransferApprovals;
+        document.addEventListener('DOMContentLoaded', loadTransferApprovals);
+        document.getElementById('btnRefresh')?.addEventListener('click', loadTransferApprovals);
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();

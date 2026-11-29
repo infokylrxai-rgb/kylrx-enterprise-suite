@@ -359,6 +359,22 @@ service cloud.firestore {
     }
 
     // Payment Batches (Disbursement lifecycle & 4-Eyes Check)
+    // One record per bank transfer from the Bank Transfer page. These used to be written into
+    // bank_verifications/{employeeId}, the employee's own bank-account verification, which put an
+    // approved account back to "Under Review" and replaced its details with the transfer's.
+    // Staff submit and review; an employee sees their own; whoever submitted a transfer cannot
+    // approve it (four eyes); transfers are never deleted.
+    match /bank_transfers/{transferId} {
+      allow read: if tenantRead() && (canView() || ownsEmployeeId(resource.data.employeeId));
+      allow create: if canAccessStaff() && tenantCreate()
+        && request.resource.data.status == 'Under Review'
+        && request.resource.data.submittedBy == request.auth.uid;
+      allow update: if canAccessStaff() && tenantUpdate()
+        && request.resource.data.submittedBy == resource.data.submittedBy
+        && (request.resource.data.status == 'Under Review' || request.auth.uid != resource.data.submittedBy);
+      allow delete: if false;
+    }
+
     match /payment_batches/{batchId} {
       allow read: if canView() && tenantRead();
       allow create: if canAccessAdmin() && tenantCreate();
@@ -577,7 +593,8 @@ service cloud.firestore {
         'payroll_documents', 'statutory_policy_configs', 'payroll_runs', 'payment_batches',
         'compliance_returns', 'statutory_exceptions', 'bank_files', 'bank_reconciliations',
         'disbursement_logs', 'candidates', 'recruitment_events', 'users',
-        'bu_employee_type_rules', 'alert_trigger_registry', 'workflows', 'employees', 'audit_logs', 'notifications'
+        'bu_employee_type_rules', 'alert_trigger_registry', 'workflows', 'employees', 'audit_logs', 'notifications',
+        'bank_transfers'
       ];
     }
   }
