@@ -152,6 +152,8 @@ window.setAiPrompt = function(promptText) {
 };
 
 // ─── INITIALIZATION ───
+// The API calls below need the sign-in token; kylrx-theme-init.js holds them until
+// firebase-config.js can add it (they used to go out without one and get 401).
 document.addEventListener('DOMContentLoaded', async () => {
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();

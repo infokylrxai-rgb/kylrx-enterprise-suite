@@ -83,6 +83,40 @@ describe('the onboarding saves reach the server', () => {
   });
 });
 
+describe('the workflow builder reaches its API', () => {
+  const server = read('server.js');
+  const src = server.slice(server.indexOf('const STATIC_BLOCKED_SECRETS'), server.indexOf("'i');", server.indexOf('const STATIC_BLOCKED_SECRETS')) + 5);
+  const blocked = new Function('return ' + src.replace('const STATIC_BLOCKED_SECRETS = ', '').replace(/;$/, ''))();
+
+  it('the secret-file blocklist matches real file extensions only', () => {
+    // ".der" with an unescaped dot matched "builder", so GET /api/workflow-builder was a 404
+    for (const p of ['/api/workflow-builder', '/api/assignments/order', '/api/reminder', '/api/folder', '/api/admin/provider', '/api/keys-json']) assert.equal(blocked.test(p), false, p + ' is blocked');
+    for (const p of ['/serviceAccount.json', '/kylrx-adminsdk-x1.json', '/certs/server.pem', '/x.der', '/a/credentials.json']) assert.equal(blocked.test(p), true, p + ' is served');
+  });
+
+  it('API calls made before the sign-in token can be added wait for it', () => {
+    const init = read('kylrx-theme-init.js');
+    assert.match(init, /window\.__kylrxTenantFetch/);
+    assert.match(init, /window\.fetch = waitingFetch/);
+    // runs before anything else in <head>, so it is in place before any page script calls fetch
+    const html = read('admin-workflow-builder.html');
+    assert.ok(html.indexOf('kylrx-theme-init.js') < html.indexOf('admin-workflow-builder.js'));
+  });
+});
+
+describe('bulk onboarding saves the organisation before the other sheets', () => {
+  const src = read('admin-onboarding-upload.js');
+  it('a sheet save on an organisation that is not set up saves the Organization sheet first', () => {
+    assert.match(src, /function setupSetupOrderGuard\(\)/);
+    assert.match(src, /setupSetupOrderGuard\(\);/);
+    assert.match(src, /executeOrganizationSetup\(state\.parsedOrgData, "Bulk Spreadsheet Upload", \{ stay: true \}\)/);
+  });
+  it('saving the organisation does not leave the page while other sheets still wait', () => {
+    assert.match(src, /if \(pendingSheetSaves\(\)\.length\)/);
+    assert.match(src, /if \(stay\) return orgPayload;/);
+  });
+});
+
 describe('menus', () => {
   it('the sidebar gets a find box and folding sections on every page', () => {
     const init = read('kylrx-theme-init.js');

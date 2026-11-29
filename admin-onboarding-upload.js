@@ -384,11 +384,78 @@ document.addEventListener('DOMContentLoaded', async () => {
     setupInAppDownload();
     setupManualForm();
     setupFileUpload();
+    setupSetupOrderGuard();
     setupLogout();
     await checkExistingOrganizationStatus();
     // Restore the tab from the URL hash so a reload stays on the same tab
     if (showTab && location.hash) showTab(location.hash.slice(1));
 });
+
+/**
+ * Save buttons for the sheets other than the Organization sheet. Payroll components,
+ * statutory rules, roles, permission overrides, workflows, statutory masters and the
+ * departments' command centres may only be written once the organisation is set up
+ * (firestore.rules canAccessAdmin: organizations/{orgId}.orgConfigured == true). On a new
+ * organisation those saves were refused, so the upload "did not work" unless the
+ * Organization sheet happened to be saved first - and saving it first left the page for
+ * the Admin Console before the other sheets could be saved.
+ */
+const SHEET_SAVE_SELECTOR = '[id^="btnConfirm"][id$="Ingest"]:not(#btnConfirmIngest), [data-reference-save]';
+
+function pendingSheetSaves() {
+    return [...document.querySelectorAll(SHEET_SAVE_SELECTOR)].filter(b => !b.disabled && b.offsetParent !== null);
+}
+
+async function organizationIsSetUp() {
+    if (state.isConfigured) return true;
+    try {
+        const snap = await getDoc(doc(db, "organizations", state.orgId || getActiveOrgId()));
+        if (snap.exists() && snap.data().orgConfigured === true) state.isConfigured = true;
+    } catch (_) { /* unknown: treated as not set up, and the save below says why if it fails */ }
+    return state.isConfigured === true;
+}
+
+/**
+ * Before any sheet is saved, make sure the organisation is set up: if it is not and this
+ * file has an Organization sheet, that sheet is saved first, then the sheet the person
+ * chose. Without one, say what to do instead of letting the save be refused.
+ */
+function setupSetupOrderGuard() {
+    let busy = false;
+    document.addEventListener('click', async (e) => {
+        const btn = e.target && typeof e.target.closest === 'function' ? e.target.closest(SHEET_SAVE_SELECTOR) : null;
+        if (!btn || btn.disabled || btn.dataset.orgChecked === '1') return;
+        if (state.isConfigured === true) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (busy) return;
+        busy = true;
+        try {
+            if (!(await organizationIsSetUp())) {
+                if (!state.parsedOrgData) {
+                    window.showCustomAlert(
+                        "Set Up the Organization First",
+                        "This organisation is not set up yet, so these records cannot be saved. Add the Organization sheet to this file (or fill in the Manual Setup form) and save it, then save the other sheets.",
+                        "error"
+                    );
+                    return;
+                }
+                await executeOrganizationSetup(state.parsedOrgData, "Bulk Spreadsheet Upload", { stay: true });
+                const orgBtn = document.getElementById('btnConfirmIngest');
+                if (orgBtn) { orgBtn.disabled = true; orgBtn.innerHTML = '<i data-lucide="check-circle"></i> Organization Saved'; if (window.lucide) lucide.createIcons(); }
+            }
+        } catch (err) {
+            console.error("Organization setup before sheet save failed:", err);
+            window.showCustomAlert("Organization Not Saved", "The Organization sheet has to be saved before the other sheets, and it could not be saved: " + err.message, "error");
+            return;
+        } finally {
+            busy = false;
+        }
+        // set up: now the save the person pressed
+        btn.dataset.orgChecked = '1';
+        try { btn.click(); } finally { delete btn.dataset.orgChecked; }
+    }, true);
+}
 
 /**
  * Listens to Firebase Auth state to associate with tenant Org ID
@@ -802,7 +869,18 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeOrganizationSetup(state.parsedOrgData, "Bulk Spreadsheet Upload");
+                if (pendingSheetSaves().length) {
+                    const saved = await executeOrganizationSetup(state.parsedOrgData, "Bulk Spreadsheet Upload", { stay: true });
+                    btnConfirmIngest.innerHTML = '<i data-lucide="check-circle"></i> Organization Saved';
+                    if (window.lucide) lucide.createIcons();
+                    window.showCustomAlert(
+                        "Organization Saved",
+                        `"${saved.Legal_Name}" is set up. Now save the other sheets from this file below, then open the Admin Console.`,
+                        "success"
+                    );
+                } else {
+                    await executeOrganizationSetup(state.parsedOrgData, "Bulk Spreadsheet Upload");
+                }
             } catch (err) {
                 console.error("Bulk spreadsheet ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest organization: " + err.message, "error");
@@ -5694,7 +5772,7 @@ function renderParsedAttributesPreview(fileName, sheetName, data) {
  * 3. Trigger initial continuous sequential employee ID provisioning (EMP0001) for subsequent onboarding.
  * 4. Redirect Super Admin to main administrative dashboard (admin-dashboard.html).
  */
-async function executeOrganizationSetup(attributes21, sourceMethod) {
+async function executeOrganizationSetup(attributes21, sourceMethod, { stay = false } = {}) {
     const orgId = state.orgId || getActiveOrgId() || missingOrg();
 
     console.log(`🚀 Executing Organization Setup via [${sourceMethod}] for orgId: "${orgId}"...`);
@@ -5781,6 +5859,11 @@ async function executeOrganizationSetup(attributes21, sourceMethod) {
         statusBadge.innerHTML = '<i data-lucide="check-circle" style="width: 14px;"></i> Organization configured';
         if (window.lucide) lucide.createIcons();
     }
+
+    state.isConfigured = true;
+    // stay: saved on the way to another sheet's save, or other sheets in the file are still
+    // waiting to be saved; leaving for the Admin Console now would strand them.
+    if (stay) return orgPayload;
 
     // Step 4: Alert Super Admin and redirect to main administrative dashboard
     window.customAlertCallback = () => {
