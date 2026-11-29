@@ -406,7 +406,7 @@
 
   // A system theme by id (see THEMES)
   function setTheme(id) {
-    var t = themeById(id);
+    var t = themeById(id === 'dark' ? 'midnight' : id === 'light' ? 'white' : id);
     if (!t) return false;
     try { localStorage.setItem(KEY, t.mode); localStorage.setItem(PALETTE_KEY, t.id); } catch (_) {}
     applyPalette(t);
@@ -685,12 +685,17 @@
   function start() {
     build(); themeCharts();
     try { enhance(); } catch (err) { console.error('[Theme] accessibility pass failed:', err); }
-    try { enhanceNav(); } catch (err) { console.error('[Theme] menu enhancements failed:', err); }
+    // The menu's search box and folding sections are added just after the first paint: done
+    // before it they took ~18ms of every page load, and the menu is usable without them.
+    var runNav = function () { try { enhanceNav(); } catch (err) { console.error('[Theme] menu enhancements failed:', err); } };
+    if (typeof requestAnimationFrame === 'function' && typeof setTimeout === 'function') requestAnimationFrame(function () { setTimeout(runNav, 0); });
+    else runNav();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
   // Chart.js is often loaded late; catch it once the page has finished loading too.
   window.addEventListener('load', themeCharts);
 
-  window.KylrxTheme = { set: set, get: current };
+  // one object: the system-theme API above plus get(); set() takes a theme id or 'dark'/'light'
+  window.KylrxTheme = Object.assign(window.KylrxTheme || {}, { get: current, setMode: set });
 })();

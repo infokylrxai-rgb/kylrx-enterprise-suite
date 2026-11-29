@@ -373,7 +373,7 @@
                     status, reviewedBy: auth.currentUser ? auth.currentUser.uid : '', reviewedAt: tNow(), updatedAt: tNow(),
                     ...(status === 'Rejected' ? { rejectionReason: reason.trim() } : {})
                 });
-                window.showCustomAlert(status === 'Approved' ? 'Transfer Approved' : 'Transfer Rejected', status === 'Approved' ? 'The transfer is approved and shows as Approved on the Bank Transfer page.' : 'The transfer is rejected; the reason shows on the Bank Transfer page.', 'success');
+                window.showCustomAlert(status === 'Approved' ? 'Transfer Approved' : 'Transfer Rejected', status === 'Approved' ? 'The transfer is approved and shows as Approved under Recent transfers on the Bank Transfer page.' : 'The transfer is rejected; the reason shows on the Bank Transfer page.', 'success');
                 loadTransferApprovals();
             } catch (err) {
                 console.error('[BANK APPROVALS] Could not update the transfer:', err);

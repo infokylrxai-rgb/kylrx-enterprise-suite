@@ -536,9 +536,9 @@
       <section id="recentTransfers" style="margin-top: 1.5rem; background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem;">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 0.75rem;">
           <h2 style="font-size: 1.125rem; font-weight: 800; margin: 0; color: var(--k-text);">Recent transfers</h2>
-          <a href="admin-bank-approvals.html" style="font-size: 0.875rem; font-weight: 700; color: var(--k-accent-text); text-decoration: none;">Open Bank Approvals &rarr;</a>
+          <a href="admin-bank-approvals.html" style="font-size: 0.875rem; font-weight: 700; color: var(--k-accent-text); text-decoration: none;">Open Bank Verifications &rarr;</a>
         </div>
-        <p style="font-size: 0.8rem; color: var(--k-muted); margin: 0 0 0.75rem;">Submitted transfers wait here as "Under Review" until an administrator other than the submitter approves or rejects them in Bank Approvals.</p>
+        <p style="font-size: 0.8rem; color: var(--k-muted); margin: 0 0 0.75rem;">Submitted transfers wait here as "Under Review" until an administrator other than the submitter approves or rejects them in the Bank Verifications tab.</p>
         <div id="recentTransfersList" style="font-size: 0.875rem; color: var(--k-muted);">Loading…</div>
       </section>
     </main>
@@ -890,7 +890,7 @@ ${payload.emailMessage}`
           }
         }
 
-        showCustomAlert('Transfer Submitted for Approval', 'The transfer is waiting for approval. It is listed under Recent transfers on this page, and in Bank Approvals, where an administrator other than you approves or rejects it. No money moves until it is approved and paid out.', 'success');
+        showCustomAlert('Transfer Initiated', 'Check the Bank Verifications tab for Approval or Rejection.', 'success');
         document.getElementById('bankTransferForm').reset();
         document.getElementById('recipientInfo').style.display = 'none';
         loadRecentTransfers();
