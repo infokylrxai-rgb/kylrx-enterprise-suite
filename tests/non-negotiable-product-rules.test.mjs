@@ -241,7 +241,7 @@ describe('18. Non-Negotiable Product Rules Suite (Rules 24 - 33)', () => {
 
         // PRD Section 9: Flow Designer Question Customization & Strict Architectural Boundary
         assert.ok(html.includes('id="questionDrawer"'), 'Must have slide-out question drawer for stage customization');
-        assert.ok(html.includes('Strict Architectural Boundary (PRD §9)'), 'Must enforce strict boundary disclaimer');
+        assert.ok(html.includes('Strict Architectural Boundary'), 'Must enforce strict boundary disclaimer');
         assert.ok(js.includes('openQuestionCustomizationDrawer'), 'Must provide openQuestionCustomizationDrawer controller');
         assert.ok(js.includes('saveQuestionsToFirestore'), 'Must provide saveQuestionsToFirestore controller');
 

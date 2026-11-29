@@ -666,7 +666,7 @@ function createNodeElement(node) {
     const stageQConfig = qConfigs[node.id] || qConfigs[`stage_${node.id}`] || (node.config?.questions ? { questions: node.config.questions } : null);
     const qCount = stageQConfig?.questions?.length || 0;
     const qBadgeHtml = qCount > 0 
-        ? `<div class="node-question-badge" title="Click to customize questions (PRD §9)" onclick="event.stopPropagation(); window.openQuestionCustomizationDrawer('${node.id}');"><i class="fas fa-clipboard-question"></i> ${qCount} Questions</div>`
+        ? `<div class="node-question-badge" title="Click to customize questions" onclick="event.stopPropagation(); window.openQuestionCustomizationDrawer('${node.id}');"><i class="fas fa-clipboard-question"></i> ${qCount} Questions</div>`
         : '';
 
     const aConfigs = state.currentWorkflow?.automationConfigs || {};
@@ -674,8 +674,8 @@ function createNodeElement(node) {
     const hasAutomation = !!(stageAConfig && (stageAConfig.enabled !== false));
     const aActionType = stageAConfig?.automationConfig?.actionType || stageAConfig?.actionType || 'NOTIFY_AND_ROUTE';
     const aBadgeHtml = hasAutomation
-        ? `<div class="node-automation-badge" title="Active Automation: ${escapeHtml(aActionType)} (Click to edit PRD §12)" onclick="event.stopPropagation(); window.openAutomationDrawer('${node.id}');"><i class="fas fa-bolt"></i> ${escapeHtml(aActionType)}</div>`
-        : `<div class="node-automation-add-link" title="Attach Automation (PRD §12)" onclick="event.stopPropagation(); window.openAutomationDrawer('${node.id}');"><i class="fas fa-plus"></i> Automation</div>`;
+        ? `<div class="node-automation-badge" title="Active Automation: ${escapeHtml(aActionType)} (Click to edit)" onclick="event.stopPropagation(); window.openAutomationDrawer('${node.id}');"><i class="fas fa-bolt"></i> ${escapeHtml(aActionType)}</div>`
+        : `<div class="node-automation-add-link" title="Attach Automation" onclick="event.stopPropagation(); window.openAutomationDrawer('${node.id}');"><i class="fas fa-plus"></i> Automation</div>`;
 
     card.innerHTML = `
         ${portsHtml}
@@ -1234,7 +1234,7 @@ function renderConfigPanel() {
         <div class="stage-question-customizer-box" style="margin-top: 16px; padding: 14px; background: var(--k-subtle); border: 1.5px dashed var(--k-accent-border); border-radius: 12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
                 <span style="font-size: 11px; font-weight: 800; color: var(--k-accent-text); text-transform: uppercase; letter-spacing: 0.5px;">
-                    <i class="fas fa-clipboard-question" style="margin-right: 4px;"></i> Question Customization (PRD §9)
+                    <i class="fas fa-clipboard-question" style="margin-right: 4px;"></i> Question Customization
                 </span>
                 <span class="status-badge" style="font-size: 10px; background: var(--k-accent-soft); color: var(--k-accent-text); font-weight: 700;">
                     ${qCount} ${qCount === 1 ? 'Question' : 'Questions'}
@@ -1259,7 +1259,7 @@ function renderConfigPanel() {
         <div class="stage-automation-customizer-box" style="margin-top: 14px; padding: 14px; background: var(--k-success-soft); border: 1.5px dashed var(--k-success-border); border-radius: 12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
                 <span style="font-size: 11px; font-weight: 800; color: var(--k-success-text); text-transform: uppercase; letter-spacing: 0.5px;">
-                    <i class="fas fa-bolt" style="margin-right: 4px;"></i> Automation Integration (PRD §12)
+                    <i class="fas fa-bolt" style="margin-right: 4px;"></i> Automation Integration
                 </span>
                 <span class="status-badge" style="font-size: 10px; background: ${hasAutomation ? 'var(--k-success-soft)' : 'var(--k-subtle)'}; color: ${hasAutomation ? 'var(--k-success-text)' : 'var(--k-muted)'}; font-weight: 700;">
                     ${hasAutomation ? escapeHtml(aActionType) : 'None'}

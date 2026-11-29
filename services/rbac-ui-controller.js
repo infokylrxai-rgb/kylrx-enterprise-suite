@@ -104,7 +104,7 @@
                         <div>
                             <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;">RBAC &amp; Permission Overrides Console</h2>
                             <p style="font-size: 0.8rem; color: var(--text-muted); margin: 3px 0 0 0;">
-                                Hybrid Role-Based Access Control and Employee Privilege Overrides (PRD §§ 1, 14, 17, &amp; 18)
+                                Hybrid Role-Based Access Control and Employee Privilege Overrides
                             </p>
                         </div>
                     </div>

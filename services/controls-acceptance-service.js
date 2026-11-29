@@ -144,14 +144,14 @@ class ControlsAcceptanceService {
                 questionNumber: 7,
                 question: 'Which AI builder is required first?',
                 context: 'Section 2.4 AI-assisted builder prioritisation.',
-                recommendedOption: 'Alert & Notification Builder (PRD §2.4) first, followed by Workflow Builder (Phase 2)',
+                recommendedOption: 'Alert & Notification Builder first, followed by Workflow Builder (Phase 2)',
                 options: [
-                    'Alert & Notification Builder (PRD §2.4) first, followed by Workflow Builder (Phase 2)',
+                    'Alert & Notification Builder first, followed by Workflow Builder (Phase 2)',
                     'Automated Workflow Builder first',
                     'Template Content Generator first'
                 ],
                 status: 'pending_confirmation',
-                selectedOption: 'Alert & Notification Builder (PRD §2.4) first, followed by Workflow Builder (Phase 2)',
+                selectedOption: 'Alert & Notification Builder first, followed by Workflow Builder (Phase 2)',
                 notes: 'Strict draft state and human validation gate active on all generated recommendations.',
                 confirmedBy: null,
                 confirmedAt: null
@@ -743,7 +743,7 @@ class ControlsAcceptanceService {
             representativeTitle: representativeTitle.trim(),
             organization: (organization || 'Kylrx Enterprise Client').trim(),
             date: dateStr,
-            scope: signOffScope || 'PRD Sections 1 - 4 Scope Approval',
+            scope: signOffScope || 'Scope Approval',
             allDecisionsConfirmed: Array.from(this.clientDecisions.values()).every(d => d.status === 'confirmed'),
             timestamp: new Date().toISOString()
         });
@@ -759,7 +759,7 @@ class ControlsAcceptanceService {
             organization: (organization || 'Kylrx Enterprise Client').trim(),
             signatureDate: dateStr,
             clientComments: clientComments || 'Requirements, controls, acceptance criteria, and delivery phases reviewed and approved.',
-            signOffScope: signOffScope || 'PRD Sections 1 - 4 Scope Approval (All 5 Pages)',
+            signOffScope: signOffScope || 'Scope Approval (All 5 Pages)',
             status: 'approved_and_sealed',
             confirmedDecisionsCount: Array.from(this.clientDecisions.values()).filter(d => d.status === 'confirmed').length,
             totalDecisionsCount: this.clientDecisions.size,

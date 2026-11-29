@@ -63,6 +63,260 @@
   window.fetch = waitingFetch;
 })();
 
+/*
+ * Icons are drawn once.
+ *
+ * lucide.createIcons() draws every element carrying data-lucide, and the SVG it draws keeps
+ * that attribute - so each call redrew every icon on the page (187 on the dashboard, ~11ms a
+ * time), and pages call it after nearly every change: opening New Personnel redrew the page's
+ * icons enough times to take ~0.8s. Worse, kylrx-icons.js redraws whenever an icon is added,
+ * and the redrawn SVGs counted as added icons, so idle pages redrew ~45 times a second.
+ *
+ * createIcons is wrapped as soon as Lucide loads: SVGs already drawn under their current name
+ * (data-kx-drawn) are set aside during the call, so only new icons, and icons whose name was
+ * changed to swap them, are drawn.
+ */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || window.__kylrxIconsOnce) return;
+  window.__kylrxIconsOnce = true;
+  var DRAWN = 'data-kx-drawn';
+  var HOLD = 'data-kx-lucide-hold';
+
+  function wrap(lucide) {
+    if (!lucide || typeof lucide.createIcons !== 'function' || lucide.createIcons.__drawsOnce) return lucide;
+    var original = lucide.createIcons;
+    var once = function () {
+      var held = document.querySelectorAll('svg[' + DRAWN + ']');
+      var setAside = [];
+      for (var i = 0; i < held.length; i++) {
+        var el = held[i];
+        var name = el.getAttribute('data-lucide');
+        if (name && name === el.getAttribute(DRAWN)) {
+          el.setAttribute(HOLD, name);
+          el.removeAttribute('data-lucide');
+          setAside.push(el);
+        }
+      }
+      try {
+        return original.apply(this, arguments);
+      } finally {
+        for (var j = 0; j < setAside.length; j++) {
+          setAside[j].setAttribute('data-lucide', setAside[j].getAttribute(HOLD));
+          setAside[j].removeAttribute(HOLD);
+        }
+        var drawn = document.querySelectorAll('svg[data-lucide]');
+        for (var k = 0; k < drawn.length; k++) {
+          var n = drawn[k].getAttribute('data-lucide');
+          if (drawn[k].getAttribute(DRAWN) !== n) drawn[k].setAttribute(DRAWN, n);
+        }
+      }
+    };
+    once.__drawsOnce = true;
+    try { lucide.createIcons = once; } catch (_) { /* frozen module namespace: leave it */ }
+    return lucide;
+  }
+
+  // Lucide's browser build assigns window.lucide when it loads, after this script, and fills
+  // in createIcons only after assigning the object - so it is wrapped on first use, not on set.
+  var current = window.lucide;
+  try {
+    Object.defineProperty(window, 'lucide', {
+      configurable: true,
+      get: function () { return current ? wrap(current) : current; },
+      set: function (v) { current = v; }
+    });
+  } catch (_) { /* not redefinable: icons still work, just without the saving */ }
+})();
+
+/*
+ * Popups close.
+ *
+ * Every page opens and closes its dialogs, drawers and side panels its own way, and several
+ * had no Escape at all (the Customization panel, BU Rules, Org Chart ...) or an X whose handler
+ * left the popup on screen. Two rules for every page:
+ *   - Escape closes the topmost popup, through its own X where it has one.
+ *   - If a popup's X is pressed and the popup is still showing shortly after, it is closed.
+ * "X" means a control labelled close/dismiss, or an x icon in the popup's header - not an x
+ * that removes a row or a chip inside it.
+ */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined' || window.__kylrxPopupsClose) return;
+  window.__kylrxPopupsClose = true;
+
+  var POPUP = '.modal-overlay, [role="dialog"], [aria-modal="true"], dialog[open], .drawer, [class*="drawer"], [class*="slide-over"], .config-sidebar, .modal, [class*="-modal"], [class*="modal-"], [class*="offcanvas"], [class*="popup"]';
+  var X_ICON = '[data-lucide="x"], svg.lucide-x, .fa-xmark, .fa-times, .fa-close';
+
+  function showing(el) {
+    var r = el.getBoundingClientRect();
+    if (r.width < 100 || r.height < 60) return false;
+    if (r.right <= 0 || r.bottom <= 0 || r.left >= window.innerWidth || r.top >= window.innerHeight) return false;
+    for (var n = el; n && n !== document.documentElement; n = n.parentElement) {
+      var c = getComputedStyle(n);
+      if (c.display === 'none' || c.visibility === 'hidden' || Number(c.opacity) < 0.05) return false;
+    }
+    var p = getComputedStyle(el).position;
+    return p === 'fixed' || p === 'absolute' || el.tagName === 'DIALOG';
+  }
+
+  // Many popups have no class or role at all - a full-screen layer with inline
+  // position:fixed (the attendance pages' request forms, for one). A large fixed layer
+  // directly on <body>, or styled fixed inline, counts as a popup too.
+  var LAYER = 'body > *, [style*="position:fixed"], [style*="position: fixed"]';
+  function isLayer(el) {
+    if (el.matches(POPUP)) return true;
+    if (getComputedStyle(el).position !== 'fixed') return false;
+    var r = el.getBoundingClientRect();
+    return r.width * r.height > 60000 && r.height > 150;
+  }
+
+  // Outermost popups showing now, topmost (highest z-index, then latest in the page) last.
+  // Anything already showing once the page has loaded is part of the page, not a popup.
+  function openPopups() {
+    var all = Array.prototype.filter.call(document.querySelectorAll(POPUP + ', ' + LAYER), function (el) {
+      return !el.hasAttribute('data-kx-resident') && isLayer(el) && showing(el);
+    });
+    var outer = all.filter(function (el) { return !all.some(function (o) { return o !== el && o.contains(el); }); });
+    return outer.map(function (el, i) { return { el: el, z: parseInt(getComputedStyle(el).zIndex, 10) || 0, i: i }; })
+      .sort(function (a, b) { return a.z - b.z || a.i - b.i; })
+      .map(function (x) { return x.el; });
+  }
+
+  function isCloseControl(el, popup) {
+    if (!el || el === popup) return false;
+    var label = ((el.getAttribute('aria-label') || '') + ' ' + (el.id || '') + ' ' + (typeof el.className === 'string' ? el.className : '') + ' ' + (el.getAttribute('data-close') !== null ? 'close' : '') + ' ' + (el.getAttribute('data-dismiss') || '')).toLowerCase();
+    if (/(^|[\s_-])(close|dismiss)/.test(label)) return true;
+    var text = (el.textContent || '').trim();
+    var xLike = text === '×' || text === '✕' || text === '✖' || el.matches(X_ICON) || !!el.querySelector(X_ICON);
+    if (!xLike || text.length > 2) return false;
+    // an x in the header (top 110px) closes the popup; one further down removes something inside it
+    var box = (popup.querySelector('.modal, [class*="modal-content"], [class*="drawer-panel"], [class*="panel"]') || popup).getBoundingClientRect();
+    return el.getBoundingClientRect().top - Math.max(box.top, 0) < 110;
+  }
+
+  function closeControlOf(popup) {
+    var cands = popup.querySelectorAll('button, [role="button"], [onclick], [data-close], [aria-label], .close, [class*="close"], ' + X_ICON);
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i].closest('button, [role="button"], [onclick], [data-close], a') || cands[i];
+      if (popup.contains(c) && isCloseControl(c, popup) && showing(popup)) {
+        var r = c.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) return c;
+      }
+    }
+    return null;
+  }
+
+  var SHOWN_CLASSES = ['active', 'open', 'show', 'visible', 'is-open', 'is-active', 'in', 'opened'];
+
+  function forceClose(popup) {
+    SHOWN_CLASSES.forEach(function (k) { popup.classList.remove(k); });
+    if (popup.tagName === 'DIALOG' && typeof popup.close === 'function') { try { popup.close(); } catch (_) {} }
+    // Shown with an inline style (style.display = 'flex'): hide it the same way. Removing the
+    // class alone only faded it out and left an invisible layer that swallowed every click.
+    if (popup.style.display && popup.style.display !== 'none') popup.style.display = 'none';
+    setTimeout(function () {
+      // shown some other way and still showing: hide it, until the page shows it again
+      if (showing(popup)) { popup.style.display = 'none'; popup.setAttribute('data-kx-forced-hidden', ''); }
+      if (!openPopups().length) document.body.style.overflow = '';
+    }, 350);
+  }
+
+  // A popup hidden by forceClose's last resort is shown again when the page re-opens it by class
+  if (typeof MutationObserver === 'function') {
+    new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        var el = records[i].target;
+        if (!el.hasAttribute || !el.hasAttribute('data-kx-forced-hidden')) continue;
+        for (var k = 0; k < SHOWN_CLASSES.length; k++) {
+          if (el.classList.contains(SHOWN_CLASSES[k])) { el.style.display = ''; el.removeAttribute('data-kx-forced-hidden'); break; }
+        }
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'], subtree: true });
+  }
+
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      openPopups().forEach(function (el) { el.setAttribute('data-kx-resident', ''); });
+    }, 800);
+  });
+
+  /*
+   * Pages style .modal-overlay as transparent until it has .active. Openers that only set
+   * style.display (Custom Apps, Policy Center's Firebase details) left an invisible layer over
+   * the page that swallowed every click. When an overlay goes from display:none to shown
+   * without .active and is still transparent a moment later, it gets .active. Only that
+   * "just shown" change counts, so a page closing its own popup is never undone.
+   */
+  if (typeof MutationObserver === 'function') {
+    new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        var el = records[i].target;
+        if (!el.classList || !el.classList.contains('modal-overlay') || el.classList.contains('active')) continue;
+        // hidden before: inline display:none, or no inline display at all (the stylesheet hides it)
+        var old = records[i].oldValue || '';
+        var wasHidden = /display:\s*none/.test(old) || !/display:/.test(old);
+        if (!wasHidden || !el.style.display || el.style.display === 'none') continue;
+        (function (overlay) {
+          setTimeout(function () {
+            if (overlay.classList.contains('active') || overlay.style.display === 'none') return;
+            if (Number(getComputedStyle(overlay).opacity) < 0.05) overlay.classList.add('active');
+          }, 60);
+        })(el);
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['style'], attributeOldValue: true, subtree: true });
+  }
+
+  // Escape: the topmost popup, after the page's own handlers have had their turn
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    var before = openPopups();
+    if (!before.length) return;
+    // decide once the page's own Escape handling and its closing animation (~300ms) are done;
+    // checking sooner could press the X of a panel already closing and toggle it open again
+    setTimeout(function () {
+      var now = openPopups();
+      if (now.length < before.length) return;            // the page closed one itself
+      var top = now[now.length - 1];
+      if (!top) return;
+      var x = closeControlOf(top);
+      if (x) x.click();
+      setTimeout(function () { if (openPopups().indexOf(top) !== -1) forceClose(top); }, 450);
+    }, 400);
+  });
+
+  // X: if the page's handler leaves the popup showing, close it
+  // a quick look before any layout work: most clicks are not on a close control
+  function mightClose(t) {
+    for (var n = t, k = 0; n && n.nodeType === 1 && k < 4; n = n.parentElement, k++) {
+      var label = ((n.getAttribute('aria-label') || '') + ' ' + (n.id || '') + ' ' + (typeof n.className === 'string' ? n.className : '') + (n.hasAttribute('data-close') ? ' close' : '')).toLowerCase();
+      if (/(^|[\s_-])(close|dismiss)/.test(label)) return true;
+      var text = (n.textContent || '').trim();
+      if (text === '×' || text === '✕' || text === '✖' || (text.length <= 2 && (n.matches(X_ICON) || n.querySelector(X_ICON)))) return true;
+    }
+    return false;
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target : null;
+    if (!t || !mightClose(t)) return;
+    var popups = openPopups();
+    for (var i = popups.length - 1; i >= 0; i--) {
+      var p = popups[i];
+      if (!p.contains(t)) continue;
+      var ctl = t.closest('button, [role="button"], [onclick], [data-close], a, span, div, i, svg');
+      for (var n = ctl; n && n !== p; n = n.parentElement) {
+        if (isCloseControl(n, p)) {
+          setTimeout(function () { if (openPopups().indexOf(p) !== -1) forceClose(p); }, 450);
+          return;
+        }
+        if (n.matches && n.matches('button, [role="button"], a')) break;   // stop at the clicked control
+      }
+      return;
+    }
+  }, true);
+})();
+
 (function () {
   'use strict';
 
@@ -81,8 +335,44 @@
     document.documentElement.setAttribute('data-theme', theme);
   }
 
-  // Before paint: the stored choice, or dark.
-  apply(stored() || 'dark');
+  /*
+   * System themes: a colour palette on top of dark or light (kylrx-theme.css,
+   * [data-palette]). Midnight and Solid White are the plain dark and light themes. The
+   * choice applies across the whole app, like dark/light, and is set before paint.
+   */
+  var PALETTE_KEY = 'kylrx_palette';
+  var THEMES = [
+    { id: 'midnight',      name: 'Midnight',      mode: 'dark',  swatch: ['#111214', '#1C1E20', '#60A5FA'] },
+    { id: 'white',         name: 'Solid White',   mode: 'light', swatch: ['#F4F5F3', '#FFFFFF', '#2563EB'] },
+    { id: 'glass',         name: 'Glassmorphism', label: 'Glass', mode: 'dark',  swatch: ['#0B1020', '#2A3156', '#A5B4FC'] },
+    { id: 'ocean',         name: 'Ocean',         mode: 'dark',  swatch: ['#0B1220', '#111A2E', '#38BDF8'] },
+    { id: 'aurora',        name: 'Aurora',        mode: 'dark',  swatch: ['#110E1B', '#1A1530', '#A78BFA'] },
+    { id: 'forest',        name: 'Forest',        mode: 'dark',  swatch: ['#0C1410', '#132019', '#34D399'] },
+    { id: 'sunrise',       name: 'Sunrise',       mode: 'light', swatch: ['#FBF6EF', '#FFFFFF', '#F97316'] },
+    { id: 'arctic',        name: 'Arctic',        mode: 'light', swatch: ['#F2F6FB', '#FFFFFF', '#0F766E'] },
+    { id: 'high-contrast', name: 'High Contrast', mode: 'dark',  swatch: ['#000000', '#0A0A0A', '#FFE600'] }
+  ];
+  function themeById(id) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+    return null;
+  }
+  function storedPalette() {
+    try { return themeById(localStorage.getItem(PALETTE_KEY)); } catch (_) { return null; }
+  }
+  function clearPalette() {
+    var root = document.documentElement;
+    if (typeof root.removeAttribute === 'function') root.removeAttribute('data-palette');
+  }
+  function applyPalette(t) {
+    apply(t.mode);
+    if (t.id === 'midnight' || t.id === 'white') clearPalette();
+    else document.documentElement.setAttribute('data-palette', t.id);
+  }
+
+  // Before paint: the stored system theme, else the stored dark/light choice, or dark.
+  var startTheme = storedPalette();
+  if (startTheme && (!stored() || stored() === startTheme.mode)) applyPalette(startTheme);
+  else apply(stored() || 'dark');
 
   /*
    * Which portal this page belongs to, from its file name, so the four portals can be
@@ -99,14 +389,75 @@
   }
   try { document.documentElement.setAttribute('data-portal', portalOf(location.pathname)); } catch (_) {}
 
-  function set(theme) {
-    if (theme !== 'light' && theme !== 'dark') return;
-    try { localStorage.setItem(KEY, theme); } catch (_) {}
-    apply(theme);
+  function changed() {
     paint();
     // Charts and anything else that reads colours in script can redraw.
-    try { window.dispatchEvent(new CustomEvent('kylrx-theme-change', { detail: { theme: theme } })); } catch (_) {}
+    try { window.dispatchEvent(new CustomEvent('kylrx-theme-change', { detail: { theme: current(), palette: currentTheme() } })); } catch (_) {}
   }
+
+  // The dark/light switch: plain dark or light (a palette belongs to one of the two)
+  function set(theme) {
+    if (theme !== 'light' && theme !== 'dark') return;
+    try { localStorage.setItem(KEY, theme); localStorage.setItem(PALETTE_KEY, theme === 'dark' ? 'midnight' : 'white'); } catch (_) {}
+    apply(theme);
+    clearPalette();
+    changed();
+  }
+
+  // A system theme by id (see THEMES)
+  function setTheme(id) {
+    var t = themeById(id);
+    if (!t) return false;
+    try { localStorage.setItem(KEY, t.mode); localStorage.setItem(PALETTE_KEY, t.id); } catch (_) {}
+    applyPalette(t);
+    changed();
+    return true;
+  }
+
+  function currentTheme() {
+    var p = document.documentElement.getAttribute('data-palette');
+    return p && themeById(p) ? p : (current() === 'dark' ? 'midnight' : 'white');
+  }
+
+  /*
+   * The theme picker: a swatch button per system theme, rendered into every
+   * .kylrx-theme-picker on the page (the Customization panel and the employee pages'
+   * settings), so all of them offer the same themes and stay in step.
+   */
+  function renderPickers() {
+    if (typeof document.querySelectorAll !== 'function') return;
+    var boxes = document.querySelectorAll('.kylrx-theme-picker');
+    var now = currentTheme();
+    for (var b = 0; b < boxes.length; b++) {
+      var box = boxes[b];
+      if (!box.getAttribute('role')) { box.setAttribute('role', 'radiogroup'); box.setAttribute('aria-label', 'System theme'); }
+      var html = '';
+      for (var i = 0; i < THEMES.length; i++) {
+        var t = THEMES[i];
+        var on = t.id === now;
+        html += '<button type="button" class="kylrx-theme-option' + (on ? ' is-active' : '') + '" role="radio" aria-checked="' + on + '" data-kylrx-theme="' + t.id + '" title="' + t.name + '" aria-label="' + t.name + '">' +
+          '<span class="kylrx-theme-swatch" aria-hidden="true" style="background:' + t.swatch[0] + '">' +
+          '<span style="background:' + t.swatch[1] + '"></span><span style="background:' + t.swatch[2] + '"></span></span>' +
+          '<span class="kylrx-theme-name">' + (t.label || t.name) + '</span></button>';
+      }
+      box.innerHTML = html;
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var opt = e.target && e.target.closest ? e.target.closest('[data-kylrx-theme]') : null;
+    if (opt) setTheme(opt.getAttribute('data-kylrx-theme'));
+  });
+  window.addEventListener('kylrx-theme-change', renderPickers);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderPickers);
+  else renderPickers();
+
+  window.KylrxTheme = {
+    themes: THEMES.slice(),
+    set: setTheme,
+    current: currentTheme,
+    mode: function () { return current(); },
+    renderPickers: renderPickers
+  };
 
   function current() {
     return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';

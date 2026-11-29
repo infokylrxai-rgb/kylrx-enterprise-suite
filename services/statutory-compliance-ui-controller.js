@@ -87,7 +87,7 @@
                             Statutory &amp; Compliance Rules Console
                         </h2>
                         <p style="color: var(--k-muted); font-size: 0.9rem; margin: 0;">
-                            Configure Provident Fund, ESIC, regional Professional Tax slabs, and Labour Welfare Fund policies (PRD §§ 1, 4, 11, &amp; 13).
+                            Configure Provident Fund, ESIC, regional Professional Tax slabs, and Labour Welfare Fund policies.
                         </p>
                     </div>
                     <div style="display: flex; gap: 10px; align-items: center;">

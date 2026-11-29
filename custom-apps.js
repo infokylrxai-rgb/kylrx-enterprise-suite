@@ -123,14 +123,21 @@ export function initCustomApps() {
     if (window.__customAppsReady) return;
     window.__customAppsReady = true;
 
+    // Pages style .modal-overlay as transparent until it has .active. Showing it without the
+    // class left an invisible full-screen layer over the page: Custom Apps showed nothing and
+    // every other button on the page stopped responding until it was reloaded.
     window.openAppRegistryModal = () => {
         const modal = document.getElementById('customAppsModal');
-        if (modal) modal.style.display = 'flex';
+        if (!modal) return;
+        modal.style.display = 'flex';
+        requestAnimationFrame(() => modal.classList.add('active'));
         if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
     };
     window.closeAppRegistryModal = () => {
         const modal = document.getElementById('customAppsModal');
-        if (modal) modal.style.display = 'none';
+        if (!modal) return;
+        modal.classList.remove('active');
+        modal.style.display = 'none';
     };
 
     window.addCustomApp = async () => {

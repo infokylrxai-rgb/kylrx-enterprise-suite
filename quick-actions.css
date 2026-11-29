@@ -65,7 +65,7 @@
     padding: 3px 8px;
     border-radius: 100px;
     background: var(--qa-primary-light);
-    color: var(--qa-primary);
+    color: var(--k-accent-text);
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -220,7 +220,7 @@
     opacity: 0;
     transform: translateX(-4px);
     transition: all 0.2s ease;
-    color: var(--qa-primary);
+    color: var(--k-accent-text);
 }
 
 .quick-action-item:hover .action-arrow-hint {
@@ -341,7 +341,7 @@
 
 .qa-tab-btn:hover {
     background: var(--qa-primary-light);
-    color: var(--qa-primary);
+    color: var(--k-accent-text);
     border-color: var(--k-accent-border);
 }
 
@@ -441,7 +441,7 @@
 .qa-btn-action:hover {
     background: var(--qa-bg-soft);
     border-color: var(--qa-primary);
-    color: var(--qa-primary);
+    color: var(--k-accent-text);
 }
 
 .qa-btn-action.primary {

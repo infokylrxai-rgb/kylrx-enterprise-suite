@@ -71,12 +71,13 @@ describe('the brief\'s palette is used as given', () => {
     const t = tokens('[data-theme="dark"]');
     assert.deepEqual(
       [t['k-bg'], t['k-sidebar'], t['k-surface'], t['k-elevated'], t['k-border'], t['k-text'], t['k-muted'], t['k-accent']],
-      ['#111214', '#17191B', '#1C1E20', '#25282A', '#303235', '#F2F2F2', '#92969B', '#D5E45C']);
+      // the accent is blue: changed from the brief's lime at the client's request
+      ['#111214', '#17191B', '#1C1E20', '#25282A', '#303235', '#F2F2F2', '#92969B', '#60A5FA']);
   });
   it('light', () => {
     const t = tokens('[data-theme="light"]');
     assert.deepEqual(
       [t['k-bg'], t['k-sidebar'], t['k-surface'], t['k-elevated'], t['k-border'], t['k-text'], t['k-muted'], t['k-accent']],
-      ['#F4F5F3', '#ECEEEC', '#FFFFFF', '#FFFFFF', '#E2E5E1', '#202326', '#686D70', '#A5B52E']);
+      ['#F4F5F3', '#ECEEEC', '#FFFFFF', '#FFFFFF', '#E2E5E1', '#202326', '#686D70', '#2563EB']);
   });
 });

@@ -1328,7 +1328,7 @@
                             <div>
                                 <h2 style="font-size: 1.3rem; font-weight: 800; color: var(--k-text); margin: 0;">Sub-Departments Management Console</h2>
                                 <p style="font-size: 0.8rem; color: var(--k-muted); margin: 2px 0 0 0;">
-                                    PRD Sections 1, 10 & 13: Strict 5-attribute schema with "Same as Department Head" fallback inheritance
+                                    Strict 5-attribute schema with "Same as Department Head" fallback inheritance
                                 </p>
                             </div>
                         </div>

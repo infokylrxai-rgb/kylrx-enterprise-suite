@@ -407,7 +407,7 @@
                 <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--border); background: var(--k-surface);">
                     <div style="display: flex; gap: 8px; margin-bottom: 12px;">
                         <button style="flex: 1; background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); padding: 6px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer;" onclick="document.getElementById('chatInputOb').value = 'What is the leave policy?'; sendObChat();">Ask AI</button>
-                        <button style="flex: 1; background: #fdf2f8; color: #ec4899; border: 1px solid #fbcfe8; padding: 6px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer;" onclick="document.getElementById('chatInputOb').value = 'Connect to HR please.'; sendObChat();">Request HR</button>
+                        <button style="flex: 1; background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border); padding: 6px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer;" onclick="document.getElementById('chatInputOb').value = 'Connect to HR please.'; sendObChat();">Request HR</button>
                     </div>
                     <div style="display: flex; gap: 8px;">
                         <input type="text" id="chatInputOb" placeholder="Type your question..." style="flex: 1; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); outline: none; font-family: inherit; font-size: 0.875rem;">
@@ -731,13 +731,13 @@
                                 <i data-lucide="zap" style="color: var(--k-accent-text); width: 16px; height: 16px;"></i>
                                 Quick Actions
                             </h3>
-                            <span class="quick-actions-badge">PRD §15</span>
+                            
                         </div>
                         <span class="quick-actions-role-pill">Self-Service</span>
                     </div>
                     <div class="quick-actions-grid" style="grid-template-columns: repeat(2, 1fr); gap: 10px;">
                         <!-- Action 1: Documents (PRD §15 Mandatory) -->
-                        <div class="quick-action-item" data-quick-action="documents" role="button" tabindex="0" title="Open Employee Document Repository (PRD §15)">
+                        <div class="quick-action-item" data-quick-action="documents" role="button" tabindex="0" title="Open Employee Document Repository">
                             <div class="action-icon-wrap">
                                 <i data-lucide="file-text"></i>
                             </div>
@@ -1531,8 +1531,8 @@
                 const botMsg = document.createElement('div');
                 
                 if(isHrReq) {
-                    botMsg.style = "align-self: flex-start; background: #fff1f2; padding: 12px 16px; border-radius: 16px; border-bottom-left-radius: 4px; font-size: 0.875rem; border: 1px solid #fecdd3; max-width: 85%;";
-                    botMsg.innerHTML = `<div style="font-size: 0.75rem; font-weight: 700; color: #e11d48; margin-bottom: 4px; display: flex; align-items: center; gap: 4px;"><i data-lucide="user-check" size="12"></i> HR Representative</div>Your request has been routed to the HR team. An agent will join this chat momentarily.`;
+                    botMsg.style = "align-self: flex-start; background: var(--k-danger-soft); color: var(--k-text); padding: 12px 16px; border-radius: 16px; border-bottom-left-radius: 4px; font-size: 0.875rem; border: 1px solid var(--k-danger-border); max-width: 85%;";
+                    botMsg.innerHTML = `<div style="font-size: 0.75rem; font-weight: 700; color: var(--k-danger-text); margin-bottom: 4px; display: flex; align-items: center; gap: 4px;"><i data-lucide="user-check" size="12"></i> HR Representative</div>Your request has been routed to the HR team. An agent will join this chat momentarily.`;
                 } else {
                     botMsg.style = "align-self: flex-start; background: #f8fafc; padding: 12px 16px; border-radius: 16px; border-bottom-left-radius: 4px; font-size: 0.875rem; border: 1px solid var(--border); max-width: 85%;";
                     botMsg.innerHTML = `<div style="font-size: 0.75rem; font-weight: 700; color: var(--k-accent-text); margin-bottom: 4px; display: flex; align-items: center; gap: 4px;"><i data-lucide="bot" size="12"></i> AI Assistant</div>I have verified the document. Employees are entitled to 20 days of paid leave annually as per clause 4.2. Let me know if you need anything else!`;

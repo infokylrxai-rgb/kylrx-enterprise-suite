@@ -1284,15 +1284,15 @@
                     <p style="color: var(--text-muted); font-size: 0.875rem; font-weight: 500; margin: 0;">Enterprise governance, organization controls, and autonomous intelligence stream</p>
                 </div>
                 <div style="display: flex; gap: 8px;">
-                    <button class="btn btn-outline" id="btnOpenOrgChart" onclick="window.ManagerAssignmentController && window.ManagerAssignmentController.openOrgChartModal()" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.875rem; border: 1.5px solid #c7d2fe; background: #f5f3ff; color: #4338ca; cursor: pointer; transition: 0.2s;" onmouseover="this.style.background='#ede9fe'" onmouseout="this.style.background='#f5f3ff'">
-                        <i data-lucide="network" style="width: 16px; height: 16px; color: #6366f1;"></i>
-                        <span>Org Chart (PRD §14)</span>
+                    <button class="btn btn-outline" id="btnOpenOrgChart" onclick="window.ManagerAssignmentController && window.ManagerAssignmentController.openOrgChartModal()" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; white-space: nowrap; border-radius: 12px; font-weight: 700; font-size: 0.875rem; border: 1px solid var(--border); background: var(--k-surface); color: var(--k-text); cursor: pointer; transition: 0.2s;" onmouseover="this.style.background='#ede9fe'" onmouseout="this.style.background='#f5f3ff'">
+                        <i data-lucide="network" style="width: 16px; height: 16px; color: var(--k-info-text);"></i>
+                        <span>Org Chart</span>
                     </button>
-                    <button class="btn btn-outline" id="btnConfigureBuRules" onclick="openModal('buRulesModal'); if (window.KylrxBuRules) window.KylrxBuRules.renderAdminRulesTable('buRulesTableContainer');" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.875rem; border: 1px solid var(--border); background: var(--k-surface); cursor: pointer; transition: 0.2s;" onmouseover="this.style.background='var(--bg-soft)'" onmouseout="this.style.background='white'">
+                    <button class="btn btn-outline" id="btnConfigureBuRules" onclick="openModal('buRulesModal'); if (window.KylrxBuRules) window.KylrxBuRules.renderAdminRulesTable('buRulesTableContainer');" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; white-space: nowrap; border-radius: 12px; font-weight: 700; font-size: 0.875rem; border: 1px solid var(--border); background: var(--k-surface); cursor: pointer; transition: 0.2s;" onmouseover="this.style.background='var(--bg-soft)'" onmouseout="this.style.background='white'">
                         <i data-lucide="shield" style="width: 16px; height: 16px; color: var(--k-accent-text);"></i>
-                        <span>BU Rules (PRD §10)</span>
+                        <span>BU Rules</span>
                     </button>
-                    <button class="btn btn-outline" id="btnConfigureDepts" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.875rem; border: 1px solid var(--border); background: var(--k-surface); cursor: pointer; transition: 0.2s;" onmouseover="this.style.background='var(--bg-soft)'" onmouseout="this.style.background='white'">
+                    <button class="btn btn-outline" id="btnConfigureDepts" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; white-space: nowrap; border-radius: 12px; font-weight: 700; font-size: 0.875rem; border: 1px solid var(--border); background: var(--k-surface); cursor: pointer; transition: 0.2s;" onmouseover="this.style.background='var(--bg-soft)'" onmouseout="this.style.background='white'">
                         <i data-lucide="layers" style="width: 16px; height: 16px; color: var(--text-muted);"></i>
                         <span>Configure Departments</span>
                     </button>
@@ -1307,7 +1307,7 @@
                             <i data-lucide="zap" style="color: var(--k-accent-text); width: 18px; height: 18px;"></i>
                             Employee &amp; Super Admin Quick Actions
                         </h3>
-                        <span class="quick-actions-badge">PRD §15</span>
+                        
                     </div>
                     <span class="quick-actions-role-pill">Super Admin Hub</span>
                 </div>
@@ -1556,10 +1556,8 @@
         </div>
 
         <span class="nav-label" style="margin: 1rem 0 0.75rem; display: block;">System Themes</span>
-        <div class="layout-toggle-grid" style="grid-template-columns: repeat(2, 1fr);">
-            <button class="layout-toggle-btn theme-toggle" data-theme="light">Solid White</button>
-            <button class="layout-toggle-btn theme-toggle" data-theme="glass">Glassmorphism</button>
-        </div>
+        <!-- filled with every system theme by kylrx-theme-init.js; applies across the whole app -->
+        <div class="kylrx-theme-picker"></div>
 
         <span class="nav-label" style="margin: 1.5rem 0 0.75rem; display: block;">Dashboard Widgets</span>
         <div class="widget-toggle-list" id="widgetToggles">
@@ -1580,7 +1578,7 @@
             <div class="modal-header-pinned">
                 <div>
                     <h2 id="empModalTitle">Personnel Profile</h2>
-                    <p>Comprehensive job details, managerial hierarchy, statutory compliance &amp; official documents (PRD §13)</p>
+                    <p>Comprehensive job details, managerial hierarchy, statutory compliance &amp; official documents</p>
                 </div>
                 <div class="close-modal" data-close="empModal" style="position: static; margin: 0; width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer;"><i data-lucide="x"></i></div>
             </div>
@@ -1795,7 +1793,7 @@
                         <div class="modal-section-card" style="margin-bottom: 1.25rem;">
                             <div class="modal-section-card-title">
                                 <i data-lucide="git-pull-request" style="width: 15px; height: 15px; color: var(--k-accent-text);"></i>
-                                <span>Managerial Hierarchy &amp; Routing Gate (PRD §13 &amp; §14)</span>
+                                <span>Managerial Hierarchy &amp; Routing Gate (amp; §14)</span>
                             </div>
 
                             <p style="font-size: 0.8rem; color: var(--k-text-2); margin: 0 0 1rem; line-height: 1.4;">
@@ -2197,7 +2195,7 @@
                                     <option value="latest">Latest Active Revision</option>
                                 </select>
                             </div>
-                            <span style="font-size: 0.75rem; color: var(--k-muted);">Version-controlled compensation history (PRD §4)</span>
+                            <span style="font-size: 0.75rem; color: var(--k-muted);">Version-controlled compensation history</span>
                         </div>
 
                         <!-- Itemized Component Breakdown Table -->
@@ -2207,7 +2205,7 @@
                                     <i data-lucide="list" style="width: 15px; height: 15px; color: var(--k-accent-text);"></i>
                                     <span>Itemized Component Breakdown &amp; Live Evaluation</span>
                                 </div>
-                                <span style="font-size: 0.7rem; color: var(--k-muted); font-weight: 600;">PRD §1 &amp; §4 Strict 9 Attributes</span>
+                                <span style="font-size: 0.7rem; color: var(--k-muted); font-weight: 600;">amp; §4 Strict 9 Attributes</span>
                             </div>
 
                             <div style="overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-top: 0.75rem;">
@@ -2580,7 +2578,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
                     <div>
                         <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;">Business Unit & Employee Type Rules</h2>
-                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; margin-bottom: 0;">PRD Section 10: Configure permitted employee types per business unit. Changes synchronize to Cloud Firestore.</p>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; margin-bottom: 0;">Configure permitted employee types per business unit. Changes synchronize to Cloud Firestore.</p>
                     </div>
                     <button type="button" class="btn btn-primary" onclick="window.KylrxBuRules && window.KylrxBuRules.saveAllRules()" style="padding: 8px 16px; font-size: 0.875rem;">
                         <i data-lucide="save"></i> Save All
@@ -2603,7 +2601,7 @@
                     </div>
                     <div>
                         <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;">Managerial Hierarchy Assignment</h2>
-                        <p style="font-size: 0.8rem; color: var(--text-muted); margin: 3px 0 0;">PRD Section 14: Assign L1 (Direct) &amp; L2 (Skip-Level) Managers with cycle prevention</p>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin: 3px 0 0;">Assign L1 (Direct) &amp; L2 (Skip-Level) Managers with cycle prevention</p>
                     </div>
                 </div>
             </div>
@@ -2670,7 +2668,7 @@
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
                     <span style="font-size: 0.8rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 6px;">
                         <i data-lucide="history" style="width: 14px; height: 14px; color: var(--k-muted);"></i>
-                        Manager Assignment Audit Trail (PRD §14)
+                        Manager Assignment Audit Trail
                     </span>
                     <span style="font-size: 0.7rem; color: var(--k-muted);">Immutable change log</span>
                 </div>
@@ -2703,7 +2701,7 @@
                             <i data-lucide="network" style="width: 24px; height: 24px; color: #6366f1;"></i>
                             Organizational Hierarchy &amp; Reporting Structure
                         </h2>
-                        <p style="font-size: 0.8rem; color: var(--text-muted); margin: 3px 0 0;">PRD Section 14: Visual multi-tier reporting hierarchy with real-time manager reassignments</p>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin: 3px 0 0;">Visual multi-tier reporting hierarchy with real-time manager reassignments</p>
                     </div>
                 </div>
             </div>

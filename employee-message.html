@@ -735,10 +735,8 @@
 
             <div class="config-section">
                 <h3>Visual Theme</h3>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                    <div class="btn-theme active" onclick="setVisualTheme('light', this)">Modern Light</div>
-                    <div class="btn-theme" onclick="setVisualTheme('glass', this)">Glassmorphism</div>
-                </div>
+                <!-- every system theme, app-wide (kylrx-theme-init.js) -->
+                <div class="kylrx-theme-picker"></div>
             </div>
 
             <div class="config-section">
@@ -837,19 +835,10 @@
             btnCustom.onclick = (e) => { e.preventDefault(); toggleConfig(true); };
         }
 
-        window.setVisualTheme = (theme, el) => {
-            document.querySelectorAll('.btn-theme').forEach(b => b.classList.remove('active'));
-            el.classList.add('active');
-            const container = document.querySelector('.chat-container');
-            if (theme === 'glass') {
-                document.body.style.background = "linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%)";
-                container.style.backdropFilter = "blur(15px)";
-                container.style.background = "rgba(255,255,255,0.72)";
-            } else {
-                document.body.style.background = "";
-                container.style.backdropFilter = "";
-                container.style.background = "";
-            }
+        // System themes are app-wide (kylrx-theme-init.js). This used to paint light glass over the
+        // page whatever the theme, so in the dark theme it left light text on a light background.
+        window.setVisualTheme = (theme) => {
+            if (window.KylrxTheme) window.KylrxTheme.set(theme === 'glass' ? 'glass' : 'white');
         };
 
         const checkRounded = document.getElementById('checkRounded');

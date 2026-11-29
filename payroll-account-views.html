@@ -4,8 +4,8 @@
     <script src="kylrx-theme-init.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Payroll, Email & Account Views Hub (PRD §3) | Kylrx Enterprise Suite</title>
-    <meta name="description" content="Kylrx Enterprise Payroll, Email, and Account Views Hub implementing PRD Section 3: Payroll Setup, Deduction-Related Notifications, Masked Account Views, Payroll Safeguards, and Core Roles Matrix." />
+    <title>Payroll, Email & Account Views Hub | Kylrx Enterprise Suite</title>
+    <meta name="description" content="Kylrx Enterprise Payroll, Email, and Account Views Hub implementing Payroll Setup, Deduction-Related Notifications, Masked Account Views, Payroll Safeguards, and Core Roles Matrix." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>">
     
     <!-- Google Fonts: Outfit & Inter -->
@@ -285,7 +285,7 @@
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
                 <div>
                     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
-                        <span class="badge-pill badge-blue">PRD Section 3</span>
+                        <span class="badge-pill badge-blue"></span>
                         <h1 style="font-size: 1.875rem; font-weight: 800; color: var(--k-text); margin: 0; letter-spacing: -0.5px;">Payroll, Email & Account Views</h1>
                     </div>
                     <p style="font-size: 0.875rem; color: var(--k-muted); margin: 0;">Payroll setup, deduction-related notification rules, role-isolated account views, and non-negotiable payroll safeguards.</p>
@@ -424,7 +424,7 @@
                 <div class="disclaimer-banner" style="margin-bottom: 1.5rem;">
                     <i data-lucide="alert-triangle" style="width: 22px; height: 22px; flex-shrink: 0; color: var(--k-warning-text);"></i>
                     <div>
-                        <strong style="font-size: 0.875rem; display: block; margin-bottom: 3px;">PRD §3.2 Mandatory Non-Financial Distinction:</strong>
+                        <strong style="font-size: 0.875rem; display: block; margin-bottom: 3px;">Mandatory Non-Financial Distinction:</strong>
                         "If the note means an email reminder before or after a deduction, the system should support a configurable number of days from an agreed reference date. The notification must be clearly distinguished from an actual payroll deduction."
                     </div>
                 </div>
@@ -515,7 +515,7 @@
 
                         <!-- Masked Sensitive Identifiers -->
                         <div style="margin-bottom: 16px;">
-                            <div style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; margin-bottom: 8px;">Masked Identifiers (PRD §3.3)</div>
+                            <div style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; margin-bottom: 8px;">Masked Identifiers</div>
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
                                 <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px;">
                                     <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 800;">BANK ACCOUNT NUMBER</div>
@@ -865,7 +865,7 @@
                 if (!res.ok) {
                     card.innerHTML = `
                         <div style="background:var(--k-danger-soft); border:1px solid #fecdd3; border-radius:12px; padding: 2rem; text-align:center; color:var(--k-danger-text);">
-                            <h4 style="margin:0 0 6px 0;">Access Denied (PRD §3.3)</h4>
+                            <h4 style="margin:0 0 6px 0;">Access Denied</h4>
                             <p style="margin:0; font-size: 0.875rem;">${escapeHtml(json.error)}</p>
                         </div>
                     `;
@@ -947,7 +947,7 @@
                     box.style.background = '#fef2f2';
                     box.style.border = '1px solid #fecdd3';
                     box.style.color = '#991b1b';
-                    box.innerHTML = `<strong>🛡️ Guardrail Active (PRD §3.4):</strong> ${escapeHtml(json.error)}`;
+                    box.innerHTML = `<strong>🛡️ Guardrail Active:</strong> ${escapeHtml(json.error)}`;
                 }
             } catch (err) {
                 alert('Request error: ' + err.message);

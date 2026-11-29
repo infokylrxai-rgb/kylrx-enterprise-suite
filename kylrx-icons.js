@@ -36,10 +36,15 @@
     (window.requestAnimationFrame || window.setTimeout)(convert, 16);
   }
 
+  // An icon still to draw: anything carrying data-lucide except an SVG already drawn (Lucide's
+  // SVGs keep the attribute; kylrx-theme-init.js marks them data-kx-drawn). Counting drawn SVGs
+  // made every redraw schedule another, so idle pages redrew their icons ~45 times a second.
+  var TO_DRAW = '[data-lucide]:not([data-kx-drawn])';
+
   function holdsIcon(node) {
     if (!node || node.nodeType !== 1) return false;
-    if (node.hasAttribute && node.hasAttribute('data-lucide')) return true;
-    return typeof node.querySelector === 'function' && node.querySelector('[data-lucide]') !== null;
+    if (typeof node.matches === 'function' && node.matches(TO_DRAW)) return true;
+    return typeof node.querySelector === 'function' && node.querySelector(TO_DRAW) !== null;
   }
 
   function watch() {

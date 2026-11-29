@@ -10,9 +10,11 @@
  * been converted to the tokens below, which is what lets both themes be complete.
  *
  * Palette from the brief, with four refinements where it failed WCAG 2.2 AA, measured:
- *   --k-accent-text (light)  #A5B52E is 2.27:1 as text on white; text uses #5F6E14 (5.63:1)
- *                            and the brief's #A5B52E stays for fills, where dark text on it
- *                            is 6.95:1.
+ *   Accent: blue (changed from the brief's lime at the client's request, 2026-11-29).
+ *   --k-accent-text (light)  the fill #2563EB is 5.17:1 on white; text uses the darker #1D4ED8
+ *                            (6.70:1) so small text stays comfortably readable; white text on
+ *                            the fill is 5.17:1. Dark: fill #60A5FA under #111214 text (7.0:1),
+ *                            text #93C5FD on the dark surfaces (above 9:1).
  *   --k-border-strong        the brief's borders are ~1.3:1 - fine for decorative card
  *                            edges and dividers, but a form input's edge identifies the
  *                            control and needs 3:1. Light #8C918A (3.21:1), dark #6B6F74 (3.31:1).
@@ -35,10 +37,10 @@
   --k-text-2:        #C7CACE;
   --k-muted:         #92969B;
 
-  --k-accent:        #D5E45C;
-  --k-accent-text:   #D5E45C;
-  --k-accent-soft:   #2B2F18;
-  --k-accent-border: #5A6224;
+  --k-accent:        #60A5FA;
+  --k-accent-text:   #93C5FD;
+  --k-accent-soft:   #15243A;
+  --k-accent-border: #2A4A75;
   --k-on-accent:     #111214;
 
   --k-success:        #34D399;
@@ -84,11 +86,11 @@
   --k-text-2:        #3E4347;
   --k-muted:         #686D70;
 
-  --k-accent:        #A5B52E;
-  --k-accent-text:   #5F6E14;
-  --k-accent-soft:   #F2F5DA;
-  --k-accent-border: #D3DC97;
-  --k-on-accent:     #202326;
+  --k-accent:        #2563EB;
+  --k-accent-text:   #1D4ED8;
+  --k-accent-soft:   #E8EFFD;
+  --k-accent-border: #BFD3FB;
+  --k-on-accent:     #FFFFFF;
 
   --k-success:        #15803D;
   --k-success-text:   #166534;
@@ -116,6 +118,73 @@
 
   --k-shadow: 0 1px 2px rgb(32 35 38 / 0.06), 0 4px 16px -6px rgb(32 35 38 / 0.10);
   --k-focus:  0 0 0 2px var(--k-bg), 0 0 0 4px var(--k-accent-text);
+}
+
+/*
+ * System themes: colour palettes over dark or light, chosen in Customization and applied
+ * app-wide by kylrx-theme-init.js (window.KylrxTheme). Each overrides the surface, text and
+ * accent tokens only; status colours (success, danger...) stay those of its mode. Every
+ * text/background pair below was checked against WCAG AA (4.5:1 text, 3:1 control edges),
+ * translucent glass surfaces as composited over their background.
+ */
+[data-theme="dark"][data-palette="glass"] {
+  --k-bg: #0B1020; --k-sidebar: rgba(10, 14, 28, 0.78); --k-surface: rgba(30, 38, 66, 0.62);
+  --k-elevated: rgba(36, 46, 80, 0.92); --k-subtle: rgba(255, 255, 255, 0.05);
+  --k-border: rgba(255, 255, 255, 0.12); --k-border-strong: #6F7AA0;
+  --k-text: #F5F7FF; --k-text-2: #CDD3EA; --k-muted: #A3ABC8;
+  --k-accent: #A5B4FC; --k-accent-text: #C7D2FE; --k-accent-soft: #1E2550; --k-accent-border: #4650A0; --k-on-accent: #0B1020;
+}
+[data-theme="dark"][data-palette="ocean"] {
+  --k-bg: #0B1220; --k-sidebar: #0F172A; --k-surface: #111A2E; --k-elevated: #18233B; --k-subtle: #142036;
+  --k-border: #22304A; --k-border-strong: #5B6B86;
+  --k-text: #EAF2FF; --k-text-2: #C3D0E6; --k-muted: #8FA0BD;
+  --k-accent: #38BDF8; --k-accent-text: #7DD3FC; --k-accent-soft: #0C2A3F; --k-accent-border: #1E5A7E; --k-on-accent: #04131F;
+}
+[data-theme="dark"][data-palette="aurora"] {
+  --k-bg: #110E1B; --k-sidebar: #161226; --k-surface: #1A1530; --k-elevated: #231C3D; --k-subtle: #1E1836;
+  --k-border: #30284F; --k-border-strong: #6E6493;
+  --k-text: #F1EEFF; --k-text-2: #CFC8EA; --k-muted: #9C93BF;
+  --k-accent: #A78BFA; --k-accent-text: #C4B5FD; --k-accent-soft: #2A2050; --k-accent-border: #4C3D8A; --k-on-accent: #140C2B;
+}
+[data-theme="dark"][data-palette="forest"] {
+  --k-bg: #0C1410; --k-sidebar: #101A15; --k-surface: #132019; --k-elevated: #1A2A21; --k-subtle: #16241C;
+  --k-border: #24382D; --k-border-strong: #5E7A69;
+  --k-text: #ECF7F0; --k-text-2: #C4D9CB; --k-muted: #8FAA99;
+  --k-accent: #34D399; --k-accent-text: #6EE7B7; --k-accent-soft: #0E2B20; --k-accent-border: #1D5A42; --k-on-accent: #04180F;
+}
+[data-theme="dark"][data-palette="high-contrast"] {
+  --k-bg: #000000; --k-sidebar: #000000; --k-surface: #0A0A0A; --k-elevated: #141414; --k-subtle: #0F0F0F;
+  --k-border: #5A5A5A; --k-border-strong: #BDBDBD;
+  --k-text: #FFFFFF; --k-text-2: #EDEDED; --k-muted: #CFCFCF;
+  --k-accent: #FFE600; --k-accent-text: #FFE600; --k-accent-soft: #2A2600; --k-accent-border: #8F8200; --k-on-accent: #000000;
+  --k-focus: 0 0 0 2px #000000, 0 0 0 4px #FFE600;
+}
+[data-theme="light"][data-palette="sunrise"] {
+  --k-bg: #FBF6EF; --k-sidebar: #F5EDE2; --k-surface: #FFFFFF; --k-elevated: #FFFFFF; --k-subtle: #FDF9F3;
+  --k-border: #EADFCF; --k-border-strong: #9A8C78;
+  --k-text: #2A211A; --k-text-2: #4A3D31; --k-muted: #6F6253;
+  --k-accent: #F97316; --k-accent-text: #B4470A; --k-accent-soft: #FFEEDD; --k-accent-border: #FBC79A; --k-on-accent: #1F1206;
+}
+[data-theme="light"][data-palette="arctic"] {
+  --k-bg: #F2F6FB; --k-sidebar: #E8EEF7; --k-surface: #FFFFFF; --k-elevated: #FFFFFF; --k-subtle: #F7FAFD;
+  --k-border: #DCE4EF; --k-border-strong: #8592A6;
+  --k-text: #0F1B2D; --k-text-2: #33445C; --k-muted: #5B6B82;
+  --k-accent: #0F766E; --k-accent-text: #0F766E; --k-accent-soft: #E1F5F2; --k-accent-border: #99DDD3; --k-on-accent: #FFFFFF;
+}
+/* Glass: coloured light behind translucent panels. Only floating layers blur (a few
+   elements), not every card - blurring everything is what makes pages lag. */
+[data-palette="glass"] body {
+  background-color: #0B1020;
+  background-image:
+    radial-gradient(1100px 620px at 8% -12%, rgba(99, 102, 241, 0.30), transparent 60%),
+    radial-gradient(900px 520px at 108% 8%, rgba(20, 184, 166, 0.22), transparent 60%),
+    radial-gradient(900px 640px at 50% 118%, rgba(236, 72, 153, 0.16), transparent 60%);
+  background-attachment: fixed;
+}
+[data-palette="glass"] .modal, [data-palette="glass"] .config-sidebar, [data-palette="glass"] [role="dialog"] > div,
+[data-palette="glass"] [role="menu"], [data-palette="glass"] .dropdown-menu, [data-palette="glass"] .sidebar, [data-palette="glass"] aside {
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
 }
 
 /*
@@ -334,3 +403,26 @@ img, video, canvas, svg { max-width: 100%; }
 .kylrx-nav-fold:hover { color: var(--k-text); }
 /* outranks sidebar-lock.css .sidebar .nav-label { display: flex !important } */
 .sidebar .nav-label.kylrx-nav-hidden, aside .nav-label.kylrx-nav-hidden, .kylrx-nav-hidden { display: none !important; }
+
+/* ── System theme picker (kylrx-theme-init.js renders it into .kylrx-theme-picker) ──── */
+.kylrx-theme-picker {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+}
+.kylrx-theme-option {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+  padding: 6px; border-radius: 12px; cursor: pointer; text-align: left;
+  border: 1px solid var(--k-border); background: var(--k-subtle); color: var(--k-text);
+  font: inherit; transition: border-color .15s ease, transform .15s ease;
+}
+.kylrx-theme-option:hover { border-color: var(--k-border-strong); transform: translateY(-1px); }
+.kylrx-theme-option:focus-visible { outline: none; box-shadow: var(--k-focus); }
+.kylrx-theme-option.is-active { border-color: var(--k-accent); box-shadow: 0 0 0 1px var(--k-accent); }
+.kylrx-theme-swatch {
+  position: relative; display: block; height: 34px; border-radius: 8px; overflow: hidden;
+  border: 1px solid rgba(127, 127, 127, 0.25);
+}
+.kylrx-theme-swatch > span:first-child { position: absolute; left: 22%; right: 0; top: 30%; bottom: 0; border-top-left-radius: 6px; }
+.kylrx-theme-swatch > span:last-child { position: absolute; left: 34%; top: 50%; width: 34%; height: 18%; border-radius: 4px; }
+/* fits "Glassmorphism" in a third of the 360px panel; longer names wrap rather than spill out */
+.kylrx-theme-name { font-size: 0.68rem; font-weight: 700; line-height: 1.2; color: var(--k-text); letter-spacing: -0.01em; overflow-wrap: anywhere; min-width: 0; }
+.kylrx-theme-option { min-width: 0; }

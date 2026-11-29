@@ -81,7 +81,7 @@
                     </div>
                     <div>
                         <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">ESIC &amp; Medical Insurance Statutory Profile</h4>
-                        <p style="margin: 2px 0 0 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.85);">PRD §§ 1, 4, 11 &amp; 13 • 18-Column Schema &amp; Decentro IP Verification Gate</p>
+                        <p style="margin: 2px 0 0 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.85);">amp; 13 • 18-Column Schema &amp; Decentro IP Verification Gate</p>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
@@ -193,7 +193,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <span style="font-size: 0.74rem; font-weight: 800; color: var(--k-success-text); display: flex; align-items: center; gap: 6px;">
                             <i data-lucide="calculator" style="width: 14px; height: 14px; color: var(--k-success-text);"></i>
-                            Statutory Ceiling &amp; Prorated Contribution Ledger (PRD Section 4)
+                            Statutory Ceiling &amp; Prorated Contribution Ledger
                         </span>
                         <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-success-text); background: var(--k-success-soft); padding: 2px 8px; border-radius: 6px;">
                             Ceiling: ₹21,000 / mo (₹25k PWD)

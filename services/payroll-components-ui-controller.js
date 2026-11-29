@@ -92,7 +92,7 @@
                             Payroll Components Catalog
                         </h2>
                         <p style="color: var(--k-muted); font-size: 0.9rem; margin: 0;">
-                            Configure earnings, statutory deductions, LOP proration flags, and wage bases (PRD Sections 1 &amp; 4).
+                            Configure earnings, statutory deductions, LOP proration flags, and wage bases (amp; 4).
                         </p>
                     </div>
                     <div style="display: flex; gap: 10px; align-items: center;">

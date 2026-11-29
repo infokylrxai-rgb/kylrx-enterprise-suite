@@ -646,7 +646,7 @@
                                     <i data-lucide="eye" style="width: 14px; height: 14px;"></i>
                                     <span>Preview</span>
                                 </button>
-                                <button onclick="window.location.href='bulk-trigger-dashboard.html?templateId=${encodeURIComponent(tpl.id)}&templateName=${encodeURIComponent(tpl.name)}'" class="btn-ghost" title="Bulk Trigger & Dispatch (PRD §2)" style="border: 1px solid var(--k-accent-border); background: var(--k-accent-soft); padding: 8px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; color: var(--k-accent-text); display: flex; align-items: center; gap: 4px;">
+                                <button onclick="window.location.href='bulk-trigger-dashboard.html?templateId=${encodeURIComponent(tpl.id)}&templateName=${encodeURIComponent(tpl.name)}'" class="btn-ghost" title="Bulk Trigger & Dispatch" style="border: 1px solid var(--k-accent-border); background: var(--k-accent-soft); padding: 8px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; color: var(--k-accent-text); display: flex; align-items: center; gap: 4px;">
                                     <i data-lucide="zap" style="width: 14px; height: 14px;"></i>
                                     <span>Bulk Trigger</span>
                                 </button>

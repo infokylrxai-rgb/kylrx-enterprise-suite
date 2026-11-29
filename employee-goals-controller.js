@@ -738,7 +738,7 @@
     /* ─── Create / Edit Goal Modal (PRD §1.1 Create & Manage) ─── */
     window.openCreateEmployeeGoalModal = function (prefill = null) {
         state.currentGoalId = null;
-        document.getElementById('empGoalModalTitle').textContent = 'Create Employee Goal (PRD §1.1)';
+        document.getElementById('empGoalModalTitle').textContent = 'Create Employee Goal';
         document.getElementById('empGoalModalSubmitBtn').textContent = 'Create Goal';
         document.getElementById('empGoalFormId').value = '';
 

@@ -13,60 +13,10 @@ const fs = require('fs');
 const path = require('path');
 const puppeteer = require('puppeteer');
 
-const ROOT = path.resolve(__dirname, '..');
+const { ROOT, ORIGIN, prepareTab } = require('./page-harness');
 const page = process.argv[2] || 'admin-document-templates.html';
 const theme = process.argv[3] || 'dark';
-const ORIGIN = 'http://kylrx.test';
 
-// The page's Content-Security-Policy, read from server.js so the audit sees what production sends.
-function serverCsp() {
-  const src = fs.readFileSync(process.env.CSP_FROM || path.join(ROOT, 'server.js'), 'utf8');
-  const block = src.slice(src.indexOf('directives: {'), src.indexOf('}', src.indexOf('directives: {')));
-  const parts = [];
-  for (const m of block.matchAll(/"([a-z-]+)":\s*\[([^\]]*)\]/g)) {
-    const values = [...m[2].matchAll(/"([^"]*)"/g)].map(v => v[1]);
-    parts.push(m[1] + ' ' + values.join(' '));
-  }
-  return parts.join('; ');
-}
-const CDN = /^(cdnjs.cloudflare.com|cdn.jsdelivr.net|fonts.googleapis.com|fonts.gstatic.com)$/;
-
-// Saved from the template engine, so this tool never initialises Firebase.
-function templatesFixture() {
-  return JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'document-templates.json'), 'utf8'));
-}
-
-const FIREBASE_STUB = `
-const user = { uid: 'u1', email: 'admin@example.com', getIdToken: async () => 't', getIdTokenResult: async () => ({ claims: { orgId: 'org_a', role: 'super_admin' } }) };
-export const auth = { currentUser: user, onAuthStateChanged: (cb) => { cb(user); return () => {}; } };
-export const db = {};
-window.auth = auth; window.db = db;   // as the real firebase-config.js does
-export const tenantReady = Promise.resolve('org_a');
-export const getActiveOrgId = () => 'org_a';
-window.getActiveOrgId = getActiveOrgId;   // as the real firebase-config.js does
-// A small in-memory database: writes are kept and read back, and the one write the
-// security rules forbid to browsers (counters) is refused, as production refuses it.
-const store = new Map();
-const writes = (window.__kylrxWrites = window.__kylrxWrites || JSON.parse(sessionStorage.getItem('__kylrxWrites') || '[]'));   // every write, for replaying against the real rules (WRITES_OUT)
-const log = (op, path, data) => { writes.push({ op, path, data: JSON.parse(JSON.stringify(data === undefined ? null : data)) }); try { sessionStorage.setItem('__kylrxWrites', JSON.stringify(writes)); } catch (_) {} };
-const parentOf = (p) => p.split('/').slice(0, -1).join('/');
-const docSnap = (path) => ({ id: path.split('/').pop(), ref: { path }, exists: () => store.has(path), data: () => store.get(path), get: (k) => (store.get(path) || {})[k] });
-const querySnap = (col) => { const docs = [...store.keys()].filter(p => parentOf(p) === col).map(docSnap); return { empty: !docs.length, docs, size: docs.length, forEach: (fn) => docs.forEach(fn), docChanges: () => [] }; };
-const refuse = (path) => { if (/\\/counters\\//.test(path)) { const e = new Error('Missing or insufficient permissions.'); e.code = 'permission-denied'; throw e; } };
-export const collection = (_db, ...p) => ({ path: p.join('/'), type: 'collection' });
-export const doc = (_db, ...p) => ({ path: p.join('/'), id: p[p.length - 1], type: 'document' });
-export const whereMyOrg = () => ({}); export const query = (x) => x; export const where = () => ({}); export const orderBy = () => ({}); export const limit = () => ({});
-export const getDocs = async (ref) => querySnap(ref && ref.path);
-export const getDoc = async (ref) => docSnap(ref && ref.path);
-export const onSnapshot = (t, next) => { setTimeout(() => next(t && t.type === 'document' ? docSnap(t.path) : querySnap(t && t.path))); return () => {}; };
-export const setDoc = async (ref, data, opts) => { log(opts && opts.merge ? 'merge' : 'set', ref.path, data); refuse(ref.path); store.set(ref.path, opts && opts.merge ? { ...(store.get(ref.path) || {}), ...data } : data); };
-export const addDoc = async (ref, data) => { const id = 'id' + store.size; log('set', ref.path + '/' + id, data); store.set(ref.path + '/' + id, data); return { id }; };
-export const updateDoc = async (ref, data) => { log('update', ref.path, data); refuse(ref.path); store.set(ref.path, { ...(store.get(ref.path) || {}), ...data }); };
-export const deleteDoc = async (ref) => { log('delete', ref.path); store.delete(ref.path); };
-export const serverTimestamp = () => null; export const arrayUnion = (...a) => a; export const arrayRemove = (...a) => a;
-export const registerListener = () => {}; export const runTransaction = async () => {}; export const writeBatch = () => { const ops = []; const b = { set(r, d, o) { ops.push(() => setDoc(r, d, o)); return b; }, update(r, d) { ops.push(() => updateDoc(r, d)); return b; }, delete(r) { ops.push(() => deleteDoc(r)); return b; }, commit: async () => { for (const op of ops) await op(); } }; return b; };
-export default {};
-`;
 // The write log so far; the longest one seen is kept, since a save that leaves the page can be
 // read mid-navigation (it throws) or from a page that has not logged anything yet.
 let writesSeen = 0;
@@ -76,45 +26,12 @@ async function saveWrites(tab) {
     if (w.length >= writesSeen) { writesSeen = w.length; fs.writeFileSync(process.env.WRITES_OUT, JSON.stringify(w, null, 1)); }
   } catch (_) {}
 }
-const AUTH_STUB =`export function onAuthStateChanged(a, cb) { cb(a && a.currentUser); return () => {}; } export function signOut() { return Promise.resolve(); } export function getAuth() { return {}; }`;
 
 (async () => {
   const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] });
   const tab = await browser.newPage();
   await tab.setViewport({ width: 1366, height: 900 });
-  await tab.evaluateOnNewDocument((t) => { try {
-    localStorage.setItem('kylrx_theme', t);
-    // what a signed-in admin's session holds; some pages check these before anything else
-    localStorage.setItem('hr_logged_in', 'true'); localStorage.setItem('userRole', 'super_admin'); localStorage.setItem('orgId', 'org_a');
-  } catch (_) {} }, theme);
-  const pageErrors = [];
-  tab.on('pageerror', (e) => pageErrors.push(String(e.message || e)));
-  tab.on('console', (m) => { if (m.type() === 'error' || process.env.ALL_CONSOLE) pageErrors.push('console(' + m.type() + '): ' + m.text()); });
-  const templates = templatesFixture();
-  await tab.setRequestInterception(true);
-  tab.on('request', (req) => {
-    const url = new URL(req.url());
-    if (/firebase-auth\.js$/.test(url.pathname)) return req.respond({ contentType: 'text/javascript', headers: { 'Access-Control-Allow-Origin': '*' }, body: AUTH_STUB });
-    if (CDN.test(url.hostname)) return req.continue();                              // icon and web fonts, as in production
-    if (url.hostname !== 'kylrx.test') return req.respond({ status: 204, body: '' });   // no other outside calls
-    if (/\/firebase-config\.js$/.test(url.pathname)) return req.respond({ contentType: 'text/javascript', body: FIREBASE_STUB });
-    // FAIL_FIRST=1: the first templates request fails, as on a cold server, to check the page recovers by itself.
-    if (process.env.FAIL_FIRST && url.pathname === '/api/document-templates' && !global.__failedOnce) {
-      global.__failedOnce = true;
-      return req.respond({ status: 503, contentType: 'application/json', body: JSON.stringify({ success: false, error: 'Service waking up' }) });
-    }
-    if (url.pathname.startsWith('/api/')) {
-      const body = url.pathname === '/api/document-templates' ? { success: true, data: templates }
-        : url.pathname.startsWith('/api/firestore/write-status') ? { accepting: true }
-        : { success: true, data: [] };
-      return req.respond({ contentType: 'application/json', body: JSON.stringify(body) });
-    }
-    const file = path.join(ROOT, decodeURIComponent(url.pathname));
-    if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return req.respond({ status: 404, body: '' });
-    const type = file.endsWith('.html') ? 'text/html' : file.endsWith('.css') ? 'text/css' : file.endsWith('.js') ? 'text/javascript' : file.endsWith('.svg') ? 'image/svg+xml' : 'application/octet-stream';
-    const headers = type === 'text/html' ? { 'Content-Security-Policy': serverCsp() } : {};
-    req.respond({ contentType: type, headers, body: fs.readFileSync(file) });
-  });
+  const { pageErrors } = await prepareTab(tab, { theme, allConsole: !!process.env.ALL_CONSOLE, failFirst: !!process.env.FAIL_FIRST });
   await tab.goto(`${ORIGIN}/${page}`, { waitUntil: 'load', timeout: 30000 });
   await new Promise(r => setTimeout(r, 4500));
   // CLICK=<selector>: open a menu or dialog first, so it is checked and pictured too
