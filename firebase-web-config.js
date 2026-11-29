@@ -16,7 +16,12 @@ const placeholders = {
 };
 
 // Local development: an optional, git-ignored firebase-web-config.local.js replaces the placeholders.
-const local = await import('./firebase-web-config.local.js').then(m => m.firebaseWebConfigLocal, () => null);
+// It is only looked for on this machine. Deployed hosts never have the file, and asking for it on
+// every page load produced a 404 (logged as a server error) for each visitor.
+const isLocalHost = ['localhost', '127.0.0.1', '[::1]', '::1'].includes(location.hostname);
+const local = isLocalHost
+    ? await import('./firebase-web-config.local.js').then(m => m.firebaseWebConfigLocal, () => null)
+    : null;
 
 /**
  * Deployed hosts have no local override, so the config comes from the server, which builds

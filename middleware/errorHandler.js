@@ -1,13 +1,6 @@
 const logger = require('../utils/logger');
 
 const errorHandler = (err, req, res, next) => {
-    logger.error(`${err.name || 'Error'}: ${err.message}`, {
-        url: req.originalUrl,
-        method: req.method,
-        ip: req.ip,
-        stack: err.stack,
-    });
-
     let statusCode = (err.statusCode && Number.isInteger(err.statusCode) && err.statusCode >= 400 && err.statusCode < 600)
         ? err.statusCode
         : (err.status && Number.isInteger(err.status) && err.status >= 400 && err.status < 600)
@@ -20,6 +13,13 @@ const errorHandler = (err, req, res, next) => {
 
     const is4xx = statusCode >= 400 && statusCode < 500;
     const isProduction = process.env.NODE_ENV === 'production';
+
+    // A 4xx is the caller's mistake (a missing file, a bad field), not a fault in the server: one
+    // warning line is enough. Only 5xx are logged as errors with a stack trace, so real faults
+    // are not buried under every 404.
+    const where = { url: req.originalUrl, method: req.method, ip: req.ip };
+    if (is4xx) logger.warn(`${statusCode} ${err.message}`, where);
+    else logger.error(`${err.name || 'Error'}: ${err.message}`, { ...where, stack: err.stack });
 
     // Keep the real status code and message for 4xx errors; only mask 5xx errors
     const message = is4xx
