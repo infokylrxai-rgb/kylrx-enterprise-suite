@@ -10,6 +10,41 @@
  * their choice is remembered on this device.
  */
 /*
+ * Late "page ready" listeners still run.
+ *
+ * firebase-config.js waits for the web config (a top-level await on a fetch), so every module
+ * that imports it - and every page script inside such a module - starts after the page has
+ * finished parsing. A listener such a script adds for DOMContentLoaded (or load) then never
+ * fires: Bank Verifications sat on "Fetching verification requests..." and "Loading..." for
+ * good. A listener added after its event has fired is run straight away instead.
+ */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined' || typeof window === 'undefined' || typeof setTimeout !== 'function' || window.__kylrxLateReady) return;
+  window.__kylrxLateReady = true;
+  var fired = { DOMContentLoaded: document.readyState !== 'loading', load: document.readyState === 'complete' };
+  document.addEventListener('DOMContentLoaded', function () { fired.DOMContentLoaded = true; }, true);
+  window.addEventListener('load', function () { fired.load = true; fired.DOMContentLoaded = true; }, true);
+  function patch(target, types) {
+    var add = target.addEventListener;
+    target.addEventListener = function (type, listener, options) {
+      if (types.indexOf(type) !== -1 && fired[type] && listener) {
+        var self = this;
+        setTimeout(function () {
+          var ev = { type: type, target: self, currentTarget: self, preventDefault: function () {}, stopPropagation: function () {} };
+          try { typeof listener === 'function' ? listener.call(self, ev) : listener.handleEvent(ev); }
+          catch (err) { console.error('[page ready] a late ' + type + ' handler failed:', err); }
+        }, 0);
+        return;
+      }
+      return add.call(this, type, listener, options);
+    };
+  }
+  patch(document, ['DOMContentLoaded']);
+  patch(window, ['DOMContentLoaded', 'load']);
+})();
+
+/*
  * API calls wait for the sign-in token.
  *
  * firebase-config.js adds the signed-in user's token to every same-origin /api/ call by

@@ -362,16 +362,15 @@ service cloud.firestore {
     // One record per bank transfer from the Bank Transfer page. These used to be written into
     // bank_verifications/{employeeId}, the employee's own bank-account verification, which put an
     // approved account back to "Under Review" and replaced its details with the transfer's.
-    // Staff submit and review; an employee sees their own; whoever submitted a transfer cannot
-    // approve it (four eyes); transfers are never deleted.
+    // Staff submit and review (the submitting admin may approve their own - the client's choice,
+    // 2026-11-29); an employee sees their own; transfers are never deleted.
     match /bank_transfers/{transferId} {
       allow read: if tenantRead() && (canView() || ownsEmployeeId(resource.data.employeeId));
       allow create: if canAccessStaff() && tenantCreate()
         && request.resource.data.status == 'Under Review'
         && request.resource.data.submittedBy == request.auth.uid;
       allow update: if canAccessStaff() && tenantUpdate()
-        && request.resource.data.submittedBy == resource.data.submittedBy
-        && (request.resource.data.status == 'Under Review' || request.auth.uid != resource.data.submittedBy);
+        && request.resource.data.submittedBy == resource.data.submittedBy;
       allow delete: if false;
     }
 
