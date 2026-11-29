@@ -2575,7 +2575,7 @@ async function executeCostCenterIngest(ccDocs) {
             }, { merge: true });
 
             if (window.KylrxCostCenterService && typeof window.KylrxCostCenterService.createCostCenter === 'function') {
-                await window.KylrxCostCenterService.createCostCenter(cc);
+                await window.KylrxCostCenterService.createCostCenter(cc, orgId);
             }
 
             ingestedCount++;
@@ -2878,7 +2878,7 @@ async function executeSubDepartmentIngest(subDocs) {
             }, { merge: true });
 
             if (window.KylrxSubDepartmentService && typeof window.KylrxSubDepartmentService.createSubDepartment === 'function') {
-                await window.KylrxSubDepartmentService.createSubDepartment(sub);
+                await window.KylrxSubDepartmentService.createSubDepartment(sub, orgId);
             }
 
             ingestedCount++;
@@ -5761,21 +5761,15 @@ async function executeOrganizationSetup(attributes21, sourceMethod) {
     await setDoc(orgDocRef, orgPayload, { merge: true });
     console.log(`✅ Step 1: Organization record saved to Firestore under organizations/${orgId}`);
 
-    // Step 2: Trigger continuous sequential employee ID provisioning (starting at EMP0001)
-    // Writing counter document at organizations/{orgId}/counters/employees with currentSequence: 0
-    // guarantees subsequent allocation begins atomically at EMP0001
-    const counterDocRef = doc(db, "organizations", orgId, "counters", "employees");
-    await setDoc(counterDocRef, {
-        currentSequence: 0,
-        prefix: 'EMP',
-        padLength: 4,
-        nextIdPreview: 'EMP0001',
-        initialProvisioned: true,
-        orgId: orgId,
-        initializedAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-    }, { merge: true });
-    console.log(`🔢 Step 2: Initialized continuous sequential Employee ID counter (EMP0001) for org ${orgId}`);
+    /*
+     * Step 2 used to write organizations/{orgId}/counters/employees with
+     * currentSequence: 0. The security rules let only the server write counters, so in
+     * production that write was refused and the whole save reported an error after the
+     * organisation had already been saved. Had it gone through it would have been worse:
+     * re-saving the organisation reset the counter, so new employees would have reused
+     * EMP0001, EMP0002... Employee numbers continue from the highest one in use; nothing
+     * needs initialising here.
+     */
 
     // Step 3: Update local storage and UI status
     localStorage.setItem('orgConfigured', 'true');
@@ -5795,7 +5789,7 @@ async function executeOrganizationSetup(attributes21, sourceMethod) {
 
     window.showCustomAlert(
         "Organization Configured Successfully",
-        `Legal identity for "${orgPayload.Legal_Name}" is verified and active. Continuous sequential Employee ID provisioning (EMP0001) has been provisioned.\n\nRedirecting to Admin Console...`,
+        `Legal identity for "${orgPayload.Legal_Name}" is verified and active. Redirecting to the Admin Console...`,
         "success"
     );
 

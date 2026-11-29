@@ -2587,9 +2587,7 @@
                     // The accounts exist either way; say so rather than implying nothing happened.
                     msg += '. ' + notEmailed.length + ' invite(s) could not be emailed - share those passwords manually.';
                 }
-                if (failures.length) msg += '
-
-Failed: ' + failures.map(f => f.email + ' (' + f.error + ')').join(', ');
+                if (failures.length) msg += '\n\nFailed: ' + failures.map(f => f.email + ' (' + f.error + ')').join(', ');
                 alert(msg);
             } catch (err) {
                 alert('Could not issue logins: ' + err.message);

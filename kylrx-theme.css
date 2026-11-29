@@ -315,3 +315,22 @@ img, video, canvas, svg { max-width: 100%; }
   button, .btn, [role="button"], a.btn, select { min-height: 44px; }
   input[type="checkbox"], input[type="radio"] { min-width: 20px; min-height: 20px; }
 }
+
+/* ── Sidebar: find a page, fold sections (kylrx-theme-init.js) ──────────────── */
+.kylrx-nav-find {
+  display: block; width: calc(100% - 16px); margin: 6px 8px 10px; padding: 8px 12px;
+  min-height: 36px; border-radius: 10px; font: inherit; font-size: .85rem;
+  background: var(--k-subtle); color: var(--k-text); border: 1px solid var(--k-border);
+}
+.kylrx-nav-find::placeholder { color: var(--k-muted); }
+.kylrx-nav-find:focus { border-color: var(--k-accent); outline: none; box-shadow: var(--k-focus); }
+.kylrx-nav-fold { cursor: pointer; user-select: none; display: flex !important; align-items: center; justify-content: space-between; }
+.kylrx-nav-fold::after {
+  content: ''; width: 6px; height: 6px; margin-right: 6px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform .15s ease; opacity: .7;
+}
+.kylrx-nav-fold[aria-expanded="false"]::after { transform: rotate(-45deg); }
+.kylrx-nav-fold:hover { color: var(--k-text); }
+/* outranks sidebar-lock.css .sidebar .nav-label { display: flex !important } */
+.sidebar .nav-label.kylrx-nav-hidden, aside .nav-label.kylrx-nav-hidden, .kylrx-nav-hidden { display: none !important; }

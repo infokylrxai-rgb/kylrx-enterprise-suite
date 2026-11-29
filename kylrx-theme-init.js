@@ -169,7 +169,119 @@
   }
   window.KylrxA11y = { nameIconOnlyControls: nameIconOnlyControls, portalOf: portalOf };
 
-  function start() { build(); themeCharts(); try { enhance(); } catch (err) { console.error('[Theme] accessibility pass failed:', err); } }
+  /*
+   * The sidebar, made quicker to use on every page:
+   *  - a "Find a page" box: typing filters the links, Enter opens the first match,
+   *    Esc clears, and "/" jumps to it from anywhere on the page;
+   *  - each section heading folds its links away (remembered per section); the
+   *    section holding the current page always stays open;
+   *  - the current page is scrolled into view, so a long menu shows where you are.
+   * Works on the existing markup (.nav-menu > .nav-label + .nav-item), so no page
+   * needs changing.
+   */
+  var FOLD_KEY = 'kylrx_nav_folded';
+  function readFolded() { try { return JSON.parse(localStorage.getItem(FOLD_KEY) || '{}') || {}; } catch (_) { return {}; } }
+  function writeFolded(v) { try { localStorage.setItem(FOLD_KEY, JSON.stringify(v)); } catch (_) {} }
+
+  function sections(menu) {
+    var out = [], current = { label: null, items: [] };
+    var kids = menu.children || [];
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      var cls = String(el.className || '');
+      if (/\bnav-label\b/.test(cls)) { if (current.label || current.items.length) out.push(current); current = { label: el, items: [] }; }
+      else if (/\bnav-item\b/.test(cls) || (el.querySelector && el.querySelector('.nav-link'))) current.items.push(el);
+    }
+    if (current.label || current.items.length) out.push(current);
+    return out;
+  }
+
+  function enhanceNav() {
+    var menu = document.querySelector('.sidebar .nav-menu, aside .nav-menu');
+    if (!menu || menu.getAttribute('data-kylrx-nav')) return;
+    var groups = sections(menu);
+    var links = menu.querySelectorAll ? menu.querySelectorAll('.nav-link') : [];
+    if (!links.length) return;
+    menu.setAttribute('data-kylrx-nav', 'true');
+
+    // fold / unfold
+    var folded = readFolded();
+    groups.forEach(function (g) {
+      if (!g.label) return;
+      var name = String(g.label.textContent || '').trim();
+      var holdsActive = g.items.some(function (it) { return it.querySelector && it.querySelector('.nav-link.active'); });
+      function apply(isFolded) {
+        g.label.setAttribute('aria-expanded', String(!isFolded));
+        g.items.forEach(function (it) { it.style.display = isFolded ? 'none' : ''; });
+      }
+      g.label.setAttribute('role', 'button');
+      g.label.setAttribute('tabindex', '0');
+      g.label.classList && g.label.classList.add('kylrx-nav-fold');
+      apply(!!folded[name] && !holdsActive);
+      function toggle() {
+        var now = g.label.getAttribute('aria-expanded') === 'true';
+        folded[name] = now;
+        writeFolded(folded);
+        apply(now);
+      }
+      g.label.addEventListener('click', toggle);
+      g.label.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
+
+    // find a page (only worth it on a menu longer than a screenful)
+    if (links.length >= 8 && document.createElement) {
+      var box = document.createElement('input');
+      box.type = 'search';
+      box.id = 'kylrxNavFind';
+      box.className = 'kylrx-nav-find';
+      box.placeholder = 'Find a page   /';
+      box.setAttribute('aria-label', 'Find a page in the menu');
+      box.setAttribute('autocomplete', 'off');
+      menu.insertBefore(box, menu.firstChild);
+      function filter() {
+        var q = String(box.value || '').trim().toLowerCase();
+        groups.forEach(function (g) {
+          var anyVisible = false;
+          g.items.forEach(function (it) {
+            var text = String(it.textContent || '').toLowerCase();
+            var hit = !q || text.indexOf(q) !== -1;
+            if (q) it.style.display = hit ? '' : 'none';
+            if (hit) anyVisible = true;
+          });
+          if (!q) {
+            // restore folding when the search is cleared
+            var isFolded = g.label && g.label.getAttribute('aria-expanded') === 'false';
+            g.items.forEach(function (it) { it.style.display = isFolded ? 'none' : ''; });
+          }
+          if (g.label && g.label.classList) g.label.classList.toggle('kylrx-nav-hidden', !!q && !anyVisible);
+        });
+      }
+      box.addEventListener('input', filter);
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { box.value = ''; filter(); box.blur(); }
+        if (e.key === 'Enter') {
+          var first = null;
+          for (var i = 0; i < links.length; i++) { var it = links[i].closest ? links[i].closest('.nav-item') || links[i] : links[i]; if (it.style.display !== 'none') { first = links[i]; break; } }
+          if (first) { e.preventDefault(); first.click(); }
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        var t = e.target || {};
+        var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || '') || t.isContentEditable;
+        if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); box.focus(); }
+      });
+    }
+
+    // where am I
+    var active = menu.querySelector('.nav-link.active');
+    if (active && active.scrollIntoView) { try { active.scrollIntoView({ block: 'nearest' }); } catch (_) {} }
+  }
+
+  function start() {
+    build(); themeCharts();
+    try { enhance(); } catch (err) { console.error('[Theme] accessibility pass failed:', err); }
+    try { enhanceNav(); } catch (err) { console.error('[Theme] menu enhancements failed:', err); }
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
   // Chart.js is often loaded late; catch it once the page has finished loading too.

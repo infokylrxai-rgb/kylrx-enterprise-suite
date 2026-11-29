@@ -250,7 +250,7 @@
         .top-bar {
             height: 64px;
             background: var(--k-surface);
-            border-bottom: 1px solid #d1e7ff;
+            border-bottom: 1px solid var(--k-border);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -700,7 +700,7 @@
         .stats-mini-bar {
             height: 38px;
             background: var(--k-surface);
-            border-bottom: 1px solid #d1e7ff;
+            border-bottom: 1px solid var(--k-border);
             display: flex;
             align-items: center;
             padding: 0 20px;
@@ -735,7 +735,7 @@
         .left-panel {
             width: 260px;
             background: var(--k-surface);
-            border-right: 1px solid #d1e7ff;
+            border-right: 1px solid var(--k-border);
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -1165,7 +1165,7 @@
             width: 100%; max-width: min(320px, 320px);
             flex-shrink: 0;
             background: var(--k-surface);
-            border-left: 1px solid #d1e7ff;
+            border-left: 1px solid var(--k-border);
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -1393,7 +1393,7 @@
             z-index: 1210;
             display: flex;
             flex-direction: column;
-            border-left: 1px solid #d1e7ff;
+            border-left: 1px solid var(--k-border);
             animation: qdSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -2428,6 +2428,22 @@
             color: var(--k-success-text);
             border-color: var(--k-success-border);
         }
+
+        /* Top bar: four everyday actions, the rest under "More" */
+        .header-actions { flex-wrap: nowrap; }
+        .header-actions .btn .btn-text-short { display: none !important; }
+        .header-actions .btn .btn-text-full { display: inline !important; }
+        .workflow-title-input { min-width: 220px; flex: 1 1 260px; }
+        /* the bar used to scroll sideways (overflow-x: auto), which also clipped this menu */
+        .top-bar { overflow: visible !important; position: relative; }
+        .wf-more { position: relative; }
+        .wf-more-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 1000; min-width: 230px;
+            display: flex; flex-direction: column; gap: 2px; padding: 6px; border-radius: 12px;
+            background: var(--k-elevated); border: 1px solid var(--k-border); box-shadow: var(--k-shadow); }
+        .wf-more-menu[hidden] { display: none; }
+        .wf-more-menu .btn { justify-content: flex-start; width: 100%; border-color: transparent !important; background: transparent !important; color: var(--k-text) !important; box-shadow: none !important; }
+        .wf-more-menu .btn:hover, .wf-more-menu .btn:focus-visible { background: var(--k-subtle) !important; }
+        .wf-more-menu .btn span { display: inline !important; }
     </style>
     <link rel="stylesheet" href="sidebar-lock.css">
     <link rel="stylesheet" href="kylrx-theme.css">
@@ -2540,15 +2556,20 @@
             </div>
 
             <div class="header-actions">
-                <button id="btn-automation-drawer" class="btn btn-outline" style="border-color: var(--k-success-border); color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700;" onclick="window.openAutomationDrawer()" title="Configure Direct Workflow Automations (PRD §12)"><i class="fas fa-bolt"></i> <span class="btn-text-full">Automation</span><span class="btn-text-short" style="display:none;">Auto</span></button>
-                <button id="btn-open-questions-top" class="btn btn-outline" style="border-color: var(--k-accent-border); color: var(--k-accent-text);" title="Customize Questions for Selected Stage (PRD §9)"><i class="fas fa-clipboard-question"></i> <span class="btn-text-full">Customize Questions</span><span class="btn-text-short" style="display:none;">Questions</span></button>
-                <button id="btn-ai-creator" class="btn btn-ai" title="AI Workflow Creator"><i class="fas fa-wand-magic-sparkles"></i> <span>AI Creator</span></button>
-                <button id="btn-new-workflow" class="btn btn-outline" title="New Workflow"><i class="fas fa-plus"></i> <span class="btn-text-full">New Flow</span><span class="btn-text-short" style="display:none;">New</span></button>
+                <div class="wf-more">
+                    <button type="button" id="btn-wf-more" class="btn btn-outline" aria-haspopup="true" aria-expanded="false" aria-controls="wf-more-menu"><i class="fas fa-ellipsis"></i> <span>More</span></button>
+                    <div id="wf-more-menu" class="wf-more-menu" role="menu" hidden>
+                        <button role="menuitem" id="btn-automation-drawer" class="btn btn-outline" style="border-color: var(--k-success-border); color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700;" onclick="window.openAutomationDrawer()" title="Configure Direct Workflow Automations (PRD §12)"><i class="fas fa-bolt"></i> <span class="btn-text-full">Automation</span><span class="btn-text-short" style="display:none;">Auto</span></button>
+                        <button role="menuitem" id="btn-open-questions-top" class="btn btn-outline" style="border-color: var(--k-accent-border); color: var(--k-accent-text);" title="Customize Questions for Selected Stage (PRD §9)"><i class="fas fa-clipboard-question"></i> <span class="btn-text-full">Customize Questions</span><span class="btn-text-short" style="display:none;">Questions</span></button>
+                        <button role="menuitem" id="btn-ai-creator" class="btn btn-ai" title="AI Workflow Creator"><i class="fas fa-wand-magic-sparkles"></i> <span>AI Creator</span></button>
+                        <button role="menuitem" id="btn-new-workflow" class="btn btn-outline" title="New Workflow"><i class="fas fa-plus"></i> <span class="btn-text-full">New Flow</span><span class="btn-text-short" style="display:none;">New</span></button>
+                        <button role="menuitem" id="btn-export" class="btn btn-outline" title="Export Workflow JSON"><i class="fas fa-download"></i> <span>Export JSON</span></button>
+                    </div>
+                </div>
                 <button id="btn-save" class="btn btn-primary" title="Save Workflow"><i class="fas fa-save"></i> <span>Save</span></button>
                 <button id="btn-validate" class="btn btn-outline" title="Validate Workflow"><i class="fas fa-check-circle"></i> <span>Validate</span></button>
                 <button id="btn-test-run" class="btn btn-warning" title="Test Mode Simulation"><i class="fas fa-play"></i> <span class="btn-text-full">Test Mode</span><span class="btn-text-short" style="display:none;">Test</span></button>
                 <button id="btn-activate" class="btn btn-success" title="Publish / Activate"><i class="fas fa-power-off"></i> <span class="btn-text-full">Publish / Activate</span><span class="btn-text-short" style="display:none;">Publish</span></button>
-                <button id="btn-export" class="btn btn-outline" title="Export Workflow JSON"><i class="fas fa-download"></i></button>
             </div>
         </header>
 
@@ -3467,5 +3488,32 @@
     onAuthStateChanged(auth, (user) => { if (!user) window.location.href = 'login.html'; });
   </script>
     <script src="kylrx-icons.js"></script>
+
+    <script>
+    // "More" menu in the top bar, and Ctrl+S / Cmd+S to save.
+    (function () {
+        var btn = document.getElementById('btn-wf-more');
+        var menu = document.getElementById('wf-more-menu');
+        if (!btn || !menu) return;
+        function items() { return Array.prototype.slice.call(menu.querySelectorAll('[role="menuitem"]')); }
+        function open() { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); var f = items()[0]; if (f) f.focus({ preventScroll: true }); }
+        function close(refocus) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); }
+        btn.addEventListener('click', function (e) { e.stopPropagation(); menu.hidden ? open() : close(); });
+        menu.addEventListener('click', function (e) { if (e.target.closest('[role="menuitem"]')) close(); });
+        document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('.wf-more')) close(); });
+        menu.addEventListener('keydown', function (e) {
+            var list = items(), i = list.indexOf(document.activeElement);
+            if (e.key === 'Escape') { e.preventDefault(); close(true); }
+            if (e.key === 'ArrowDown') { e.preventDefault(); list[(i + 1) % list.length].focus(); }
+            if (e.key === 'ArrowUp') { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
+        });
+        document.addEventListener('keydown', function (e) {
+            if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+                var save = document.getElementById('btn-save');
+                if (save && !save.disabled) { e.preventDefault(); save.click(); }
+            }
+        });
+    })();
+    </script>
 </body>
 </html>
