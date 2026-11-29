@@ -151,7 +151,10 @@ app.use(helmet({
             "style-src":        ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdn.jsdelivr.net", "https://cdnjs.cloudflare.com"],
             "img-src":          ["'self'", "data:", "https:"],
             "connect-src":      ["'self'", "https://*.gstatic.com", "https://*.googleapis.com", "https://identitytoolkit.googleapis.com", "https://securetoken.googleapis.com", "https://firestore.googleapis.com", "wss://*.firebaseio.com", "https://*.firebaseapp.com", "http://localhost:*", "http://127.0.0.1:*", "https://unpkg.com", "https://cdn.jsdelivr.net"],
-            "font-src":         ["'self'", "https://fonts.gstatic.com", "data:"],
+            // The icon fonts come from the same CDNs the stylesheets are already allowed from.
+            // Without them the browser loaded Font Awesome's CSS but refused its font files,
+            // and every icon on the workflow builder rendered as an empty square.
+            "font-src":         ["'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "data:"],
             "frame-src":        ["'self'", "https://*.firebaseapp.com", "https://accounts.google.com", "https://apis.google.com"],
             "object-src":       ["'none'"],
             "upgrade-insecure-requests": null,

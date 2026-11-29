@@ -289,13 +289,16 @@
         if (typeof window === 'undefined' || !window.location) {
             return `${typeof API_BASE !== 'undefined' ? API_BASE : (typeof window !== 'undefined' && window.API_BASE ? window.API_BASE : (typeof window !== 'undefined' && window.location ? window.location.origin : ''))}/api/admin/bu-rules`;
         }
-        const port = window.location.port;
-        // On port 3000 (direct Express) or port 5500/5501 (reverse proxy), use relative path
-        if (port === '3000' || port === '5500' || port === '5501') {
-            return '/api/admin/bu-rules';
-        }
-        const host = window.location.hostname || 'localhost';
-        return `http://${host}:3000/api/admin/bu-rules`;
+        if (window.API_BASE) return `${window.API_BASE}/api/admin/bu-rules`;
+        /*
+         * The API is served by the same site as the page. This used to send every request
+         * that was not on port 3000/5500/5501 to http://<host>:3000 - in production
+         * http://app.kylrxai.com:3000, which does not exist - so every Business Unit save
+         * failed with "Failed to fetch", was rolled back, and bulk onboarding reported
+         * "Nothing Was Saved". Like every other client file it now uses window.API_BASE
+         * when a page sets one, otherwise the page's own origin.
+         */
+        return `${window.location.origin}/api/admin/bu-rules`;
     }
 
     /**
