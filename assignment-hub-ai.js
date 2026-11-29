@@ -44,7 +44,7 @@
             <div style="background:var(--k-surface);border-radius:16px;width:100%;max-width:680px;max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(15,23,42,0.25);">
                 <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--k-border);">
                     <div style="display:flex;align-items:center;gap:10px;">
-                        <i data-lucide="sparkles" style="color:#7c3aed;width:20px;height:20px;"></i>
+                        <i data-lucide="sparkles" style="color:var(--k-violet-text);width:20px;height:20px;"></i>
                         <div>
                             <div style="font-weight:800;font-size:1.05rem;color:var(--k-text);">Ask AI: What If?</div>
                             <div style="font-size:0.75rem;color:var(--k-muted);">Starts from the current inputs on the page</div>

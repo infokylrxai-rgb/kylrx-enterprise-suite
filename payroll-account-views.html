@@ -126,9 +126,9 @@
 
         .badge-blue { background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); }
         .badge-green { background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); }
-        .badge-purple { background: var(--k-subtle); color: #7e22ce; border: 1px solid #e9d5ff; }
+        .badge-purple { background: var(--k-subtle); color: var(--k-violet-text); border: 1px solid var(--k-violet-border); }
         .badge-amber { background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border); }
-        .badge-red { background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid #fecdd3; }
+        .badge-red { background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border); }
 
         .btn-action-primary {
             background: var(--k-accent);
@@ -490,11 +490,11 @@
             <!-- TAB 3: 3.3 ACCOUNT VIEW & MASKING                                 -->
             <!-- ================================================================= -->
             <div id="pane_account" class="tab-pane" style="display: none;">
-                <div class="card-surface" style="background: var(--k-subtle); border-color: #e9d5ff;">
+                <div class="card-surface" style="background: var(--k-subtle); border-color: var(--k-violet-border);">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <div>
                             <h3 style="font-size: 1.125rem; font-weight: 800; color: #581c87; margin: 0 0 4px 0;">3.3 Account View & Sensitive Data Masking</h3>
-                            <p style="font-size: 0.8rem; color: #7e22ce; margin: 0;">
+                            <p style="font-size: 0.8rem; color: var(--k-violet-text); margin: 0;">
                                 Users see only permitted information. Sensitive identifiers (Bank accounts, PAN, Tax IDs) are dynamically masked across all payloads.
                             </p>
                         </div>
@@ -567,7 +567,7 @@
             <!-- ================================================================= -->
             <div id="pane_safeguards" class="tab-pane" style="display: none;">
                 <!-- Non-Negotiable AI Prohibition Callout -->
-                <div class="card-surface" style="background: var(--k-danger-soft); border: 1.5px solid #fecdd3;">
+                <div class="card-surface" style="background: var(--k-danger-soft); border: 1.5px solid var(--k-danger-border);">
                     <div style="display: flex; align-items: flex-start; gap: 12px;">
                         <i data-lucide="shield-ban" style="width: 24px; height: 24px; color: var(--k-danger-text); flex-shrink: 0;"></i>
                         <div>
@@ -864,7 +864,7 @@
                 const card = document.getElementById('accountDetailsCard');
                 if (!res.ok) {
                     card.innerHTML = `
-                        <div style="background:var(--k-danger-soft); border:1px solid #fecdd3; border-radius:12px; padding: 2rem; text-align:center; color:var(--k-danger-text);">
+                        <div style="background:var(--k-danger-soft); border:1px solid var(--k-danger-border); border-radius:12px; padding: 2rem; text-align:center; color:var(--k-danger-text);">
                             <h4 style="margin:0 0 6px 0;">Access Denied</h4>
                             <p style="margin:0; font-size: 0.875rem;">${escapeHtml(json.error)}</p>
                         </div>
@@ -967,7 +967,7 @@
                             <span style="color:var(--k-muted);">${new Date(c.timestamp).toLocaleString()}</span>
                         </div>
                         <div>Modified by: <strong>${escapeHtml(c.modifiedBy.name)}</strong> (${c.modifiedBy.role}) • Reason: <em>${escapeHtml(c.reason)}</em></div>
-                        <div style="font-family:monospace; color:#0284c7; font-size: 0.7rem; margin-top:4px;">🔒 Hash: ${c.hash.slice(0, 24)}...</div>
+                        <div style="font-family:monospace; color:var(--k-info-text); font-size: 0.7rem; margin-top:4px;">🔒 Hash: ${c.hash.slice(0, 24)}...</div>
                     </div>
                 `).join('');
             } catch (err) {}

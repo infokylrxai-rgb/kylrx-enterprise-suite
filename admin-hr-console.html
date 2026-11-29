@@ -201,8 +201,8 @@
                 </div>
                 <div class="ai-glass-card">
                     <div class="card-header"><h2 style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;">Talent AI Score</h2></div>
-                    <div style="font-size: 2.25rem; font-weight: 800; color: #8b5cf6;" id="talentScore">–</div>
-                    <div style="font-size: 0.8rem; color: #6d28d9; font-weight: 600; margin-top: 5px; line-height: 1.45;" id="talentReasons">Loading…</div>
+                    <div style="font-size: 2.25rem; font-weight: 800; color: var(--k-violet-text);" id="talentScore">–</div>
+                    <div style="font-size: 0.8rem; color: var(--k-violet-text); font-weight: 600; margin-top: 5px; line-height: 1.45;" id="talentReasons">Loading…</div>
                 </div>
             </div>
 
@@ -245,7 +245,7 @@
                     </div>
 
                     <div class="ai-glass-card" style="background: linear-gradient(135deg, #f5f3ff, #eff6ff); border: 1px solid var(--k-border); padding: 1.25rem; margin-top: 2rem;">
-                        <h3 style="font-weight: 800; font-size: 1rem; color: #5b21b6; display: flex; align-items: center; gap: 6px; margin-bottom: 0.75rem;"><i data-lucide="sparkles" style="width: 16px; height: 16px;"></i> AI Pipeline Insights</h3>
+                        <h3 style="font-weight: 800; font-size: 1rem; color: var(--k-violet-text); display: flex; align-items: center; gap: 6px; margin-bottom: 0.75rem;"><i data-lucide="sparkles" style="width: 16px; height: 16px;"></i> AI Pipeline Insights</h3>
                         <div id="pipelineInsights" style="font-size: 0.8rem; color: #4c1d95; line-height: 1.5;">Loading…</div>
                     </div>
                     <div class="ai-glass-card" style="margin-top: 2rem;">
@@ -484,7 +484,7 @@
             Applied: ['var(--primary)', 'var(--primary-light)'], Screening: ['#0ea5e9', '#e0f2fe'], Interview: ['#f59e0b', '#f59e0b15'],
             Offer: ['var(--success)', '#dcfce7'], Hired: ['#8b5cf6', '#ede9fe'], Rejected: ['var(--danger)', '#fff1f2']
         };
-        const PRIORITY_STYLE = { high: 'background:#fef2f2;color:#b91c1c', medium: 'background:#fff7ed;color:#c2410c', low: 'background:#f1f5f9;color:#475569', done: 'background:#f1f5f9;color:#64748b' };
+        const PRIORITY_STYLE = { high: 'background:var(--k-danger-soft);color:var(--k-danger-text)', medium: 'background:var(--k-warning-soft);color:var(--k-warning-text)', low: 'background:#f1f5f9;color:var(--k-text-2)', done: 'background:#f1f5f9;color:var(--k-muted)' };
 
         function renderCandidates() {
             const body = document.getElementById('recruitmentCopilotBody');
@@ -546,7 +546,7 @@
                             <div style="font-weight: 700; font-size: 0.875rem;">${esc(r.name)} <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600;">${esc(r.department)}</span></div>
                             <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;">${r.signals.map(esc).join(' · ')}</div>
                         </div>
-                        <span class="stage-badge" style="${r.score >= 50 ? 'background:#fef2f2;color:var(--k-danger-text)' : 'background:#fff7ed;color:#c2410c'};">${esc(r.score)}</span>
+                        <span class="stage-badge" style="${r.score >= 50 ? 'background:var(--k-danger-soft);color:var(--k-danger-text)' : 'background:var(--k-warning-soft);color:var(--k-warning-text)'};">${esc(r.score)}</span>
                     </div>`).join('')
                 : '<div style="font-size: 0.8rem; color: var(--text-muted);">No flight-risk signals found.</div>';
         }

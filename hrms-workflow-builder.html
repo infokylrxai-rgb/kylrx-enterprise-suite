@@ -411,7 +411,7 @@
         }
         .workflow-item.active {
             border-color: var(--primary);
-            background: #eef2ff;
+            background: var(--k-violet-soft);
             box-shadow: 0 2px 6px rgba(79, 70, 229, 0.1);
         }
         .workflow-item-header {
@@ -449,7 +449,7 @@
             text-transform: uppercase;
         }
         .item-badge.success { background: var(--k-success-soft); color: var(--k-success-text); }
-        .item-badge.info { background: #e0e7ff; color: #4338ca; }
+        .item-badge.info { background: var(--k-violet-soft); color: var(--k-violet-text); }
 
         /* CENTER CANVAS */
         .canvas-container {
@@ -647,18 +647,18 @@
         }
 
         .token-chip {
-            background: #eef2ff;
-            border: 1px solid #c7d2fe;
+            background: var(--k-violet-soft);
+            border: 1px solid var(--k-violet-border);
             border-radius: 4px;
             padding: 2px 6px;
             font-size: 10.5px;
             font-family: monospace;
-            color: #4338ca;
+            color: var(--k-violet-text);
             cursor: pointer;
             transition: var(--transition);
         }
         .token-chip:hover {
-            background: #e0e7ff;
+            background: var(--k-violet-soft);
         }
 
         /* MODALS */
@@ -700,9 +700,9 @@
             display: inline-block;
         }
         .ai-prompt-chip:hover {
-            background: #eef2ff;
+            background: var(--k-violet-soft);
             color: var(--k-accent-text);
-            border-color: #c7d2fe;
+            border-color: var(--k-violet-border);
         }
 
         /* TOAST */
@@ -1064,7 +1064,7 @@
                     <div class="inspector-title">
                         <i class="fas fa-sliders-h"></i> Step Inspector
                     </div>
-                    <span id="node-type-badge" class="status-badge" style="background:#eef2ff; color:var(--k-accent-text);">SELECT NODE</span>
+                    <span id="node-type-badge" class="status-badge" style="background:var(--k-violet-soft); color:var(--k-accent-text);">SELECT NODE</span>
                 </div>
 
                 <div class="inspector-body">
@@ -1091,7 +1091,7 @@
         <div class="ai-modal-window">
             <div class="ai-modal-header">
                 <div style="font-size: 16px; font-weight: 800; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
-                    <i class="fas fa-wand-magic-sparkles" style="color: #9333ea;"></i> HRMS AI Workflow Creator
+                    <i class="fas fa-wand-magic-sparkles" style="color: var(--k-violet-text);"></i> HRMS AI Workflow Creator
                 </div>
                 <button onclick="closeAiModal()" style="background: none; border: none; font-size: 16px; color: var(--k-muted); cursor: pointer;"><i class="fas fa-times"></i></button>
             </div>

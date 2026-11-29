@@ -1056,7 +1056,7 @@
                             <div>
                                 <h2 style="font-size: 1.3rem; font-weight: 800; color: var(--k-text); margin: 0;">Attendance Rules &amp; Policies Console</h2>
                                 <p style="font-size: 0.8rem; color: var(--k-muted); margin: 2px 0 0 0;">
-                                    amp; 16: Strict 13-attribute schema with Geofence, IP Restriction, and Regularization Governance
+                                    Strict 13-attribute schema with Geofence, IP Restriction, and Regularization Governance
                                 </p>
                             </div>
                         </div>
@@ -1115,7 +1115,7 @@
                                     ? '<span style="background: var(--k-accent-soft); color: var(--k-accent-text); padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700;">Geo</span>'
                                     : '';
                                 const ipBadge = p.ipRestricted
-                                    ? '<span style="background: var(--k-subtle); color: #7e22ce; padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; margin-left: 2px;">IP</span>'
+                                    ? '<span style="background: var(--k-subtle); color: var(--k-violet-text); padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; margin-left: 2px;">IP</span>'
                                     : '';
                                 const wfhBadge = p.wfhAllowed
                                     ? '<span style="background: var(--k-success-soft); color: var(--k-success-text); padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; margin-left: 2px;">WFH</span>'

@@ -239,7 +239,7 @@
         if (!Array.isArray(history) || history.length === 0) {
             container.innerHTML = `
                 <div style="text-align: center; padding: 1.5rem; color: var(--k-muted); font-size: 0.8rem; background: var(--k-subtle); border-radius: 8px; border: 1px dashed var(--k-border);">
-                    <i data-lucide="history" style="width: 24px; height: 24px; margin: 0 auto 6px; display: block; color: #cbd5e1;"></i>
+                    <i data-lucide="history" style="width: 24px; height: 24px; margin: 0 auto 6px; display: block; color: var(--k-muted);"></i>
                     No previous managerial hierarchy changes recorded.
                 </div>
             `;
@@ -252,8 +252,8 @@
         const rows = history.map(item => {
             const levelClass = item.level === 'L1' ? 'badge-l1' : 'badge-l2';
             const levelStyle = item.level === 'L1'
-                ? 'background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;'
-                : 'background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe;';
+                ? 'background: var(--k-info-soft); color: var(--k-info-text); border: 1px solid var(--k-info-border);'
+                : 'background: var(--k-violet-soft); color: var(--k-violet-text); border: 1px solid var(--k-violet-border);';
 
             const oldMgr = getManagerDisplayString(item.oldManagerId, employees);
             const newMgr = getManagerDisplayString(item.newManagerId, employees);
@@ -638,7 +638,7 @@
                         </div>
                         ${l2 ? `
                         <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.7rem;">
-                            <span style="font-weight: 800; color: #6d28d9; background: #f5f3ff; padding: 1px 6px; border-radius: 4px;">L2</span>
+                            <span style="font-weight: 800; color: var(--k-violet-text); background: var(--k-violet-soft); padding: 1px 6px; border-radius: 4px;">L2</span>
                             <span style="color: var(--k-text-2); font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 170px;" title="${l2Display}">${l2Display}</span>
                         </div>
                         ` : ''}

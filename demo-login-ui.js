@@ -17,10 +17,10 @@ export const DEMO_BAR_HTML = `          <!-- One-Click Role Credentials Bar -->
               <button type="button" id="btnQuickHrAdmin" style="padding: 8px 4px; background: var(--k-success-soft); border: 1.5px solid var(--k-success-border); color: var(--k-success-text); border-radius: 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; transition: 0.2s;" onmouseover="this.style.background='#d1fae5'" onmouseout="this.style.background='#ecfdf5'">
                 <i data-lucide="users" style="width:13px; height:13px;"></i> HRMS
               </button>
-              <button type="button" id="btnQuickManager" style="padding: 8px 4px; background: #fdf4ff; border: 1.5px solid #d8b4fe; color: #7e22ce; border-radius: 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; transition: 0.2s;" onmouseover="this.style.background='#fae8ff'" onmouseout="this.style.background='#fdf4ff'">
+              <button type="button" id="btnQuickManager" style="padding: 8px 4px; background: var(--k-violet-soft); border: 1.5px solid var(--k-violet-border); color: var(--k-violet-text); border-radius: 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; transition: 0.2s;" onmouseover="this.style.background='#fae8ff'" onmouseout="this.style.background='#fdf4ff'">
                 <i data-lucide="briefcase" style="width:13px; height:13px;"></i> Manager
               </button>
-              <button type="button" id="btnQuickEmployee" style="padding: 8px 4px; background: #fff7ed; border: 1.5px solid #fed7aa; color: #c2410c; border-radius: 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; transition: 0.2s;" onmouseover="this.style.background='#ffedd5'" onmouseout="this.style.background='#fff7ed'">
+              <button type="button" id="btnQuickEmployee" style="padding: 8px 4px; background: var(--k-warning-soft); border: 1.5px solid var(--k-warning-border); color: var(--k-warning-text); border-radius: 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; transition: 0.2s;" onmouseover="this.style.background='#ffedd5'" onmouseout="this.style.background='#fff7ed'">
                 <i data-lucide="user" style="width:13px; height:13px;"></i> Employee
               </button>
             </div>
@@ -71,7 +71,7 @@ export const DEMO_MODAL_HTML = `  <!-- Demo Roles Selector Modal -->
         <div id="selectManager" style="border:1.5px solid var(--k-border); border-radius:14px; padding:14px; cursor:pointer; transition:0.2s; background:var(--k-subtle);" onmouseover="this.style.borderColor='#a855f7'; this.style.background='#faf5ff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <span style="font-weight:700; font-size:0.95rem; color:var(--k-text);">Manager (Cybersecurity)</span>
-            <span style="font-size:0.7rem; font-weight:700; background:#f3e8ff; color:#7e22ce; padding:2px 8px; border-radius:20px;">Command Center</span>
+            <span style="font-size:0.7rem; font-weight:700; background:var(--k-violet-soft); color:var(--k-violet-text); padding:2px 8px; border-radius:20px;">Command Center</span>
           </div>
           <div style="font-size:0.8rem; color:var(--k-muted);">Signs in to the <strong style="color:var(--k-text);">demo organization</strong></div>
           <div style="font-size:0.75rem; color:var(--k-muted); margin-top:2px;">Routes to Manager Command Center</div>
@@ -81,7 +81,7 @@ export const DEMO_MODAL_HTML = `  <!-- Demo Roles Selector Modal -->
         <div id="selectEmployee" style="border:1.5px solid var(--k-border); border-radius:14px; padding:14px; cursor:pointer; transition:0.2s; background:var(--k-subtle);" onmouseover="this.style.borderColor='#f97316'; this.style.background='#fff7ed';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <span style="font-weight:700; font-size:0.95rem; color:var(--k-text);">Employee (Engineering)</span>
-            <span style="font-size:0.7rem; font-weight:700; background:#ffedd5; color:#c2410c; padding:2px 8px; border-radius:20px;">Self-Service</span>
+            <span style="font-size:0.7rem; font-weight:700; background:var(--k-warning-soft); color:var(--k-warning-text); padding:2px 8px; border-radius:20px;">Self-Service</span>
           </div>
           <div style="font-size:0.8rem; color:var(--k-muted);">Signs in to the <strong style="color:var(--k-text);">demo organization</strong></div>
           <div style="font-size:0.75rem; color:var(--k-muted); margin-top:2px;">Routes to Employee Self-Service Portal</div>

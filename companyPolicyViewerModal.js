@@ -139,7 +139,7 @@
                 letter-spacing: 0.05em;
             }
             .kpm-badge-statutory { background: var(--k-danger-soft); color: var(--k-danger-text); }
-            .kpm-badge-operational { background: #e0e7ff; color: #3730a3; }
+            .kpm-badge-operational { background: var(--k-violet-soft); color: var(--k-violet-text); }
             .kpm-badge-conduct { background: var(--k-warning-soft); color: var(--k-warning-text); }
             .kpm-badge-security { background: var(--k-success-soft); color: var(--k-success-text); }
             .kpm-badge-version { background: var(--k-subtle); color: var(--k-text-2); }
@@ -253,7 +253,7 @@
             }
             .kpm-sign-btn:disabled {
                 background: #cbd5e1;
-                color: #64748b;
+                color: var(--k-muted);
                 cursor: not-allowed;
                 opacity: 0.7;
             }
@@ -522,7 +522,7 @@
         badgesEl.innerHTML = `
             <span class="kpm-badge ${typeClass}">${escapeHtml(pType)}</span>
             <span class="kpm-badge kpm-badge-version">v${escapeHtml(version)}</span>
-            <span class="kpm-badge" style="background:#e0f2fe; color:#0369a1;">Code: ${escapeHtml(pCode)}</span>
+            <span class="kpm-badge" style="background:var(--k-info-soft); color:var(--k-info-text);">Code: ${escapeHtml(pCode)}</span>
         `;
 
         metaEl.innerHTML = `

@@ -744,7 +744,7 @@
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
                         <div style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Active Calendars</div>
-                        <div style="font-size: 1.75rem; font-weight: 800; color: #4f46e5; margin-top: 4px;">${calendars.length}</div>
+                        <div style="font-size: 1.75rem; font-weight: 800; color: var(--k-violet-text); margin-top: 4px;">${calendars.length}</div>
                         <div style="font-size: 0.72rem; color: var(--k-success-text); font-weight: 600; margin-top: 2px;">Multi-location sets mapped</div>
                     </div>
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
@@ -816,22 +816,22 @@
                                                 ${h.holidayName}
                                             </td>
                                             <td style="padding: 14px 16px;">
-                                                <span style="display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 700; background: ${h.holidayType === 'National' ? 'var(--k-accent-soft); color: var(--k-accent-text);' : (h.holidayType === 'Restricted' ? '#fef3c7; color: var(--k-warning-text);' : '#e0e7ff; color: #3730a3;')};">
+                                                <span style="display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 700; background: ${h.holidayType === 'National' ? 'var(--k-accent-soft); color: var(--k-accent-text);' : (h.holidayType === 'Restricted' ? '#fef3c7; color: var(--k-warning-text);' : '#e0e7ff; color: var(--k-violet-text);')};">
                                                     ${h.holidayType || 'National'}
                                                 </span>
                                             </td>
                                             <td style="padding: 14px 16px; text-align: center;">
-                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isOptional" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; ${h.isOptional ? 'background: #fef3c7; color: var(--k-warning-text);' : 'background: #f1f5f9; color: var(--k-muted);'}">
+                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isOptional" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; ${h.isOptional ? 'background: var(--k-warning-soft); color: var(--k-warning-text);' : 'background: #f1f5f9; color: var(--k-muted);'}">
                                                     ${h.isOptional ? 'YES (Floating)' : 'NO (Mandatory)'}
                                                 </button>
                                             </td>
                                             <td style="padding: 14px 16px; text-align: center;">
-                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isPaid" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; ${h.isPaid ? 'background: #dcfce7; color: var(--k-success-text);' : 'background: #fee2e2; color: var(--k-danger-text);'}">
+                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isPaid" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; ${h.isPaid ? 'background: var(--k-success-soft); color: var(--k-success-text);' : 'background: var(--k-danger-soft); color: var(--k-danger-text);'}">
                                                     ${h.isPaid ? 'PAID (0 LOP)' : 'UNPAID'}
                                                 </button>
                                             </td>
                                             <td style="padding: 14px 16px; text-align: center;">
-                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isActive" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; ${h.isActive !== false ? 'background: #ecfdf5; color: var(--k-success-text);' : 'background: #f1f5f9; color: var(--k-muted);'}">
+                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isActive" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; ${h.isActive !== false ? 'background: var(--k-success-soft); color: var(--k-success-text);' : 'background: #f1f5f9; color: var(--k-muted);'}">
                                                     ${h.isActive !== false ? 'ACTIVE' : 'INACTIVE'}
                                                 </button>
                                             </td>

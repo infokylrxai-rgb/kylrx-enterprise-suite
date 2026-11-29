@@ -2178,9 +2178,22 @@ function handleUploadedFile(file) {
                     );
                     return;
                 }
+                // The template itself, not filled in yet: every sheet is just its header row.
+                // That used to be reported as unrecognised sheets, which sent people looking
+                // for a naming problem in the very template the page had given them.
+                const dataSheets = workbook.SheetNames.filter(n => !/^read\s*me$/i.test(n.trim()));
+                if (dataSheets.length && !dataSheets.some(n => hasRows(n))) {
+                    window.showCustomAlert(
+                        "The File Has No Rows Yet",
+                        "Every sheet in this file is empty - only the header rows are there.\n\n" +
+                        "Type your records under the header row of the sheets you need (Organization, Locations, Departments, Employees...), save the file, and choose it again. Sheets you leave empty are skipped.",
+                        "error"
+                    );
+                    return;
+                }
                 // Sheets are recognised by name. Saying which names the file had is what
                 // lets someone see a renamed or misspelt tab, instead of a list of fourteen.
-                const found = workbook.SheetNames.slice(0, 8).join(', ') + (workbook.SheetNames.length > 8 ? ', ...' : '');
+                const found =workbook.SheetNames.slice(0, 8).join(', ') + (workbook.SheetNames.length > 8 ? ', ...' : '');
                 window.showCustomAlert(
                     "Nothing To Import",
                     "None of the sheets in this file are ones this page imports, so nothing was read.\n\n" +
@@ -2895,13 +2908,13 @@ function renderParsedSubDeptPreview(fileName, sheetName, records, errors = []) {
                 : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 800; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-danger-border);">No (Inactive)</span>`;
 
             const inheritedTag = (sub.sameAsDeptHead || sub.inheritedFromDeptHead)
-                ? `<span style="background: #e0e7ff; color: #3730a3; padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; margin-left: 4px;">Inherited</span>`
+                ? `<span style="background: var(--k-violet-soft); color: var(--k-violet-text); padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; margin-left: 4px;">Inherited</span>`
                 : '';
 
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--k-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 700; color: #7e22ce;">${escapeHtml(sub['Sub-Department_Code'] || sub.subDepartmentCode)}</td>
+                    <td style="font-family: monospace; font-weight: 700; color: var(--k-violet-text);">${escapeHtml(sub['Sub-Department_Code'] || sub.subDepartmentCode)}</td>
                     <td style="font-weight: 600; color: var(--k-text);">${escapeHtml(sub['Sub-Department_Name'] || sub.subDepartmentName)}</td>
                     <td>
                         <span style="font-family: monospace; font-weight: 700; font-size: 0.78rem; background: var(--k-subtle); padding: 2px 6px; border-radius: 4px;">
@@ -3629,10 +3642,10 @@ function renderParsedEmployeeTypePreview(fileName, sheetName, records, errors = 
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: #7c3aed;">${escapeHtml(t.categoryCode)}</td>
+                    <td style="font-family: monospace; font-weight: 800; color: var(--k-violet-text);">${escapeHtml(t.categoryCode)}</td>
                     <td style="font-weight: 700; color: var(--k-text);">${escapeHtml(t.categoryName)}</td>
                     <td>
-                        <span style="font-size: 0.75rem; font-weight: 700; background: #ede9fe; color: #6d28d9; padding: 2px 8px; border-radius: 6px;">
+                        <span style="font-size: 0.75rem; font-weight: 700; background: var(--k-violet-soft); color: var(--k-violet-text); padding: 2px 8px; border-radius: 6px;">
                             ${escapeHtml(t.employmentType)}
                         </span>
                     </td>
@@ -3788,10 +3801,10 @@ function renderParsedEmployeeFinancePreview(fileName, sheetName, records, errors
                 ? `<span style="font-size: 0.68rem; font-weight: 700; background: var(--k-warning-soft); color: var(--k-warning-text); padding: 1px 5px; border-radius: 4px; margin-right: 2px;" title="ESIC: ${escapeHtml(r['ESIC No (If Applicable)'] || '')}">ESIC</span>`
                 : '';
             const npsPill = (r.NPS === 'Yes' || r.npsApplicable)
-                ? `<span style="font-size: 0.68rem; font-weight: 700; background: #f3e8ff; color: #7e22ce; padding: 1px 5px; border-radius: 4px; margin-right: 2px;" title="NPS: ${escapeHtml(r['NPS No (If Applicable)'] || '')}">NPS</span>`
+                ? `<span style="font-size: 0.68rem; font-weight: 700; background: var(--k-violet-soft); color: var(--k-violet-text); padding: 1px 5px; border-radius: 4px; margin-right: 2px;" title="NPS: ${escapeHtml(r['NPS No (If Applicable)'] || '')}">NPS</span>`
                 : '';
             const gratPill = (r.Gratuity === 'Yes' || r.gratuityApplicable)
-                ? `<span style="font-size: 0.68rem; font-weight: 700; background: #e0e7ff; color: #3730a3; padding: 1px 5px; border-radius: 4px;" title="Gratuity: ${escapeHtml(r['Gratuity No (If Applicable)'] || '')}">Grat</span>`
+                ? `<span style="font-size: 0.68rem; font-weight: 700; background: var(--k-violet-soft); color: var(--k-violet-text); padding: 1px 5px; border-radius: 4px;" title="Gratuity: ${escapeHtml(r['Gratuity No (If Applicable)'] || '')}">Grat</span>`
                 : '';
             const statutoryBadges = (uanPill + esicPill + npsPill + gratPill) || '<span style="color: var(--k-muted); font-size: 0.7rem;">None</span>';
 
@@ -3801,7 +3814,7 @@ function renderParsedEmployeeFinancePreview(fileName, sheetName, records, errors
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: #0284c7;">${escapeHtml(r.Employee_ID || r.employeeId)}</td>
+                    <td style="font-family: monospace; font-weight: 800; color: var(--k-info-text);">${escapeHtml(r.Employee_ID || r.employeeId)}</td>
                     <td>
                         <strong style="color: var(--k-text);">${escapeHtml(r.Account_Holder_Name || r.accountHolderName)}</strong>
                     </td>
@@ -3959,7 +3972,7 @@ function renderParsedEpfoMasterPreview(fileName, sheetName, records, errors = []
                 : `<span style="color: var(--k-muted); background: var(--k-subtle); font-weight: 600; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">${escapeHtml(uanVerify)}</span>`;
 
             const epsBadge = (r['EPS Applicable'] === 'Yes' || r.isEpsApplicable)
-                ? `<span style="font-size: 0.68rem; font-weight: 700; background: #e0e7ff; color: #3730a3; padding: 1px 5px; border-radius: 4px; margin-right: 2px;">EPS</span>`
+                ? `<span style="font-size: 0.68rem; font-weight: 700; background: var(--k-violet-soft); color: var(--k-violet-text); padding: 1px 5px; border-radius: 4px; margin-right: 2px;">EPS</span>`
                 : '';
             const edliBadge = (r['EDLI Applicable'] === 'Yes' || r.isEdliApplicable)
                 ? `<span style="font-size: 0.68rem; font-weight: 700; background: var(--k-success-soft); color: var(--k-success-text); padding: 1px 5px; border-radius: 4px;">EDLI</span>`
@@ -3968,7 +3981,7 @@ function renderParsedEpfoMasterPreview(fileName, sheetName, records, errors = []
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: #4338ca;">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
+                    <td style="font-family: monospace; font-weight: 800; color: var(--k-violet-text);">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
                     <td style="font-family: monospace; font-weight: 700; color: var(--k-text);">${escapeHtml(uan)}</td>
                     <td>
                         <code style="font-size: 0.75rem; color: var(--k-text-2);">${escapeHtml(memberId)}</code>
@@ -4064,18 +4077,18 @@ async function renderOnboardingEpfoMasterTable() {
         <div style="background: var(--k-surface); border-radius: 20px; padding: 2rem; border: 1px solid var(--border); box-shadow: var(--shadow);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 12px;">
                 <div style="display: flex; align-items: center; gap: 12px;">
-                    <div style="width: 44px; height: 44px; border-radius: 12px; background: #e0e7ff; color: #4338ca; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center;">
                         <i data-lucide="shield-check" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div>
                         <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0;">EPFO / PF Statutory Master Console</h2>
                         <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
-                            Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: #4338ca; font-weight: 700;">organizations/{orgId}/employee_pf_details/{employeeId}</code>
+                            Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: var(--k-violet-text); font-weight: 700;">organizations/{orgId}/employee_pf_details/{employeeId}</code>
                         </p>
                     </div>
                 </div>
                 <div style="display: flex; gap: 8px;">
-                    <span class="badge-verified" style="background: #eef2ff; color: #4338ca; border-color: #c7d2fe;">
+                    <span class="badge-verified" style="background: var(--k-violet-soft); color: var(--k-violet-text); border-color: var(--k-violet-border);">
                         <i data-lucide="layers"></i> ${records.length} Profiles Tracked
                     </span>
                 </div>
@@ -4100,13 +4113,13 @@ async function renderOnboardingEpfoMasterTable() {
                         ${records.map((r, i) => `
                             <tr>
                                 <td>${i + 1}</td>
-                                <td><strong style="color: #4338ca; font-family: monospace;">${escapeHtml(r.employeeId)}</strong></td>
+                                <td><strong style="color: var(--k-violet-text); font-family: monospace;">${escapeHtml(r.employeeId)}</strong></td>
                                 <td style="font-family: monospace; font-weight: 700;">${escapeHtml(r.uan || '—')}</td>
                                 <td><code style="font-size: 0.76rem;">${escapeHtml(r.currentMemberId || '—')}</code></td>
                                 <td style="font-size: 0.74rem; font-family: monospace;">${escapeHtml(r.epfoEstablishmentId || '—')}</td>
                                 <td>${escapeHtml(r.dateOfPfJoining || '—')}</td>
                                 <td>
-                                    <span style="font-size: 0.68rem; font-weight: 700; background: #e0e7ff; color: #3730a3; padding: 2px 6px; border-radius: 4px;">EPS: ${r.isEpsApplicable !== false ? 'Yes' : 'No'}</span>
+                                    <span style="font-size: 0.68rem; font-weight: 700; background: var(--k-violet-soft); color: var(--k-violet-text); padding: 2px 6px; border-radius: 4px;">EPS: ${r.isEpsApplicable !== false ? 'Yes' : 'No'}</span>
                                 </td>
                                 <td>
                                     <span style="font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: ${r.kyc?.overallStatus === 'VERIFIED' ? 'var(--k-success-soft)' : 'var(--k-warning-soft)'}; color: ${r.kyc?.overallStatus === 'VERIFIED' ? 'var(--k-success-text)' : 'var(--k-warning-text)'};">
@@ -4199,17 +4212,17 @@ function renderParsedEsicMasterPreview(fileName, sheetName, records, errors = []
                 : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem;">${escapeHtml(aadhaar)}</span>`;
 
             const familyPill = (family === 'VERIFIED' || family === 'SUBMITTED')
-                ? `<span style="color: #6b21a8; background: #f3e8ff; font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem;">${escapeHtml(family)}</span>`
+                ? `<span style="color: #6b21a8; background: var(--k-violet-soft); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem;">${escapeHtml(family)}</span>`
                 : `<span style="color: var(--k-warning-text); background: var(--k-warning-soft); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem;">${escapeHtml(family)}</span>`;
 
             const verifyPill = verified
-                ? `<span style="color: #0369a1; background: #e0f2fe; font-weight: 800; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">VERIFIED</span>`
+                ? `<span style="color: var(--k-info-text); background: var(--k-info-soft); font-weight: 800; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">VERIFIED</span>`
                 : `<span style="color: var(--k-muted); background: var(--k-subtle); font-weight: 600; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">UNVERIFIED</span>`;
 
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: #0284c7;">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
+                    <td style="font-family: monospace; font-weight: 800; color: var(--k-info-text);">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
                     <td style="font-family: monospace; font-weight: 700; color: var(--k-text);">${escapeHtml(ipNumber)}</td>
                     <td><code style="font-size: 0.75rem; color: var(--k-text-2);">${escapeHtml(employerCode)}</code></td>
                     <td style="font-size: 0.75rem; color: var(--k-text-2);">${escapeHtml(doj)}</td>
@@ -4303,18 +4316,18 @@ async function renderOnboardingEsicMasterTable() {
         <div style="background: var(--k-surface); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                 <div style="display: flex; align-items: center; gap: 12px;">
-                    <div style="width: 44px; height: 44px; border-radius: 12px; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--k-info-soft); color: var(--k-info-text); display: flex; align-items: center; justify-content: center;">
                         <i data-lucide="cross" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div>
                         <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0;">ESIC &amp; Medical Insurance Statutory Console</h2>
                         <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
-                            Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: #0284c7; font-weight: 700;">organizations/{orgId}/employee_esic_details/{employeeId}</code>
+                            Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: var(--k-info-text); font-weight: 700;">organizations/{orgId}/employee_esic_details/{employeeId}</code>
                         </p>
                     </div>
                 </div>
                 <div style="display: flex; gap: 8px;">
-                    <span class="badge-verified" style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">
+                    <span class="badge-verified" style="background: var(--k-info-soft); color: var(--k-info-text); border-color: var(--k-info-border);">
                         <i data-lucide="layers"></i> ${records.length} Profiles Tracked
                     </span>
                 </div>
@@ -4340,7 +4353,7 @@ async function renderOnboardingEsicMasterTable() {
                         ${records.map((r, i) => `
                             <tr>
                                 <td>${i + 1}</td>
-                                <td><strong style="color: #0284c7; font-family: monospace;">${escapeHtml(r.employeeId)}</strong></td>
+                                <td><strong style="color: var(--k-info-text); font-family: monospace;">${escapeHtml(r.employeeId)}</strong></td>
                                 <td style="font-family: monospace; font-weight: 700;">${escapeHtml(r.ipNumber || '—')}</td>
                                 <td><code style="font-size: 0.74rem;">${escapeHtml(r.esicEmployerCode || '—')}</code></td>
                                 <td style="font-size: 0.74rem;">${escapeHtml(r.dispensaryBranch || '—')}</td>
@@ -4356,7 +4369,7 @@ async function renderOnboardingEsicMasterTable() {
                                     </span>
                                 </td>
                                 <td>
-                                    <span style="font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #f3e8ff; color: #7c3aed;">
+                                    <span style="font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--k-violet-soft); color: var(--k-violet-text);">
                                         ${escapeHtml(r.familyDependentDetails || 'PENDING')}
                                     </span>
                                 </td>
@@ -4447,13 +4460,13 @@ function renderParsedPtMasterPreview(fileName, sheetName, records, errors = []) 
                 : `<span style="color: var(--k-text-2); background: var(--k-subtle); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-border);">Inactive</span>`;
 
             const ptAppPill = isPt
-                ? `<span style="color: #0369a1; background: #e0f2fe; font-weight: 800; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">Yes</span>`
+                ? `<span style="color: var(--k-info-text); background: var(--k-info-soft); font-weight: 800; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">Yes</span>`
                 : `<span style="color: var(--k-muted); background: var(--k-subtle); font-weight: 600; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">No</span>`;
 
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: #4338ca;">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
+                    <td style="font-family: monospace; font-weight: 800; color: var(--k-violet-text);">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
                     <td style="font-weight: 700; color: var(--k-text);">${escapeHtml(stateName)}</td>
                     <td><code style="font-size: 0.75rem; color: var(--k-text-2);">${escapeHtml(regNo)}</code></td>
                     <td style="font-size: 0.72rem; color: var(--k-muted); font-family: monospace;">${escapeHtml(slab)}</td>
@@ -4548,18 +4561,18 @@ async function renderOnboardingPtMasterTable() {
         <div style="background: var(--k-surface); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                 <div style="display: flex; align-items: center; gap: 12px;">
-                    <div style="width: 44px; height: 44px; border-radius: 12px; background: #e0e7ff; color: #4338ca; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center;">
                         <i data-lucide="scale" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div>
                         <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0;">Professional Tax (PT) Statutory Master Console</h2>
                         <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
-                            Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: #4338ca; font-weight: 700;">organizations/{orgId}/employee_pt_details/{employeeId}</code>
+                            Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: var(--k-violet-text); font-weight: 700;">organizations/{orgId}/employee_pt_details/{employeeId}</code>
                         </p>
                     </div>
                 </div>
                 <div style="display: flex; gap: 8px;">
-                    <span class="badge-verified" style="background: #e0e7ff; color: #3730a3; border-color: #c7d2fe;">
+                    <span class="badge-verified" style="background: var(--k-violet-soft); color: var(--k-violet-text); border-color: var(--k-violet-border);">
                         <i data-lucide="layers"></i> ${records.length} Profiles Tracked
                     </span>
                 </div>
@@ -4584,7 +4597,7 @@ async function renderOnboardingPtMasterTable() {
                         ${records.map((r, i) => `
                             <tr>
                                 <td>${i + 1}</td>
-                                <td><strong style="color: #4338ca; font-family: monospace;">${escapeHtml(r.employeeId)}</strong></td>
+                                <td><strong style="color: var(--k-violet-text); font-family: monospace;">${escapeHtml(r.employeeId)}</strong></td>
                                 <td style="font-weight: 700; color: var(--k-text);">${escapeHtml(r.state || 'Karnataka')}</td>
                                 <td><code style="font-size: 0.74rem;">${escapeHtml(r.ptRegistrationNo || '—')}</code></td>
                                 <td style="font-size: 0.74rem; font-family: monospace; color: var(--k-muted);">${escapeHtml(r.ptSlab || '—')}</td>
@@ -5294,24 +5307,24 @@ async function renderOnboardingGratuityMasterTable() {
         <div style="background: var(--k-surface); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 12px;">
                 <div style="display: flex; align-items: center; gap: 12px;">
-                    <div style="width: 44px; height: 44px; border-radius: 12px; background: #e0e7ff; color: #4338ca; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center;">
                         <i data-lucide="award" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div>
                         <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0;">Payment of Gratuity Act, 1972 Statutory Master Console</h2>
                         <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
-                            Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: #4338ca; font-weight: 700;">organizations/{orgId}/employee_gratuity_details/{employeeId}</code>
+                            Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: var(--k-violet-text); font-weight: 700;">organizations/{orgId}/employee_gratuity_details/{employeeId}</code>
                         </p>
                     </div>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <span class="badge-verified" style="background: #e0e7ff; color: #3730a3; border-color: #c7d2fe;">
+                    <span class="badge-verified" style="background: var(--k-violet-soft); color: var(--k-violet-text); border-color: var(--k-violet-border);">
                         <i data-lucide="users"></i> ${records.length} Profiles Tracked
                     </span>
                     <span class="badge-verified" style="background: var(--k-success-soft); color: var(--k-success-text); border-color: var(--k-success-border);">
                         <i data-lucide="shield-check"></i> ${totalVested} Vested (&ge;5 Yrs)
                     </span>
-                    <span class="badge-verified" style="background: #fff7ed; color: #9a3412; border-color: #fed7aa;">
+                    <span class="badge-verified" style="background: var(--k-warning-soft); color: #9a3412; border-color: var(--k-warning-border);">
                         <i data-lucide="clock"></i> ${totalPending} Pending F&amp;F
                     </span>
                     <span class="badge-verified" style="background: var(--k-subtle); color: var(--k-text); border-color: var(--k-border); font-family: monospace;">
@@ -5502,13 +5515,13 @@ function renderParsedSalaryStructurePreview(fileName, sheetName, records, firest
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: #0284c7;">${escapeHtml(r.Employee_ID || r.employeeId)}</td>
+                    <td style="font-family: monospace; font-weight: 800; color: var(--k-info-text);">${escapeHtml(r.Employee_ID || r.employeeId)}</td>
                     <td style="font-size: 0.78rem; font-weight: 600; color: var(--k-text-2);">${escapeHtml(r.Effective_From || r.effectiveFrom)}</td>
                     <td>
                         <strong style="color: var(--k-text); font-family: monospace; font-size: 0.78rem;">${escapeHtml(r.Salary_Structure_Code || r.salaryStructureCode)}</strong>
                     </td>
                     <td>
-                        <span style="font-weight: 700; color: #4f46e5; background: #eef2ff; padding: 2px 6px; border-radius: 6px; font-family: monospace; font-size: 0.78rem;">
+                        <span style="font-weight: 700; color: var(--k-violet-text); background: var(--k-violet-soft); padding: 2px 6px; border-radius: 6px; font-family: monospace; font-size: 0.78rem;">
                             ${escapeHtml(r.Component_Code || r.componentCode)}
                         </span>
                     </td>
@@ -6040,7 +6053,7 @@ function renderParsedHolidayCalendarPreview(fileName, sheetName, records, firest
             const isAct = r.Active !== undefined ? r.Active : r.isActive;
 
             return `
-                <tr style="${hasError ? 'background: #fff1f2;' : ''}">
+                <tr style="${hasError ? 'background: var(--k-danger-soft);' : ''}">
                     <td style="font-weight: 700; color: var(--k-muted);">${idx + 1}</td>
                     <td>
                         <strong style="color: var(--k-text); font-family: monospace; font-size: 0.78rem;">${escapeHtml(r.Holiday_Calendar_Code || r.calendarCode)}</strong>
@@ -6057,7 +6070,7 @@ function renderParsedHolidayCalendarPreview(fileName, sheetName, records, firest
                         ${escapeHtml(r.Holiday_Name || r.holidayName)}
                     </td>
                     <td>
-                        <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; background: #e0e7ff; color: #3730a3;">
+                        <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; background: var(--k-violet-soft); color: var(--k-violet-text);">
                             ${escapeHtml(r.Holiday_Type || r.holidayType || 'National')}
                         </span>
                     </td>
@@ -6391,7 +6404,7 @@ function renderParsedRolePermissionPreview(fileName, sheetName, records, firesto
     if (roleTotalActiveDisplay) roleTotalActiveDisplay.textContent = activeCount;
 
     if (parsedRolePermissionTableBody) {
-        const badgeHelper = window.KylrxRbacUIController ? window.KylrxRbacUIController.getBadgeStyle : (p) => 'background: #f1f5f9; color: #475569;';
+        const badgeHelper = window.KylrxRbacUIController ? window.KylrxRbacUIController.getBadgeStyle : (p) => 'background: #f1f5f9; color: var(--k-text-2);';
 
         parsedRolePermissionTableBody.innerHTML = records.map((r, i) => {
             const isRole = String(r.Role_Code_or_Employee_Code).startsWith('ROLE_');
@@ -6402,7 +6415,7 @@ function renderParsedRolePermissionPreview(fileName, sheetName, records, firesto
                         ${r.Role_Code_or_Employee_Code}
                     </td>
                     <td>
-                        <span style="font-size: 0.7rem; padding: 2px 6px; border-radius: 6px; font-weight: 800; ${isRole ? 'background: #eff6ff; color: var(--k-accent-text);' : 'background: #fdf2f8; color: #9d174d;'}">
+                        <span style="font-size: 0.7rem; padding: 2px 6px; border-radius: 6px; font-weight: 800; ${isRole ? 'background: var(--k-info-soft); color: var(--k-accent-text);' : 'background: var(--k-danger-soft); color: #9d174d;'}">
                             ${isRole ? 'BASE_ROLE' : 'OVERRIDE'}
                         </span>
                     </td>
@@ -6624,7 +6637,7 @@ function renderParsedWorkflowRulesPreview(fileName, sheetName, records, workflow
             if (r.Approver_Type === 'Specific_Employee') {
                 targetLabel = `<span style="font-size: 0.72rem; font-weight: 700; color: var(--k-warning-text); background: var(--k-warning-soft); padding: 2px 6px; border-radius: 4px;">ID: ${r.Approver_Employee_ID}</span>`;
             } else if (r.Approver_Type === 'Role_Based') {
-                targetLabel = `<span style="font-size: 0.72rem; font-weight: 700; color: #4338ca; background: #e0e7ff; padding: 2px 6px; border-radius: 4px;">Role: ${r.Approver_Role_Code}</span>`;
+                targetLabel = `<span style="font-size: 0.72rem; font-weight: 700; color: var(--k-violet-text); background: var(--k-violet-soft); padding: 2px 6px; border-radius: 4px;">Role: ${r.Approver_Role_Code}</span>`;
             } else {
                 targetLabel = `<span style="font-size: 0.72rem; color: var(--k-muted);">Dynamic</span>`;
             }
@@ -6632,7 +6645,7 @@ function renderParsedWorkflowRulesPreview(fileName, sheetName, records, workflow
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${i + 1}</td>
-                    <td style="font-weight: 800; font-family: monospace; color: #0284c7;">
+                    <td style="font-weight: 800; font-family: monospace; color: var(--k-info-text);">
                         ${r.Workflow_Code}
                     </td>
                     <td>
@@ -6643,7 +6656,7 @@ function renderParsedWorkflowRulesPreview(fileName, sheetName, records, workflow
                     <td style="font-weight: 600;">${r.Transaction_Type}</td>
                     <td style="text-align: center; font-weight: 800; color: var(--k-text);">${r.Step_No}</td>
                     <td>
-                        <span style="font-size: 0.72rem; padding: 2px 6px; border-radius: 6px; background: #e0f2fe; color: #0369a1; font-weight: 700;">
+                        <span style="font-size: 0.72rem; padding: 2px 6px; border-radius: 6px; background: var(--k-info-soft); color: var(--k-info-text); font-weight: 700;">
                             ${r.Approver_Type}
                         </span>
                     </td>
@@ -6875,11 +6888,11 @@ function renderParsedPayrollComponentPreview(fileName, sheetName, records, fires
     if (parsedPayrollComponentsTableBody) {
         parsedPayrollComponentsTableBody.innerHTML = records.map((r, i) => {
             const typeBadge = {
-                'Earning': 'background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0;',
-                'Deduction': 'background: #fffbeb; color: #d97706; border: 1px solid #fde68a;',
-                'Reimbursement': 'background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe;',
-                'Employer_Contribution': 'background: #faf5ff; color: #7c3aed; border: 1px solid #e9d5ff;'
-            }[r.Component_Type] || 'background: #f1f5f9; color: #475569;';
+                'Earning': 'background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border);',
+                'Deduction': 'background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border);',
+                'Reimbursement': 'background: var(--k-info-soft); color: var(--k-info-text); border: 1px solid var(--k-info-border);',
+                'Employer_Contribution': 'background: var(--k-violet-soft); color: var(--k-violet-text); border: 1px solid var(--k-violet-border);'
+            }[r.Component_Type] || 'background: #f1f5f9; color: var(--k-text-2);';
 
             const valDisplay = r.Calculation_Method === 'Percentage'
                 ? `${r.Value_or_Percentage}% of ${r.Percentage_Basis || 'BASIC'}`

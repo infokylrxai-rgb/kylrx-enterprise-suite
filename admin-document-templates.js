@@ -595,11 +595,14 @@ function printPreviewDoc() {
     const content = document.getElementById('printable-preview-frame')?.innerHTML;
     if (!content) return;
     const win = window.open('', '_blank');
+    // The preview's colours are theme variables; the print window loads the theme and prints in
+    // light, or every coloured element (borders, highlights) printed with no colour at all.
     win.document.write(`
         <!DOCTYPE html>
-        <html>
+        <html data-theme="light">
         <head>
             <title>Kylrx AI Document Print Preview</title>
+            <link rel="stylesheet" href="${window.location.origin}/kylrx-theme.css">
             <style>
                 @page { margin: 20mm; }
                 body { font-family: 'Outfit', 'Inter', -apple-system, sans-serif; color: #0f172a; line-height: 1.7; padding: 20px; }

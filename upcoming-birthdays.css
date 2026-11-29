@@ -46,7 +46,7 @@
     height: 44px;
     border-radius: 14px;
     background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
-    color: #db2777;
+    color: var(--k-danger-text);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -203,10 +203,10 @@
     font-size: 1.125rem;
 }
 
-.bday-sum-icon.pink { background: #fdf2f8; color: #db2777; border: 1px solid #fbcfe8; }
+.bday-sum-icon.pink { background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border); }
 .bday-sum-icon.amber { background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border); }
 .bday-sum-icon.blue { background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); }
-.bday-sum-icon.purple { background: var(--k-subtle); color: #9333ea; border: 1px solid #e9d5ff; }
+.bday-sum-icon.purple { background: var(--k-subtle); color: var(--k-violet-text); border: 1px solid var(--k-violet-border); }
 
 .bday-sum-details {
     min-width: 0;
@@ -302,7 +302,7 @@
 }
 
 .group-date-badge i {
-    color: #6366f1;
+    color: var(--k-violet-text);
 }
 
 .group-countdown-pill {
@@ -323,9 +323,9 @@
 }
 
 .group-countdown-pill.upcoming {
-    background: #e0e7ff;
-    color: #4338ca;
-    border: 1px solid #c7d2fe;
+    background: var(--k-violet-soft);
+    color: var(--k-violet-text);
+    border: 1px solid var(--k-violet-border);
 }
 
 .group-countdown-pill.passed {
@@ -437,7 +437,7 @@
 
 .bday-member-dept {
     font-size: 0.7rem;
-    color: #6366f1;
+    color: var(--k-violet-text);
     font-weight: 700;
     margin-top: 2px;
     display: flex;

@@ -227,14 +227,14 @@
 
         /* AI assist (compose, audience, pre-send check) */
         .ai-assist-box { background: linear-gradient(135deg, #f5f3ff, #eff6ff); border: 1px solid var(--k-border); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
-        .ai-assist-title { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 800; color: #5b21b6; text-transform: uppercase; letter-spacing: 0.3px; }
-        .ai-assist-mode { margin-left: auto; font-size: 0.7rem; font-weight: 700; color: #7c3aed; text-transform: none; letter-spacing: 0; }
-        .ai-assist-box textarea, .ai-assist-box input, .ai-assist-box select { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #c4b5fd; font-size: 0.8rem; font-family: inherit; background: var(--k-surface); outline: none; box-sizing: border-box; }
+        .ai-assist-title { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 800; color: var(--k-violet-text); text-transform: uppercase; letter-spacing: 0.3px; }
+        .ai-assist-mode { margin-left: auto; font-size: 0.7rem; font-weight: 700; color: var(--k-violet-text); text-transform: none; letter-spacing: 0; }
+        .ai-assist-box textarea, .ai-assist-box input, .ai-assist-box select { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--k-violet-border); font-size: 0.8rem; font-family: inherit; background: var(--k-surface); outline: none; box-sizing: border-box; }
         .ai-assist-box select { width: auto; }
         .ai-assist-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #7c3aed; color: #fff; border: 1px solid #7c3aed; border-radius: 8px; padding: 8px 14px; font-size: 0.8rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
         .ai-assist-btn:disabled { opacity: 0.6; cursor: wait; }
-        .ai-assist-btn-outline { background: var(--k-surface); color: #6d28d9; border-color: #c4b5fd; }
-        .ai-assist-result { font-size: 0.75rem; color: #5b21b6; line-height: 1.45; }
+        .ai-assist-btn-outline { background: var(--k-surface); color: var(--k-violet-text); border-color: var(--k-violet-border); }
+        .ai-assist-result { font-size: 0.75rem; color: var(--k-violet-text); line-height: 1.45; }
         .ai-assist-result:empty { display: none; }
         .ai-review-card { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--k-surface); display: flex; flex-direction: column; gap: 6px; }
         .ai-review-item { font-size: 0.75rem; padding: 6px 9px; border-radius: 8px; }
@@ -381,8 +381,8 @@
                     <span>OTP Security Studio (2.3)</span>
                 </button>
                 <button class="bulk-tab-btn" data-tab="ai_builder">
-                    <i data-lucide="sparkles" style="width: 16px; height: 16px; color: #9333ea;"></i>
-                    <span style="font-weight: 800; color: #9333ea;">AI-Assisted Builder (2.4)</span>
+                    <i data-lucide="sparkles" style="width: 16px; height: 16px; color: var(--k-violet-text);"></i>
+                    <span style="font-weight: 800; color: var(--k-violet-text);">AI-Assisted Builder (2.4)</span>
                 </button>
                 <button class="bulk-tab-btn" data-tab="audit_trail">
                     <i data-lucide="file-check-2" style="width: 16px; height: 16px;"></i>
@@ -410,7 +410,7 @@
 
                         <div class="action-select-card" data-action="OTP_VERIFICATION">
                             <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 6px;">
-                                <div style="width: 32px; height: 32px; border-radius: 8px; background: #fdf4ff; color: #9333ea; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center;">
                                     <i data-lucide="key" style="width: 18px; height: 18px;"></i>
                                 </div>
                                 <strong style="font-size: 0.875rem; color: var(--k-text);">OTP Verification</strong>
@@ -484,7 +484,7 @@
                     </div>
                 </div>
 
-                <div id="validationWarningsBox" style="display: none; background: var(--k-danger-soft); border: 1.5px solid #fecdd3; border-radius: 12px; padding: 12px 16px; margin-bottom: 1.5rem;"></div>
+                <div id="validationWarningsBox" style="display: none; background: var(--k-danger-soft); border: 1.5px solid var(--k-danger-border); border-radius: 12px; padding: 12px 16px; margin-bottom: 1.5rem;"></div>
 
                 <!-- Payload Form & Controls -->
                 <div style="display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 1.5rem; margin-bottom: 2rem;">
@@ -654,11 +654,11 @@
                 </div>
 
                 <!-- Failed Items Review & Safe Retries (PRD §2.1 & §2.2) -->
-                <div id="failedItemsReviewCard" style="display: none; background: var(--k-surface); border: 1.5px solid #fecdd3; border-radius: 16px; padding: 1.5rem; margin-top: 1.5rem;">
+                <div id="failedItemsReviewCard" style="display: none; background: var(--k-surface); border: 1.5px solid var(--k-danger-border); border-radius: 16px; padding: 1.5rem; margin-top: 1.5rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
                         <div>
                             <h4 style="font-size: 1rem; font-weight: 800; color: #9f1239; margin: 0;">Failed Items Listed for Review</h4>
-                            <p style="font-size: 0.75rem; color: #be123c; margin: 2px 0 0 0;">Retries avoid duplicate actions on already completed items.</p>
+                            <p style="font-size: 0.75rem; color: var(--k-danger-text); margin: 2px 0 0 0;">Retries avoid duplicate actions on already completed items.</p>
                         </div>
                         <button id="btnRetryFailedItems" onclick="retryFailedItemsAction()" style="background: #e11d48; color: white; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 0.8rem; cursor: pointer;">
                             🔄 Safe Retry Failed Items (0 Duplicates Guaranteed)
@@ -673,7 +673,7 @@
             <!-- TAB 3: SEPARATE OTP SECURITY STUDIO (PRD §2.3)                    -->
             <!-- ================================================================= -->
             <div id="pane_otp_studio" class="bulk-tab-pane" style="display: none;">
-                <div style="background: #fdf4ff; border: 1px solid #f0abfc; border-radius: 14px; padding: 14px 18px; margin-bottom: 1.5rem;">
+                <div style="background: var(--k-violet-soft); border: 1px solid #f0abfc; border-radius: 14px; padding: 14px 18px; margin-bottom: 1.5rem;">
                     <h4 style="font-size: 1rem; font-weight: 800; color: #701a75; margin: 0 0 4px 0;">Specification: Strict Email & OTP Separation</h4>
                     <p style="font-size: 0.8rem; color: #86198f; margin: 0; line-height: 1.4;">
                         "Email notifications and OTP verification should be treated separately. OTPs should expire, work only once and have attempt limits."
@@ -705,9 +705,9 @@
                             Generate 6-Digit OTP
                         </button>
 
-                        <div id="otpResultBox" style="display: none; background: var(--k-subtle); border: 1.5px dashed #d8b4fe; border-radius: 12px; padding: 14px; margin-top: 14px; text-align: center;">
+                        <div id="otpResultBox" style="display: none; background: var(--k-subtle); border: 1.5px dashed var(--k-violet-border); border-radius: 12px; padding: 14px; margin-top: 14px; text-align: center;">
                             <div style="font-size: 0.7rem; font-weight: 800; color: #6b21a8; text-transform: uppercase;">Generated Passcode (Dev Preview)</div>
-                            <div id="otpGeneratedCode" style="font-size: 1.875rem; font-weight: 800; color: #7e22ce; letter-spacing: 4px; margin: 4px 0;">849201</div>
+                            <div id="otpGeneratedCode" style="font-size: 1.875rem; font-weight: 800; color: var(--k-violet-text); letter-spacing: 4px; margin: 4px 0;">849201</div>
                             <div style="font-size: 0.7rem; color: #6b21a8;">ID: <span id="otpGeneratedId">OTP-12345</span></div>
                         </div>
                     </div>
@@ -737,7 +737,7 @@
             <!-- ================================================================= -->
             <div id="pane_ai_builder" class="bulk-tab-pane" style="display: none;">
                 <!-- PRD §2.4 Specification Header -->
-                <div style="background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); border: 1.5px solid #d8b4fe; border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(147, 51, 234, 0.05);">
+                <div style="background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); border: 1.5px solid var(--k-violet-border); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(147, 51, 234, 0.05);">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
                         <div>
                             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
@@ -748,9 +748,9 @@
                                 "The notes request AI recommendations to help users build alerts or similar configurations. AI should guide the user, not take control of sensitive actions."
                             </p>
                         </div>
-                        <div style="background: var(--k-surface); border: 1px solid #d8b4fe; border-radius: 10px; padding: 6px 12px; display: flex; align-items: center; gap: 8px;">
+                        <div style="background: var(--k-surface); border: 1px solid var(--k-violet-border); border-radius: 10px; padding: 6px 12px; display: flex; align-items: center; gap: 8px;">
                             <span style="width: 8px; height: 8px; border-radius: 50%; background: #9333ea; display: inline-block;"></span>
-                            <span style="font-size: 0.75rem; font-weight: 800; color: #7e22ce;">Safety Gate: Draft Mandatory</span>
+                            <span style="font-size: 0.75rem; font-weight: 800; color: var(--k-violet-text);">Safety Gate: Draft Mandatory</span>
                         </div>
                     </div>
 
@@ -819,14 +819,14 @@
                 <!-- Steps 2, 3, 4, 5, 6: AI Suggestions & Interactive Edit / Reject Workspace -->
                 <div id="aiDraftResultContainer" style="display: none;">
                     <!-- Draft Metadata Header Strip -->
-                    <div style="background: var(--k-surface); border: 1.5px solid #d8b4fe; border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <div style="background: var(--k-surface); border: 1.5px solid var(--k-violet-border); border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <div>
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <span id="aiDraftStatusBadge" style="background: var(--k-warning-soft); color: var(--k-warning-text); padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">DRAFT</span>
                                 <h3 id="aiDraftTitleHeader" style="font-size: 1.125rem; font-weight: 800; color: var(--k-text); margin: 0;">Attendance: 3 Consecutive Absences Notification</h3>
                             </div>
                             <div style="font-size: 0.75rem; color: var(--k-muted); margin-top: 4px;">
-                                ID: <span id="aiDraftIdDisplay" style="font-family: monospace; font-weight: 700; color: #7e22ce;">ALERT-DRAFT-01</span> • 
+                                ID: <span id="aiDraftIdDisplay" style="font-family: monospace; font-weight: 700; color: var(--k-violet-text);">ALERT-DRAFT-01</span> • 
                                 Confidence: <strong id="aiDraftConfidence" style="color: var(--k-success-text);">95%</strong> • 
                                 Domain: <span id="aiDraftCategory" style="font-weight: 700;">Workforce Monitoring</span>
                             </div>
@@ -834,7 +834,7 @@
 
                         <!-- Action Buttons: Reject & Save -->
                         <div style="display: flex; gap: 8px;">
-                            <button onclick="rejectCurrentDraft()" style="background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                            <button onclick="rejectCurrentDraft()" style="background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border); padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;">
                                 <span>✕ Reject Suggestion</span>
                             </button>
                             <button onclick="saveDraftEdits()" style="background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;">

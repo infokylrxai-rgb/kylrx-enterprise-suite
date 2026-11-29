@@ -78,7 +78,7 @@ async function showSaveNotice() {
     const notice = document.createElement('div');
     notice.id = 'inactivitySaveNotice';
     notice.style.cssText = 'margin: 0 0 1.25rem; padding: 12px 16px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;'
-        + (status.localTestDatabase ? 'background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;' : 'background:#fffbeb;color:#92400e;border:1px solid #fde68a;');
+        + (status.localTestDatabase ? 'background:var(--k-info-soft);color:var(--k-info-text);border:1px solid var(--k-info-border);' : 'background:var(--k-warning-soft);color:var(--k-warning-text);border:1px solid var(--k-warning-border);');
     notice.textContent = status.localTestDatabase
         ? 'Local test database: changes on this page go to the local copy of your Firebase data, not the live project.'
         : 'Saving is paused: Firebase is not accepting changes right now (the daily Firestore write quota is used up). The radar is read-only until the quota resets.';
@@ -131,7 +131,7 @@ function renderInactivityList(list) {
         container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--text-muted);">${currentFilter === 'suspended' ? 'No suspended profiles.' : 'No critical inactivity detected — everyone invited has signed in.'}</div>`;
         return;
     }
-    const riskStyle = { high: 'background:#fef2f2;color:#b91c1c', medium: 'background:#fff7ed;color:#c2410c', low: 'background:#ecfdf5;color:#047857' };
+    const riskStyle = { high: 'background:var(--k-danger-soft);color:var(--k-danger-text)', medium: 'background:var(--k-warning-soft);color:var(--k-warning-text)', low: 'background:var(--k-success-soft);color:var(--k-success-text)' };
     container.innerHTML = list.map(p => {
         const suspended = p.status === 'Suspended';
         const untilSuspend = Math.max(0, overview.rules.thresholdSuspendHours - p.hoursSinceInvite);
@@ -139,7 +139,7 @@ function renderInactivityList(list) {
         <div class="profile-card">
             <div class="profile-header">
                 <div class="profile-avatar">${esc(String(p.name || 'U').charAt(0).toUpperCase())}</div>
-                <span class="timer-badge" style="${suspended ? '' : 'background: #fff7ed; color: #f97316;'}">
+                <span class="timer-badge" style="${suspended ? '' : 'background: var(--k-warning-soft); color: #f97316;'}">
                     <i data-lucide="${suspended ? 'clock' : 'alert-triangle'}"></i> ${esc(fmtWait(p.hoursSinceInvite))} waiting
                 </span>
             </div>

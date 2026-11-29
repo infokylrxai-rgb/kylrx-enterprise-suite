@@ -543,7 +543,7 @@
             if (goal.status === 'completed') {
                 dateBadge = `<span style="font-size: 0.72rem; font-weight: 700; color: var(--k-success-text); background: var(--k-success-soft); padding: 3px 8px; border-radius: 8px;">Completed</span>`;
             } else if (diffDays < 0) {
-                dateBadge = `<span style="font-size: 0.72rem; font-weight: 700; color: #e11d48; background: #ffe4e6; padding: 3px 8px; border-radius: 8px;">${Math.abs(diffDays)}d Overdue</span>`;
+                dateBadge = `<span style="font-size: 0.72rem; font-weight: 700; color: var(--k-danger-text); background: var(--k-danger-soft); padding: 3px 8px; border-radius: 8px;">${Math.abs(diffDays)}d Overdue</span>`;
             } else if (diffDays === 0) {
                 dateBadge = `<span style="font-size: 0.72rem; font-weight: 700; color: var(--k-warning-text); background: var(--k-warning-soft); padding: 3px 8px; border-radius: 8px;">Due Today</span>`;
             } else {
@@ -556,7 +556,7 @@
                 <div>
                     <!-- Top Category & Status Header -->
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;">
-                        <span style="font-size: 0.72rem; font-weight: 800; color: var(--primary, #ec4899); background: var(--primary-light, #fdf2f8); border: 1px solid var(--primary-mid, #fbcfe8); padding: 4px 10px; border-radius: 20px; text-transform: uppercase;">
+                        <span style="font-size: 0.72rem; font-weight: 800; color: var(--primary, #ec4899); background: var(--primary-light, #fdf2f8); border: 1px solid var(--primary-mid, var(--k-danger-border)); padding: 4px 10px; border-radius: 20px; text-transform: uppercase;">
                             ${escapeHtml(goal.category || 'Technical Excellence')}
                         </span>
                         <div style="display: flex; align-items: center; gap: 6px;">
@@ -597,7 +597,7 @@
                             </span>
                             <span style="font-size: 0.85rem; font-weight: 800; color: var(--primary-dark, #be185d);">${progress}%</span>
                         </div>
-                        <div style="width: 100%; height: 8px; background: #fdf2f8; border-radius: 999px; overflow: hidden; border: 1px solid var(--border, var(--k-border));">
+                        <div style="width: 100%; height: 8px; background: var(--k-danger-soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--border, var(--k-border));">
                             <div style="width: ${progress}%; height: 100%; background: linear-gradient(90deg, #ec4899, #be185d); border-radius: 999px; transition: width 0.4s ease;"></div>
                         </div>
                     </div>

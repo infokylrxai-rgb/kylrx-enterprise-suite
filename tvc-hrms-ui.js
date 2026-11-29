@@ -38,7 +38,7 @@ function injectStatusBar() {
 
     const pill = document.createElement('div');
     pill.id = 'hrmsStatusPill';
-    pill.style.cssText = 'display:flex;align-items:center;gap:8px;background:rgba(16,185,129,0.1);padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:700;color:#10b981;border:1px solid rgba(16,185,129,0.2);';
+    pill.style.cssText = 'display:flex;align-items:center;gap:8px;background:rgba(16,185,129,0.1);padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:700;color:var(--k-success-text);border:1px solid rgba(16,185,129,0.2);';
     pill.innerHTML = `<span style="width:6px;height:6px;border-radius:50%;background:var(--k-success);box-shadow:0 0 6px #10b981;"></span><span id="hrmsScorePill">SCORE: --</span>`;
     topControls.insertBefore(pill, topControls.firstChild);
 }
@@ -91,11 +91,11 @@ function buildHRMSViewHTML() {
             </div>
             <div class="fin-card" style="border-left:4px solid #0ea5e9;">
                 <span class="fin-card-label">Active Time</span>
-                <span class="fin-card-value" id="hrmsActiveTime" style="color:#0ea5e9;">0m</span>
+                <span class="fin-card-value" id="hrmsActiveTime" style="color:var(--k-info-text);">0m</span>
             </div>
             <div class="fin-card" style="border-left:4px solid #8b5cf6;">
                 <span class="fin-card-label">Focus Switches</span>
-                <span class="fin-card-value" id="hrmsFocusCount" style="color:#8b5cf6;">0</span>
+                <span class="fin-card-value" id="hrmsFocusCount" style="color:var(--k-violet-text);">0</span>
             </div>
         </div>
         <div class="fin-stat-cards" style="grid-column:1/3;">
@@ -131,7 +131,7 @@ function buildPayrollViewHTML() {
         <div class="fin-stat-cards">
             <div class="fin-card" style="border-left:4px solid #0ea5e9;">
                 <span class="fin-card-label">Base Salary</span>
-                <span class="fin-card-value" id="payBase" style="color:#0ea5e9;">₹0</span>
+                <span class="fin-card-value" id="payBase" style="color:var(--k-info-text);">₹0</span>
             </div>
             <div class="fin-card" style="border-left:4px solid #ef4444;">
                 <span class="fin-card-label">Penalty</span>
@@ -143,7 +143,7 @@ function buildPayrollViewHTML() {
             </div>
             <div class="fin-card" style="border-left:4px solid #8b5cf6;">
                 <span class="fin-card-label">Final Salary</span>
-                <span class="fin-card-value" id="payFinal" style="color:#8b5cf6;">₹0</span>
+                <span class="fin-card-value" id="payFinal" style="color:var(--k-violet-text);">₹0</span>
             </div>
         </div>
         <div class="fin-chart-container" style="grid-column:1/3;">

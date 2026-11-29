@@ -107,7 +107,7 @@ class FeedbackServiceClass {
             }
 
             .kylrx-toast-msg {
-                color: #cbd5e1;
+                color: var(--k-muted);
                 font-size: 0.8rem;
                 word-break: break-word;
             }

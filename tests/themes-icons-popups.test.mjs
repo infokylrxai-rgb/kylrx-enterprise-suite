@@ -129,7 +129,36 @@ describe('popups', () => {
   });
 });
 
+describe('pages load only what production serves', () => {
+  it('every services/ and utils/ script a page loads is on the server allow-list', () => {
+    const server = read('server.js');
+    const a = server.indexOf('const STATIC_BROWSER_SERVICES =');
+    const allow = new Function('return ' + server.slice(a, server.indexOf('app.use((req, res, next) => {', a)).replace('const STATIC_BROWSER_SERVICES =', '').trim().replace(/;$/, ''))();
+    const refused = [];
+    for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith('.html'))) {
+      for (const m of read(f).matchAll(/src="\.?\/?((?:services|utils)\/[^"?#]+)/g)) if (!allow.has(('/' + m[1]).toLowerCase())) refused.push(f + ' -> ' + m[1]);
+    }
+    // the Payroll Components Catalog tab was empty: its script was never loaded, and would have been refused
+    assert.deepEqual(refused, []);
+    assert.match(read('admin-onboarding-upload.html'), /services\/payroll-components-ui-controller\.js/);
+  });
+});
+
+describe('bulk onboarding', () => {
+  it('an unfilled template is reported as empty, not as unrecognised sheets', () => {
+    assert.match(read('admin-onboarding-upload.js'), /The File Has No Rows Yet/);
+  });
+});
+
 describe('labels people read', () => {
+  it('no half-removed "&amp;" left in visible text', () => {
+    const left = [];
+    for (const f of fs.readdirSync(ROOT).filter(x => /\.(html|js)$/.test(x))) {
+      const s = read(f);
+      for (const m of s.matchAll(/(^|[^&a-zA-Z])amp; ?[0-9§]/g)) left.push(f + ': ' + s.slice(m.index, m.index + 30));
+    }
+    assert.deepEqual(left, []);
+  });
   it('the dashboard shows no spec references', () => {
     const html = read('admin-dashboard.html').replace(/<!--[\s\S]*?-->/g, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
     const left = html.match(/PRD ?(§|Section)[^<]{0,30}/g) || [];

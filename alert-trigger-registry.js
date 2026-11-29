@@ -593,7 +593,7 @@ await eventBus.emit('${trigger.eventKey}', {<br/>
                         <strong style="color: var(--k-text);">${trigger.displayName}</strong>
                         <div style="font-size: 0.78rem; color: var(--k-muted); margin-top: 2px;">${trigger.description}</div>
                     </div>
-                    <div style="font-family: monospace; font-size: 0.78rem; font-weight: 800; background: #e0e7ff; color: #1e40af; padding: 4px 10px; border-radius: 6px;">
+                    <div style="font-family: monospace; font-size: 0.78rem; font-weight: 800; background: var(--k-violet-soft); color: var(--k-info-text); padding: 4px 10px; border-radius: 6px;">
                         Rule: ${trigger.metric} ${trigger.comparator} ${trigger.thresholdValue}
                     </div>
                 </div>
@@ -823,7 +823,7 @@ await eventBus.emit('${trigger.eventKey}', {<br/>
                 </div>
                 <div style="text-align: right; font-size: 0.75rem;">
                     <div>⏱️ Runtime: <strong>${result.executionDurationMs || 4}ms</strong></div>
-                    <div style="color: #059669; font-weight: 700; margin-top: 2px;">🔒 0 Side-Effects Certified</div>
+                    <div style="color: var(--k-success-text); font-weight: 700; margin-top: 2px;">🔒 0 Side-Effects Certified</div>
                 </div>
             </div>
             <div style="font-family: 'Consolas', monospace; font-size: 0.78rem; line-height: 1.5; color: #f8fafc;">
@@ -842,7 +842,7 @@ await eventBus.emit('${trigger.eventKey}', {<br/>
                         <span style="font-weight: 800; color: ${statusColor};">${step.stage}</span>
                         <span>[${step.status}]</span>
                     </div>
-                    <div style="margin-top: 2px; color: #cbd5e1;">${step.details}</div>
+                    <div style="margin-top: 2px; color: var(--k-muted);">${step.details}</div>
                 </div>
             `;
         });

@@ -285,7 +285,7 @@
         .log-time { color: var(--text-muted); font-family: 'Roboto Mono', monospace; }
         .log-type { font-weight: 800; font-size: 0.7rem; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; width: fit-content; }
         .type-tab { background: var(--k-danger-soft); color: var(--k-danger-text); }
-        .type-focus { background: #fff7ed; color: #f97316; }
+        .type-focus { background: var(--k-warning-soft); color: #f97316; }
         .type-active { background: var(--k-success-soft); color: var(--k-success-text); }
         .log-msg { font-weight: 600; }
 
@@ -1430,7 +1430,7 @@
             if (!banner) {
                 banner = document.createElement('div');
                 banner.id = 'underHoursBanner';
-                banner.style.cssText = 'position:fixed;top:70px;right:24px;background:#fef2f2;border:1.5px solid #fecaca;border-radius:16px;padding:16px 20px;z-index:9999;box-shadow:0 8px 24px rgba(239,68,68,0.15);max-width:340px;font-family:inherit;animation:fadeInRight 0.4s ease;';
+                banner.style.cssText = 'position:fixed;top:70px;right:24px;background:var(--k-danger-soft);border:1.5px solid var(--k-danger-border);border-radius:16px;padding:16px 20px;z-index:9999;box-shadow:0 8px 24px rgba(239,68,68,0.15);max-width:340px;font-family:inherit;animation:fadeInRight 0.4s ease;';
                 document.body.appendChild(banner);
             }
             banner.innerHTML = `
@@ -1567,7 +1567,7 @@
             if (!banner) {
                 banner = document.createElement('div');
                 banner.id = 'focusAlertBanner';
-                banner.style.cssText = 'position:fixed;top:180px;right:24px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:16px;padding:16px 20px;z-index:9999;box-shadow:0 8px 24px rgba(217,119,6,0.15);max-width:340px;font-family:inherit;animation:fadeInRight 0.4s ease;';
+                banner.style.cssText = 'position:fixed;top:180px;right:24px;background:var(--k-warning-soft);border:1.5px solid var(--k-warning-border);border-radius:16px;padding:16px 20px;z-index:9999;box-shadow:0 8px 24px rgba(217,119,6,0.15);max-width:340px;font-family:inherit;animation:fadeInRight 0.4s ease;';
                 document.body.appendChild(banner);
             }
             banner.innerHTML = `
@@ -1618,7 +1618,7 @@
                 : '';
 
             return `
-                <div class="tele-card" style="cursor: pointer; transition: transform 0.2s; ${config.isCommander ? 'border-color:var(--primary);background:var(--k-subtle);border-width:2px;' : (hrs > 0 && hrs < 4 ? 'border-color:#fca5a5;' : (isHighPerformer ? 'border-color:var(--success);' : ''))}" onclick="showProductivityAnalytics('${config.id}', '${(config.name || '').replace(/'/g, "\\'")}')" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                <div class="tele-card" style="cursor: pointer; transition: transform 0.2s; ${config.isCommander ? 'border-color:var(--primary);background:var(--k-subtle);border-width:2px;' : (hrs > 0 && hrs < 4 ? 'border-color:var(--k-danger-border);' : (isHighPerformer ? 'border-color:var(--success);' : ''))}" onclick="showProductivityAnalytics('${config.id}', '${(config.name || '').replace(/'/g, "\\'")}')" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
                     <div style="display:flex;justify-content:space-between;align-items:flex-start;">
                         <div>
                             <div class="tele-name">${config.name}</div>

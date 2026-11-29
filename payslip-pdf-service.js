@@ -113,6 +113,9 @@ export async function generatePayslipPdfBlob(employee, period) {
     container.style.position = "fixed";
     container.style.left = "-9999px";
     container.style.top = "0";
+    // A payslip is a document, not the screen: it is drawn in the light theme whatever theme the
+    // person is using. Drawn with the page's dark colours, the PDF had light text on white.
+    container.setAttribute("data-theme", "light");
     container.innerHTML = buildPayslipHtml(employee, period);
     document.body.appendChild(container);
 

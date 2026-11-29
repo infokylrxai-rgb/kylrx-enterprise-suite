@@ -324,7 +324,7 @@ function populateWidgetContent(id) {
             
         case 'tvc-monitor':
             container.innerHTML = `
-                <div id="tvc-alert-stream" style="background: #0f172a; padding: 1rem; border-radius: 12px; font-family: monospace; font-size: 0.75rem; color: #10b981; min-height: 140px; overflow-y: auto; max-height: 200px;">
+                <div id="tvc-alert-stream" style="background: #0f172a; padding: 1rem; border-radius: 12px; font-family: monospace; font-size: 0.75rem; color: var(--k-success-text); min-height: 140px; overflow-y: auto; max-height: 200px;">
                     <div style="margin-bottom: 5px; opacity: 0.7;">[SYSTEM] Initializing Secure TVC Link...</div>
                     <div class="tvc-log-container" id="tvc-logs"></div>
                     <div class="cursor" style="display: inline-block; width: 8px; height: 14px; background: var(--k-success); animation: blink 1s infinite;"></div>
@@ -904,7 +904,7 @@ function startTVCMonitor() {
 
 async function loadDepartments() {
     try {
-        console.log('%c☁️ Decentalized Cloud Active: Connected to Firebase', 'color: #3b82f6; font-weight: bold; background: #eff6ff; padding: 2px 6px; border-radius: 4px;');
+        console.log('%c☁️ Decentalized Cloud Active: Connected to Firebase', 'color: var(--k-info-text); font-weight: bold; background: var(--k-info-soft); padding: 2px 6px; border-radius: 4px;');
         
         let commandCenters = [];
         try {
@@ -1375,7 +1375,7 @@ function renderEmployeeTableRows(employees) {
             <tr>
                 <td colspan="11" style="text-align:center; padding:3.5rem 1rem; color:var(--text-muted);">
                     <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
-                        <i data-lucide="users" style="width:36px; height:36px; color:#cbd5e1;"></i>
+                        <i data-lucide="users" style="width:36px; height:36px; color:var(--k-muted);"></i>
                         <div style="font-weight:700; font-size:0.95rem; color:var(--text-main);">No matching personnel records</div>
                         <div style="font-size:0.8rem; color:var(--text-muted); max-width:320px;">Try adjusting your search query, department, or role filters to find what you're looking for.</div>
                     </div>
@@ -1448,7 +1448,7 @@ function renderEmployeeTableRows(employees) {
                     </div>
                     ${l2Id ? `
                     <div style="display: flex; align-items: center; gap: 6px;">
-                        <span class="badge-manager-l2" style="font-weight: 800; font-size: 0.65rem; background: #f5f3ff; color: #6d28d9; border: 1px solid var(--k-border); padding: 1px 6px; border-radius: 4px; white-space: nowrap;">L2</span>
+                        <span class="badge-manager-l2" style="font-weight: 800; font-size: 0.65rem; background: var(--k-violet-soft); color: var(--k-violet-text); border: 1px solid var(--k-border); padding: 1px 6px; border-radius: 4px; white-space: nowrap;">L2</span>
                         <span style="font-size: 0.74rem; font-weight: 600; color: var(--k-muted); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(l2Display)}">${escapeHtml(l2Display)}</span>
                     </div>
                     ` : ''}
@@ -1472,7 +1472,7 @@ function renderEmployeeTableRows(employees) {
             </td>
             <td>
                 <div style="display: flex; gap: 8px;">
-                    <button class="btn-action" onclick="window.ManagerAssignmentController ? window.ManagerAssignmentController.openAssignmentModal('${escapeHtml(emp.id)}') : (window.openEditModal && window.openEditModal('${escapeHtml(emp.id)}'))" title="Assign L1/L2 Managers" style="color: #6366f1;">
+                    <button class="btn-action" onclick="window.ManagerAssignmentController ? window.ManagerAssignmentController.openAssignmentModal('${escapeHtml(emp.id)}') : (window.openEditModal && window.openEditModal('${escapeHtml(emp.id)}'))" title="Assign L1/L2 Managers" style="color: var(--k-violet-text);">
                         <i data-lucide="git-pull-request" size="14"></i>
                     </button>
                     ${emp.invite_status === 'pending' ? `
@@ -1511,7 +1511,7 @@ function renderEmployeeCards(employees) {
         cardGrid.innerHTML = `
             <div style="grid-column: 1 / -1; text-align: center; padding: 3.5rem 1rem; color: var(--text-muted); background: var(--k-subtle); border-radius: 18px; border: 1px dashed var(--border);">
                 <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-                    <i data-lucide="users" style="width: 36px; height: 36px; color: #cbd5e1;"></i>
+                    <i data-lucide="users" style="width: 36px; height: 36px; color: var(--k-muted);"></i>
                     <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-main);">No matching personnel records</div>
                     <div style="font-size: 0.8rem; color: var(--text-muted); max-width: 320px;">Try adjusting your search query, department, or role filters to find what you're looking for.</div>
                 </div>
@@ -1626,7 +1626,7 @@ function renderEmployeeCards(employees) {
                 <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 8px;">
                     <span style="font-size: 0.68rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Actions</span>
                     <div style="display: flex; gap: 6px;">
-                        <button class="btn-action" onclick="window.ManagerAssignmentController ? window.ManagerAssignmentController.openAssignmentModal('${escapeHtml(emp.id)}') : (window.openEditModal && window.openEditModal('${escapeHtml(emp.id)}'))" title="Assign L1/L2 Managers" style="color: #6366f1;">
+                        <button class="btn-action" onclick="window.ManagerAssignmentController ? window.ManagerAssignmentController.openAssignmentModal('${escapeHtml(emp.id)}') : (window.openEditModal && window.openEditModal('${escapeHtml(emp.id)}'))" title="Assign L1/L2 Managers" style="color: var(--k-violet-text);">
                             <i data-lucide="git-pull-request" size="14"></i>
                         </button>
                         ${emp.invite_status === 'pending' ? `

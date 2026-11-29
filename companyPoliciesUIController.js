@@ -79,7 +79,7 @@
                     <div>
                         <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0; display: flex; align-items: center; gap: 10px;">
                             <span>⚖️ Company Policies & Digital Compliance</span>
-                            <span style="font-size: 0.72rem; font-weight: 700; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 6px;"></span>
+                            <span style="font-size: 0.72rem; font-weight: 700; background: var(--k-info-soft); color: var(--k-info-text); padding: 2px 8px; border-radius: 6px;"></span>
                         </h2>
                         <p style="font-size: 0.82rem; color: var(--k-muted); margin: 4px 0 0 0;">
                             Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: var(--k-accent-text); font-weight: 700;">organizations/{orgId}/policies/{policyCode}</code>
@@ -302,10 +302,10 @@
                 <tbody>
                     ${filtered.map(policy => {
                         const stat = pulse.perPolicyStats[policy.policyCode] || { compliancePercentage: 100, compliantCount: 0, assignedCount: 0 };
-                        const typeBadgeStyle = policy.policyType === 'Statutory' ? 'background:#fee2e2; color:#991b1b;'
-                            : policy.policyType === 'Code_of_Conduct' ? 'background:#fef3c7; color:#92400e;'
-                            : policy.policyType === 'IT_Security' ? 'background:#dcfce7; color:#166534;'
-                            : 'background:#e0e7ff; color:#3730a3;';
+                        const typeBadgeStyle = policy.policyType === 'Statutory' ? 'background:var(--k-danger-soft); color:var(--k-danger-text);'
+                            : policy.policyType === 'Code_of_Conduct' ? 'background:var(--k-warning-soft); color:var(--k-warning-text);'
+                            : policy.policyType === 'IT_Security' ? 'background:var(--k-success-soft); color:var(--k-success-text);'
+                            : 'background:var(--k-violet-soft); color:var(--k-violet-text);';
 
                         return `
                             <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s ease;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'">

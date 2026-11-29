@@ -703,7 +703,7 @@
                     </div>
                     <div>
                         <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Statutory Profiles</span>
-                        <p style="font-size: 0.82rem; font-weight: 700; color: #7c3aed; margin-top: 2px;">UAN, ESIC, NPS, Gratuity</p>
+                        <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-violet-text); margin-top: 2px;">UAN, ESIC, NPS, Gratuity</p>
                     </div>
                 </div>
 
@@ -746,7 +746,7 @@
                                             ${b.ifsc || 'N/A'}
                                         </td>
                                         <td style="padding: 12px 14px;">
-                                            <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; background: #e0f2fe; color: #0369a1;">
+                                            <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; background: var(--k-info-soft); color: var(--k-info-text);">
                                                 ${b.accountType || 'Salary'} ${b.isPrimary ? '★' : ''}
                                             </span>
                                         </td>
@@ -759,7 +759,7 @@
                                         </td>
                                         <td style="padding: 12px 14px;">
                                             <div style="display: flex; flex-wrap: wrap; gap: 4px;">
-                                                ${s.uanApplicable ? `<span style="padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; background: #f3e8ff; color: #7e22ce; font-weight: 700;">UAN: ${s.uanNumber || 'Yes'}</span>` : ''}
+                                                ${s.uanApplicable ? `<span style="padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; background: var(--k-violet-soft); color: var(--k-violet-text); font-weight: 700;">UAN: ${s.uanNumber || 'Yes'}</span>` : ''}
                                                 ${s.esicApplicable ? `<span style="padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; background: var(--k-warning-soft); color: var(--k-warning-text); font-weight: 700;">ESIC: ${s.esicNumber || 'Yes'}</span>` : ''}
                                                 ${s.npsApplicable ? `<span style="padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; background: var(--k-success-soft); color: var(--k-success-text); font-weight: 700;">NPS: ${s.npsNumber || 'Yes'}</span>` : ''}
                                                 ${s.gratuityApplicable ? `<span style="padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; background: var(--k-subtle); color: var(--k-text-2); font-weight: 700;">Gratuity: ${s.gratuityNumber || 'Yes'}</span>` : ''}

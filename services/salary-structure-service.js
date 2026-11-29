@@ -448,7 +448,7 @@
                 <!-- Compensation Architecture Banner -->
                 <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">amp; §4 Specs</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Specs</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">9 Strict Attributes</p>
                     </div>
                     <div>
@@ -457,7 +457,7 @@
                     </div>
                     <div>
                         <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Revision Versioning</span>
-                        <p style="font-size: 0.82rem; font-weight: 700; color: #7c3aed; margin-top: 2px;">Timeline: {emp}_v_{date}</p>
+                        <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-violet-text); margin-top: 2px;">Timeline: {emp}_v_{date}</p>
                     </div>
                     <div>
                         <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Payroll Linkage</span>
@@ -502,7 +502,7 @@
                                             ${s.effectiveFrom}
                                         </td>
                                         <td style="padding: 12px 14px;">
-                                            <span style="font-size: 0.72rem; font-weight: 800; background: #e0e7ff; color: #4338ca; padding: 2px 8px; border-radius: 6px;">
+                                            <span style="font-size: 0.72rem; font-weight: 800; background: var(--k-violet-soft); color: var(--k-violet-text); padding: 2px 8px; border-radius: 6px;">
                                                 ${s.salaryStructureCode}
                                             </span>
                                         </td>

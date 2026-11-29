@@ -94,7 +94,7 @@ document.querySelectorAll('.eye-btn').forEach(btn => {
         const email = input?.value?.trim();
         if (!email) {
             status.textContent = '⚠️ Please enter your email address.';
-            status.style.cssText = 'display:block; padding:10px 14px; border-radius:10px; font-size:0.82rem; font-weight:600; margin-bottom:1rem; background:#fef3c7; color:#92400e;';
+            status.style.cssText = 'display:block; padding:10px 14px; border-radius:10px; font-size:0.82rem; font-weight:600; margin-bottom:1rem; background:var(--k-warning-soft); color:var(--k-warning-text);';
             input?.focus();
             return;
         }
@@ -108,7 +108,7 @@ document.querySelectorAll('.eye-btn').forEach(btn => {
                 handleCodeInApp: false
             });
             status.textContent = '✅ Reset link sent! Check your inbox (and spam folder). The link expires in 1 hour.';
-            status.style.cssText = 'display:block; padding:12px 16px; border-radius:10px; font-size:0.82rem; font-weight:600; margin-bottom:1rem; background:#dcfce7; color:#166534; border:1px solid #bbf7d0;';
+            status.style.cssText = 'display:block; padding:12px 16px; border-radius:10px; font-size:0.82rem; font-weight:600; margin-bottom:1rem; background:var(--k-success-soft); color:var(--k-success-text); border:1px solid var(--k-success-border);';
             submitBtn.innerHTML = '✓ Email Sent';
             setTimeout(close, 4000);
         } catch (err) {
@@ -118,7 +118,7 @@ document.querySelectorAll('.eye-btn').forEach(btn => {
             if (err.code === 'auth/invalid-email')     msg = '❌ Invalid email format. Please enter a valid email address.';
             if (err.code === 'auth/too-many-requests') msg = '⚠️ Too many requests. Please wait a few minutes and try again.';
             status.textContent = msg;
-            status.style.cssText = 'display:block; padding:10px 14px; border-radius:10px; font-size:0.82rem; font-weight:600; margin-bottom:1rem; background:#fee2e2; color:#991b1b; border:1px solid #fecaca;';
+            status.style.cssText = 'display:block; padding:10px 14px; border-radius:10px; font-size:0.82rem; font-weight:600; margin-bottom:1rem; background:var(--k-danger-soft); color:var(--k-danger-text); border:1px solid var(--k-danger-border);';
             submitBtn.innerHTML = '<i data-lucide="send" style="width:16px;height:16px;"></i> Try Again';
             submitBtn.disabled = false;
             if (window.lucide) lucide.createIcons();

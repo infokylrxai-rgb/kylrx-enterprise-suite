@@ -126,7 +126,7 @@
         .badge-blue { background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); }
         .badge-green { background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); }
         .badge-amber { background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border); }
-        .badge-purple { background: var(--k-subtle); color: #7c3aed; border: 1px solid #e9d5ff; }
+        .badge-purple { background: var(--k-subtle); color: var(--k-violet-text); border: 1px solid var(--k-violet-border); }
         .badge-red { background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border); }
 
         .btn-action {
@@ -233,12 +233,12 @@
 
         /* AI assist */
         .ai-panel { background: linear-gradient(135deg, #f5f3ff, #eff6ff); border: 1px solid var(--k-border); border-radius: 16px; padding: 14px 18px; margin-bottom: 1.5rem; }
-        .ai-panel-title { display: flex; align-items: center; gap: 6px; font-size: 0.875rem; font-weight: 800; color: #5b21b6; }
-        .ai-mode { font-size: 0.7rem; font-weight: 700; color: #7c3aed; margin-left: 6px; }
+        .ai-panel-title { display: flex; align-items: center; gap: 6px; font-size: 0.875rem; font-weight: 800; color: var(--k-violet-text); }
+        .ai-mode { font-size: 0.7rem; font-weight: 700; color: var(--k-violet-text); margin-left: 6px; }
         .ai-risk { font-size: 0.8rem; padding: 6px 10px; border-radius: 8px; margin-top: 6px; }
-        .ai-advice { margin-top: 10px; background: var(--k-subtle); border: 1px solid #e9d5ff; border-radius: 10px; padding: 10px 12px; font-size: 0.8rem; color: #4c1d95; }
+        .ai-advice { margin-top: 10px; background: var(--k-subtle); border: 1px solid var(--k-violet-border); border-radius: 10px; padding: 10px 12px; font-size: 0.8rem; color: #4c1d95; }
         .ai-advice:empty { display: none; }
-        .ai-btn { background: var(--k-surface); color: #6d28d9; border: 1px solid #c4b5fd; }
+        .ai-btn { background: var(--k-surface); color: var(--k-violet-text); border: 1px solid var(--k-violet-border); }
         .toast-msg { position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 0.875rem; font-weight: 700; z-index: 100000; box-shadow: 0 10px 25px rgba(0,0,0,0.25); max-width: 460px; }
         .toast-msg.error { background: #7f1d1d; }
     </style>
@@ -364,7 +364,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
                     <div>
                         <div class="ai-panel-title"><i data-lucide="sparkles" style="width: 16px; height: 16px;"></i> AI Go-Live Readiness <span id="aiModeLabel" class="ai-mode"></span></div>
-                        <p style="font-size: 0.8rem; color: #6d28d9; margin: 2px 0 0 0;">Combines the acceptance checks, open client decisions, sign-off and your actual setup (providers, approvers) into one readiness view.</p>
+                        <p style="font-size: 0.8rem; color: var(--k-violet-text); margin: 2px 0 0 0;">Combines the acceptance checks, open client decisions, sign-off and your actual setup (providers, approvers) into one readiness view.</p>
                     </div>
                     <button class="btn-action" id="btnAiReadiness" onclick="runAiReadiness()" style="background: #7c3aed; color: #fff; border: none;">
                         <i data-lucide="sparkles" style="width: 15px; height: 15px;"></i>
@@ -808,7 +808,7 @@
                     <ul style="margin: 4px 0; padding-left: 18px;">${data.rationale.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
                     ${data.considerations.length ? `<div style="font-size: 0.75rem; color: #6b21a8;"><strong>Check:</strong> ${data.considerations.map(esc).join(' ')}</div>` : ''}
                     ${data.differsFromCurrentSelection && idx > -1 ? `<button class="btn-action btn-secondary" data-use-advice="${esc(id)}" data-option="${idx}" style="margin-top: 8px; padding: 5px 10px; font-size: 0.75rem;">Use this option</button>` : '<div style="font-size: 0.7rem; margin-top: 6px;">This matches the option currently selected.</div>'}
-                    <div style="font-size: 0.7rem; color: #7c3aed; margin-top: 4px;">${data.source === 'openai' ? 'AI model' : 'Rule-based advice'} · not saved until you press Save Decision</div>`;
+                    <div style="font-size: 0.7rem; color: var(--k-violet-text); margin-top: 4px;">${data.source === 'openai' ? 'AI model' : 'Rule-based advice'} · not saved until you press Save Decision</div>`;
             } catch (err) {
                 box.textContent = 'AI Advise failed: ' + err.message;
             } finally {
@@ -834,21 +834,21 @@
             const box = document.getElementById('aiReadinessResult');
             const btn = document.getElementById('btnAiReadiness');
             btn.disabled = true;
-            box.innerHTML = '<p style="font-size: 0.8rem; color: #6d28d9; margin: 10px 0 0;">Assessing…</p>';
+            box.innerHTML = '<p style="font-size: 0.8rem; color: var(--k-violet-text); margin: 10px 0 0;">Assessing…</p>';
             try {
                 const { data } = await api('/ai/readiness', { method: 'POST', body: {} });
                 const color = data.score >= 90 ? '#059669' : data.score >= 60 ? '#d97706' : '#dc2626';
                 const sev = { high: ['#fef2f2', '#b91c1c'], medium: ['#fffbeb', '#a16207'], low: ['#f8fafc', '#475569'] };
                 box.innerHTML = `
                     <div style="display: grid; grid-template-columns: auto 1fr; gap: 16px; margin-top: 12px; align-items: start;">
-                        <div style="text-align: center; background: var(--k-surface); border: 1px solid #e9d5ff; border-radius: 12px; padding: 10px 16px;">
+                        <div style="text-align: center; background: var(--k-surface); border: 1px solid var(--k-violet-border); border-radius: 12px; padding: 10px 16px;">
                             <div style="font-size: 1.875rem; font-weight: 800; color: ${color};">${data.score}</div>
                             <div style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted);">/ 100</div>
                         </div>
                         <div>
                             <div style="font-size: 0.875rem; font-weight: 800; color: ${color};">${esc(data.headline)}</div>
                             ${data.risks.map(r => `<div class="ai-risk" style="background: ${sev[r.severity][0]}; color: ${sev[r.severity][1]};"><strong>${esc(r.severity.toUpperCase())}</strong> · ${esc(r.message)}</div>`).join('')}
-                            ${data.nextActions.length ? `<div style="font-size: 0.75rem; font-weight: 800; color: #5b21b6; margin-top: 10px;">NEXT ACTIONS</div><ol style="margin: 4px 0 0; padding-left: 18px; font-size: 0.8rem; color: var(--k-text-2);">${data.nextActions.map(a => `<li>${esc(a)}</li>`).join('')}</ol>` : ''}
+                            ${data.nextActions.length ? `<div style="font-size: 0.75rem; font-weight: 800; color: var(--k-violet-text); margin-top: 10px;">NEXT ACTIONS</div><ol style="margin: 4px 0 0; padding-left: 18px; font-size: 0.8rem; color: var(--k-text-2);">${data.nextActions.map(a => `<li>${esc(a)}</li>`).join('')}</ol>` : ''}
                         </div>
                     </div>`;
             } catch (err) {

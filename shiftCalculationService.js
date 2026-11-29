@@ -973,7 +973,7 @@
                             <div>
                                 <h2 style="font-size: 1.3rem; font-weight: 800; color: var(--k-text); margin: 0;">Shifts &amp; Week-offs Management Console</h2>
                                 <p style="font-size: 0.8rem; color: var(--k-muted); margin: 2px 0 0 0;">
-                                    amp; 16: Strict 13-attribute schema with dynamic attendance evaluation and cross-midnight support
+                                    Strict 13-attribute schema with dynamic attendance evaluation and cross-midnight support
                                 </p>
                             </div>
                         </div>

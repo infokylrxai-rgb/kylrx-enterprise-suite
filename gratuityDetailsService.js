@@ -380,19 +380,19 @@
   <meta charset="UTF-8">
   <title>FORM I - Notice of Claim for Gratuity - ${empId}</title>
   <style>
-    body { font-family: 'Georgia', serif; color: #1e293b; line-height: 1.6; margin: 0; padding: 40px; background: #f8fafc; }
+    body { font-family: 'Georgia', serif; color: var(--k-text); line-height: 1.6; margin: 0; padding: 40px; background: #f8fafc; }
     .form-container { max-width: 780px; margin: 0 auto; background: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
     .title-block { text-align: center; margin-bottom: 24px; border-bottom: 2px solid #0f172a; padding-bottom: 16px; }
-    .title-block h2 { margin: 0; font-size: 20px; text-transform: uppercase; font-weight: 800; color: #0f172a; }
-    .title-block h3 { margin: 4px 0 0 0; font-size: 13px; font-weight: 600; color: #475569; }
-    .title-block p { margin: 4px 0 0 0; font-size: 12px; font-style: italic; color: #64748b; }
+    .title-block h2 { margin: 0; font-size: 20px; text-transform: uppercase; font-weight: 800; color: var(--k-text); }
+    .title-block h3 { margin: 4px 0 0 0; font-size: 13px; font-weight: 600; color: var(--k-text-2); }
+    .title-block p { margin: 4px 0 0 0; font-size: 12px; font-style: italic; color: var(--k-muted); }
     .recipient { margin-bottom: 24px; font-size: 14px; }
     .item-list { list-style: none; padding-left: 0; margin: 20px 0; }
     .item-list li { margin-bottom: 12px; display: flex; align-items: baseline; font-size: 13.5px; }
-    .item-label { width: 330px; font-weight: 700; flex-shrink: 0; color: #0f172a; }
-    .item-val { border-bottom: 1px dotted #94a3b8; flex-grow: 1; margin-left: 8px; font-weight: 600; color: #1e40af; padding-bottom: 2px; }
+    .item-label { width: 330px; font-weight: 700; flex-shrink: 0; color: var(--k-text); }
+    .item-val { border-bottom: 1px dotted #94a3b8; flex-grow: 1; margin-left: 8px; font-weight: 600; color: var(--k-info-text); padding-bottom: 2px; }
     .footer-signatures { margin-top: 40px; display: flex; justify-content: space-between; font-size: 13px; }
-    .seal-box { border: 1px dashed #cbd5e1; padding: 12px; border-radius: 8px; text-align: center; color: #64748b; font-size: 11px; margin-top: 20px; }
+    .seal-box { border: 1px dashed #cbd5e1; padding: 12px; border-radius: 8px; text-align: center; color: var(--k-muted); font-size: 11px; margin-top: 20px; }
   </style>
 </head>
 <body>

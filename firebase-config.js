@@ -378,7 +378,7 @@ function showDataUnavailableNotice() {
     bar.id = 'kylrxDataUnavailableNotice';
     bar.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100000;' +
       'max-width:min(560px,calc(100vw - 32px));display:flex;align-items:center;gap:12px;' +
-      'padding:12px 16px;border-radius:12px;background:#fffbeb;color:#92400e;border:1px solid #fde68a;' +
+      'padding:12px 16px;border-radius:12px;background:var(--k-warning-soft);color:var(--k-warning-text);border:1px solid var(--k-warning-border);' +
       'box-shadow:0 8px 24px -8px rgba(0,0,0,.18);font:600 14px/1.4 system-ui,-apple-system,sans-serif;';
     const text = document.createElement('span');
     text.textContent = "Some information on this page couldn't be loaded, so parts of it may look empty.";
@@ -386,13 +386,13 @@ function showDataUnavailableNotice() {
     retry.type = 'button';
     retry.textContent = 'Retry';
     retry.style.cssText = 'margin-left:auto;padding:6px 12px;border-radius:8px;border:1px solid #f59e0b;' +
-      'background:#fff;color:#92400e;font:inherit;cursor:pointer;';
+      'background:#fff;color:var(--k-warning-text);font:inherit;cursor:pointer;';
     retry.addEventListener('click', () => window.location.reload());
     const close = document.createElement('button');
     close.type = 'button';
     close.setAttribute('aria-label', 'Dismiss');
     close.textContent = '×';
-    close.style.cssText = 'padding:2px 8px;border:none;background:none;color:#92400e;font-size:18px;cursor:pointer;';
+    close.style.cssText = 'padding:2px 8px;border:none;background:none;color:var(--k-warning-text);font-size:18px;cursor:pointer;';
     close.addEventListener('click', () => bar.remove());
     bar.append(text, retry, close);
     document.body.appendChild(bar);
@@ -427,8 +427,8 @@ function showNoOrganizationNotice() {
     bar.setAttribute('role', 'alert');
     bar.id = 'kylrxNoOrganizationNotice';
     bar.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100000;' +
-      'max-width:min(560px,calc(100vw - 32px));padding:12px 16px;border-radius:12px;background:#fffbeb;color:#92400e;' +
-      'border:1px solid #fde68a;box-shadow:0 8px 24px -8px rgba(0,0,0,.18);font:600 14px/1.4 system-ui,-apple-system,sans-serif;';
+      'max-width:min(560px,calc(100vw - 32px));padding:12px 16px;border-radius:12px;background:var(--k-warning-soft);color:var(--k-warning-text);' +
+      'border:1px solid var(--k-warning-border);box-shadow:0 8px 24px -8px rgba(0,0,0,.18);font:600 14px/1.4 system-ui,-apple-system,sans-serif;';
     bar.textContent = "Your account isn't linked to an organization yet, so there is no data to show. Ask your administrator to add you to your organization, then sign in again.";
     document.body.appendChild(bar);
   };

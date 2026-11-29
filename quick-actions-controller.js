@@ -1996,7 +1996,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
                     <!-- Task Submission Form -->
                     <div class="qa-form-card">
                         <div style="font-size: 0.85rem; font-weight: 800; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
-                            <i data-lucide="edit-3" style="width: 16px; height: 16px; color: #6366f1;"></i>
+                            <i data-lucide="edit-3" style="width: 16px; height: 16px; color: var(--k-violet-text);"></i>
                             <span>Submit Status Report</span>
                         </div>
 

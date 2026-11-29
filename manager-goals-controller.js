@@ -453,7 +453,7 @@
                                 <span>Resume</span>
                             </button>
                         ` : (goal.status !== 'completed' && goal.status !== 'archived' ? `
-                            <button onclick="window.promptPauseGoal('${goal.id}')" class="btn-ghost" title="Pause Goal Execution" style="flex: 1; min-width: 70px; height: 36px; border-radius: 10px; border: 1px solid #fed7aa; background: var(--k-warning-soft); font-size: 0.75rem; font-weight: 700; color: var(--k-warning-text); display: flex; align-items: center; justify-content: center; gap: 4px;">
+                            <button onclick="window.promptPauseGoal('${goal.id}')" class="btn-ghost" title="Pause Goal Execution" style="flex: 1; min-width: 70px; height: 36px; border-radius: 10px; border: 1px solid var(--k-warning-border); background: var(--k-warning-soft); font-size: 0.75rem; font-weight: 700; color: var(--k-warning-text); display: flex; align-items: center; justify-content: center; gap: 4px;">
                                 <i data-lucide="pause" style="width: 14px; height: 14px;"></i>
                                 <span>Pause</span>
                             </button>
@@ -560,7 +560,7 @@
 
             // Scope Badge
             const scopeBadge = isPersonal
-                ? `<span style="background: #fdf4ff; color: #9333ea; border: 1px solid #f0abfc; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; text-transform: uppercase;">Personal Copy (${escapeHtml(tpl.ownerName || 'Manager')})</span>`
+                ? `<span style="background: var(--k-violet-soft); color: var(--k-violet-text); border: 1px solid #f0abfc; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; text-transform: uppercase;">Personal Copy (${escapeHtml(tpl.ownerName || 'Manager')})</span>`
                 : `<span style="background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; text-transform: uppercase;">Shared Admin Template</span>`;
 
             // Status Badge and Expected Behavior note (PRD 1.3)
@@ -569,8 +569,8 @@
             let borderAccent = '#3b82f6';
 
             if (isArchived) {
-                statusBadge = `<span style="background: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; text-transform: uppercase;">Archived (${tpl.version})</span>`;
-                behaviorNote = `<div style="font-size: 0.72rem; color: #be123c; font-weight: 700; margin-top: 4px;">• Retained for history; unavailable for new use</div>`;
+                statusBadge = `<span style="background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border); font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; text-transform: uppercase;">Archived (${tpl.version})</span>`;
+                behaviorNote = `<div style="font-size: 0.72rem; color: var(--k-danger-text); font-weight: 700; margin-top: 4px;">• Retained for history; unavailable for new use</div>`;
                 borderAccent = '#e11d48';
             } else if (isDraft) {
                 statusBadge = `<span style="background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border); font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; text-transform: uppercase;">Draft (${tpl.version})</span>`;
@@ -624,7 +624,7 @@
                     <!-- Action buttons -->
                     <div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px;">
                         ${isArchived ? `
-                            <div style="background: #fff1f2; border: 1px dashed #fecdd3; border-radius: 10px; padding: 8px 12px; text-align: center; font-size: 0.75rem; color: #9f1239; font-weight: 700;">
+                            <div style="background: var(--k-danger-soft); border: 1px dashed var(--k-danger-border); border-radius: 10px; padding: 8px 12px; text-align: center; font-size: 0.75rem; color: #9f1239; font-weight: 700;">
                                 🔒 Retained for History — Unavailable for New Records
                             </div>
                             <div style="display: flex; gap: 6px;">
@@ -654,7 +654,7 @@
 
                             <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                                 ${allowsCopy ? `
-                                    <button onclick="window.openPersonalCopyModal('${tpl.id}')" class="btn-ghost" title="Make Personal Copy for Your Team" style="flex: 1.2; border: 1px solid #e9d5ff; background: var(--k-subtle); padding: 6px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; color: #9333ea; display: flex; align-items: center; justify-content: center; gap: 4px;">
+                                    <button onclick="window.openPersonalCopyModal('${tpl.id}')" class="btn-ghost" title="Make Personal Copy for Your Team" style="flex: 1.2; border: 1px solid var(--k-violet-border); background: var(--k-subtle); padding: 6px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; color: var(--k-violet-text); display: flex; align-items: center; justify-content: center; gap: 4px;">
                                         <i data-lucide="copy" style="width: 12px; height: 12px;"></i>
                                         <span>Personal Copy</span>
                                     </button>
@@ -680,7 +680,7 @@
                                     </button>
                                 ` : ''}
 
-                                <button onclick="window.openArchiveTemplateModal('${tpl.id}')" class="btn-ghost" title="Archive Template" style="border: 1px solid #fecdd3; background: #fff1f2; padding: 6px 8px; border-radius: 8px; color: #be123c; display: flex; align-items: center; justify-content: center;">
+                                <button onclick="window.openArchiveTemplateModal('${tpl.id}')" class="btn-ghost" title="Archive Template" style="border: 1px solid var(--k-danger-border); background: var(--k-danger-soft); padding: 6px 8px; border-radius: 8px; color: var(--k-danger-text); display: flex; align-items: center; justify-content: center;">
                                     <i data-lucide="archive" style="width: 12px; height: 12px;"></i>
                                 </button>
 
@@ -1772,7 +1772,7 @@
 
                         <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--k-muted); margin-top: 6px; border-top: 1px dashed var(--k-border); padding-top: 6px;">
                             <span>Author: <strong>${escapeHtml(ver.actor?.name || 'Administrator')}</strong> (${escapeHtml(ver.actor?.role || 'System')})</span>
-                            <span style="font-family: monospace; color: #0284c7;" title="Cryptographic Snapshot Integrity Hash">
+                            <span style="font-family: monospace; color: var(--k-info-text);" title="Cryptographic Snapshot Integrity Hash">
                                 🔒 ${escapeHtml(hashSnippet)}
                             </span>
                         </div>

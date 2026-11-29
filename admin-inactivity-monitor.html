@@ -302,8 +302,8 @@
             <div id="aiInsightsPanel" style="background: linear-gradient(135deg, #f5f3ff, #eff6ff); border: 1px solid var(--k-border); border-radius: 16px; padding: 14px 18px; margin: 2rem 0;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
                     <div>
-                        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.875rem; font-weight: 800; color: #5b21b6;"><i data-lucide="sparkles" style="width: 16px; height: 16px;"></i> AI Inactivity Insights <span id="aiModeLabel" style="font-size: 0.7rem; font-weight: 700; color: #7c3aed;"></span></div>
-                        <p style="font-size: 0.8rem; color: #6d28d9; margin: 2px 0 0 0;">Each person below is ranked by AI non-response risk with the next best action. Use ✨ Nudge for a personal reminder.</p>
+                        <div style="display: flex; align-items: center; gap: 6px; font-size: 0.875rem; font-weight: 800; color: var(--k-violet-text);"><i data-lucide="sparkles" style="width: 16px; height: 16px;"></i> AI Inactivity Insights <span id="aiModeLabel" style="font-size: 0.7rem; font-weight: 700; color: var(--k-violet-text);"></span></div>
+                        <p style="font-size: 0.8rem; color: var(--k-violet-text); margin: 2px 0 0 0;">Each person below is ranked by AI non-response risk with the next best action. Use ✨ Nudge for a personal reminder.</p>
                     </div>
                     <div id="aiInsightsSummary" style="font-size: 0.8rem; font-weight: 700; color: #4c1d95;"></div>
                 </div>
@@ -370,8 +370,8 @@
                     <input type="number" id="ruleRetentionDays" min="1" max="365" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:10px; font-size: 0.875rem; font-family: inherit; font-weight: 600;">
                     <span style="font-size: 0.7rem; color: var(--text-muted); display: block; margin-top: 4px;">How long trashed profiles are kept before they are purged.</span>
                 </div>
-                <div style="background: #f5f3ff; border: 1px solid var(--k-border); border-radius: 12px; padding: 10px 12px;">
-                    <button type="button" id="btnAiRulesAdvice" class="btn btn-outline" style="font-size: 0.75rem; color: #6d28d9; border-color: #c4b5fd;"><i data-lucide="sparkles" style="width: 14px; height: 14px;"></i> AI: suggest thresholds from our response history</button>
+                <div style="background: var(--k-violet-soft); border: 1px solid var(--k-border); border-radius: 12px; padding: 10px 12px;">
+                    <button type="button" id="btnAiRulesAdvice" class="btn btn-outline" style="font-size: 0.75rem; color: var(--k-violet-text); border-color: var(--k-violet-border);"><i data-lucide="sparkles" style="width: 14px; height: 14px;"></i> AI: suggest thresholds from our response history</button>
                     <div id="aiRulesAdviceResult" style="font-size: 0.75rem; color: #4c1d95; margin-top: 6px;"></div>
                 </div>
 

@@ -827,7 +827,7 @@ function renderMatrixCatalog() {
             <div style="border:1px solid var(--k-border); border-radius:12px; padding:1.2rem; margin-bottom:12px; background:var(--k-subtle);">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <div style="font-weight:800; font-size:1rem; color:var(--text-main);">${escapeHtml(rule.name)}</div>
-                    <span class="cat-badge" style="background:#e0e7ff; color:#3730a3;">Priority: ${rule.priority}</span>
+                    <span class="cat-badge" style="background:var(--k-violet-soft); color:var(--k-violet-text);">Priority: ${rule.priority}</span>
                 </div>
                 <div style="margin-top:8px; font-size:0.8rem; color:var(--text-muted);">
                     Match Criteria: <strong>${JSON.stringify(rule.match)}</strong>
