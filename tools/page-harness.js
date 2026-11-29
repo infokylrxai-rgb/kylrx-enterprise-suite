@@ -11,7 +11,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'http://kylrx.test';
-const CDN = /^(cdnjs.cloudflare.com|cdn.jsdelivr.net|fonts.googleapis.com|fonts.gstatic.com|unpkg.com)$/;
+const CDN = /^(cdnjs.cloudflare.com|cdn.jsdelivr.net|cdn.tailwindcss.com|fonts.googleapis.com|fonts.gstatic.com|unpkg.com)$/;
 
 // The page's Content-Security-Policy, read from server.js so pages run under what production sends.
 function serverCsp() {
@@ -23,6 +23,17 @@ function serverCsp() {
     parts.push(m[1] + ' ' + values.join(' '));
   }
   return parts.join('; ');
+}
+
+// server.js's allow-list of files under services/ and utils/ that browsers may load
+let allowList = null;
+function browserServices() {
+  if (allowList) return allowList;
+  const s = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8');
+  const a = s.indexOf('const STATIC_BROWSER_SERVICES =');
+  const b = s.indexOf('app.use((req, res, next) => {', a);
+  allowList = new Function('return ' + s.slice(a, b).replace('const STATIC_BROWSER_SERVICES =', '').trim().replace(/;$/, ''))();
+  return allowList;
 }
 
 // Saved from the template engine, so no tool ever initialises Firebase.
@@ -140,6 +151,9 @@ async function prepareTab(tab, { theme = 'dark', palette = process.env.PALETTE |
         : { success: true, data: [] };
       return req.respond({ contentType: 'application/json', body: JSON.stringify(body) });
     }
+    // production serves only allow-listed files under services/ and utils/; so does the harness,
+    // or a page that loads a refused script looks fine here and is broken live
+    if (/^\/(services|utils)\//i.test(url.pathname) && !browserServices().has(decodeURIComponent(url.pathname).toLowerCase())) return req.respond({ status: 404, body: '' });
     const file = path.join(ROOT, decodeURIComponent(url.pathname));
     if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return req.respond({ status: 404, body: '' });
     const type = file.endsWith('.html') ? 'text/html' : file.endsWith('.css') ? 'text/css' : /\.m?js$/.test(file) ? 'text/javascript' : file.endsWith('.svg') ? 'image/svg+xml' : file.endsWith('.json') ? 'application/json' : 'application/octet-stream';

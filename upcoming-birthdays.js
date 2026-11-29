@@ -556,7 +556,7 @@ class UpcomingBirthdaysController {
                             <div class="group-date-badge">
                                 <i data-lucide="calendar"></i>
                                 <span>${group.formattedDate}</span>
-                                ${group.items.length > 1 ? `<span style="font-size:0.75rem; color:#6366f1; background:#e0e7ff; padding:2px 8px; border-radius:10px; font-weight:700;">${group.items.length} Birthdays</span>` : ''}
+                                ${group.items.length > 1 ? `<span style="font-size:0.75rem; color:var(--k-violet-text); background:var(--k-violet-soft); padding:2px 8px; border-radius:10px; font-weight:700;">${group.items.length} Birthdays</span>` : ''}
                             </div>
                             <span class="group-countdown-pill ${pillClass}">
                                 <span>${pillIcon}</span>
@@ -595,7 +595,7 @@ class UpcomingBirthdaysController {
 
                             <div class="member-bottom-row">
                                 <span class="bday-date-tag">
-                                    <i data-lucide="gift" style="width:13px;height:13px;color:#db2777;"></i>
+                                    <i data-lucide="gift" style="width:13px;height:13px;color:var(--k-danger-text);"></i>
                                     <span>${countdown.formattedDate}</span>
                                 </span>
                                 <span class="bday-countdown-tag tag-${countdown.status}">
@@ -1025,7 +1025,7 @@ class UpcomingBirthdaysController {
             if (parsed.birthMonth !== currentMonth) {
                 currentMonth = parsed.birthMonth;
                 html += `
-                    <div style="position:sticky; top:0; background:var(--k-subtle); padding:6px 12px; border-radius:8px; font-weight:800; font-size:0.85rem; color:#4338ca; border:1px solid var(--k-border); margin-top:6px;">
+                    <div style="position:sticky; top:0; background:var(--k-subtle); padding:6px 12px; border-radius:8px; font-weight:800; font-size:0.85rem; color:var(--k-violet-text); border:1px solid var(--k-border); margin-top:6px;">
                         ${MONTH_NAMES[currentMonth]}
                     </div>
                 `;
@@ -1045,7 +1045,7 @@ class UpcomingBirthdaysController {
                         </div>
                     </div>
                     <div style="text-align:right;">
-                        <div style="font-weight:800; font-size:0.82rem; color:#db2777;">${countdown.formattedDate}</div>
+                        <div style="font-weight:800; font-size:0.82rem; color:var(--k-danger-text);">${countdown.formattedDate}</div>
                         <div style="font-size:0.72rem; color:var(--k-muted); font-weight:600;">${countdown.countdownText}</div>
                     </div>
                 </div>

@@ -185,8 +185,8 @@ ul { list-style: none; }
 }
 .f-icon.blue { background: var(--k-accent-soft); color: var(--k-accent-text); }
 .f-icon.green { background: var(--k-success-soft); color: var(--k-success-text); }
-.f-icon.purple { background: #f3e8ff; color: #8b5cf6; }
-.f-icon.orange { background: #ffedd5; color: #f59e0b; }
+.f-icon.purple { background: var(--k-violet-soft); color: var(--k-violet-text); }
+.f-icon.orange { background: var(--k-warning-soft); color: var(--k-warning-text); }
 .feature-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
 .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
 

@@ -463,7 +463,7 @@ function renderStepMetaChips(step) {
         return `<span class="node-chip"><i data-lucide="clock" size="12"></i> ${step.config?.duration || 48}h Wait</span>`;
     }
     if (step.type === 'escalation') {
-        return `<span class="node-chip" style="color:#e11d48; border-color:#fecdd3;"><i data-lucide="shield-alert" size="12"></i> SLA: ${step.config?.thresholdHours || 48}h</span>`;
+        return `<span class="node-chip" style="color:var(--k-danger-text); border-color:var(--k-danger-border);"><i data-lucide="shield-alert" size="12"></i> SLA: ${step.config?.thresholdHours || 48}h</span>`;
     }
     if (step.type === 'branch') {
         return `<span class="node-chip" style="color:var(--k-warning-text); border-color:var(--k-warning-border);"><i data-lucide="git-branch" size="12"></i> 2-Way Decision</span>`;
@@ -472,7 +472,7 @@ function renderStepMetaChips(step) {
         return `<span class="node-chip" style="color:var(--k-success-text); border-color:var(--k-success-border);"><i data-lucide="play" size="12"></i> Automated Action</span>`;
     }
     if (step.type === 'notification') {
-        return `<span class="node-chip" style="color:#4338ca; border-color:#c7d2fe;"><i data-lucide="mail" size="12"></i> Multi-Channel</span>`;
+        return `<span class="node-chip" style="color:var(--k-violet-text); border-color:var(--k-violet-border);"><i data-lucide="mail" size="12"></i> Multi-Channel</span>`;
     }
     return '';
 }
@@ -679,8 +679,8 @@ function renderInspectorFields(step, spec) {
                 <div class="form-group">
                     <label class="form-label">Alert Channels</label>
                     <div style="display:flex; gap: 8px; flex-wrap: wrap;">
-                        <span class="node-chip" style="background:#e0e7ff; color:#3730a3;"><i data-lucide="mail" size="12"></i> Email</span>
-                        <span class="node-chip" style="background:#e0f2fe; color:#0369a1;"><i data-lucide="bell" size="12"></i> In-App Portal</span>
+                        <span class="node-chip" style="background:var(--k-violet-soft); color:var(--k-violet-text);"><i data-lucide="mail" size="12"></i> Email</span>
+                        <span class="node-chip" style="background:var(--k-info-soft); color:var(--k-info-text);"><i data-lucide="bell" size="12"></i> In-App Portal</span>
                         <span class="node-chip" style="background:var(--k-warning-soft); color:var(--k-warning-text);"><i data-lucide="message-square" size="12"></i> Slack</span>
                     </div>
                 </div>

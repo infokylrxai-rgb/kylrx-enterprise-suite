@@ -232,14 +232,14 @@
         }
 
         /* Node Badge Themes */
-        .badge-trigger { background: #f3e8ff; color: #7e22ce; }
-        .badge-condition { background: #e0f2fe; color: #0284c7; }
+        .badge-trigger { background: var(--k-violet-soft); color: var(--k-violet-text); }
+        .badge-condition { background: var(--k-info-soft); color: var(--k-info-text); }
         .badge-branch { background: var(--k-warning-soft); color: var(--k-warning-text); }
-        .badge-approval { background: #ede9fe; color: #6d28d9; }
+        .badge-approval { background: var(--k-violet-soft); color: var(--k-violet-text); }
         .badge-wait { background: var(--k-subtle); color: var(--k-text-2); }
-        .badge-escalation { background: #ffe4e6; color: #e11d48; }
+        .badge-escalation { background: var(--k-danger-soft); color: var(--k-danger-text); }
         .badge-action { background: var(--k-success-soft); color: var(--k-success-text); }
-        .badge-notification { background: #e0e7ff; color: #4338ca; }
+        .badge-notification { background: var(--k-violet-soft); color: var(--k-violet-text); }
         .badge-end { background: #ccfbf1; color: #0f766e; }
 
         .node-question {
@@ -671,14 +671,14 @@
                 <div onclick="loadTemplate('onboarding')" style="padding: 1.25rem; border: 1px solid var(--border); border-radius: 14px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <span style="font-weight: 800; color: var(--text-main);">2. New Hire Onboarding & Provisioning</span>
-                        <span class="node-type-badge" style="background:#e0e7ff; color:#4338ca;">6 STEPS</span>
+                        <span class="node-type-badge" style="background:var(--k-violet-soft); color:var(--k-violet-text);">6 STEPS</span>
                     </div>
                     <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">Candidate invited ➔ Documents verification ➔ HR approval ➔ Google/Slack provisioning ➔ Welcome notification ➔ Completed</p>
                 </div>
                 <div onclick="loadTemplate('leave')" style="padding: 1.25rem; border: 1px solid var(--border); border-radius: 14px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <span style="font-weight: 800; color: var(--text-main);">3. Leave Policy & SLA Escalation Flow</span>
-                        <span class="node-type-badge" style="background:#e0f2fe; color:#0284c7;">8 STEPS</span>
+                        <span class="node-type-badge" style="background:var(--k-info-soft); color:var(--k-info-text);">8 STEPS</span>
                     </div>
                     <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">Leave applied ➔ Balance check ➔ Consecutive days branch ➔ Manager approval ➔ 24h escalation ➔ Balance debit ➔ Notification</p>
                 </div>

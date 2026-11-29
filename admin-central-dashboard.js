@@ -506,7 +506,7 @@ function renderPayrollWidget(pay) {
                 zeroBox.style.cssText = 'display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; min-height:165px; text-align:center; padding:1rem;';
                 zeroBox.innerHTML = `
                     <div style="width:36px; height:36px; border-radius:50%; background:rgba(3, 105, 161, 0.12); display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
-                        <i data-lucide="credit-card" style="color:#0284c7; width:18px; height:18px;"></i>
+                        <i data-lucide="credit-card" style="color:var(--k-info-text); width:18px; height:18px;"></i>
                     </div>
                     <div style="font-weight:800; font-size:0.85rem; color:var(--k-text); margin-bottom:2px;">₹0.0 Lakhs Gross Payroll</div>
                     <div style="font-size:0.72rem; color:var(--k-muted); max-width:260px; line-height:1.35;">
@@ -566,7 +566,7 @@ function renderPMSWidget(pms) {
                 zeroBox.style.cssText = 'display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; min-height:165px; text-align:center; padding:1rem;';
                 zeroBox.innerHTML = `
                     <div style="width:36px; height:36px; border-radius:50%; background:rgba(124, 58, 237, 0.12); display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
-                        <i data-lucide="award" style="color:#7c3aed; width:18px; height:18px;"></i>
+                        <i data-lucide="award" style="color:var(--k-violet-text); width:18px; height:18px;"></i>
                     </div>
                     <div style="font-weight:800; font-size:0.85rem; color:var(--k-text); margin-bottom:2px;">0 Appraisals Pending</div>
                     <div style="font-size:0.72rem; color:var(--k-muted); max-width:260px; line-height:1.35;">
@@ -806,7 +806,7 @@ function renderRecentAutomationStream(logs = []) {
             <div style="margin-bottom:6px; line-height:1.35; display:flex; gap:6px; align-items:flex-start;">
                 <span style="color:var(--k-muted); flex-shrink:0;">[${time}]</span>
                 <span style="color:${color}; font-weight:700;">${escapeCell(l.stage)}:</span>
-                <span style="color:#cbd5e1;">${escapeCell(l.event)} (${escapeCell(l.status)})</span>
+                <span style="color:var(--k-muted);">${escapeCell(l.event)} (${escapeCell(l.status)})</span>
             </div>
         `;
     }).join('');
@@ -831,7 +831,7 @@ function showChartMessage(canvas, message) {
         note = document.createElement('div');
         note.className = 'chart-empty-note';
         note.style.cssText = 'display:flex; align-items:center; justify-content:center; height:100%;' +
-            'text-align:center; font-size:0.78rem; color:#94a3b8; font-weight:600; padding:0 12px;';
+            'text-align:center; font-size:0.78rem; color:var(--k-muted); font-weight:600; padding:0 12px;';
         slot.appendChild(note);
     }
     note.textContent = message;

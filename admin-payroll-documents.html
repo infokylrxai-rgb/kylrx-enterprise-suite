@@ -364,7 +364,7 @@
                                     <td style="font-weight: 700;">Michael Scott</td>
                                     <td>F&F Settlement</td>
                                     <td>FF-2026-012</td>
-                                    <td><span class="badge" style="background: #fff7ed; color: #f97316; font-size: 0.7rem;">Draft</span></td>
+                                    <td><span class="badge" style="background: var(--k-warning-soft); color: #f97316; font-size: 0.7rem;">Draft</span></td>
                                     <td><i data-lucide="edit" size="16" style="cursor: pointer; color: var(--text-muted);"></i></td>
                                 </tr>
                             </tbody>
@@ -418,7 +418,7 @@
                 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 2rem;">
                     <div class="ai-glass-card" style="background: var(--k-surface); border: 1px solid var(--border); padding: 1.25rem; border-radius: 16px;">
                         <div style="display: flex; align-items: center; gap: 12px;">
-                            <div style="width: 44px; height: 44px; border-radius: 12px; background: #f3e8ff; color: #9333ea; display: flex; align-items: center; justify-content: center;">
+                            <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center;">
                                 <i data-lucide="layers" size="22"></i>
                             </div>
                             <div>
@@ -454,15 +454,15 @@
                     </div>
                     <div class="ai-glass-card" style="background: var(--k-surface); border: 1px solid var(--border); padding: 1.25rem; border-radius: 16px;">
                         <div style="display: flex; align-items: center; gap: 12px;">
-                            <div style="width: 44px; height: 44px; border-radius: 12px; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center;">
+                            <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--k-info-soft); color: var(--k-info-text); display: flex; align-items: center; justify-content: center;">
                                 <i data-lucide="shield-check" size="22"></i>
                             </div>
                             <div>
                                 <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Statutory Remittances</div>
-                                <div id="kpiStatutory" style="font-size: 1.25rem; font-weight: 800; color: #0284c7;">₹0.00</div>
+                                <div id="kpiStatutory" style="font-size: 1.25rem; font-weight: 800; color: var(--k-info-text);">₹0.00</div>
                             </div>
                         </div>
-                        <div id="kpiStatutorySub" style="margin-top: 8px; font-size: 0.7rem; color: #0284c7; font-weight: 700;">Loading...</div>
+                        <div id="kpiStatutorySub" style="margin-top: 8px; font-size: 0.7rem; color: var(--k-info-text); font-weight: 700;">Loading...</div>
                     </div>
                 </div>
 
@@ -616,12 +616,12 @@
                     </div>
                     <div class="ai-glass-card" style="background: var(--k-surface); border: 1px solid var(--border); padding: 1.25rem; border-radius: 16px;">
                         <div style="display: flex; align-items: center; gap: 12px;">
-                            <div style="width: 44px; height: 44px; border-radius: 12px; background: #f3e8ff; color: #9333ea; display: flex; align-items: center; justify-content: center;">
+                            <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center;">
                                 <i data-lucide="scale" size="22"></i>
                             </div>
                             <div>
                                 <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Gratuity &amp; NPS</div>
-                                <div id="kpiGratuity" style="font-size: 1.25rem; font-weight: 800; color: #9333ea;">—</div>
+                                <div id="kpiGratuity" style="font-size: 1.25rem; font-weight: 800; color: var(--k-violet-text);">—</div>
                             </div>
                         </div>
                         <div id="kpiGratuitySub" style="margin-top: 8px; font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">Loading...</div>
@@ -1178,7 +1178,7 @@
             const s = h.status;
             const good = /PROCESSED|COMPLETED|VALIDATED|DEDUCTED|APPROVED|FILED/.test(s);
             const bad = h.blocking > 0 || /BLOCK|FAIL|REJECT/.test(s);
-            const style = bad ? 'background:#fef2f2;color:#b91c1c' : good ? 'background:#ecfdf5;color:#059669' : 'background:#fef3c7;color:#b45309';
+            const style = bad ? 'background:var(--k-danger-soft);color:var(--k-danger-text)' : good ? 'background:var(--k-success-soft);color:var(--k-success-text)' : 'background:var(--k-warning-soft);color:var(--k-warning-text)';
             return `<span class="badge" style="${style};">${escC(s)}</span>${h.blocking ? `<div style="font-size: 0.7rem;color:var(--k-danger-text);margin-top:3px;">${h.blocking} blocking exception(s)</div>` : ''}`;
         }
 

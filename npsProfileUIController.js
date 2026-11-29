@@ -93,7 +93,7 @@
                     </div>
                     <div>
                         <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">National Pension System (NPS) Statutory Profile</h4>
-                        <p style="margin: 2px 0 0 0; font-size: 0.72rem; color: #ffffff;">amp; 13 • Section 80CCD Tax Relief &amp; CRA Subscriber Reporting Engine</p>
+                        <p style="margin: 2px 0 0 0; font-size: 0.72rem; color: #ffffff;">• Section 80CCD Tax Relief &amp; CRA Subscriber Reporting Engine</p>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
@@ -101,7 +101,7 @@
                         <i data-lucide="${statusBadge.icon || 'check-circle'}" style="width: 12px; height: 12px;"></i>
                         <span id="npsStatusHeaderText">${statusBadge.label}</span>
                     </span>
-                    <button type="button" id="btnCalculateNps" class="btn" style="background: var(--k-surface); color: #0369a1; font-size: 0.76rem; font-weight: 800; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.2s ease;">
+                    <button type="button" id="btnCalculateNps" class="btn" style="background: var(--k-surface); color: var(--k-info-text); font-size: 0.76rem; font-weight: 800; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.2s ease;">
                         <i data-lucide="calculator" id="npsCalcIcon" style="width: 13px; height: 13px;"></i>
                         <span id="npsCalcBtnText">Calculate 80CCD</span>
                     </button>
@@ -113,14 +113,14 @@
                 <!-- Live Status & PRAN Matrix (4 Summary Pills) -->
                 <div style="margin-bottom: 1.25rem;">
                     <div style="font-size: 0.72rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                        <i data-lucide="shield" style="width: 14px; height: 14px; color: #0284c7;"></i>
+                        <i data-lucide="shield" style="width: 14px; height: 14px; color: var(--k-info-text);"></i>
                         Permanent Retirement Account Number (PRAN) &amp; CRA Details
                     </div>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px;">
                         <!-- PRAN Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">12-Digit PRAN</span>
-                            <span id="pillNpsPran" style="font-family: monospace; font-size: 0.76rem; font-weight: 800; color: #0369a1; background: #e0f2fe; border: 1px solid #bae6fd; padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillNpsPran" style="font-family: monospace; font-size: 0.76rem; font-weight: 800; color: var(--k-info-text); background: var(--k-info-soft); border: 1px solid var(--k-info-border); padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 ${escapeHtml(pran)}
                             </span>
                         </div>
@@ -138,10 +138,10 @@
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">Tier Accounts</span>
                             <div style="display: flex; gap: 4px; align-items: center;">
-                                <span id="pillTier1Badge" style="font-size: 0.7rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; ${tier1Active ? 'background: #dcfce7; color: var(--k-success-text); border: 1px solid var(--k-success-border);' : 'background: #f1f5f9; color: var(--k-muted);'}">
+                                <span id="pillTier1Badge" style="font-size: 0.7rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; ${tier1Active ? 'background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border);' : 'background: #f1f5f9; color: var(--k-muted);'}">
                                     Tier I: ${tier1Active ? 'ACTIVE' : 'OFF'}
                                 </span>
-                                <span id="pillTier2Badge" style="font-size: 0.7rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; ${tier2Active ? 'background: #dbeafe; color: var(--k-accent-text); border: 1px solid var(--k-accent-border);' : 'background: #f1f5f9; color: var(--k-muted);'}">
+                                <span id="pillTier2Badge" style="font-size: 0.7rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; ${tier2Active ? 'background: var(--k-info-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border);' : 'background: #f1f5f9; color: var(--k-muted);'}">
                                     Tier II: ${tier2Active ? 'ACTIVE' : 'OFF'}
                                 </span>
                             </div>
@@ -158,9 +158,9 @@
                 </div>
 
                 <!-- KYC Verification Status Strip -->
-                <div style="margin-bottom: 1.25rem; background: var(--k-surface); border: 1px solid #bae6fd; border-radius: 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
-                    <div style="display: flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 800; color: #0369a1; text-transform: uppercase;">
-                        <i data-lucide="check-check" style="width: 14px; height: 14px; color: #0284c7;"></i>
+                <div style="margin-bottom: 1.25rem; background: var(--k-surface); border: 1px solid var(--k-info-border); border-radius: 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+                    <div style="display: flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 800; color: var(--k-info-text); text-transform: uppercase;">
+                        <i data-lucide="check-check" style="width: 14px; height: 14px; color: var(--k-info-text);"></i>
                         KYC Seeding &amp; CRA Verification:
                     </div>
                     <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
@@ -186,14 +186,14 @@
                 <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 14px; padding: 1.1rem; margin-bottom: 1.25rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--k-border); padding-bottom: 8px;">
                         <span style="font-size: 0.76rem; font-weight: 800; color: var(--k-text); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 6px;">
-                            <i data-lucide="edit-3" style="width: 14px; height: 14px; color: #0284c7;"></i>
+                            <i data-lucide="edit-3" style="width: 14px; height: 14px; color: var(--k-info-text);"></i>
                             Statutory Master Parameters (22 Attributes)
                         </span>
                         <!-- Inline Toggle for NPS Applicable -->
                         <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.76rem; font-weight: 800; color: var(--k-text);">
                             <span>NPS Applicable:</span>
                             <input type="checkbox" id="inputNpsApplicable" ${isNpsApplicable ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: #0284c7; cursor: pointer;">
-                            <span id="textNpsApplicableBadge" style="font-size: 0.7rem; padding: 1px 8px; border-radius: 9999px; ${isNpsApplicable ? 'background: #dcfce7; color: var(--k-success-text);' : 'background: #fee2e2; color: var(--k-danger-text);'}">
+                            <span id="textNpsApplicableBadge" style="font-size: 0.7rem; padding: 1px 8px; border-radius: 9999px; ${isNpsApplicable ? 'background: var(--k-success-soft); color: var(--k-success-text);' : 'background: var(--k-danger-soft); color: var(--k-danger-text);'}">
                                 ${isNpsApplicable ? 'YES' : 'NO'}
                             </span>
                         </label>
@@ -259,11 +259,11 @@
                         <!-- Employer Contribution: % and Fixed Amount -->
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                             <div>
-                                <label style="display: block; font-size: 0.7rem; font-weight: 700; color: #0369a1; margin-bottom: 4px;">Employer % (80CCD2)</label>
-                                <input type="number" step="0.5" min="0" max="100" id="inputNpsErPct" value="${erPct !== null && erPct !== undefined ? erPct : ''}" placeholder="e.g. 10.0" style="width: 100%; font-size: 0.78rem; font-weight: 700; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--k-border); background: var(--k-surface); color: #0369a1;">
+                                <label style="display: block; font-size: 0.7rem; font-weight: 700; color: var(--k-info-text); margin-bottom: 4px;">Employer % (80CCD2)</label>
+                                <input type="number" step="0.5" min="0" max="100" id="inputNpsErPct" value="${erPct !== null && erPct !== undefined ? erPct : ''}" placeholder="e.g. 10.0" style="width: 100%; font-size: 0.78rem; font-weight: 700; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--k-border); background: var(--k-surface); color: var(--k-info-text);">
                             </div>
                             <div>
-                                <label style="display: block; font-size: 0.7rem; font-weight: 700; color: #0369a1; margin-bottom: 4px;">Employer Fixed (₹)</label>
+                                <label style="display: block; font-size: 0.7rem; font-weight: 700; color: var(--k-info-text); margin-bottom: 4px;">Employer Fixed (₹)</label>
                                 <input type="number" step="100" min="0" id="inputNpsErAmt" value="${erAmt !== null && erAmt !== undefined ? erAmt : ''}" placeholder="Optional" style="width: 100%; font-size: 0.78rem; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--k-border); background: var(--k-surface);">
                             </div>
                         </div>
@@ -290,7 +290,7 @@
                     <!-- Action Bar -->
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--k-border);">
                         <span style="font-size: 0.74rem; color: var(--k-muted);">
-                            Rates: Employee <strong id="lblDisplayEeRate" style="color: var(--k-success-text);">${eePct !== null ? `${eePct}%` : `₹${eeAmt}`}</strong> • Employer <strong id="lblDisplayErRate" style="color: #0369a1;">${erPct !== null ? `${erPct}%` : `₹${erAmt}`}</strong>
+                            Rates: Employee <strong id="lblDisplayEeRate" style="color: var(--k-success-text);">${eePct !== null ? `${eePct}%` : `₹${eeAmt}`}</strong> • Employer <strong id="lblDisplayErRate" style="color: var(--k-info-text);">${erPct !== null ? `${erPct}%` : `₹${erAmt}`}</strong>
                         </span>
                         <button type="button" id="btnSaveNpsDetails" class="btn btn-primary" style="background: #0284c7; color: #ffffff; font-size: 0.76rem; font-weight: 800; padding: 6px 16px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
                             <i data-lucide="save" id="npsSaveIcon" style="width: 14px; height: 14px;"></i>

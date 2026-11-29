@@ -438,7 +438,29 @@
             border-bottom: 1px solid var(--border);
             color: var(--k-text);
         }
-    </style>
+    
+        /* ── Compact layout ─────────────────────────────────────────────────────────
+           The page opened with a large mint banner (light even in the dark theme), four
+           rows of large tabs and a 290px drop zone before anything could be done. Same
+           content and controls, about half the height. */
+        .download-banner { background: var(--k-success-soft) !important; padding: 10px 16px !important; margin-bottom: 1rem !important; border-radius: 14px !important; box-shadow: none !important; gap: 12px; }
+        .download-banner > div:first-child { gap: 12px !important; min-width: 0; }
+        .download-banner > div:first-child > div:first-child { width: 34px !important; height: 34px !important; border-radius: 10px !important; }
+        .download-banner h3 { font-size: 0.875rem !important; margin: 0 0 2px !important; }
+        .download-banner p { font-size: 0.75rem !important; color: var(--k-text-2) !important; }
+        .download-banner .btn { padding: 8px 14px; font-size: 0.8rem; white-space: nowrap; }
+        #setupMethodTabs { margin-bottom: 1.25rem !important; padding-bottom: 0.4rem !important; }
+        #setupMethodTabs > div { margin-bottom: 0 !important; gap: 0.15rem 0.35rem !important; align-items: center !important; }
+        #setupMethodTabs > div > span { min-width: 150px !important; font-size: 0.7rem !important; }
+        #setupMethodTabs .tab-btn { font-size: 0.875rem; padding: 6px 10px 8px; }
+        #setupMethodTabs .tab-btn i, #setupMethodTabs .tab-btn svg { width: 14px !important; height: 14px !important; }
+        .upload-zone { padding: 1.25rem 1.5rem; border-radius: 20px; margin-bottom: 1.25rem; }
+        .upload-zone .icon-container { width: 48px; height: 48px; border-radius: 14px; margin-bottom: 0.6rem; }
+        #dropZone h2 { font-size: 1.125rem !important; }
+        #dropZone p { margin-top: 4px !important; }
+        #dropZone > div:last-child { margin-top: 0.85rem !important; }
+        @media (max-width: 720px) { #setupMethodTabs > div > span { min-width: 100%; } .download-banner { flex-wrap: wrap; } }
+</style>
     <link rel="stylesheet" href="sidebar-lock.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -823,7 +845,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                         <h3 style="font-size: 1rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); display: flex; align-items: center; gap: 8px; margin: 0;">
                             <i data-lucide="list-checks" style="width: 18px; height: 18px; color: var(--k-accent-text);"></i>
-                            PRD Organization Sheet Schema (Exact 21 Attributes)
+                            Organization Sheet Columns (Exact 21 Attributes)
                         </h3>
                         <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-success-text); background: var(--k-success-soft); padding: 3px 10px; border-radius: 9999px;">21 Columns Defined</span>
                     </div>
@@ -913,7 +935,7 @@
 
                     <!-- Schema Badges Header -->
                     <div style="margin-bottom: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">amp; §10 Strict 4 Attributes:</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">Strict 4 Attributes:</span>
                         <div style="margin-top: 4px;">
                             <span class="schema-pill">1. Business_Unit_Code (PK)</span>
                             <span class="schema-pill">2. Business_Unit_Name</span>
@@ -966,7 +988,7 @@
 
                     <!-- Schema Badges Header -->
                     <div style="margin-bottom: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-accent-text); text-transform: uppercase;">amp; §13 Strict 4 Attributes:</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-accent-text); text-transform: uppercase;">Strict 4 Attributes:</span>
                         <div style="margin-top: 4px;">
                             <span class="schema-pill">1. Cost_Center_Code (PK)</span>
                             <span class="schema-pill">2. Cost_Center_Name</span>
@@ -1006,7 +1028,7 @@
                 <div id="subDeptParseResultsContainer" style="display: none; background: var(--k-surface); border: 1.5px solid #a855f7; border-radius: 24px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.25rem;">
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--k-subtle); color: #7e22ce; display: flex; align-items: center; justify-content: center;">
+                            <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--k-subtle); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center;">
                                 <i data-lucide="layers" style="width: 22px; height: 22px;"></i>
                             </div>
                             <div>
@@ -1014,12 +1036,12 @@
                                 <p style="font-size: 0.75rem; color: var(--text-muted); margin: 2px 0 0 0;" id="subDeptParseResultMeta">Extracted 5 attributes from 'Sub-Departments' sheet</p>
                             </div>
                         </div>
-                        <span id="subDeptValidationStatusBadge" class="badge-verified" style="background: var(--k-subtle); color: #7e22ce; border-color: #d8b4fe;"><i data-lucide="check"></i> 5 Attributes Validated</span>
+                        <span id="subDeptValidationStatusBadge" class="badge-verified" style="background: var(--k-subtle); color: var(--k-violet-text); border-color: var(--k-violet-border);"><i data-lucide="check"></i> 5 Attributes Validated</span>
                     </div>
 
                     <!-- Schema Badges Header -->
                     <div style="margin-bottom: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: #7e22ce; text-transform: uppercase;">amp; §13 Strict 5 Attributes:</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-violet-text); text-transform: uppercase;">Strict 5 Attributes:</span>
                         <div style="margin-top: 4px;">
                             <span class="schema-pill">1. Sub-Department_Code (PK)</span>
                             <span class="schema-pill">2. Sub-Department_Name</span>
@@ -1074,7 +1096,7 @@
 
                     <!-- Schema Badges Header -->
                     <div style="margin-bottom: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-accent-text); text-transform: uppercase;">amp; §16 Strict 13 Attributes:</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-accent-text); text-transform: uppercase;">Strict 13 Attributes:</span>
                         <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px;">
                             <span class="schema-pill">1. Shift_Code (PK)</span>
                             <span class="schema-pill">2. Shift_Name</span>
@@ -1140,7 +1162,7 @@
 
                     <!-- Schema Badges Header -->
                     <div style="margin-bottom: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">amp; §16 Strict 13 Attributes:</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">Strict 13 Attributes:</span>
                         <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px;">
                             <span class="schema-pill">1. Attendance_Policy_Code (PK)</span>
                             <span class="schema-pill">2. Policy_Name</span>
@@ -1192,7 +1214,7 @@
                 <div id="employeeTypeParseResultsContainer" style="display: none; background: var(--k-surface); border: 1.5px solid #a78bfa; border-radius: 24px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.25rem;">
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <div style="width: 38px; height: 38px; border-radius: 10px; background: #ede9fe; color: #6d28d9; display: flex; align-items: center; justify-content: center;">
+                            <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center;">
                                 <i data-lucide="users" style="width: 22px; height: 22px;"></i>
                             </div>
                             <div>
@@ -1205,7 +1227,7 @@
 
                     <!-- Schema Badges Header -->
                     <div style="margin-bottom: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: #6d28d9; text-transform: uppercase;">amp; §13 Strict 7 Attributes:</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-violet-text); text-transform: uppercase;">Strict 7 Attributes:</span>
                         <div style="margin-top: 4px;">
                             <span class="schema-pill">1. Category_Code (PK)</span>
                             <span class="schema-pill">2. Category_Name</span>
@@ -1264,7 +1286,7 @@
 
                     <!-- Schema Badges Header -->
                     <div style="margin-bottom: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">amp; §13 Strict 17 Attributes:</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">Strict 17 Attributes:</span>
                         <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px;">
                             <span class="schema-pill">1. Employee_ID (FK)</span>
                             <span class="schema-pill">2. Account_Holder_Name</span>
@@ -1320,7 +1342,7 @@
                 <div id="epfoMasterParseResultsContainer" style="display: none; background: var(--k-surface); border: 1.5px solid #4f46e5; border-radius: 24px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.25rem;">
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <div style="width: 38px; height: 38px; border-radius: 10px; background: #e0e7ff; color: #4338ca; display: flex; align-items: center; justify-content: center;">
+                            <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center;">
                                 <i data-lucide="shield-check" style="width: 22px; height: 22px;"></i>
                             </div>
                             <div>
@@ -1333,7 +1355,7 @@
 
                     <!-- Schema Badges Header (Strict 19 Attributes) -->
                     <div style="margin-bottom: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: #4338ca; text-transform: uppercase;">amp; §13 Strict 19 Attributes:</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-violet-text); text-transform: uppercase;">Strict 19 Attributes:</span>
                         <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px;">
                             <span class="schema-pill">1. Employee ID (FK)</span>
                             <span class="schema-pill">2. Organization ID</span>
@@ -1392,7 +1414,7 @@
                 <div id="esicMasterParseResultsContainer" style="display: none; background: var(--k-surface); border: 1.5px solid #0284c7; border-radius: 24px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.25rem;">
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <div style="width: 38px; height: 38px; border-radius: 10px; background: #e0f2fe; color: #0369a1; display: flex; align-items: center; justify-content: center;">
+                            <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--k-info-soft); color: var(--k-info-text); display: flex; align-items: center; justify-content: center;">
                                 <i data-lucide="cross" style="width: 22px; height: 22px;"></i>
                             </div>
                             <div>
@@ -1405,7 +1427,7 @@
 
                     <!-- Schema Badges Header (Strict 18 Attributes) -->
                     <div style="margin-bottom: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: #0369a1; text-transform: uppercase;">amp; §13 Strict 18 Attributes:</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-info-text); text-transform: uppercase;">Strict 18 Attributes:</span>
                         <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px;">
                             <span class="schema-pill">1. Employee ID (FK)</span>
                             <span class="schema-pill">2. Organization ID</span>
@@ -1476,7 +1498,7 @@
 
                     <!-- Schema Badges Header (Strict 10 Attributes) -->
                     <div style="margin-bottom: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">amp; §13 Strict 10 Attributes:</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">Strict 10 Attributes:</span>
                         <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px;">
                             <span class="schema-pill">1. Employee ID (FK)</span>
                             <span class="schema-pill">2. Organization ID</span>
@@ -1539,7 +1561,7 @@
 
                     <!-- Schema Badges Header (Strict 10 Attributes) -->
                     <div style="margin-bottom: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-accent-text); text-transform: uppercase;">amp; §13 Strict 10 Attributes:</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-accent-text); text-transform: uppercase;">Strict 10 Attributes:</span>
                         <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px;">
                             <span class="schema-pill">1. Employee ID (FK)</span>
                             <span class="schema-pill">2. Organization ID</span>
@@ -1602,7 +1624,7 @@
 
                     <!-- Schema Badges Header (Strict 22 Attributes) -->
                     <div style="margin-bottom: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">amp; §13 Strict 22 Attributes:</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">Strict 22 Attributes:</span>
                         <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px;">
                             <span class="schema-pill">1. Employee ID (FK)</span>
                             <span class="schema-pill">2. Organization ID</span>
@@ -1665,7 +1687,7 @@
                 <div id="gratuityMasterParseResultsContainer" style="display: none; background: var(--k-surface); border: 1.5px solid #4338ca; border-radius: 24px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.25rem;">
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <div style="width: 38px; height: 38px; border-radius: 10px; background: #e0e7ff; color: #3730a3; display: flex; align-items: center; justify-content: center;">
+                            <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center;">
                                 <i data-lucide="award" style="width: 22px; height: 22px;"></i>
                             </div>
                             <div>
@@ -1678,7 +1700,7 @@
 
                     <!-- Schema Badges Header (Strict 18 Attributes) -->
                     <div style="margin-bottom: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: #3730a3; text-transform: uppercase;">Payment of Gratuity Act, 1972 &amp; PRD Strict 18 Attributes:</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-violet-text); text-transform: uppercase;">Payment of Gratuity Act, 1972 &amp; PRD Strict 18 Attributes:</span>
                         <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px;">
                             <span class="schema-pill">1. Employee ID (FK)</span>
                             <span class="schema-pill">2. Organization ID</span>
@@ -1739,7 +1761,7 @@
                 <div id="salaryStructureParseResultsContainer" style="display: none; background: var(--k-surface); border: 1.5px solid #6366f1; border-radius: 24px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.25rem;">
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <div style="width: 38px; height: 38px; border-radius: 10px; background: #eef2ff; color: #4f46e5; display: flex; align-items: center; justify-content: center;">
+                            <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center;">
                                 <i data-lucide="badge-percent" style="width: 22px; height: 22px;"></i>
                             </div>
                             <div>
@@ -1752,7 +1774,7 @@
 
                     <!-- Schema Badges Header -->
                     <div style="margin-bottom: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: #4f46e5; text-transform: uppercase;">amp; §4 Strict 9 Attributes:</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-violet-text); text-transform: uppercase;">Strict 9 Attributes:</span>
                         <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px;">
                             <span class="schema-pill">1. Employee_ID (FK)</span>
                             <span class="schema-pill">2. Effective_From (YYYY-MM-DD)</span>
@@ -1774,7 +1796,7 @@
                         </div>
                         <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem 1rem;">
                             <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: uppercase;">Employees / Structures</span>
-                            <p id="salaryTotalStructuresDisplay" style="font-size: 1.125rem; font-weight: 800; color: #4f46e5; margin: 2px 0 0 0;">0</p>
+                            <p id="salaryTotalStructuresDisplay" style="font-size: 1.125rem; font-weight: 800; color: var(--k-violet-text); margin: 2px 0 0 0;">0</p>
                         </div>
                         <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem 1rem;">
                             <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: uppercase;">Total Monthly Gross</span>
@@ -1821,7 +1843,7 @@
                 <div id="holidayCalendarParseResultsContainer" style="display: none; background: var(--k-surface); border: 1.5px solid #ec4899; border-radius: 24px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                         <div style="display: flex; align-items: center; gap: 12px;">
-                            <div style="width: 44px; height: 44px; border-radius: 14px; background: #fdf2f8; color: #ec4899; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            <div style="width: 44px; height: 44px; border-radius: 14px; background: var(--k-danger-soft); color: var(--k-danger-text); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
                                 <i data-lucide="calendar" style="width: 24px; height: 24px;"></i>
                             </div>
                             <div>
@@ -1836,9 +1858,9 @@
 
                     <!-- Summary Cards -->
                     <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
-                        <div style="background: #fdf2f8; border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
+                        <div style="background: var(--k-danger-soft); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
                             <span style="font-size: 0.7rem; font-weight: 800; color: #9d174d; text-transform: uppercase;">Total Holidays</span>
-                            <p style="font-size: 1.25rem; font-weight: 800; color: #be185d; margin: 4px 0 0 0;" id="holidayTotalRowsDisplay">0</p>
+                            <p style="font-size: 1.25rem; font-weight: 800; color: var(--k-danger-text); margin: 4px 0 0 0;" id="holidayTotalRowsDisplay">0</p>
                         </div>
                         <div style="background: var(--k-accent-soft); border: 1px solid var(--k-accent-border); border-radius: 14px; padding: 1rem;">
                             <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-accent-text); text-transform: uppercase;">Mapped Calendars</span>
@@ -1911,12 +1933,12 @@
                             <p style="font-size: 1.25rem; font-weight: 800; color: var(--k-success-text); margin: 4px 0 0 0;" id="statutoryTotalApplicableDisplay">0</p>
                         </div>
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
-                            <span style="font-size: 0.7rem; font-weight: 800; color: #7e22ce; text-transform: uppercase;">Jurisdictions</span>
-                            <p style="font-size: 1.25rem; font-weight: 800; color: #9333ea; margin: 4px 0 0 0;" id="statutoryTotalStatesDisplay">0</p>
+                            <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-violet-text); text-transform: uppercase;">Jurisdictions</span>
+                            <p style="font-size: 1.25rem; font-weight: 800; color: var(--k-violet-text); margin: 4px 0 0 0;" id="statutoryTotalStatesDisplay">0</p>
                         </div>
-                        <div style="background: #fff1f2; border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
-                            <span style="font-size: 0.7rem; font-weight: 800; color: #be123c; text-transform: uppercase;">Challan Due Reminders</span>
-                            <p style="font-size: 1.25rem; font-weight: 800; color: #e11d48; margin: 4px 0 0 0;" id="statutoryTotalDueRemindersDisplay">0</p>
+                        <div style="background: var(--k-danger-soft); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
+                            <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-danger-text); text-transform: uppercase;">Challan Due Reminders</span>
+                            <p style="font-size: 1.25rem; font-weight: 800; color: var(--k-danger-text); margin: 4px 0 0 0;" id="statutoryTotalDueRemindersDisplay">0</p>
                         </div>
                     </div>
 
@@ -1955,7 +1977,7 @@
                 <div id="rolePermissionParseResultsContainer" style="display: none; background: var(--k-surface); border: 1.5px solid #6366f1; border-radius: 24px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                         <div style="display: flex; align-items: center; gap: 12px;">
-                            <div style="width: 44px; height: 44px; border-radius: 14px; background: #eef2ff; color: #6366f1; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            <div style="width: 44px; height: 44px; border-radius: 14px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
                                 <i data-lucide="shield-check" style="width: 24px; height: 24px;"></i>
                             </div>
                             <div>
@@ -1970,17 +1992,17 @@
 
                     <!-- Summary Cards -->
                     <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
-                        <div style="background: #eef2ff; border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
-                            <span style="font-size: 0.7rem; font-weight: 800; color: #4338ca; text-transform: uppercase;">Total Profiles</span>
-                            <p style="font-size: 1.25rem; font-weight: 800; color: #4f46e5; margin: 4px 0 0 0;" id="roleTotalRowsDisplay">0</p>
+                        <div style="background: var(--k-violet-soft); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
+                            <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-violet-text); text-transform: uppercase;">Total Profiles</span>
+                            <p style="font-size: 1.25rem; font-weight: 800; color: var(--k-violet-text); margin: 4px 0 0 0;" id="roleTotalRowsDisplay">0</p>
                         </div>
                         <div style="background: var(--k-accent-soft); border: 1px solid var(--k-accent-border); border-radius: 14px; padding: 1rem;">
                             <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-accent-text); text-transform: uppercase;">Standard Roles</span>
                             <p style="font-size: 1.25rem; font-weight: 800; color: var(--k-accent-text); margin: 4px 0 0 0;" id="roleTotalBaseRolesDisplay">0</p>
                         </div>
-                        <div style="background: #fdf2f8; border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
+                        <div style="background: var(--k-danger-soft); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
                             <span style="font-size: 0.7rem; font-weight: 800; color: #9d174d; text-transform: uppercase;">User Overrides</span>
-                            <p style="font-size: 1.25rem; font-weight: 800; color: #be185d; margin: 4px 0 0 0;" id="roleTotalOverridesDisplay">0</p>
+                            <p style="font-size: 1.25rem; font-weight: 800; color: var(--k-danger-text); margin: 4px 0 0 0;" id="roleTotalOverridesDisplay">0</p>
                         </div>
                         <div style="background: var(--k-success-soft); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
                             <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">Active Profiles</span>
@@ -2026,7 +2048,7 @@
                 <div id="workflowRulesParseResultsContainer" style="display: none; background: var(--k-surface); border: 1.5px solid #0284c7; border-radius: 24px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                         <div style="display: flex; align-items: center; gap: 12px;">
-                            <div style="width: 44px; height: 44px; border-radius: 14px; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            <div style="width: 44px; height: 44px; border-radius: 14px; background: var(--k-info-soft); color: var(--k-info-text); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
                                 <i data-lucide="git-merge" style="width: 24px; height: 24px;"></i>
                             </div>
                             <div>
@@ -2042,8 +2064,8 @@
                     <!-- Summary Cards -->
                     <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
                         <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
-                            <span style="font-size: 0.7rem; font-weight: 800; color: #0369a1; text-transform: uppercase;">Total Step Rows</span>
-                            <p style="font-size: 1.25rem; font-weight: 800; color: #0284c7; margin: 4px 0 0 0;" id="wfTotalStepRowsDisplay">0</p>
+                            <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-info-text); text-transform: uppercase;">Total Step Rows</span>
+                            <p style="font-size: 1.25rem; font-weight: 800; color: var(--k-info-text); margin: 4px 0 0 0;" id="wfTotalStepRowsDisplay">0</p>
                         </div>
                         <div style="background: var(--k-accent-soft); border: 1px solid var(--k-accent-border); border-radius: 14px; padding: 1rem;">
                             <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-accent-text); text-transform: uppercase;">Unique Workflows</span>
@@ -2055,7 +2077,7 @@
                         </div>
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
                             <span style="font-size: 0.7rem; font-weight: 800; color: #6b21a8; text-transform: uppercase;">Modules Covered</span>
-                            <p style="font-size: 1.25rem; font-weight: 800; color: #7e22ce; margin: 4px 0 0 0;" id="wfModulesCoveredDisplay">0</p>
+                            <p style="font-size: 1.25rem; font-weight: 800; color: var(--k-violet-text); margin: 4px 0 0 0;" id="wfModulesCoveredDisplay">0</p>
                         </div>
                     </div>
 
@@ -2103,7 +2125,7 @@
                             </div>
                             <div>
                                 <h3 style="font-size: 1rem; font-weight: 800; color: var(--k-text); margin: 0;" id="payrollComponentsParseResultTitle">Payroll Components Sheet Parsed</h3>
-                                <p style="font-size: 0.75rem; color: var(--text-muted); margin: 2px 0 0 0;" id="payrollComponentsParseResultMeta">Extracted 13 attributes from 'Payroll Components' sheet (amp; 4)</p>
+                                <p style="font-size: 0.75rem; color: var(--text-muted); margin: 2px 0 0 0;" id="payrollComponentsParseResultMeta">Extracted 13 attributes from 'Payroll Components' sheet</p>
                             </div>
                         </div>
                         <div>
@@ -2127,7 +2149,7 @@
                         </div>
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
                             <span style="font-size: 0.7rem; font-weight: 800; color: #6b21a8; text-transform: uppercase;">Statutory Linked</span>
-                            <p style="font-size: 1.25rem; font-weight: 800; color: #7e22ce; margin: 4px 0 0 0;" id="compStatutoryDisplay">0</p>
+                            <p style="font-size: 1.25rem; font-weight: 800; color: var(--k-violet-text); margin: 4px 0 0 0;" id="compStatutoryDisplay">0</p>
                         </div>
                     </div>
 
@@ -2358,7 +2380,10 @@
     <script src="workflowExecutionEngine.js"></script>
     <script src="workflowFlowDesigner.js"></script>
     <script src="payrollComponentsParser.js"></script>
+    <!-- the Payroll Components Catalog screen and its engine; without them the tab showed nothing -->
+    <script src="services/payroll/payrollCalculationEngine.js"></script>
     <script src="payrollComponentService.js"></script>
+    <script src="services/payroll-components-ui-controller.js"></script>
     <script src="payrollComponentsUIController.js"></script>
     <script src="payrollCalculationEngine.js"></script>
     <script type="module" src="admin-onboarding-upload.js"></script>

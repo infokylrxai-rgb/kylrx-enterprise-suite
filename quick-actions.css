@@ -146,8 +146,8 @@
 .quick-action-item[data-action="attendance"]:hover::before { background: var(--k-success); }
 
 .quick-action-item[data-action="job-details"] .action-icon-wrap {
-    background: #f5f3ff;
-    color: #7c3aed;
+    background: var(--k-violet-soft);
+    color: var(--k-violet-text);
 }
 .quick-action-item[data-action="job-details"]:hover::before { background: #7c3aed; }
 
@@ -158,8 +158,8 @@
 .quick-action-item[data-action="payslips"]:hover::before { background: var(--k-warning); }
 
 .quick-action-item[data-action="leave"] .action-icon-wrap {
-    background: #fdf2f8;
-    color: #db2777;
+    background: var(--k-danger-soft);
+    color: var(--k-danger-text);
 }
 .quick-action-item[data-action="leave"]:hover::before { background: #db2777; }
 
@@ -390,7 +390,7 @@
 }
 
 .qa-doc-icon.policy { background: var(--k-accent-soft); color: var(--k-accent-text); }
-.qa-doc-icon.letter { background: #f5f3ff; color: #7c3aed; }
+.qa-doc-icon.letter { background: var(--k-violet-soft); color: var(--k-violet-text); }
 .qa-doc-icon.tax { background: var(--k-success-soft); color: var(--k-success-text); }
 .qa-doc-icon.statutory { background: var(--k-warning-soft); color: var(--k-warning-text); }
 
@@ -602,9 +602,9 @@
 }
 
 .qa-modal-icon-badge.indigo {
-    background: #eef2ff;
-    color: #4f46e5;
-    border: 1px solid #c7d2fe;
+    background: var(--k-violet-soft);
+    color: var(--k-violet-text);
+    border: 1px solid var(--k-violet-border);
 }
 
 .qa-modal-icon-badge.blue {

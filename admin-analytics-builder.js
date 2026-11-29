@@ -512,7 +512,7 @@ function renderSavedDashboards() {
             <div class="gallery-card">
                 <div>
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-                        <span style="background:#e0e7ff; color:var(--primary-dark); font-size:0.72rem; font-weight:800; padding:3px 8px; border-radius:6px; text-transform:uppercase;">
+                        <span style="background:var(--k-violet-soft); color:var(--primary-dark); font-size:0.72rem; font-weight:800; padding:3px 8px; border-radius:6px; text-transform:uppercase;">
                             ${dash.category || 'General'}
                         </span>
                         <span style="font-size:0.72rem; color:var(--text-muted);">${dash.widgets?.length || 0} Widgets</span>

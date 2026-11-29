@@ -126,16 +126,16 @@
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 18px; padding: 1.25rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                             <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Jurisdictions</span>
-                            <span style="background: var(--k-subtle); color: #9333ea; width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center;"><i data-lucide="map-pin" style="width: 16px;"></i></span>
+                            <span style="background: var(--k-subtle); color: var(--k-violet-text); width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center;"><i data-lucide="map-pin" style="width: 16px;"></i></span>
                         </div>
-                        <h3 style="font-size: 1.8rem; font-weight: 800; color: #9333ea; margin: 8px 0 0 0;">${states.length}</h3>
+                        <h3 style="font-size: 1.8rem; font-weight: 800; color: var(--k-violet-text); margin: 8px 0 0 0;">${states.length}</h3>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin: 4px 0 0 0;">States &amp; Central Coverage</p>
                     </div>
 
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 18px; padding: 1.25rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                             <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Compliance Alerts</span>
-                            <span style="background: #fff1f2; color: #e11d48; width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center;"><i data-lucide="bell" style="width: 16px;"></i></span>
+                            <span style="background: var(--k-danger-soft); color: var(--k-danger-text); width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center;"><i data-lucide="bell" style="width: 16px;"></i></span>
                         </div>
                         <h3 style="font-size: 1.8rem; font-weight: 800; color: ${alertsCount > 0 ? '#e11d48' : 'var(--k-muted)'}; margin: 8px 0 0 0;">${alertsCount}</h3>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin: 4px 0 0 0;">Pending Remittances</p>
@@ -219,7 +219,7 @@
             } else if (daysRemaining <= 5 && daysRemaining > 2) {
                 dueBadge = `<span style="display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border);">Day ${rule.dueDateDay} (in ${daysRemaining}d)</span>`;
             } else if (daysRemaining < 0) {
-                dueBadge = `<span style="display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; background: #ffe4e6; color: #e11d48;">Day ${rule.dueDateDay} (Overdue)</span>`;
+                dueBadge = `<span style="display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; background: var(--k-danger-soft); color: var(--k-danger-text);">Day ${rule.dueDateDay} (Overdue)</span>`;
             }
         }
 
@@ -272,7 +272,7 @@
                         <button type="button" onclick="window.KylrxStatutoryComplianceUIController.openEditRuleModal('${rule.complianceCode}')" class="icon-btn" title="Edit Scheme" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--k-border); background: var(--k-surface); color: var(--k-text-2); cursor: pointer; display: flex; align-items: center; justify-content: center;">
                             <i data-lucide="edit-2" style="width: 14px; height: 14px;"></i>
                         </button>
-                        <button type="button" onclick="window.KylrxStatutoryComplianceUIController.deleteRule('${rule.complianceCode}')" class="icon-btn" title="Delete Scheme" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--k-border); background: #fff1f2; color: #e11d48; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                        <button type="button" onclick="window.KylrxStatutoryComplianceUIController.deleteRule('${rule.complianceCode}')" class="icon-btn" title="Delete Scheme" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--k-border); background: var(--k-danger-soft); color: var(--k-danger-text); cursor: pointer; display: flex; align-items: center; justify-content: center;">
                             <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
                         </button>
                     </div>
@@ -291,7 +291,7 @@
         return `
             <div style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 1.5px solid var(--k-warning-border); border-radius: 18px; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                 <div style="display: flex; align-items: center; gap: 14px;">
-                    <div style="width: 44px; height: 44px; border-radius: 12px; background: #fef08a; color: #854d0e; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <div style="width: 44px; height: 44px; border-radius: 12px; background: #fef08a; color: var(--k-warning-text); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                         <i data-lucide="alert-triangle" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div>
@@ -556,7 +556,7 @@
                     <div style="background: var(--k-subtle); border: 1.5px solid var(--k-border); border-radius: 16px; padding: 1.25rem; margin-bottom: 1.25rem;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                             <h4 style="margin: 0; font-size: 0.95rem; font-weight: 800; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
-                                <span style="background: #ede9fe; color: #6d28d9; padding: 2px 8px; border-radius: 6px; font-size: 0.75rem;">Karnataka</span>
+                                <span style="background: var(--k-violet-soft); color: var(--k-violet-text); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem;">Karnataka</span>
                                 Professional Tax (PT)
                             </h4>
                             <span style="font-size: 0.72rem; color: var(--k-success-text); font-weight: 700;">Standard Formula Active</span>
@@ -581,7 +581,7 @@
                     <div style="background: var(--k-subtle); border: 1.5px solid var(--k-border); border-radius: 16px; padding: 1.25rem; margin-bottom: 1.25rem;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                             <h4 style="margin: 0; font-size: 0.95rem; font-weight: 800; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
-                                <span style="background: #e0f2fe; color: #0284c7; padding: 2px 8px; border-radius: 6px; font-size: 0.75rem;">Maharashtra</span>
+                                <span style="background: var(--k-info-soft); color: var(--k-info-text); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem;">Maharashtra</span>
                                 Professional Tax (PT)
                             </h4>
                             <span style="font-size: 0.72rem; color: var(--k-success-text); font-weight: 700;">Standard Formula Active</span>
@@ -613,12 +613,12 @@
                         </h4>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.8rem;">
                             <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 10px; padding: 10px;">
-                                <div style="font-weight: 700; color: #6d28d9; margin-bottom: 4px;">Karnataka</div>
+                                <div style="font-weight: 700; color: var(--k-violet-text); margin-bottom: 4px;">Karnataka</div>
                                 <div style="color: var(--k-muted);">Annual Deduction (December)</div>
                                 <div style="font-weight: 700; color: var(--k-text); margin-top: 4px;">EE: ₹20 | ER: ₹40 (Total ₹60)</div>
                             </div>
                             <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 10px; padding: 10px;">
-                                <div style="font-weight: 700; color: #0284c7; margin-bottom: 4px;">Maharashtra</div>
+                                <div style="font-weight: 700; color: var(--k-info-text); margin-bottom: 4px;">Maharashtra</div>
                                 <div style="color: var(--k-muted);">Bi-Annual (June &amp; December)</div>
                                 <div style="font-weight: 700; color: var(--k-text); margin-top: 4px;">EE: ₹12 | ER: ₹36 (Total ₹48)</div>
                             </div>

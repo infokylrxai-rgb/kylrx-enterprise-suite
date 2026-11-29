@@ -447,8 +447,8 @@
 }
 
 .att-badge-onduty {
-    background: #f5f3ff;
-    color: #7c3aed;
+    background: var(--k-violet-soft);
+    color: var(--k-violet-text);
     border: 1px solid var(--k-border);
 }
 
@@ -460,9 +460,9 @@
     border-radius: 4px;
     font-size: 0.7rem;
     font-weight: 800;
-    background: #fff7ed;
-    color: #c2410c;
-    border: 1px solid #fed7aa;
+    background: var(--k-warning-soft);
+    color: var(--k-warning-text);
+    border: 1px solid var(--k-warning-border);
     margin-left: 6px;
 }
 

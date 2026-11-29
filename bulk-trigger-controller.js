@@ -832,16 +832,16 @@
                 failedCard.style.display = 'block';
                 if (failedItemsContainer) {
                     failedItemsContainer.innerHTML = job.failedItems.map(f => `
-                        <div style="background: #fff1f2; border: 1px solid #fecdd3; border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <div style="background: var(--k-danger-soft); border: 1px solid var(--k-danger-border); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                             <div>
                                 <div style="font-size: 0.82rem; font-weight: 800; color: #9f1239;">
                                     ${escapeHtml(f.itemId)} — ${escapeHtml(f.recipient?.name || 'Recipient')}
                                 </div>
-                                <div style="font-size: 0.75rem; color: #be123c; margin-top: 2px;">
+                                <div style="font-size: 0.75rem; color: var(--k-danger-text); margin-top: 2px;">
                                     ${escapeHtml(f.errorReason)}
                                 </div>
                             </div>
-                            <span style="font-size: 0.68rem; font-weight: 800; background: var(--k-danger-soft); color: #e11d48; padding: 3px 8px; border-radius: 6px;">
+                            <span style="font-size: 0.68rem; font-weight: 800; background: var(--k-danger-soft); color: var(--k-danger-text); padding: 3px 8px; border-radius: 6px;">
                                 ${escapeHtml(f.errorCode || 'DISPATCH_ERROR')}
                             </span>
                         </div>
@@ -1059,7 +1059,7 @@
 
                     <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--k-muted); border-top: 1px dashed var(--k-border); padding-top: 6px;">
                         <span>Batches: ${l.count?.batches || 1} (Size: ${l.count?.batchSize || 20})</span>
-                        <span style="font-family: monospace; color: #0284c7;" title="Cryptographic SHA-256 Signature">🔒 ${escapeHtml(hashSnippet)}</span>
+                        <span style="font-family: monospace; color: var(--k-info-text);" title="Cryptographic SHA-256 Signature">🔒 ${escapeHtml(hashSnippet)}</span>
                     </div>
                 </div>
             `;
@@ -1401,9 +1401,9 @@
                         const isActive = c.status === 'active';
                         const isRejected = c.status === 'rejected';
 
-                        const badgeColor = isActive ? 'background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0;' :
-                                          isRejected ? 'background: #fee2e2; color: #b91c1c; border: 1px solid #fecdd3;' :
-                                          'background: #fef3c7; color: #b45309; border: 1px solid #fde68a;';
+                        const badgeColor = isActive ? 'background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border);' :
+                                          isRejected ? 'background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border);' :
+                                          'background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border);';
 
                         return `
                             <div style="background: var(--k-surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">

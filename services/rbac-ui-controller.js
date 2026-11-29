@@ -61,24 +61,24 @@
         const val = String(permission || 'None').toUpperCase();
         switch (val) {
             case 'FULL':
-                return 'background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; font-weight: 800;';
+                return 'background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); font-weight: 800;';
             case 'EDIT':
-                return 'background: #fef3c7; color: #92400e; border: 1px solid #fde68a; font-weight: 700;';
+                return 'background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border); font-weight: 700;';
             case 'APPROVE':
-                return 'background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; font-weight: 700;';
+                return 'background: var(--k-violet-soft); color: #6b21a8; border: 1px solid var(--k-violet-border); font-weight: 700;';
             case 'VIEW':
-                return 'background: #eff6ff; color: #1e40af; border: 1px solid #dbeafe; font-weight: 600;';
+                return 'background: var(--k-info-soft); color: var(--k-info-text); border: 1px solid #dbeafe; font-weight: 600;';
             case 'EXPORT':
-                return 'background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; font-weight: 700;';
+                return 'background: var(--k-info-soft); color: var(--k-info-text); border: 1px solid var(--k-info-border); font-weight: 700;';
             case 'ALLOCATE':
-                return 'background: #fef9c3; color: #854d0e; border: 1px solid #fef08a; font-weight: 700;';
+                return 'background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border); font-weight: 700;';
             case 'DISBURSE_ONLY':
                 return 'background: #ccfbf1; color: #115e59; border: 1px solid #99f6e4; font-weight: 700;';
             case 'SELF':
-                return 'background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; font-weight: 600;';
+                return 'background: #f1f5f9; color: var(--k-text-2); border: 1px solid #e2e8f0; font-weight: 600;';
             case 'NONE':
             default:
-                return 'background: #f8fafc; color: #94a3b8; border: 1px solid #e2e8f0; font-weight: 500;';
+                return 'background: #f8fafc; color: var(--k-muted); border: 1px solid #e2e8f0; font-weight: 500;';
         }
     }
 
@@ -121,17 +121,17 @@
                         <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-accent-text); text-transform: uppercase;">Standard Roles</span>
                         <p style="font-size: 1.4rem; font-weight: 800; color: var(--k-accent-text); margin: 4px 0 0 0;" id="statTotalRoles">${roles.length}</p>
                     </div>
-                    <div style="background: #fdf2f8; border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
+                    <div style="background: var(--k-danger-soft); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
                         <span style="font-size: 0.7rem; font-weight: 800; color: #9d174d; text-transform: uppercase;">Active Overrides</span>
-                        <p style="font-size: 1.4rem; font-weight: 800; color: #be185d; margin: 4px 0 0 0;" id="statTotalOverrides">${overrides.length}</p>
+                        <p style="font-size: 1.4rem; font-weight: 800; color: var(--k-danger-text); margin: 4px 0 0 0;" id="statTotalOverrides">${overrides.length}</p>
                     </div>
                     <div style="background: var(--k-success-soft); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
                         <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">Super Admin Lock</span>
                         <p style="font-size: 1.4rem; font-weight: 800; color: var(--k-success-text); margin: 4px 0 0 0;">Active (Immutable)</p>
                     </div>
                     <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: #7e22ce; text-transform: uppercase;">Governed Modules</span>
-                        <p style="font-size: 1.4rem; font-weight: 800; color: #9333ea; margin: 4px 0 0 0;">8 Modules</p>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-violet-text); text-transform: uppercase;">Governed Modules</span>
+                        <p style="font-size: 1.4rem; font-weight: 800; color: var(--k-violet-text); margin: 4px 0 0 0;">8 Modules</p>
                     </div>
                 </div>
 
@@ -339,7 +339,7 @@
                         </td>`;
                     }).join('')}
                     <td style="padding: 10px 14px; text-align: center;">
-                        <span style="font-size: 0.72rem; padding: 3px 8px; border-radius: 8px; font-weight: 700; ${role.isActive ? 'background: #dcfce7; color: var(--k-success-text);' : 'background: #fee2e2; color: var(--k-danger-text);'}">
+                        <span style="font-size: 0.72rem; padding: 3px 8px; border-radius: 8px; font-weight: 700; ${role.isActive ? 'background: var(--k-success-soft); color: var(--k-success-text);' : 'background: var(--k-danger-soft); color: var(--k-danger-text);'}">
                             ${role.isActive ? 'Active' : 'Inactive'}
                         </span>
                     </td>
@@ -367,10 +367,10 @@
             const empName = ov.roleName || `Override for ${empId}`;
             return `
                 <tr style="border-bottom: 1px solid var(--border);">
-                    <td style="padding: 10px 14px; font-weight: 800; font-family: monospace; color: #be185d;">${empId}</td>
+                    <td style="padding: 10px 14px; font-weight: 800; font-family: monospace; color: var(--k-danger-text);">${empId}</td>
                     <td style="padding: 10px 14px; font-weight: 600;">${empName}</td>
                     <td style="padding: 10px 14px;">
-                        <span style="font-size: 0.72rem; padding: 3px 8px; border-radius: 8px; background: #fdf2f8; color: #9d174d; font-weight: 700;">
+                        <span style="font-size: 0.72rem; padding: 3px 8px; border-radius: 8px; background: var(--k-danger-soft); color: #9d174d; font-weight: 700;">
                             ${ov.scopeLevel || 'Global'}
                         </span>
                     </td>
@@ -383,7 +383,7 @@
                         </td>`;
                     }).join('')}
                     <td style="padding: 10px 14px; text-align: center;">
-                        <span style="font-size: 0.72rem; padding: 3px 8px; border-radius: 8px; font-weight: 700; ${ov.isActive !== false ? 'background: #dcfce7; color: var(--k-success-text);' : 'background: #fee2e2; color: var(--k-danger-text);'}">
+                        <span style="font-size: 0.72rem; padding: 3px 8px; border-radius: 8px; font-weight: 700; ${ov.isActive !== false ? 'background: var(--k-success-soft); color: var(--k-success-text);' : 'background: var(--k-danger-soft); color: var(--k-danger-text);'}">
                             ${ov.isActive !== false ? 'Active' : 'Inactive'}
                         </span>
                     </td>
@@ -465,7 +465,7 @@
                             <span style="font-size: 0.75rem; color: var(--text-muted); margin-left: 6px;">(${emp.employeeId})</span>
                             <div style="font-size: 0.72rem; color: var(--k-muted);">${emp.department} • ${emp.designation}</div>
                         </div>
-                        <button type="button" style="padding: 4px 10px; font-size: 0.72rem; border-radius: 6px; background: #fdf2f8; color: #be185d; border: 1px solid #fbcfe8; font-weight: 700;">Select</button>
+                        <button type="button" style="padding: 4px 10px; font-size: 0.72rem; border-radius: 6px; background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border); font-weight: 700;">Select</button>
                     </div>
                 `).join('');
                 dropdown.style.display = 'block';

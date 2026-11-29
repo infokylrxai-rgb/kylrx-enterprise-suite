@@ -80,7 +80,7 @@
             if (step.approverType === 'Specific_Employee') {
                 targetDetail = `<span style="font-size: 0.72rem; font-weight: 700; color: var(--k-warning-text); background: var(--k-warning-soft); padding: 2px 8px; border-radius: 6px;">ID: ${step.approverEmployeeId || 'Unassigned'}</span>`;
             } else if (step.approverType === 'Role_Based') {
-                targetDetail = `<span style="font-size: 0.72rem; font-weight: 700; color: #4338ca; background: #e0e7ff; padding: 2px 8px; border-radius: 6px;">Role: ${step.approverRoleCode || 'Unassigned'}</span>`;
+                targetDetail = `<span style="font-size: 0.72rem; font-weight: 700; color: var(--k-violet-text); background: var(--k-violet-soft); padding: 2px 8px; border-radius: 6px;">Role: ${step.approverRoleCode || 'Unassigned'}</span>`;
             } else {
                 targetDetail = `<span style="font-size: 0.72rem; color: var(--k-muted);">Dynamic Hierarchy</span>`;
             }
@@ -109,7 +109,7 @@
                                     </span>
 
                                     <!-- Mandatory / Optional Flag -->
-                                    <span style="display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; font-size: 0.68rem; font-weight: 700; ${step.isMandatory ? 'background: #fee2e2; color: var(--k-danger-text);' : 'background: #f1f5f9; color: var(--k-muted);'}">
+                                    <span style="display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; font-size: 0.68rem; font-weight: 700; ${step.isMandatory ? 'background: var(--k-danger-soft); color: var(--k-danger-text);' : 'background: #f1f5f9; color: var(--k-muted);'}">
                                         ${step.isMandatory ? 'Mandatory' : 'Optional'}
                                     </span>
                                 </div>

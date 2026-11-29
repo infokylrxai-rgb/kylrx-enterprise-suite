@@ -310,8 +310,8 @@ const STATIC_BROWSER_SERVICES = new Set([
     'atomic-counter-service', 'attendance-policy-parser', 'cost-center-parser', 'employee-finance-parser',
     'employee-finance-service', 'employee-type-parser', 'employee-type-service', 'rbac-ui-controller',
     'salary-structure-parser', 'salary-structure-service', 'shift-parser', 'statutory-compliance-ui-controller',
-    'sub-department-parser', 'template-parser-service'
-].map(n => `/services/${n}.js`).concat(['/utils/xlsx.full.min.js', '/utils/sortable.min.js']));
+    'sub-department-parser', 'template-parser-service', 'payroll-components-ui-controller'
+].map(n => `/services/${n}.js`).concat(['/services/payroll/payrollcalculationengine.js' /* compared lowercased */, '/utils/xlsx.full.min.js', '/utils/sortable.min.js']));
 app.use((req, res, next) => {
     let p;
     try {

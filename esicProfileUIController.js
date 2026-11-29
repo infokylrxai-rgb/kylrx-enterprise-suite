@@ -81,7 +81,7 @@
                     </div>
                     <div>
                         <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">ESIC &amp; Medical Insurance Statutory Profile</h4>
-                        <p style="margin: 2px 0 0 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.85);">amp; 13 • 18-Column Schema &amp; Decentro IP Verification Gate</p>
+                        <p style="margin: 2px 0 0 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.85);">• 18-Column Schema &amp; Decentro IP Verification Gate</p>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
@@ -89,7 +89,7 @@
                         <i data-lucide="${ipBadge.icon || 'check-circle'}" style="width: 12px; height: 12px;"></i>
                         <span id="esicIpStatusHeaderText">Status: ${ipBadge.label}</span>
                     </span>
-                    <button type="button" id="btnVerifyDecentroEsic" class="btn" style="background: var(--k-surface); color: #0369a1; font-size: 0.76rem; font-weight: 800; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.2s ease;">
+                    <button type="button" id="btnVerifyDecentroEsic" class="btn" style="background: var(--k-surface); color: var(--k-info-text); font-size: 0.76rem; font-weight: 800; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.2s ease;">
                         <i data-lucide="refresh-cw" id="esicVerifyIcon" style="width: 13px; height: 13px;"></i>
                         <span id="esicVerifyBtnText">Verify via Decentro/ESIC</span>
                     </button>
@@ -101,7 +101,7 @@
                 <!-- Live Status Pills Matrix (PRD Section 13) -->
                 <div style="margin-bottom: 1.25rem;">
                     <div style="font-size: 0.72rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                        <i data-lucide="activity" style="width: 14px; height: 14px; color: #0284c7;"></i>
+                        <i data-lucide="activity" style="width: 14px; height: 14px; color: var(--k-info-text);"></i>
                         Live Statutory Status &amp; Dependent Pills
                     </div>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px;">
@@ -147,7 +147,7 @@
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; background: var(--k-subtle); padding: 14px; border-radius: 12px; border: 1px solid var(--k-border); margin-bottom: 1.25rem;">
                     <div>
                         <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">Insured Person (IP) Number</div>
-                        <div id="esicDisplayIpNumber" style="font-size: 0.95rem; font-weight: 800; color: #0369a1; font-family: monospace; margin-top: 2px;">
+                        <div id="esicDisplayIpNumber" style="font-size: 0.95rem; font-weight: 800; color: var(--k-info-text); font-family: monospace; margin-top: 2px;">
                             ${escapeHtml(ipNumber)}
                         </div>
                     </div>

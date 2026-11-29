@@ -92,7 +92,7 @@
                             Payroll Components Catalog
                         </h2>
                         <p style="color: var(--k-muted); font-size: 0.9rem; margin: 0;">
-                            Configure earnings, statutory deductions, LOP proration flags, and wage bases (amp; 4).
+                            Configure earnings, statutory deductions, LOP proration flags, and wage bases.
                         </p>
                     </div>
                     <div style="display: flex; gap: 10px; align-items: center;">
@@ -136,10 +136,10 @@
 
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 14px; padding: 1.2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span style="font-size: 0.72rem; font-weight: 800; color: #7c3aed; text-transform: uppercase;">Statutory Linked</span>
-                            <span style="background: var(--k-subtle); color: #7c3aed; width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem;"><i data-lucide="shield-check"></i></span>
+                            <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-violet-text); text-transform: uppercase;">Statutory Linked</span>
+                            <span style="background: var(--k-subtle); color: var(--k-violet-text); width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem;"><i data-lucide="shield-check"></i></span>
                         </div>
-                        <h3 style="font-size: 1.75rem; font-weight: 800; color: #7c3aed; margin: 8px 0 0 0;">${statutoryCount}</h3>
+                        <h3 style="font-size: 1.75rem; font-weight: 800; color: var(--k-violet-text); margin: 8px 0 0 0;">${statutoryCount}</h3>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin: 4px 0 0 0;">Affects PF/ESI/PT/TDS Bases</p>
                     </div>
                 </div>
@@ -214,11 +214,11 @@
      */
     function renderComponentRow(c) {
         const typeBadge = {
-            'Earning': 'background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0;',
-            'Deduction': 'background: #fffbeb; color: #d97706; border: 1px solid #fde68a;',
-            'Reimbursement': 'background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe;',
-            'Employer_Contribution': 'background: #faf5ff; color: #7c3aed; border: 1px solid #e9d5ff;'
-        }[c.componentType] || 'background: #f1f5f9; color: #475569;';
+            'Earning': 'background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border);',
+            'Deduction': 'background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border);',
+            'Reimbursement': 'background: var(--k-info-soft); color: var(--k-info-text); border: 1px solid var(--k-info-border);',
+            'Employer_Contribution': 'background: var(--k-violet-soft); color: var(--k-violet-text); border: 1px solid var(--k-violet-border);'
+        }[c.componentType] || 'background: #f1f5f9; color: var(--k-text-2);';
 
         const basisDisplay = c.calculationMethod === 'Percentage'
             ? `<span style="font-weight: 700; color: var(--k-text);">${c.defaultValueOrPercentage}%</span> <span style="font-size: 0.72rem; color: var(--k-muted); background: var(--k-subtle); padding: 2px 6px; border-radius: 4px;">of ${c.percentageBasis || 'BASIC'}</span>`

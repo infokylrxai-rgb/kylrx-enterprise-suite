@@ -170,7 +170,7 @@
 
         /* Progress Bar */
         .progress-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
-        .progress-bar-wrap { flex: 1; height: 10px; background: #fce7f3; border-radius: 100px; overflow: hidden; }
+        .progress-bar-wrap { flex: 1; height: 10px; background: var(--k-danger-soft); border-radius: 100px; overflow: hidden; }
         .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #ec4899, #be185d); border-radius: 100px; transition: width 0.4s ease; }
         .progress-pct-label { font-size: 0.875rem; font-weight: 800; color: var(--k-accent-text); width: 44px; text-align: right; }
 
@@ -733,7 +733,7 @@
                         <div id="statEmpGoalsCompleted" style="font-size: 1.5rem; font-weight: 800; color: var(--primary-dark);">0</div>
                         <div style="font-size: 0.7rem; font-weight: 700; color: var(--primary-dark); text-transform: uppercase; margin-top: 2px;">Completed</div>
                     </div>
-                    <div class="goal-stat-box" style="background: #fdf4ff; border-color: #f5d0fe;">
+                    <div class="goal-stat-box" style="background: var(--k-violet-soft); border-color: #f5d0fe;">
                         <div id="statEmpGoalsAvgProgress" style="font-size: 1.5rem; font-weight: 800; color: #a21caf;">0%</div>
                         <div style="font-size: 0.7rem; font-weight: 700; color: #a21caf; text-transform: uppercase; margin-top: 2px;">Avg Progress</div>
                     </div>
@@ -807,9 +807,9 @@
                         <div style="font-size: 1.5rem; font-weight: 800; color: var(--k-accent-text);" id="empStatPct">0%</div>
                         <div style="font-size: 0.7rem; font-weight: 700; color: var(--primary-dark); text-transform: uppercase;">Goal Completion</div>
                     </div>
-                    <div style="background: #fff1f2; border: 1px solid #fecdd3; border-radius: 16px; padding: 14px; text-align: center;">
-                        <div style="font-size: 1.5rem; font-weight: 800; color: #f43f5e;" id="empStatRework">0</div>
-                        <div style="font-size: 0.7rem; font-weight: 700; color: #be123c; text-transform: uppercase;">Needs Rework</div>
+                    <div style="background: var(--k-danger-soft); border: 1px solid var(--k-danger-border); border-radius: 16px; padding: 14px; text-align: center;">
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--k-danger-text);" id="empStatRework">0</div>
+                        <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-danger-text); text-transform: uppercase;">Needs Rework</div>
                     </div>
                 </div>
 
@@ -1081,7 +1081,7 @@
                             </div>
 
                             ${isRejected ? `
-                                <div style="margin-top: 12px; background: #fff1f2; border: 1px solid var(--k-danger-border); border-radius: 10px; padding: 10px 14px; font-size: 0.8rem; color: #991b1b;">
+                                <div style="margin-top: 12px; background: var(--k-danger-soft); border: 1px solid var(--k-danger-border); border-radius: 10px; padding: 10px 14px; font-size: 0.8rem; color: var(--k-danger-text);">
                                     <strong>Reviewer Feedback:</strong> "${task.feedback || 'Revision needed'}"
                                     <div style="margin-top: 4px; font-weight: 700; color: var(--k-danger-text);">
                                         &rarr; Task moved back to your active queue. Make necessary updates and check the box above to re-submit.

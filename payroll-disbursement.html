@@ -101,10 +101,10 @@
             flex-shrink: 0;
         }
 
-        .kpi-icon-box.purple { background: #f3e8ff; color: #9333ea; }
+        .kpi-icon-box.purple { background: var(--k-violet-soft); color: var(--k-violet-text); }
         .kpi-icon-box.red { background: var(--k-danger-soft); color: var(--k-danger-text); }
         .kpi-icon-box.green { background: var(--k-success-soft); color: var(--k-success-text); }
-        .kpi-icon-box.blue { background: #e0f2fe; color: #0284c7; }
+        .kpi-icon-box.blue { background: var(--k-info-soft); color: var(--k-info-text); }
 
         .kpi-details {
             display: flex;
@@ -1577,7 +1577,7 @@
                     <div class="qa-toggle-item" title="Bypasses self-approval restrictions for single-operator QA testing">
                         <div class="qa-toggle-info">
                             <span class="qa-toggle-label">
-                                <i data-lucide="check-check" size="14" style="color: #a855f7;"></i>
+                                <i data-lucide="check-check" size="14" style="color: var(--k-violet-text);"></i>
                                 Maker-Checker Bypass
                             </span>
                             <span class="qa-toggle-sub">Single-user batch approvals</span>
@@ -2116,7 +2116,7 @@
         <div class="modal-window" style="max-width: 580px; width: 95%;">
             <div class="modal-header">
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <span style="width: 32px; height: 32px; border-radius: 10px; background: rgba(168, 85, 247, 0.2); color: #9333ea; display: flex; align-items: center; justify-content: center; font-size: 1rem;">👑</span>
+                    <span style="width: 32px; height: 32px; border-radius: 10px; background: rgba(168, 85, 247, 0.2); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center; font-size: 1rem;">👑</span>
                     <div>
                         <h3 style="margin: 0; font-size: 1rem;">Super Admin Identity & Claims</h3>
                         <p style="margin: 0; font-size: 0.75rem; color: var(--text-muted);">Firebase Modular SDK (v10) Decoded ID Token & Roles</p>
@@ -2134,11 +2134,11 @@
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: var(--text-muted); font-weight: 600;">UID:</span>
-                        <code id="modalAuthUid" style="font-family: monospace; font-size: 0.75rem; color: #6366f1; background: #eef2ff; padding: 2px 6px; border-radius: 4px;">8fwMU8mRCKfmxDwruxz0GTiZFyE3</code>
+                        <code id="modalAuthUid" style="font-family: monospace; font-size: 0.75rem; color: var(--k-violet-text); background: var(--k-violet-soft); padding: 2px 6px; border-radius: 4px;">8fwMU8mRCKfmxDwruxz0GTiZFyE3</code>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <span style="color: var(--text-muted); font-weight: 600;">Role:</span>
-                        <span id="modalAuthRole" style="background: #f3e8ff; color: #9333ea; font-weight: 800; font-size: 0.7rem; padding: 2px 8px; border-radius: 6px; border: 1px solid #e9d5ff;">SUPER_ADMIN</span>
+                        <span id="modalAuthRole" style="background: var(--k-violet-soft); color: var(--k-violet-text); font-weight: 800; font-size: 0.7rem; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--k-violet-border);">SUPER_ADMIN</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: var(--text-muted); font-weight: 600;">Organization:</span>
@@ -2634,7 +2634,7 @@
             exportBody.innerHTML = records.map(r => {
                 const raw = r.rawAccount || rawAccountMemoryVault.get(r.id) || getFromMemoryVault(r.id) || '50100492819200';
                 const displayAcc = showRawPii 
-                    ? `<strong style="color:#0284c7; font-family:'Roboto Mono',monospace;">${raw}</strong> <span style="font-size: 0.7rem; color:#0369a1; background:#e0f2fe; padding:1px 5px; border-radius:4px; font-weight:800;">RAW</span>` 
+                    ? `<strong style="color:var(--k-info-text); font-family:'Roboto Mono',monospace;">${raw}</strong> <span style="font-size: 0.7rem; color:var(--k-info-text); background:var(--k-info-soft); padding:1px 5px; border-radius:4px; font-weight:800;">RAW</span>` 
                     : (maskAccountNumber(raw) || '••••••••');
                 return `
                     <tr>

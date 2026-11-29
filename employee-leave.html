@@ -206,9 +206,9 @@
                             <div class="balance-label">Comp Off</div>
                             <div class="balance-val" id="compBalance">00</div>
                         </div>
-                        <div class="balance-item" style="border-color: #fbcfe8; background: #fdf2f8;">
-                            <div class="balance-label" style="color: #be185d;">Optional / Floating</div>
-                            <div class="balance-val" id="optBalance" style="color: #ec4899;">02</div>
+                        <div class="balance-item" style="border-color: var(--k-danger-border); background: var(--k-danger-soft);">
+                            <div class="balance-label" style="color: var(--k-danger-text);">Optional / Floating</div>
+                            <div class="balance-val" id="optBalance" style="color: var(--k-danger-text);">02</div>
                         </div>
                     </div>
                 </div>
@@ -274,7 +274,7 @@
         <div style="background: var(--k-surface); border-radius: 28px; width: 90%; max-width: 540px; padding: 2rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15); border: 1px solid var(--border); font-family: inherit;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <div style="width: 40px; height: 40px; border-radius: 12px; background: #fdf2f8; color: #ec4899; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 40px; height: 40px; border-radius: 12px; background: var(--k-danger-soft); color: var(--k-danger-text); display: flex; align-items: center; justify-content: center;">
                         <i data-lucide="sparkles" size="20"></i>
                     </div>
                     <div>
@@ -285,9 +285,9 @@
                 <button type="button" onclick="closeOptionalHolidayDrawer()" style="background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1.25rem;">✕</button>
             </div>
             
-            <div style="background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 14px; padding: 10px 14px; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+            <div style="background: var(--k-danger-soft); border: 1px solid var(--k-danger-border); border-radius: 14px; padding: 10px 14px; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 0.8rem; font-weight: 700; color: #9d174d;">Annual Floating Quota</span>
-                <span style="font-size: 0.875rem; font-weight: 800; color: #be185d;" id="optDrawerQuotaText">2 / 2 Days Available</span>
+                <span style="font-size: 0.875rem; font-weight: 800; color: var(--k-danger-text);" id="optDrawerQuotaText">2 / 2 Days Available</span>
             </div>
 
             <div id="optionalHolidayListContainer" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem;">

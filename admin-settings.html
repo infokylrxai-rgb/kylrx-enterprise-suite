@@ -197,7 +197,7 @@
         .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 6px 8px -1px rgba(59, 130, 246, 0.4); }
         
         .danger-zone {
-            margin-top: 1rem; border: 1px solid var(--k-border); background: #fff1f2;
+            margin-top: 1rem; border: 1px solid var(--k-border); background: var(--k-danger-soft);
             padding: 1.5rem; border-radius: var(--radius);
         }
 
@@ -356,10 +356,10 @@
                     <a href="#" class="snav-item" data-tab="integrations"><i data-lucide="plug"></i> Integrations</a>
                     <a href="#" class="snav-item" data-tab="onboarding_hr"><i data-lucide="user-plus"></i> Onboarding &amp; Roles</a>
                     <a href="#" class="snav-item" data-tab="bu_rules"><i data-lucide="layers"></i> BU & Employee Types</a>
-                    <a href="#" class="snav-item" data-tab="holiday_calendars"><i data-lucide="calendar"></i> Holiday Calendars (amp; §16)</a>
-                    <a href="#" class="snav-item" data-tab="statutory_rules"><i data-lucide="scale"></i> Statutory &amp; Compliance Rules (amp; §4)</a>
-                    <a href="#" class="snav-item" data-tab="rbac_permissions"><i data-lucide="shield-check"></i> Roles &amp; Overrides (amp; §18)</a>
-                    <a href="#" class="snav-item" data-tab="payroll_components"><i data-lucide="layers"></i> Payroll Components Catalog (amp; §4)</a>
+                    <a href="#" class="snav-item" data-tab="holiday_calendars"><i data-lucide="calendar"></i> Holiday Calendars</a>
+                    <a href="#" class="snav-item" data-tab="statutory_rules"><i data-lucide="scale"></i> Statutory &amp; Compliance Rules</a>
+                    <a href="#" class="snav-item" data-tab="rbac_permissions"><i data-lucide="shield-check"></i> Roles &amp; Overrides</a>
+                    <a href="#" class="snav-item" data-tab="payroll_components"><i data-lucide="layers"></i> Payroll Components Catalog</a>
                 </div>
 
                 <div class="settings-content">
@@ -611,7 +611,7 @@
                                         <span class="slider" style="background-color: #fecaca;"></span>
                                     </label>
                                 </div>
-                                <p id="lockStatusText" style="margin-top: 10px; font-weight: 700; color: #be123c; font-size: 0.875rem;">Status: UNLOCKED</p>
+                                <p id="lockStatusText" style="margin-top: 10px; font-weight: 700; color: var(--k-danger-text); font-size: 0.875rem;">Status: UNLOCKED</p>
                             </div>
                         </div>
                     </div>
@@ -910,7 +910,7 @@
                                         <div>
                                             <div style="display: flex; align-items: center; gap: 8px;">
                                                 <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main);">Recruitment Flow &amp; ATS Integration</h3>
-                                                <span style="background: rgba(99, 102, 241, 0.1); color: #6366f1; border: 1px solid rgba(99, 102, 241, 0.2); font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 9999px;">
+                                                <span style="background: rgba(99, 102, 241, 0.1); color: var(--k-violet-text); border: 1px solid rgba(99, 102, 241, 0.2); font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 9999px;">
                                                     SEPARATE ADD-ON
                                                 </span>
                                             </div>
@@ -1739,7 +1739,10 @@
 <script src="workflowExecutionEngine.js"></script>
 <script src="workflowFlowDesigner.js"></script>
 <script src="payrollComponentsParser.js"></script>
+<!-- the Payroll Components Catalog screen and its engine; without them the tab showed nothing -->
+<script src="services/payroll/payrollCalculationEngine.js"></script>
 <script src="payrollComponentService.js"></script>
+<script src="services/payroll-components-ui-controller.js"></script>
 <script src="payrollComponentsUIController.js"></script>
 <script src="payrollCalculationEngine.js"></script>
 <script type="module" src="./admin-sidebar-sync.js"></script>

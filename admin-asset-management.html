@@ -179,11 +179,11 @@
                     <div><p style="font-size: 0.75rem; color: var(--text-muted);">Total Assets</p><h3 style="font-weight: 800;" id="statTotal">...</h3></div>
                 </div>
                 <div class="asset-stat-card">
-                    <div class="asset-stat-icon" style="background: var(--k-success-soft); color: #22c55e;"><i data-lucide="user-check"></i></div>
+                    <div class="asset-stat-icon" style="background: var(--k-success-soft); color: var(--k-success-text);"><i data-lucide="user-check"></i></div>
                     <div><p style="font-size: 0.75rem; color: var(--text-muted);">Allocated</p><h3 style="font-weight: 800;" id="statAllocated">...</h3></div>
                 </div>
                 <div class="asset-stat-card">
-                    <div class="asset-stat-icon" style="background: #fff7ed; color: #f59e0b;"><i data-lucide="wrench"></i></div>
+                    <div class="asset-stat-icon" style="background: var(--k-warning-soft); color: var(--k-warning-text);"><i data-lucide="wrench"></i></div>
                     <div><p style="font-size: 0.75rem; color: var(--text-muted);">In Repair</p><h3 style="font-weight: 800;" id="statRepair">...</h3></div>
                 </div>
                 <div class="asset-stat-card">
@@ -506,7 +506,7 @@
                 const local = document.createElement('div');
                 local.id = 'localDbNotice';
                 local.setAttribute('role', 'status');
-                local.style.cssText = 'margin: 0 0 1.5rem; padding: 1rem 1.25rem; border-radius: 12px; background: #eff6ff; border: 1px solid #93c5fd; color: #1e40af; font-size: 0.875rem; font-weight: 600;';
+                local.style.cssText = 'margin: 0 0 1.5rem; padding: 1rem 1.25rem; border-radius: 12px; background: var(--k-info-soft); border: 1px solid var(--k-info-border); color: var(--k-info-text); font-size: 0.875rem; font-weight: 600;';
                 local.textContent = 'Local test database: changes are saved on this computer only (Firestore emulator) and do not reach the live Firebase project.';
                 const header = document.querySelector('.main-content > header');
                 header ? header.after(local) : document.querySelector('.main-content').prepend(local);
@@ -516,7 +516,7 @@
                 notice = document.createElement('div');
                 notice.id = 'savesUnavailableNotice';
                 notice.setAttribute('role', 'status');
-                notice.style.cssText = 'margin: 0 0 1.5rem; padding: 1rem 1.25rem; border-radius: 12px; background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; font-size: 0.875rem; font-weight: 600;';
+                notice.style.cssText = 'margin: 0 0 1.5rem; padding: 1rem 1.25rem; border-radius: 12px; background: var(--k-warning-soft); border: 1px solid var(--k-warning-border); color: var(--k-warning-text); font-size: 0.875rem; font-weight: 600;';
                 notice.textContent = 'Saving is paused: Firebase is not accepting changes right now (the daily Firestore write quota is used up). Viewing works normally; adding, assigning and deleting assets will work again once the quota resets.';
                 const header = document.querySelector('.main-content > header');
                 header ? header.after(notice) : document.querySelector('.main-content').prepend(notice);

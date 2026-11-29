@@ -342,8 +342,8 @@
         }
         .kpi-card.kpi-critical .kpi-icon-wrap { background: var(--k-danger-soft); color: var(--danger); }
         .kpi-card.kpi-due-today .kpi-icon-wrap { background: var(--k-warning-soft); color: var(--warning); }
-        .kpi-card.kpi-upcoming .kpi-icon-wrap { background: #e0f2fe; color: var(--info); }
-        .kpi-card.kpi-approvals .kpi-icon-wrap { background: #ede9fe; color: #7c3aed; }
+        .kpi-card.kpi-upcoming .kpi-icon-wrap { background: var(--k-info-soft); color: var(--info); }
+        .kpi-card.kpi-approvals .kpi-icon-wrap { background: var(--k-violet-soft); color: var(--k-violet-text); }
         .kpi-card.kpi-info .kpi-icon-wrap { background: var(--k-success-soft); color: var(--success); }
 
         .kpi-info-block { display: flex; flex-direction: column; }
@@ -402,7 +402,7 @@
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
         }
         .tab-pill {
-            background: #e0e7ff;
+            background: var(--k-violet-soft);
             color: var(--k-accent-text);
             font-size: 0.7rem;
             padding: 2px 7px;
@@ -540,7 +540,7 @@
         .badge-category { background: var(--k-subtle); color: var(--text-muted); }
         .badge-critical { background: var(--k-danger-soft); color: var(--danger); }
         .badge-due-today { background: var(--k-warning-soft); color: var(--warning); }
-        .badge-upcoming { background: #e0f2fe; color: var(--info); }
+        .badge-upcoming { background: var(--k-info-soft); color: var(--info); }
         .badge-escalated { background: #7f1d1d; color: #fee2e2; }
         .badge-completed { background: var(--k-success-soft); color: var(--success); }
 
@@ -589,7 +589,7 @@
             width: 24px;
             height: 24px;
             border-radius: 50%;
-            background: #e0e7ff;
+            background: var(--k-violet-soft);
             color: var(--k-accent-text);
             font-size: 0.7rem;
             font-weight: 800;
@@ -649,7 +649,7 @@
             width: 40px;
             height: 40px;
             border-radius: 10px;
-            background: #e0f2fe;
+            background: var(--k-info-soft);
             color: var(--info);
             display: flex;
             align-items: center;
@@ -854,7 +854,7 @@
                 </div>
 
                 <div class="hub-actions">
-                    <button class="btn-hub" id="btn-zero-all" onclick="zeroAllNotices()" style="background:#ede9fe; color:#6d28d9; border-color:var(--k-border); font-weight:700;" title="Zero out all items and sync to Firebase">
+                    <button class="btn-hub" id="btn-zero-all" onclick="zeroAllNotices()" style="background:var(--k-violet-soft); color:var(--k-violet-text); border-color:var(--k-border); font-weight:700;" title="Zero out all items and sync to Firebase">
                         <i data-lucide="sparkles" style="width:15px; height:15px;"></i>
                         <span>Make All 0</span>
                     </button>

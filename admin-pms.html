@@ -485,7 +485,7 @@
         <div class="modal-container">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                 <div style="display: flex; align-items: center; gap: 12px;">
-                    <div style="width: 44px; height: 44px; border-radius: 14px; background: #f5f3ff; color: #7c3aed; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 44px; height: 44px; border-radius: 14px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center;">
                         <i data-lucide="git-pull-request" style="width: 22px; height: 22px;"></i>
                     </div>
                     <div>
@@ -670,7 +670,7 @@
                     </div>
 
                     <div class="metric-card">
-                        <div class="metric-icon-box" style="background: #fdf2f8; color: #db2777;">
+                        <div class="metric-icon-box" style="background: var(--k-danger-soft); color: var(--k-danger-text);">
                             <i data-lucide="users"></i>
                         </div>
                         <div>
@@ -935,7 +935,7 @@
                     <div style="background: rgba(255,255,255,0.06); padding: 1.5rem; border-radius: 18px; border: 1px solid rgba(255,255,255,0.1);">
                         <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px;">
                             <div>
-                                <span style="font-size: 0.8rem; color: #cbd5e1; font-weight: 600;">Cycle Completion Ratio:</span>
+                                <span style="font-size: 0.8rem; color: var(--k-muted); font-weight: 600;">Cycle Completion Ratio:</span>
                                 <span id="empProgressRatioText" style="font-size: 1.125rem; font-weight: 800; color: #38bdf8; margin-left: 8px;">0 / 0 Tasks Completed</span>
                             </div>
                             <div style="font-size: 1.875rem; font-weight: 800; color: #38bdf8;" id="empProgressPercentBadge">0%</div>
@@ -987,7 +987,7 @@
                     <div>
                         <div class="section-card" style="border-top: 4px solid #38bdf8;">
                             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem;">
-                                <div style="width: 36px; height: 36px; border-radius: 10px; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center;">
+                                <div style="width: 36px; height: 36px; border-radius: 10px; background: var(--k-info-soft); color: var(--k-info-text); display: flex; align-items: center; justify-content: center;">
                                     <i data-lucide="file-plus-2" style="width: 20px; height: 20px;"></i>
                                 </div>
                                 <h3 style="font-size: 1.125rem; font-weight: 800; margin: 0; color: var(--k-text);">Record Task Work Log</h3>
@@ -1018,8 +1018,8 @@
                                 <div class="input-group" style="margin-bottom: 1.5rem;">
                                     <label>Upload Task Deliverable Evidence (Images, Docs, Code, PDF)</label>
                                     <div class="upload-dropzone" id="empTaskDropzone" onclick="document.getElementById('empTaskFileInput').click()">
-                                        <i data-lucide="upload" style="width: 22px; height: 22px; color: #0284c7; margin: 0 auto 4px; display: block;"></i>
-                                        <div style="font-weight: 700; font-size: 0.8rem; color: #0369a1;">Click or drag deliverable evidence files here</div>
+                                        <i data-lucide="upload" style="width: 22px; height: 22px; color: var(--k-info-text); margin: 0 auto 4px; display: block;"></i>
+                                        <div style="font-weight: 700; font-size: 0.8rem; color: var(--k-info-text);">Click or drag deliverable evidence files here</div>
                                         <input type="file" id="empTaskFileInput" multiple style="display: none;" onchange="handleEmpTaskFileSelect(event)">
                                     </div>
                                     <div id="empTaskFileList" style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px;"></div>
@@ -1083,7 +1083,7 @@
                     </div>
 
                     <div class="metric-card">
-                        <div class="metric-icon-box" style="background: #fdf2f8; color: #db2777;">
+                        <div class="metric-icon-box" style="background: var(--k-danger-soft); color: var(--k-danger-text);">
                             <i data-lucide="check-square"></i>
                         </div>
                         <div>
@@ -2312,7 +2312,7 @@
                     : f.source === 'goal'
                         ? `<span class="cycle-badge badge-scheduled" style="font-size: 0.7rem;">Manager PRD</span>`
                         : f.source === 'task'
-                            ? `<span class="cycle-badge badge-completed" style="font-size: 0.7rem; background: #e0f2fe; color: #0284c7;">Work Evidence</span>`
+                            ? `<span class="cycle-badge badge-completed" style="font-size: 0.7rem; background: var(--k-info-soft); color: var(--k-info-text);">Work Evidence</span>`
                             : `<span class="cycle-badge badge-scheduled" style="font-size: 0.7rem; background: var(--k-warning-soft); color: var(--k-warning-text);">PMS Document</span>`;
 
                 const dateStr = f.uploadedAt ? new Date(f.uploadedAt).toLocaleDateString() : 'Recent';

@@ -823,7 +823,7 @@
             <div style="background: var(--k-surface); border-radius: 20px; width: 100%; max-width: 580px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); overflow: hidden; animation: fadeIn 0.2s ease-out;">
                 <div style="background: var(--k-subtle); padding: 1.25rem 1.75rem; border-bottom: 1px solid var(--k-border); display: flex; align-items: center; justify-content: space-between;">
                     <div style="display: flex; align-items: center; gap: 12px;">
-                        <div style="width: 38px; height: 38px; border-radius: 10px; background: #e0e7ff; color: #4338ca; display: flex; align-items: center; justify-content: center; font-weight: 800;">
+                        <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center; font-weight: 800;">
                             🏷️
                         </div>
                         <div>
@@ -1009,7 +1009,7 @@
                                         ${t.categoryName}
                                     </td>
                                     <td style="padding: 12px 16px;">
-                                        <span style="display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; background: #e0f2fe; color: #0369a1;">
+                                        <span style="display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; background: var(--k-info-soft); color: var(--k-info-text);">
                                             ${t.employmentType}
                                         </span>
                                     </td>

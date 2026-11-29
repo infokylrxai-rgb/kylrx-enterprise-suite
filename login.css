@@ -91,7 +91,7 @@ body {
 .feature-icon.blue { background: var(--k-accent-soft); color: var(--k-accent-text); }
 .feature-icon.green { background: var(--k-success-soft); color: var(--k-success-text); }
 .feature-icon.purple { background: #fae8ff; color: #c026d3; }
-.feature-icon.orange { background: #ffedd5; color: #ea580c; }
+.feature-icon.orange { background: var(--k-warning-soft); color: var(--k-warning-text); }
 .feature-text h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
 .feature-text p { font-size: 0.875rem; color: var(--text-muted); }
 
@@ -208,7 +208,7 @@ input {
 .strength-checklist { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
 .strength-checklist li { font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.35rem; }
 .strength-checklist li.valid { color: var(--success); }
-.strength-checklist li i { color: #cbd5e1; font-size: 0.8rem; }
+.strength-checklist li i { color: var(--k-muted); font-size: 0.8rem; }
 .strength-checklist li.valid i { color: var(--success); }
 .validation-feedback { font-size: 0.75rem; font-weight: 600; margin-top: 0.25rem; }
 .validation-feedback.invalid { color: var(--danger); }

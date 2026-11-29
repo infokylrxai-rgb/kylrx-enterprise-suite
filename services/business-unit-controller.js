@@ -793,7 +793,7 @@
                     </td>
                     <td style="padding: 12px 16px;">
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span style="font-family: monospace; font-weight: 700; font-size: 0.78rem; background: #e0f2fe; color: #0369a1; padding: 2px 6px; border-radius: 4px;">
+                            <span style="font-family: monospace; font-weight: 700; font-size: 0.78rem; background: var(--k-info-soft); color: var(--k-info-text); padding: 2px 6px; border-radius: 4px;">
                                 ${bu.headEmployeeId || 'N/A'}
                             </span>
                             <span style="font-size: 0.8rem; font-weight: 600; color: var(--k-text-2);">

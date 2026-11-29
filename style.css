@@ -415,7 +415,7 @@ input, select, textarea { font-family: inherit; outline: none; }
 .stat-card.blue .stat-icon { background: var(--k-accent-soft); color: var(--k-accent-text); }
 .stat-card.green .stat-icon { background: var(--k-success-soft); color: var(--k-success-text); }
 .stat-card.orange .stat-icon { background: var(--k-warning-soft); color: var(--k-warning-text); }
-.stat-card.purple .stat-icon { background: #ede9fe; color: #8b5cf6; }
+.stat-card.purple .stat-icon { background: var(--k-violet-soft); color: var(--k-violet-text); }
 .stat-value { font-size: 1.5rem; font-weight: 800; }
 .stat-label { font-size: 0.8rem; color: var(--text-2); margin: 0.25rem 0; }
 .stat-change { font-size: 0.8rem; font-weight: 500; }
@@ -498,7 +498,7 @@ input, select, textarea { font-family: inherit; outline: none; }
 .pill-present { background: var(--k-success-soft); color: var(--k-success-text); }
 .pill-absent { background: var(--k-danger-soft); color: var(--k-danger-text); }
 .pill-late { background: var(--k-warning-soft); color: var(--k-warning-text); }
-.pill-leave { background: #ede9fe; color: #5b21b6; }
+.pill-leave { background: var(--k-violet-soft); color: var(--k-violet-text); }
 .pill-paid { background: var(--k-success-soft); color: var(--k-success-text); }
 .pill-pending { background: var(--k-warning-soft); color: var(--k-warning-text); }
 

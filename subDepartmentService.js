@@ -1386,7 +1386,7 @@
 
                                 const isInherited = sub.sameAsDeptHead === true || sub.inheritedFromDeptHead === true;
                                 const headTag = isInherited
-                                    ? '<span style="background: #e0e7ff; color: #3730a3; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-left: 6px;">Inherited</span>'
+                                    ? '<span style="background: var(--k-violet-soft); color: var(--k-violet-text); padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-left: 6px;">Inherited</span>'
                                     : '<span style="background: var(--k-subtle); color: var(--k-text-2); padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-left: 6px;">Distinct</span>';
 
                                 return `

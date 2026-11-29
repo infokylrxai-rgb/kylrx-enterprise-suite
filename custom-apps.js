@@ -89,12 +89,12 @@ export function renderApps(rawApps) {
                 el('div', {
                     style: 'display: flex; align-items: center; gap: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 80%;',
                     children: [
-                        icon('external-link', 'width: 16px; height: 16px; color: #3b82f6; flex-shrink: 0;'),
-                        el('span', { text: app.name, style: 'font-weight: 700; font-size: 0.8rem; color: #0f172a;' })
+                        icon('external-link', 'width: 16px; height: 16px; color: var(--k-info-text); flex-shrink: 0;'),
+                        el('span', { text: app.name, style: 'font-weight: 700; font-size: 0.8rem; color: var(--k-text);' })
                     ]
                 }),
                 removeButton(app,
-                    'background: none; border: none; color: #ef4444; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 4px; flex-shrink: 0;',
+                    'background: none; border: none; color: var(--k-danger-text); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 4px; flex-shrink: 0;',
                     'Delete Mapping', 'trash-2', 'width: 16px; height: 16px;')
             ]
         })));

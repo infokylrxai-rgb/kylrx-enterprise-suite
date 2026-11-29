@@ -44,7 +44,7 @@
         }
 
         .status-present { background: var(--k-success-soft); color: var(--k-success-text); }
-        .status-late { background: #fff7ed; color: #f97316; }
+        .status-late { background: var(--k-warning-soft); color: #f97316; }
         .status-missing { background: var(--k-danger-soft); color: var(--k-danger-text); }
 
         .request-card {
@@ -389,7 +389,7 @@
                         <span class="att-tab-count" id="attTabCountAbsent">0</span>
                     </button>
                     <button class="att-tab-item" data-tab="REGULARIZATION">
-                        <i data-lucide="file-check" style="width: 14px; height: 14px; color: #8b5cf6;"></i>
+                        <i data-lucide="file-check" style="width: 14px; height: 14px; color: var(--k-violet-text);"></i>
                         <span>Regularization Requests</span>
                         <span class="att-tab-count" id="attTabCountReg">0</span>
                     </button>
@@ -932,7 +932,7 @@
                 const outStr = punchOut ? punchOut.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '--:--';
                 
                 const statusClass = (log.status === 'On-Time' || log.status === 'Present') ? 'status-present' : (log.status === 'Late' ? 'status-late' : 'status-missing');
-                const rowStyle = log.status === 'Missing' ? 'background: #fff1f2; border-color: #fecaca;' : '';
+                const rowStyle = log.status === 'Missing' ? 'background: var(--k-danger-soft); border-color: var(--k-danger-border);' : '';
 
                 row.style = rowStyle;
                 row.innerHTML = `
@@ -1359,18 +1359,18 @@
                                     if (log.status === 'Present' || log.status === 'On-Time') {
                                         cellHtml = `<div class="sheet-cell-badge" style="background: var(--k-success-soft); color: var(--k-success-text); border: 1.5px solid #059669;" title="Present / On-Time">P</div>`;
                                     } else if (log.status === 'Late' || log.status === 'Short Hours') {
-                                        cellHtml = `<div class="sheet-cell-badge" style="background: #fff7ed; color: #ea580c; border: 1.5px solid #ea580c;" title="Late Login">L</div>`;
+                                        cellHtml = `<div class="sheet-cell-badge" style="background: var(--k-warning-soft); color: var(--k-warning-text); border: 1.5px solid #ea580c;" title="Late Login">L</div>`;
                                     } else if (log.status === 'Missing') {
                                         cellHtml = `<div class="sheet-cell-badge" style="background: var(--k-danger-soft); color: var(--k-danger-text); border: 1.5px solid #dc2626;" title="Missing Punch">M</div>`;
                                     } else if (log.status === 'Absent') {
                                         cellHtml = `<div class="sheet-cell-badge" style="background: var(--k-danger-soft); color: var(--k-danger-text); border: 1.5px solid var(--k-danger-border);" title="Absent">A</div>`;
                                     } else if (log.status === 'Half Day') {
-                                        cellHtml = `<div class="sheet-cell-badge" style="background: #fff7ed; color: #ea580c; border: 1.5px solid #ea580c;" title="Half Day">HD</div>`;
+                                        cellHtml = `<div class="sheet-cell-badge" style="background: var(--k-warning-soft); color: var(--k-warning-text); border: 1.5px solid #ea580c;" title="Half Day">HD</div>`;
                                     } else {
                                         cellHtml = `<div class="sheet-cell-badge" style="background: var(--k-accent-soft); color: var(--k-accent-text); border: 1.5px solid var(--primary);" title="${esc(log.status)}">P</div>`;
                                     }
                                 } else if (isHol) {
-                                    cellHtml = `<div class="sheet-cell-badge" style="background: #fef9c3; color: #ca8a04; border: 1.5px solid #eab308;" title="Public Holiday">H</div>`;
+                                    cellHtml = `<div class="sheet-cell-badge" style="background: var(--k-warning-soft); color: var(--k-warning-text); border: 1.5px solid #eab308;" title="Public Holiday">H</div>`;
                                 } else if (isWknd) {
                                     cellHtml = `<div class="sheet-cell-badge" style="background: var(--k-subtle); color: var(--k-muted); border: 1.5px solid var(--k-border); font-size: 0.7rem;" title="Weekly Off">OFF</div>`;
                                 } else {
