@@ -180,6 +180,7 @@ describe('no white panel is left in the dark theme', () => {
   const ALLOWED = {
     'admin-app.js': 'welcome email',
     'controllers/adminController.js': 'emails',
+    'services/login-invite.js': 'login invite email',
     'routes/email.js': 'emails',
     'pms-service.js': 'email',
     'recruitment-service.js': 'email',

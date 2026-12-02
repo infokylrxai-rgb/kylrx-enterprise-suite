@@ -67,8 +67,11 @@ describe('temporary passwords are not stored or guessed', () => {
   });
 
   it('resending an invite mints a new password rather than reading a stored one', () => {
-    assert.match(adminSrc, /reissuedPassword/, 'resend must issue a fresh password');
-    assert.match(adminSrc, /updateUser\(id, \{ password: reissuedPassword \}\)/);
+    // the invite lives in services/login-invite.js, shared by the button and the bulk hub
+    const inviteSrc = fs.readFileSync(fileURLToPath(new URL('../services/login-invite.js', import.meta.url)), 'utf8');
+    assert.match(adminSrc, /sendLoginInvite\(/, 'the resend button must use the shared invite');
+    assert.match(inviteSrc, /reissuedPassword/, 'resend must issue a fresh password');
+    assert.match(inviteSrc, /updateUser\(id, \{ password: reissuedPassword \}\)/);
   });
 
   it('no hardcoded fallback password remains', () => {
