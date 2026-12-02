@@ -953,11 +953,11 @@
                                 <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; background: var(--k-subtle); border-radius: 12px; padding: 12px 16px;">
                                     <div style="font-size: 0.8rem;">
                                         <strong>Subscription Status:</strong>
-                                        <span id="recruitment-addon-status-text" style="color: var(--k-success-text); font-weight: 700; margin-left: 6px;">Active Integration</span>
+                                        <span id="recruitment-addon-status-text" style="color: var(--k-muted); font-weight: 700; margin-left: 6px;">Checking…</span>
                                     </div>
                                     <div style="display: flex; align-items: center; gap: 10px;">
                                         <button type="button" class="btn" id="btn-toggle-recruitment-addon" onclick="toggleRecruitmentAddon()" style="background: var(--k-accent); color: var(--k-on-accent); padding: 6px 14px; font-size: 0.8rem; border-radius: 8px; font-weight: 700;">
-                                            <i data-lucide="refresh-cw"></i> Refresh Status
+                                            <i data-lucide="power"></i> <span id="recruitment-addon-action">Turn on</span>
                                         </button>
                                     </div>
                                 </div>
@@ -1026,23 +1026,51 @@
         import { auth, onSnapshot, registerListener } from "./firebase-config.js";
         import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
 
-        // "Refresh Status" on the Recruitment add-on card: read-only GET, never changes the subscription
-        window.toggleRecruitmentAddon = async () => {
+        /*
+         * Recruitment is an optional add-on: off unless this organization turns it on. This
+         * card shows the organization's setting and switches it (super admin); the HR and
+         * manager consoles show the Recruitment Copilot only while it is on (integrations-gate.js).
+         */
+        const apiBaseI = () => (typeof API_BASE !== 'undefined' ? API_BASE : (window.API_BASE || window.location.origin));
+        let recruitmentOn = null;
+        function paintRecruitment() {
             const statusEl = document.getElementById('recruitment-addon-status-text');
-            const apiBase = typeof API_BASE !== 'undefined' ? API_BASE : (window.API_BASE || window.location.origin);
+            const actionEl = document.getElementById('recruitment-addon-action');
+            if (!statusEl) return;
+            statusEl.textContent = recruitmentOn ? 'On for your organization' : 'Off - not shown anywhere';
+            statusEl.style.color = recruitmentOn ? 'var(--k-success-text)' : 'var(--k-muted)';
+            if (actionEl) actionEl.textContent = recruitmentOn ? 'Turn off' : 'Turn on';
+        }
+        async function loadRecruitmentStatus() {
+            const statusEl = document.getElementById('recruitment-addon-status-text');
             try {
-                const token = (auth.currentUser && await auth.currentUser.getIdToken()) || localStorage.getItem('token') || localStorage.getItem('kylrx_auth_token');
-                const res = await fetch(`${apiBase}/api/integrations/recruitment`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+                const res = await fetch(`${apiBaseI()}/api/integrations/recruitment`);
                 const data = await res.json();
                 if (!res.ok || !data.success) throw new Error(typeof data.error === 'string' ? data.error : (data.error?.message || `HTTP ${res.status}`));
-                const enabled = data.integration && data.integration.enabled === true;
-                statusEl.textContent = enabled ? 'Active Integration' : 'Inactive Integration';
-                statusEl.style.color = enabled ? '#10b981' : '#ef4444';
+                recruitmentOn = !!(data.integration && data.integration.enabled === true);
+                paintRecruitment();
             } catch (err) {
-                statusEl.textContent = `Could not load status: ${err.message}`;
-                statusEl.style.color = '#ef4444';
+                if (statusEl) { statusEl.textContent = `Could not load status: ${err.message}`; statusEl.style.color = 'var(--k-danger-text)'; }
+            }
+        }
+        window.toggleRecruitmentAddon = async () => {
+            const btn = document.getElementById('btn-toggle-recruitment-addon');
+            if (recruitmentOn === null) return loadRecruitmentStatus();
+            if (btn) btn.disabled = true;
+            try {
+                const res = await fetch(`${apiBaseI()}/api/integrations/recruitment/toggle`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ enabled: !recruitmentOn }) });
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(typeof data.error === 'string' ? data.error : (data.error?.message || `HTTP ${res.status}`));
+                recruitmentOn = !!(data.integration && data.integration.enabled === true);
+                paintRecruitment();
+            } catch (err) {
+                const statusEl = document.getElementById('recruitment-addon-status-text');
+                if (statusEl) { statusEl.textContent = `Could not change it: ${err.message}`; statusEl.style.color = 'var(--k-danger-text)'; }
+            } finally {
+                if (btn) btn.disabled = false;
             }
         };
+        loadRecruitmentStatus();
 
         const currentRole = (localStorage.getItem('userRole') || localStorage.getItem('user_role') || '').toLowerCase();
         const superAdminRoles = ['super_admin', 'superadmin', 'admin'];

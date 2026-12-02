@@ -194,7 +194,7 @@
                     <div style="font-size: 2.25rem; font-weight: 800; color: var(--k-success-text);" id="turnoverRate">–</div>
                     <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 5px;" id="turnoverSub">Last 12 months</div>
                 </div>
-                <div class="ai-glass-card">
+                <div class="ai-glass-card" data-integration="recruitment">
                     <div class="card-header"><h2 style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;">Active Candidates</h2></div>
                     <div style="font-size: 2.25rem; font-weight: 800; color: var(--text-main);" id="openPositionsCount">–</div>
                     <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 5px;" id="openPositionsSub">Loading…</div>
@@ -206,9 +206,18 @@
                 </div>
             </div>
 
+            <!-- shown while the recruitment add-on is off -->
+            <div data-integration-off="recruitment" hidden class="ai-glass-card" style="margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+                <div>
+                    <h3 style="font-weight: 800; font-size: 1rem; margin: 0 0 4px;">Recruitment is an optional integration</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">The AI Recruitment Copilot and candidate pipeline appear here once your organization turns the add-on on.</p>
+                </div>
+                <a href="admin-settings.html#integrations" class="btn btn-outline" style="text-decoration: none;">Settings &rarr; Integrations</a>
+            </div>
+
             <div class="console-grid">
-                <!-- Recruitment Copilot -->
-                <div class="doc-left">
+                <!-- Recruitment Copilot: an optional integration (integrations-gate.js) -->
+                <div class="doc-left" data-integration="recruitment">
                     <div class="ai-glass-card">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                             <div>
@@ -237,16 +246,16 @@
 
                 <!-- Pipeline Chart -->
                 <div class="doc-right">
-                    <div class="ai-glass-card">
+                    <div class="ai-glass-card" data-integration="recruitment">
                         <h3 style="font-weight: 800; margin-bottom: 1.5rem;">Pipeline Stages Breakdown</h3>
                         <div style="position: relative; height: 260px; width: 100%;">
                             <canvas id="stageChart"></canvas>
                         </div>
                     </div>
 
-                    <div class="ai-glass-card" style="background: linear-gradient(135deg, #f5f3ff, #eff6ff); border: 1px solid var(--k-border); padding: 1.25rem; margin-top: 2rem;">
+                    <div class="ai-glass-card" data-integration="recruitment" style="background: var(--k-violet-soft); border: 1px solid var(--k-border); padding: 1.25rem; margin-top: 2rem;">
                         <h3 style="font-weight: 800; font-size: 1rem; color: var(--k-violet-text); display: flex; align-items: center; gap: 6px; margin-bottom: 0.75rem;"><i data-lucide="sparkles" style="width: 16px; height: 16px;"></i> AI Pipeline Insights</h3>
-                        <div id="pipelineInsights" style="font-size: 0.8rem; color: #4c1d95; line-height: 1.5;">Loading…</div>
+                        <div id="pipelineInsights" style="font-size: 0.8rem; color: var(--k-violet-text); line-height: 1.5;">Loading…</div>
                     </div>
                     <div class="ai-glass-card" style="margin-top: 2rem;">
                         <h3 style="font-weight: 800; font-size: 1rem; display: flex; align-items: center; gap: 6px; margin-bottom: 0.25rem;"><i data-lucide="shield-alert" style="width: 16px; height: 16px; color: var(--k-danger-text);"></i> AI Retention Engine</h3>
@@ -582,5 +591,6 @@
     </script>
 <script type="module" src="./admin-sidebar-sync.js"></script>
     <script src="kylrx-icons.js"></script>
+    <script type="module" src="./integrations-gate.js"></script>
 </body>
 </html>

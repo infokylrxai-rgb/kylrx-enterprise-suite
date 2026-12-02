@@ -476,7 +476,8 @@
         <div style="font-size: 0.8rem; color: var(--k-violet-text); font-weight: 700; margin-top: 5px;">Excellent retention indicators</div>
     </div>
 </div>
-<div class="widget-grid" style="grid-template-columns: 1fr;">
+<!-- Recruitment Copilot: an optional integration, shown only when the organization has it on -->
+<div class="widget-grid" style="grid-template-columns: 1fr;" data-integration="recruitment">
     <div class="card">
         <div class="card-header">
             <h2>Kylrx AI - Recruitment Copilot</h2>
@@ -1707,6 +1708,7 @@ window.viewTeam = async (id) => {
     <script type="module" src="./manager-sidebar-sync.js"></script>
     <script src="sidebar-scrollbar.js"></script>
     <script src="kylrx-icons.js"></script>
+    <script type="module" src="./integrations-gate.js"></script>
 </body>
 </html>
 
