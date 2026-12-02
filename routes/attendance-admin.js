@@ -7,6 +7,7 @@ const { orgDocs, ownerOrgId } = require('../config/tenant');
 const { verifyToken, authorize, ADMIN_HR_ROLES, requireOrg } = require('../middleware/authMiddleware');
 const { companyWeeklyOff } = require('./leave-admin');
 
+const { emailRegularizationDecision } = require('../services/regularization-email');
 router.use(verifyToken);
 router.use(requireOrg);
 router.use(authorize(ADMIN_HR_ROLES));
@@ -334,7 +335,9 @@ router.post('/regularizations/:id/decision', async (req, res) => {
         }
 
         await confirmedWrite(() => batch.commit());
-        res.status(200).json({ success: true, firebaseSaved: true });
+        // and an email to the employee (never undoes the decision if it cannot be sent)
+        const emailed = await emailRegularizationDecision({ orgId, requestId: String(req.params.id), reg, decision: action, note, decidedBy: req.user && (req.user.name || req.user.email) });
+        res.status(200).json({ success: true, firebaseSaved: true, email: emailed });
     } catch (error) {
         sendError(res, error, 'Error deciding regularization');
     }

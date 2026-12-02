@@ -3,6 +3,7 @@ const router = express.Router();
 const { db } = require('../config/firebase');
 const { verifyToken, authorize, ADMIN_HR_ROLES } = require('../middleware/authMiddleware');
 
+const { emailRegularizationDecision } = require('../services/regularization-email');
 router.use(verifyToken);
 
 // 1. Add Employee Data
@@ -111,7 +112,9 @@ router.post('/attendance/regularizations', async (req, res) => {
 });
 
 // 2d. Attendance Regularization - Approve or Reject Action
-router.post('/attendance/regularizations/:id/action', async (req, res) => {
+// Staff of the request's own organisation only: this route used to accept any signed-in user,
+// so an employee could approve their own (or another organisation's) regularization.
+router.post('/attendance/regularizations/:id/action', authorize(ADMIN_HR_ROLES, 'Manager'), async (req, res) => {
   try {
     const { id } = req.params;
     const { action, actorId, comment } = req.body;
@@ -119,7 +122,7 @@ router.post('/attendance/regularizations/:id/action', async (req, res) => {
     const docRef = db.collection('attendance_regularizations').doc(id);
     const snap = await docRef.get();
 
-    if (!snap.exists) {
+    if (!snap.exists || !req.user || !req.user.orgId || (snap.data().orgId && snap.data().orgId !== req.user.orgId)) {
       return res.status(404).json({ success: false, message: 'Regularization request not found' });
     }
 
@@ -175,7 +178,8 @@ router.post('/attendance/regularizations/:id/action', async (req, res) => {
       timestamp: new Date().toISOString()
     });
 
-    res.status(200).json({ success: true, message: `Regularization ${action}ed successfully` });
+    const email = await emailRegularizationDecision({ orgId: req.user.orgId, requestId: id, reg: data, decision: action, note: comment, decidedBy: req.user.name || req.user.email });
+    res.status(200).json({ success: true, message: `Regularization ${action}ed successfully`, email });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }

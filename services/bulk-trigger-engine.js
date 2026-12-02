@@ -102,7 +102,12 @@ class BulkTriggerEngine {
             EMAIL_NOTIFICATION: ['super_admin', 'hr_admin', 'admin', 'manager'],
             OTP_VERIFICATION: ['super_admin', 'hr_admin', 'admin'],
             TEMPLATE_SETUP_DISPATCH: ['super_admin', 'hr_admin', 'admin', 'manager'],
-            CUSTOM_WORKFLOW: ['super_admin', 'hr_admin', 'admin']
+            CUSTOM_WORKFLOW: ['super_admin', 'hr_admin', 'admin'],
+            // What the hub is for: inviting added employees, alerts, important updates, messages
+            INVITE_EMPLOYEES: ['super_admin', 'hr_admin', 'admin'],
+            ALERT: ['super_admin', 'hr_admin', 'admin', 'manager'],
+            IMPORTANT_UPDATE: ['super_admin', 'hr_admin', 'admin', 'manager'],
+            MESSAGE: ['super_admin', 'hr_admin', 'admin', 'manager']
         };
 
         // Initialize synchronization with Firebase Firestore (callers await `ready`)
@@ -643,6 +648,14 @@ class BulkTriggerEngine {
                 } else if (this.config.strictConsentRequired && consentStatus !== 'granted') {
                     errors.push('Explicit consent not granted');
                 }
+            } else if (normAction === 'ALERT' || normAction === 'IMPORTANT_UPDATE' || normAction === 'MESSAGE') {
+                // workplace notices, not marketing: an email is needed, consent is not
+                if (!email) errors.push('Missing email address');
+                else if (!emailRegex.test(email)) errors.push('Invalid email format');
+            } else if (normAction === 'INVITE_EMPLOYEES') {
+                if (!item.id) errors.push('Not an employee record (no id) - add the person as an employee first');
+                if (!email) errors.push('Missing email address');
+                else if (!emailRegex.test(email)) errors.push('Invalid email format');
             } else if (normAction === 'OTP_VERIFICATION') {
                 if (!email && !phone) {
                     errors.push('Recipient must have a valid email or phone number for OTP delivery');
@@ -911,10 +924,30 @@ class BulkTriggerEngine {
                 throw new Error(`Simulated provider timeout or downstream failure for ${item.itemId}`);
             }
 
-            if (action === 'EMAIL_NOTIFICATION') {
+            // Messages, alerts and important updates go out as an in-app notification and an
+            // email; they differ in how they are marked and how urgent they are.
+            const NOTICE = {
+                EMAIL_NOTIFICATION: { type: 'bulk_message', priority: 'normal', label: '' },
+                MESSAGE: { type: 'bulk_message', priority: 'normal', label: '' },
+                ALERT: { type: 'alert', priority: 'high', label: 'Alert: ' },
+                IMPORTANT_UPDATE: { type: 'announcement', priority: 'high', label: 'Important update: ' }
+            }[action];
+
+            if (action === 'INVITE_EMPLOYEES') {
+                // A login invite to someone already added as an employee: a fresh temporary
+                // password and the portal link, by email (services/login-invite.js)
+                if (!this.orgId) throw new Error('Inviting employees needs an organization');
+                const { sendLoginInvite } = require('./login-invite');
+                await sendLoginInvite(item.itemId, { orgId: this.orgId });
+                result.output = { channel: 'login_invite', recipient: item.email, invited: true };
+                result.status = 'success';
+                return result;
+            }
+
+            if (NOTICE) {
                 // Email Notifications (PRD §2.3)
                 // Interpolate template placeholders
-                const subject = (payload.subject || 'Enterprise Notification').replace(/\{\{name\}\}/gi, item.name);
+                const subject = NOTICE.label + (payload.subject || 'Enterprise Notification').replace(/\{\{name\}\}/gi, item.name);
                 const body = (payload.body || payload.message || 'Notification content')
                     .replace(/\{\{name\}\}/gi, item.name)
                     .replace(/\{\{department\}\}/gi, item.department);
@@ -927,7 +960,7 @@ class BulkTriggerEngine {
                         userId: item.itemId, targetUid: item.itemId, target: item.itemId,
                         title: subject, text: body, message: body,
                         recipient_email: item.email, recipient_name: item.name,
-                        type: 'bulk_message', priority: 'normal',
+                        type: NOTICE.type, priority: NOTICE.priority,
                         entity_id: `BULK-JOB-${job.jobId}`, idempotencyKey,
                         read: false, timestamp: now, createdAt: now.toISOString(),
                         source: 'bulk_trigger_engine'

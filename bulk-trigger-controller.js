@@ -198,7 +198,7 @@
 
     const state = {
         currentJobId: null,
-        activeAction: 'EMAIL_NOTIFICATION',
+        activeAction: 'INVITE_EMPLOYEES',
         batchSize: 20,
         recipientsList: [],
         validationSummary: null,
@@ -1471,7 +1471,7 @@
             card.addEventListener('click', () => {
                 document.querySelectorAll('.action-select-card').forEach(c => c.classList.remove('active'));
                 card.classList.add('active');
-                state.activeAction = card.getAttribute('data-action') || 'EMAIL_NOTIFICATION';
+                state.activeAction = card.getAttribute('data-action') || 'INVITE_EMPLOYEES';
                 validateSelection();
             });
         });
