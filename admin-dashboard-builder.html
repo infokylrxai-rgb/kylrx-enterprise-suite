@@ -2658,6 +2658,39 @@
             });
         });
 
+        /*
+         * Sub-departments uploaded with the bulk file are saved under organizations/{orgId}/
+         * sub_departments, apart from the departments here (command_centers), so they never
+         * showed on the department cards. They are read first and shown on their department:
+         * matched by department code, else by the cost centre they share, else by code prefix.
+         */
+        let uploadedSubDepartments = [];
+        try {
+            const fb = await import('./firebase-config.js');
+            await fb.tenantReady;
+            const orgId = fb.getActiveOrgId();
+            if (orgId) {
+                const subSnap = await fb.getDocs(collection(db, 'organizations', orgId, 'sub_departments'));
+                uploadedSubDepartments = subSnap.docs.map(d => d.data()).filter(d => d.isActive !== false && String(d.Active || 'Yes') !== 'No');
+            }
+        } catch (err) {
+            console.warn('[ENTERPRISE BUILDER] uploaded sub-departments not loaded:', err.message);
+        }
+        function withUploadedSubDepartments(data) {
+            const deptCode = String(data.departmentCode || data.unitId || '').toUpperCase();
+            const deptCc = String(data.costCenterCode || '').toUpperCase();
+            const names = uploadedSubDepartments.filter(sd => {
+                const code = String(sd.departmentCode || '').toUpperCase();
+                const own = String(sd.subDepartmentCode || sd.code || '').toUpperCase();
+                if (code) return code === deptCode;
+                if (deptCc && String(sd.costCenterCode || sd.Cost_Center_Code || '').toUpperCase() === deptCc) return true;
+                return !!deptCode && (own.startsWith(deptCode + '_') || own.startsWith(deptCode + '-'));
+            }).map(sd => sd.subDepartmentName || sd['Sub-Department_Name'] || sd.subDepartmentCode).filter(Boolean);
+            if (!names.length) return data;
+            const existing = Array.isArray(data.subDepartments) ? data.subDepartments : [];
+            return { ...data, subDepartments: [...new Set([...existing, ...names])] };
+        }
+
         // Firebase: Listen for real-time updates
         onSnapshot(collection(db, 'command_centers'),
             (snapshot) => {
@@ -2739,15 +2772,7 @@
                         <div style="padding: 2rem;">
                             <i data-lucide="shield-alert" style="width: 32px; height: 32px; color: var(--k-danger-text); margin-bottom: 1rem;"></i>
                             <h3 style="color: var(--k-danger-text); margin-bottom: 0.5rem;">Cloud Access Denied</h3>
-                            <p style="font-size: 0.875rem; color: var(--text-muted);">Your Firestore Security Rules are blocking access to 'command_centers'.</p>
-                            <div style="margin-top: 1.5rem; text-align: left; background: var(--k-subtle); padding: 1rem; border-radius: 12px; border: 1px solid var(--border);">
-                                <p style="font-size: 0.7rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">FIX: Paste this in Firebase Rules Console:</p>
-                                <code style="display: block; font-size: 0.75rem; color: var(--k-accent-text); font-family: monospace;">
-                                    match /command_centers/{document=**} {<br>
-                                    &nbsp;&nbsp;allow read, write: if true;<br>
-                                    }
-                                </code>
-                            </div>
+                            <p style="font-size: 0.875rem; color: var(--text-muted);">Your account could not read the departments. Ask your administrator to check your role.</p>
                         </div>
                     `;
                     lucide.createIcons();
@@ -2759,6 +2784,7 @@
         const unitDataById = new Map();
 
         function createCardElement(id, data) {
+            data = withUploadedSubDepartments(data);
             unitDataById.set(id, data);
             const div = document.createElement('div');
             div.className = 'hub-card';
