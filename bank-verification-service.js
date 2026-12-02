@@ -4,14 +4,30 @@ import { doc, setDoc, updateDoc, serverTimestamp, collection, addDoc, getDoc, qu
 /**
  * Bank Verification Workflow Service
  */
-export async function submitBankDetails(employeeId, details) {
+/**
+ * @param {object} [opts]
+ * @param {boolean} [opts.change] the employee is changing an already-approved account: it goes
+ *   back to Bank Verifications as "Resubmitted", marked as a change, and the approved account
+ *   is kept (approvedAccount) until the new one is approved.
+ */
+export async function submitBankDetails(employeeId, details, { change = false } = {}) {
     console.log(`[BANK] Submitting details for ${employeeId}...`);
     try {
         const verificationRef = doc(db, 'bank_verifications', employeeId);
+        let changeFields = {};
+        if (change) {
+            const prev = await getDoc(verificationRef);
+            const p = prev.exists() ? prev.data() : {};
+            changeFields = {
+                changeRequested: true,
+                approvedAccount: { bankName: p.bankName || '', accountNum: p.accountNum || '', routingCode: p.routingCode || p.ifsc || '' }
+            };
+        }
         await setDoc(verificationRef, {
             ...details,
+            ...changeFields,
             employeeId,
-            status: 'Under Review',
+            status: change ? 'Resubmitted' : 'Under Review',
             submittedAt: serverTimestamp(),
             updatedAt: serverTimestamp()
         }, { merge: true });
@@ -45,11 +61,19 @@ export async function processBankApproval(employeeId, action, adminId, reason = 
         const verificationSnap = await getDoc(verificationRef);
         const vData = verificationSnap.exists() ? verificationSnap.data() : {};
 
+        // A rejected account change puts the previously approved account back, still approved;
+        // an approved change makes the new account the approved one.
+        const changeOutcome = vData.changeRequested
+            ? (action === 'approve'
+                ? { changeRequested: false, approvedAccount: null }
+                : { ...(vData.approvedAccount || {}), changeRequested: false, approvedAccount: null, lastChangeRejected: reason || 'Rejected' })
+            : {};
         await updateDoc(verificationRef, {
-            status,
+            status: vData.changeRequested && action !== 'approve' ? 'Approved' : status,
             adminFeedback: reason,
             reviewedBy: adminId,
-            reviewedAt: serverTimestamp()
+            reviewedAt: serverTimestamp(),
+            ...changeOutcome
         });
 
         // Audit Log

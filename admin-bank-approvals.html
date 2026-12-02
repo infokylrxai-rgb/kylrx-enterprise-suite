@@ -423,8 +423,8 @@
                                     <p style="font-size: 0.75rem; color: var(--text-muted);">Submitted: ${data.submittedAt?.toDate().toLocaleDateString() || 'Today'}</p>
                                 </div>
                             </div>
-                            <span class="status-badge" style="background: ${data.status === 'Resubmitted' ? 'var(--k-warning-soft); color:var(--k-warning-text)' : '#dcfce7; color:var(--k-success-text)'}">
-                                <i data-lucide="${data.status === 'Resubmitted' ? 'alert-circle' : 'clock'}" size="12"></i> ${data.status}
+                            <span class="status-badge" style="background: ${data.status === 'Resubmitted' ? 'var(--k-warning-soft); color:var(--k-warning-text)' : 'var(--k-success-soft); color:var(--k-success-text)'}">
+                                <i data-lucide="${data.status === 'Resubmitted' ? 'alert-circle' : 'clock'}" size="12"></i> ${data.changeRequested ? 'Bank account change' : data.status}
                             </span>
                         </div>
                         <div class="card-body">
@@ -435,6 +435,7 @@
                             <div class="data-point">
                                 <label>Account Number</label>
                                 <p>•••• •••• ${data.accountNum ? data.accountNum.slice(-4) : '****'}</p>
+                                ${data.changeRequested && data.approvedAccount && data.approvedAccount.accountNum ? `<p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Replaces account ending ${String(data.approvedAccount.accountNum).slice(-4)}</p>` : ''}
                             </div>
                             <div class="data-point">
                                 <label>Routing Code (IFSC)</label>

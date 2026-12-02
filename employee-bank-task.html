@@ -223,6 +223,10 @@
             <button type="submit" class="btn btn-primary" id="btnSubmit">
                 Submit for Verification <i data-lucide="send" size="18"></i>
             </button>
+            <!-- an approved account can be changed: the new one goes to HR for approval -->
+            <button type="button" class="btn btn-outline" id="btnChangeBank" style="display: none; margin-top: 10px;">
+                Change bank account <i data-lucide="repeat" size="18"></i>
+            </button>
         </form>
 
         <div class="timeline" id="timeline">
@@ -304,10 +308,28 @@
                     rejectionMsg.style.display = 'block';
                     feedbackText.innerText = data.adminFeedback || 'No reason provided.';
                     document.getElementById('btnSubmit').innerText = 'Resubmit for Approval';
-                } else if (data.status === 'Under Review' || data.status === 'Approved') {
+                } else if (data.status === 'Under Review' || data.status === 'Resubmitted' || data.status === 'Approved') {
                     // Disable form if pending review or approved
                     Array.from(form.elements).forEach(el => el.disabled = true);
                     document.getElementById('btnSubmit').style.display = 'none';
+                    // An approved account can be changed: the form opens again, and the new
+                    // account goes to Bank Verifications for HR to approve
+                    const changeBtn = document.getElementById('btnChangeBank');
+                    if (changeBtn && data.status === 'Approved') {
+                        changeBtn.style.display = 'inline-flex';
+                        changeBtn.disabled = false;
+                        changeBtn.onclick = () => {
+                            changingAccount = true;
+                            Array.from(form.elements).forEach(el => el.disabled = false);
+                            ['bankName', 'accountNum', 'routingCode'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+                            const submit = document.getElementById('btnSubmit');
+                            submit.style.display = '';
+                            submit.innerHTML = 'Submit new account for approval <i data-lucide="send" size="18"></i>';
+                            changeBtn.style.display = 'none';
+                            if (window.lucide) lucide.createIcons();
+                            document.getElementById('bankName')?.focus();
+                        };
+                    }
                 }
 
                 // Render Timeline
@@ -340,6 +362,7 @@
             items.innerHTML = html;
         }
 
+        let changingAccount = false;
         form.onsubmit = async (e) => {
             e.preventDefault();
             const btn = document.getElementById('btnSubmit');
@@ -354,10 +377,12 @@
             };
 
             try {
-                await submitBankDetails(empId, details);
+                await submitBankDetails(empId, details, { change: changingAccount });
                 showStatusModal(
-                    'Details Submitted',
-                    'Your bank details have been successfully synchronized with the finance cloud. Our team will verify them within 24 hours.',
+                    changingAccount ? 'Change Submitted' : 'Details Submitted',
+                    changingAccount
+                        ? 'Your new bank account is with HR for approval. Salary keeps going to your current account until it is approved.'
+                        : 'Your bank details have been submitted. HR will verify them within 24 hours.',
                     'success'
                 );
             } catch (err) {
