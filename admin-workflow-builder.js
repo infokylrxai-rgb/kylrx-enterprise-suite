@@ -38,17 +38,17 @@ const NODE_ICONS = {
 };
 
 const DEFAULT_NODE_TYPES = {
-    trigger: { name: "Trigger", label: "Trigger", color: "#6366f1", icon: "fa-bolt", category: "start", description: "Starts the workflow on a business or schedule event", requiredConfig: ["event"] },
-    condition: { name: "Condition", label: "Condition", color: "#f59e0b", icon: "fa-filter", category: "logic", description: "Pass / Fail evaluation gate based on employee or system fields", requiredConfig: ["field","operator"] },
-    branch: { name: "Branch", label: "Branch", color: "#8b5cf6", icon: "fa-code-branch", category: "logic", description: "Multi-way routing based on business rules or values", requiredConfig: ["field","operator"] },
-    approval: { name: "Approval", label: "Approval", color: "#3b82f6", icon: "fa-user-check", category: "human", description: "Human sign-off gate with SLA deadline and escalation route", requiredConfig: ["assigneeRole"] },
+    trigger: { name: "Trigger", label: "Trigger", color: "var(--k-violet-text)", icon: "fa-bolt", category: "start", description: "Starts the workflow on a business or schedule event", requiredConfig: ["event"] },
+    condition: { name: "Condition", label: "Condition", color: "var(--k-warning-text)", icon: "fa-filter", category: "logic", description: "Pass / Fail evaluation gate based on employee or system fields", requiredConfig: ["field","operator"] },
+    branch: { name: "Branch", label: "Branch", color: "var(--k-violet-text)", icon: "fa-code-branch", category: "logic", description: "Multi-way routing based on business rules or values", requiredConfig: ["field","operator"] },
+    approval: { name: "Approval", label: "Approval", color: "var(--k-info-text)", icon: "fa-user-check", category: "human", description: "Human sign-off gate with SLA deadline and escalation route", requiredConfig: ["assigneeRole"] },
     wait: { name: "Wait", label: "Wait", color: "#14b8a6", icon: "fa-clock", category: "control", description: "Delay step for duration or until external event occurs", requiredConfig: ["duration"] },
     escalation: { name: "Escalation", label: "Escalation", color: "#f97316", icon: "fa-level-up-alt", category: "control", description: "Automatic escalation upon SLA expiration or threshold breach", requiredConfig: ["escalateTo"] },
-    action: { name: "Action", label: "Action", color: "#10b981", icon: "fa-play", category: "execute", description: "Executes automated HR system action or external webhook", requiredConfig: ["actionType"] },
-    notification: { name: "Notification", label: "Notification", color: "#ec4899", icon: "fa-paper-plane", category: "execute", description: "Dispatches multi-channel notice (email, in-app, Slack)", requiredConfig: ["recipient","channel"] },
+    action: { name: "Action", label: "Action", color: "var(--k-success-text)", icon: "fa-play", category: "execute", description: "Executes automated HR system action or external webhook", requiredConfig: ["actionType"] },
+    notification: { name: "Notification", label: "Notification", color: "var(--k-danger-text)", icon: "fa-paper-plane", category: "execute", description: "Dispatches multi-channel notice (email, in-app, Slack)", requiredConfig: ["recipient","channel"] },
     document: { name: "Document", label: "Document", color: "#eab308", icon: "fa-file-alt", category: "execute", description: "Generates official document via Document Template Engine", requiredConfig: ["templateKey"] },
     form: { name: "Form", label: "Form", color: "#06b6d4", icon: "fa-clipboard-list", category: "human", description: "Captures structured input from employee or manager", requiredConfig: ["formTitle"] },
-    end: { name: "End", label: "End", color: "#ef4444", icon: "fa-flag-checkered", category: "terminal", description: "Final step completing the workflow and recording status", requiredConfig: ["outcomeStatus"] }
+    end: { name: "End", label: "End", color: "var(--k-danger-text)", icon: "fa-flag-checkered", category: "terminal", description: "Final step completing the workflow and recording status", requiredConfig: ["outcomeStatus"] }
 };
 
 const DEFAULT_WORKFLOWS = [

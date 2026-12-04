@@ -918,7 +918,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
             if (this.attendanceState.isOnBreak) {
                 statusBadge.className = "qa-punch-status-pill out";
                 statusBadge.style.background = "rgba(245, 158, 11, 0.15)";
-                statusBadge.style.color = "#f59e0b";
+                statusBadge.style.color = "var(--k-warning-text)";
                 statusBadge.style.borderColor = "rgba(245, 158, 11, 0.3)";
                 statusBadge.innerHTML = `<span class="qa-live-dot" style="background:var(--k-warning); box-shadow:0 0 8px #f59e0b;"></span> On Break • Paused`;
             } else if (this.attendanceState.isPunchedIn) {
@@ -959,7 +959,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
                 breakBtn.style.opacity = "1";
                 breakBtn.style.cursor = "pointer";
                 breakBtn.style.borderColor = "#10b981";
-                breakBtn.style.color = "#059669";
+                breakBtn.style.color = "var(--k-success-text)";
                 breakBtn.innerHTML = `<i data-lucide="play" style="width: 16px; height: 16px;"></i><span>Resume Shift</span>`;
             } else {
                 breakBtn.disabled = false;

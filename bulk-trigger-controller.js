@@ -69,10 +69,10 @@
             if (header) header.after(notice); else document.querySelector('.main-content')?.prepend(notice);
         }
         if (status.localTestDatabase) {
-            notice.style.background = '#eff6ff'; notice.style.color = '#1e40af'; notice.style.border = '1px solid #bfdbfe';
+            notice.style.background = 'var(--k-info-soft)'; notice.style.color = 'var(--k-info-text)'; notice.style.border = '1px solid #bfdbfe';
             notice.textContent = 'Local test database: jobs and notifications on this page go to the local copy of your Firebase data, not the live project. No real emails are sent.';
         } else {
-            notice.style.background = '#fffbeb'; notice.style.color = '#92400e'; notice.style.border = '1px solid #fde68a';
+            notice.style.background = 'var(--k-warning-soft)'; notice.style.color = 'var(--k-warning-text)'; notice.style.border = '1px solid #fde68a';
             notice.textContent = 'Saving is paused: Firebase is not accepting changes right now (the daily Firestore write quota is used up). Bulk jobs cannot run until the quota resets.';
         }
     }
@@ -638,7 +638,7 @@
         const statusBadge = document.getElementById('monitorJobStatusBadge');
         if (statusBadge) {
             statusBadge.style.background = '#f1f5f9';
-            statusBadge.style.color = '#64748b';
+            statusBadge.style.color = 'var(--k-muted)';
             statusBadge.textContent = 'Standby';
         }
 
@@ -763,12 +763,12 @@
         const statusBadge = document.getElementById('monitorJobStatusBadge');
         if (statusBadge) {
             const colorMap = {
-                queued: { bg: '#eff6ff', text: '#2563eb', label: 'Queued' },
-                processing: { bg: '#fef3c7', text: '#b45309', label: 'Processing...' },
-                completed: { bg: '#dcfce7', text: '#15803d', label: 'Completed' },
-                partially_completed: { bg: '#ffedd5', text: '#c2410c', label: 'Partially Completed' },
-                failed: { bg: '#fee2e2', text: '#b91c1c', label: 'Failed' },
-                standby: { bg: '#f1f5f9', text: '#64748b', label: 'Standby' }
+                queued: { bg: 'var(--k-info-soft)', text: 'var(--k-info-text)', label: 'Queued' },
+                processing: { bg: 'var(--k-warning-soft)', text: 'var(--k-warning-text)', label: 'Processing...' },
+                completed: { bg: 'var(--k-success-soft)', text: 'var(--k-success-text)', label: 'Completed' },
+                partially_completed: { bg: 'var(--k-warning-soft)', text: 'var(--k-warning-text)', label: 'Partially Completed' },
+                failed: { bg: 'var(--k-danger-soft)', text: 'var(--k-danger-text)', label: 'Failed' },
+                standby: { bg: '#f1f5f9', text: 'var(--k-muted)', label: 'Standby' }
             };
             const c = colorMap[job.status] || colorMap.completed;
             statusBadge.style.background = c.bg;
@@ -1005,7 +1005,7 @@
             if (!res.ok) {
                 // Failure (e.g. invalid code, expired, max attempts exceeded)
                 if (resultBox) {
-                    resultBox.style.background = '#fee2e2';
+                    resultBox.style.background = 'var(--k-danger-soft)';
                     resultBox.style.border = '1px solid #fecdd3';
                     resultBox.style.color = '#9f1239';
                     resultBox.innerHTML = `<strong>Verification Failed:</strong> ${escapeHtml(json.message)} ${json.attemptsRemaining !== undefined ? `(${json.attemptsRemaining} attempts left)` : ''}`;
@@ -1013,9 +1013,9 @@
             } else {
                 // Success
                 if (resultBox) {
-                    resultBox.style.background = '#dcfce7';
+                    resultBox.style.background = 'var(--k-success-soft)';
                     resultBox.style.border = '1px solid #bbf7d0';
-                    resultBox.style.color = '#15803d';
+                    resultBox.style.color = 'var(--k-success-text)';
                     resultBox.innerHTML = `<strong>✓ Success:</strong> ${escapeHtml(json.message)} (Status is now single-use CONSUMED)`;
                 }
                 showToast('OTP verified successfully!');
@@ -1165,14 +1165,14 @@
         if (badgeEl) {
             badgeEl.textContent = (draft.status || 'draft').toUpperCase();
             if (draft.status === 'active') {
-                badgeEl.style.background = '#dcfce7';
-                badgeEl.style.color = '#15803d';
+                badgeEl.style.background = 'var(--k-success-soft)';
+                badgeEl.style.color = 'var(--k-success-text)';
             } else if (draft.status === 'rejected') {
-                badgeEl.style.background = '#fee2e2';
-                badgeEl.style.color = '#b91c1c';
+                badgeEl.style.background = 'var(--k-danger-soft)';
+                badgeEl.style.color = 'var(--k-danger-text)';
             } else {
-                badgeEl.style.background = '#fef3c7';
-                badgeEl.style.color = '#b45309';
+                badgeEl.style.background = 'var(--k-warning-soft)';
+                badgeEl.style.color = 'var(--k-warning-text)';
             }
         }
 
@@ -1212,12 +1212,12 @@
         if (gateEl) {
             if (valStatus.isValid) {
                 gateEl.textContent = 'PASSED GATE';
-                gateEl.style.background = '#ecfdf5';
-                gateEl.style.color = '#059669';
+                gateEl.style.background = 'var(--k-success-soft)';
+                gateEl.style.color = 'var(--k-success-text)';
             } else {
                 gateEl.textContent = `${valStatus.errors?.length || 1} VALIDATION ERRORS`;
-                gateEl.style.background = '#fee2e2';
-                gateEl.style.color = '#b91c1c';
+                gateEl.style.background = 'var(--k-danger-soft)';
+                gateEl.style.color = 'var(--k-danger-text)';
             }
         }
 
@@ -1336,7 +1336,7 @@
                 // Blocked (e.g. role unauthorized or validation failure)
                 if (outcomeMsg) {
                     outcomeMsg.style.display = 'block';
-                    outcomeMsg.style.background = '#fee2e2';
+                    outcomeMsg.style.background = 'var(--k-danger-soft)';
                     outcomeMsg.style.color = '#9f1239';
                     outcomeMsg.style.border = '1px solid #fecdd3';
                     outcomeMsg.innerHTML = `<strong>⚠️ Activation Denied:</strong> ${escapeHtml(json.error || json.message)}`;
@@ -1351,8 +1351,8 @@
 
             if (outcomeMsg) {
                 outcomeMsg.style.display = 'block';
-                outcomeMsg.style.background = '#dcfce7';
-                outcomeMsg.style.color = '#15803d';
+                outcomeMsg.style.background = 'var(--k-success-soft)';
+                outcomeMsg.style.color = 'var(--k-success-text)';
                 outcomeMsg.style.border = '1px solid #bbf7d0';
                 outcomeMsg.innerHTML = `<strong>✓ Configuration Activated:</strong> Alert '${escapeHtml(json.data.name)}' is now live in enterprise event monitoring. Activated by ${escapeHtml(json.data.activatedBy.name)} (${escapeHtml(json.data.activatedBy.role)}).`;
             }
@@ -1376,7 +1376,7 @@
                 p.style.borderColor = '#9333ea';
             } else {
                 p.style.background = 'white';
-                p.style.color = '#475569';
+                p.style.color = 'var(--k-text-2)';
                 p.style.borderColor = 'var(--border)';
             }
         });

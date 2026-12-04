@@ -52,16 +52,16 @@ class ManagerAttendanceService {
         
         if (icon) {
             if (type === 'success') {
-                icon.style.background = '#dcfce7';
-                icon.style.color = '#10b981';
+                icon.style.background = 'var(--k-success-soft)';
+                icon.style.color = 'var(--k-success-text)';
                 icon.innerHTML = '<i data-lucide="check-circle"></i>';
             } else if (type === 'error') {
-                icon.style.background = '#fee2e2';
-                icon.style.color = '#ef4444';
+                icon.style.background = 'var(--k-danger-soft)';
+                icon.style.color = 'var(--k-danger-text)';
                 icon.innerHTML = '<i data-lucide="x-circle"></i>';
             } else {
-                icon.style.background = '#dbeafe';
-                icon.style.color = '#3b82f6';
+                icon.style.background = 'var(--k-info-soft)';
+                icon.style.color = 'var(--k-info-text)';
                 icon.innerHTML = '<i data-lucide="info"></i>';
             }
         }

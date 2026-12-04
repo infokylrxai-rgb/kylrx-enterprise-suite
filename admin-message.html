@@ -993,7 +993,7 @@
                             role: 'team',
                             dept: deptMap[t.departmentId] || t.departmentName || 'Cross-Functional',
                             initials: (t.name || 'T').split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2),
-                            color: '#6366f1'
+                            color: 'var(--k-violet-text)'
                         };
                     });
 
@@ -1122,7 +1122,7 @@
                         id: selId,
                         name: 'Personnel',
                         initials: 'P',
-                        color: '#2563eb',
+                        color: 'var(--k-info-text)',
                         type: 'user'
                     };
 

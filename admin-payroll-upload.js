@@ -96,7 +96,7 @@ function copyExcelHeaders() {
             const originalHtml = btn.innerHTML;
             btn.innerHTML = '<i data-lucide="check" style="color:var(--k-success-text);width:14px;height:14px;"></i> Copied!';
             btn.style.borderColor = '#10b981';
-            btn.style.color = '#10b981';
+            btn.style.color = 'var(--k-success-text)';
             if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
             setTimeout(() => {
                 btn.innerHTML = originalHtml;

@@ -372,7 +372,7 @@
                     <div class="profile-name" id="userNameDisplay">--</div>
                     <div class="profile-role" id="userRoleDisplay">--</div>
                 </div>
-                <button id="logoutBtn" style="background: none; border: none; cursor: pointer; color: var(--text-muted); transition: 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='var(--text-muted)'">
+                <button id="logoutBtn" style="background: none; border: none; cursor: pointer; color: var(--text-muted); transition: 0.2s;" onmouseover="this.style.color='var(--k-danger-text)'" onmouseout="this.style.color='var(--text-muted)'">
                     <i data-lucide="log-out" size="18"></i>
                 </button>
             </div>
@@ -578,7 +578,7 @@
                     currentMonthHolidays.push(dayHoliday);
                     
                     // Mark the entire cell as yellow as requested
-                    dayCell.style.background = '#fef9c3';
+                    dayCell.style.background = 'var(--k-warning-soft)';
                     dayCell.style.borderColor = '#f59e0b';
                     dayCell.style.borderWidth = '1.5px';
                     

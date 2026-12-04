@@ -310,13 +310,13 @@
         switch (s) {
             case 'VESTED':
             case 'ELIGIBLE':
-                return { label: s, bg: '#ecfdf5', color: '#059669', border: '#a7f3d0', icon: 'check-circle' };
+                return { label: s, bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', border: 'var(--k-success-border)', icon: 'check-circle' };
             case 'NOT_ELIGIBLE':
-                return { label: 'Not Vested (<5 Yrs)', bg: '#fffbeb', color: '#b45309', border: '#fde68a', icon: 'clock' };
+                return { label: 'Not Vested (<5 Yrs)', bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', border: 'var(--k-warning-border)', icon: 'clock' };
             case 'EXEMPTED':
-                return { label: 'Exempted', bg: '#f1f5f9', color: '#475569', border: '#cbd5e1', icon: 'shield-off' };
+                return { label: 'Exempted', bg: '#f1f5f9', color: 'var(--k-text-2)', border: '#cbd5e1', icon: 'shield-off' };
             default:
-                return { label: s, bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe', icon: 'help-circle' };
+                return { label: s, bg: 'var(--k-info-soft)', color: 'var(--k-info-text)', border: 'var(--k-info-border)', icon: 'help-circle' };
         }
     }
 
@@ -327,16 +327,16 @@
         const s = String(status || 'ACCRUING').toUpperCase();
         switch (s) {
             case 'DISBURSED':
-                return { label: 'Disbursed', bg: '#ecfdf5', color: '#059669', border: '#a7f3d0', icon: 'check-circle-2' };
+                return { label: 'Disbursed', bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', border: 'var(--k-success-border)', icon: 'check-circle-2' };
             case 'APPROVED':
-                return { label: 'Approved (Ready to Disburse)', bg: '#eff6ff', color: '#2563eb', border: '#bfdbfe', icon: 'check' };
+                return { label: 'Approved (Ready to Disburse)', bg: 'var(--k-info-soft)', color: 'var(--k-info-text)', border: 'var(--k-info-border)', icon: 'check' };
             case 'PENDING_SETTLEMENT':
-                return { label: 'Pending F&F Settlement', bg: '#fff7ed', color: '#c2410c', border: '#fed7aa', icon: 'alert-circle' };
+                return { label: 'Pending F&F Settlement', bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', border: 'var(--k-warning-border)', icon: 'alert-circle' };
             case 'FORFEITED':
-                return { label: 'Forfeited (§4(6))', bg: '#fef2f2', color: '#dc2626', border: '#fecaca', icon: 'x-circle' };
+                return { label: 'Forfeited (§4(6))', bg: 'var(--k-danger-soft)', color: 'var(--k-danger-text)', border: 'var(--k-danger-border)', icon: 'x-circle' };
             case 'ACCRUING':
             default:
-                return { label: 'Accruing Liability', bg: '#f8fafc', color: '#334155', border: '#e2e8f0', icon: 'trending-up' };
+                return { label: 'Accruing Liability', bg: '#f8fafc', color: 'var(--k-text-2)', border: '#e2e8f0', icon: 'trending-up' };
         }
     }
 
@@ -347,14 +347,14 @@
         const s = String(status || 'PENDING').toUpperCase();
         switch (s) {
             case 'VERIFIED':
-                return { label: 'Form F: Verified', bg: '#ecfdf5', color: '#059669', border: '#a7f3d0', icon: 'shield-check' };
+                return { label: 'Form F: Verified', bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', border: 'var(--k-success-border)', icon: 'shield-check' };
             case 'SUBMITTED':
-                return { label: 'Form F: Submitted', bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe', icon: 'file-text' };
+                return { label: 'Form F: Submitted', bg: 'var(--k-info-soft)', color: 'var(--k-info-text)', border: 'var(--k-info-border)', icon: 'file-text' };
             case 'NOT_SUBMITTED':
-                return { label: 'Form F: Not Submitted', bg: '#fef2f2', color: '#b91c1c', border: '#fecaca', icon: 'alert-triangle' };
+                return { label: 'Form F: Not Submitted', bg: 'var(--k-danger-soft)', color: 'var(--k-danger-text)', border: 'var(--k-danger-border)', icon: 'alert-triangle' };
             case 'PENDING':
             default:
-                return { label: 'Form F: Verification Pending', bg: '#fffbeb', color: '#b45309', border: '#fde68a', icon: 'clock' };
+                return { label: 'Form F: Verification Pending', bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', border: 'var(--k-warning-border)', icon: 'clock' };
         }
     }
 

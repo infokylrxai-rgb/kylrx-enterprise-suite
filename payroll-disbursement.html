@@ -2321,8 +2321,8 @@
             if (mUid) mUid.textContent = user?.uid || '8fwMU8mRCKfmxDwruxz0GTiZFyE3';
             if (mRole) {
                 mRole.textContent = 'SUPER_ADMIN';
-                mRole.style.background = '#f3e8ff';
-                mRole.style.color = '#9333ea';
+                mRole.style.background = 'var(--k-violet-soft)';
+                mRole.style.color = 'var(--k-violet-text)';
             }
 
             renderLucideIcons();
@@ -2349,7 +2349,7 @@
             if (claimsBadge) {
                 claimsBadge.innerHTML = '<i data-lucide="lock" size="11"></i> ROLE: HR_ADMIN (Restricted)';
                 claimsBadge.style.background = 'rgba(100, 116, 139, 0.25)';
-                claimsBadge.style.color = '#cbd5e1';
+                claimsBadge.style.color = 'var(--k-muted)';
                 claimsBadge.style.borderColor = 'rgba(148, 163, 184, 0.3)';
             }
             if (switchBtn) {
@@ -2376,7 +2376,7 @@
             if (mRole) {
                 mRole.textContent = 'HR_ADMIN';
                 mRole.style.background = '#f1f5f9';
-                mRole.style.color = '#475569';
+                mRole.style.color = 'var(--k-text-2)';
             }
 
             // Refresh table to ensure PII is masked
@@ -2590,7 +2590,7 @@
             const badgeEl = document.getElementById('batchStatusBadge');
             if (statusEl) {
                 statusEl.textContent = 'APPROVED';
-                statusEl.style.color = '#059669';
+                statusEl.style.color = 'var(--k-success-text)';
             }
             if (badgeEl) {
                 badgeEl.className = 'status-badge approved';
@@ -3037,10 +3037,10 @@
             if (subtextEl) {
                 if (issues.length === 0) {
                     subtextEl.textContent = '0 issues detected. Ready for pre-disbursement run.';
-                    subtextEl.style.color = '#64748b';
+                    subtextEl.style.color = 'var(--k-muted)';
                 } else {
                     subtextEl.textContent = `${blockingCount} errors must be resolved before file generation.`;
-                    subtextEl.style.color = '#991b1b';
+                    subtextEl.style.color = 'var(--k-danger-text)';
                 }
             }
 
@@ -3409,7 +3409,7 @@
             if (paymentDateEl) paymentDateEl.textContent = '--';
             if (statusEl) {
                 statusEl.textContent = 'PENDING';
-                statusEl.style.color = '#64748b';
+                statusEl.style.color = 'var(--k-muted)';
             }
             if (badgeEl) {
                 badgeEl.className = 'status-badge pending';

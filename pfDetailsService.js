@@ -151,27 +151,27 @@
                 return {
                     label: 'Verified',
                     status: 'VERIFIED',
-                    bg: '#ecfdf5',
-                    color: '#059669',
-                    border: '#a7f3d0',
+                    bg: 'var(--k-success-soft)',
+                    color: 'var(--k-success-text)',
+                    border: 'var(--k-success-border)',
                     icon: 'check-circle'
                 };
             case 'PENDING':
                 return {
                     label: 'Pending',
                     status: 'PENDING',
-                    bg: '#fffbeb',
-                    color: '#d97706',
-                    border: '#fde68a',
+                    bg: 'var(--k-warning-soft)',
+                    color: 'var(--k-warning-text)',
+                    border: 'var(--k-warning-border)',
                     icon: 'clock'
                 };
             case 'REJECTED':
                 return {
                     label: 'Rejected',
                     status: 'REJECTED',
-                    bg: '#fef2f2',
-                    color: '#dc2626',
-                    border: '#fecaca',
+                    bg: 'var(--k-danger-soft)',
+                    color: 'var(--k-danger-text)',
+                    border: 'var(--k-danger-border)',
                     icon: 'alert-triangle'
                 };
             case 'NOT_SEEDED':
@@ -179,7 +179,7 @@
                     label: 'Not Seeded',
                     status: 'NOT_SEEDED',
                     bg: '#f1f5f9',
-                    color: '#64748b',
+                    color: 'var(--k-muted)',
                     border: '#cbd5e1',
                     icon: 'minus-circle'
                 };
@@ -189,7 +189,7 @@
                     label: 'Not Initiated',
                     status: 'NOT_INITIATED',
                     bg: '#f8fafc',
-                    color: '#64748b',
+                    color: 'var(--k-muted)',
                     border: '#e2e8f0',
                     icon: 'shield-alert'
                 };
@@ -204,13 +204,13 @@
         const norm = String(status || '').toUpperCase().trim();
         switch (norm) {
             case 'ACTIVE':
-                return { label: 'Active', bg: '#ecfdf5', color: '#047857', border: '#a7f3d0' };
+                return { label: 'Active', bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', border: 'var(--k-success-border)' };
             case 'INACTIVE':
-                return { label: 'Inactive', bg: '#f1f5f9', color: '#475569', border: '#cbd5e1' };
+                return { label: 'Inactive', bg: '#f1f5f9', color: 'var(--k-text-2)', border: '#cbd5e1' };
             case 'BLOCKED':
-                return { label: 'Blocked', bg: '#fef2f2', color: '#b91c1c', border: '#fecaca' };
+                return { label: 'Blocked', bg: 'var(--k-danger-soft)', color: 'var(--k-danger-text)', border: 'var(--k-danger-border)' };
             default:
-                return { label: 'Active', bg: '#ecfdf5', color: '#047857', border: '#a7f3d0' };
+                return { label: 'Active', bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', border: 'var(--k-success-border)' };
         }
     }
 
@@ -222,12 +222,12 @@
         const norm = String(status || '').toUpperCase().trim();
         switch (norm) {
             case 'SUCCESS':
-                return { label: 'Verified', status: 'SUCCESS', bg: '#ecfdf5', color: '#059669', border: '#a7f3d0', icon: 'shield-check' };
+                return { label: 'Verified', status: 'SUCCESS', bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', border: 'var(--k-success-border)', icon: 'shield-check' };
             case 'FAILED':
-                return { label: 'Failed', status: 'FAILED', bg: '#fef2f2', color: '#dc2626', border: '#fecaca', icon: 'alert-octagon' };
+                return { label: 'Failed', status: 'FAILED', bg: 'var(--k-danger-soft)', color: 'var(--k-danger-text)', border: 'var(--k-danger-border)', icon: 'alert-octagon' };
             case 'PENDING':
             default:
-                return { label: 'Pending', status: 'PENDING', bg: '#fffbeb', color: '#d97706', border: '#fde68a', icon: 'clock' };
+                return { label: 'Pending', status: 'PENDING', bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', border: 'var(--k-warning-border)', icon: 'clock' };
         }
     }
 

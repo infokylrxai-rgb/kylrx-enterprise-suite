@@ -273,7 +273,7 @@
                     <div class="notif-content">
                         <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                                 <div class="notif-title">System Update Successful</div>
-                                <button onclick="deleteNotification('${doc.id}')" style="background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px; transition:color 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='var(--text-muted)'"><i data-lucide="x" style="width:16px; height:16px;"></i></button>
+                                <button onclick="deleteNotification('${doc.id}')" style="background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px; transition:color 0.2s;" onmouseover="this.style.color='var(--k-danger-text)'" onmouseout="this.style.color='var(--text-muted)'"><i data-lucide="x" style="width:16px; height:16px;"></i></button>
                             </div>
                         <div class="notif-desc">The HRFlow enterprise core has been updated to version 3.0.1. All systems are stable.</div>
                         <div class="notif-time">2 hours ago</div>
@@ -284,7 +284,7 @@
                     <div class="notif-content">
                         <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                                 <div class="notif-title">New Manager Registered</div>
-                                <button onclick="deleteNotification('${doc.id}')" style="background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px; transition:color 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='var(--text-muted)'"><i data-lucide="x" style="width:16px; height:16px;"></i></button>
+                                <button onclick="deleteNotification('${doc.id}')" style="background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px; transition:color 0.2s;" onmouseover="this.style.color='var(--k-danger-text)'" onmouseout="this.style.color='var(--text-muted)'"><i data-lucide="x" style="width:16px; height:16px;"></i></button>
                             </div>
                         <div class="notif-desc">Sarah Wilson has been registered as the new Marketing Manager.</div>
                         <div class="notif-time">5 hours ago</div>
@@ -295,7 +295,7 @@
                     <div class="notif-content">
                         <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                                 <div class="notif-title">Critical: System Lock Active</div>
-                                <button onclick="deleteNotification('${doc.id}')" style="background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px; transition:color 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='var(--text-muted)'"><i data-lucide="x" style="width:16px; height:16px;"></i></button>
+                                <button onclick="deleteNotification('${doc.id}')" style="background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px; transition:color 0.2s;" onmouseover="this.style.color='var(--k-danger-text)'" onmouseout="this.style.color='var(--text-muted)'"><i data-lucide="x" style="width:16px; height:16px;"></i></button>
                             </div>
                         <div class="notif-desc">The global system lock was enabled for maintenance by an administrator.</div>
                         <div class="notif-time">1 day ago</div>
@@ -584,12 +584,12 @@
                     <div style="display:flex; gap:8px; margin-top:10px;">
                         <button onclick="handleHelpRequest('${esc(docId)}','allow')"
                             style="flex:1; background:var(--k-success-soft); color:var(--k-success-text); border:1px solid var(--k-success-border); border-radius:8px; padding:7px 12px; font-size: 0.75rem; font-weight:700; cursor:pointer; transition:0.2s;"
-                            onmouseover="this.style.background='#bbf7d0'" onmouseout="this.style.background='#dcfce7'">
+                            onmouseover="this.style.background='#bbf7d0'" onmouseout="this.style.background='var(--k-success-soft)'">
                             ✅ Allow Access
                         </button>
                         <button onclick="handleHelpRequest('${esc(docId)}','decline')"
                             style="flex:1; background:var(--k-danger-soft); color:var(--k-danger-text); border:1px solid var(--k-danger-border); border-radius:8px; padding:7px 12px; font-size: 0.75rem; font-weight:700; cursor:pointer; transition:0.2s;"
-                            onmouseover="this.style.background='#fecaca'" onmouseout="this.style.background='#fee2e2'">
+                            onmouseover="this.style.background='#fecaca'" onmouseout="this.style.background='var(--k-danger-soft)'">
                             ❌ Decline
                         </button>
                     </div>` : (isHelpRequest ? `<div style="margin-top:8px; padding:5px 10px; border-radius:6px; font-size: 0.75rem; font-weight:700; display:inline-block; background:${bg}; color:${color};">${helpStatus === 'allowed' ? '✅ Access Allowed' : '❌ Declined'}</div>` : '');
@@ -602,7 +602,7 @@
                                 <div class="notif-title">${unread ? '<span title="Unread" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--k-accent); margin-right:6px;"></span>' : ''}${esc(data.title || (priority.toUpperCase() + ' ALERT'))}</div>
                                 <span style="display:flex; gap:4px;">
                                 <button onclick="managerToggleRead('${esc(docId)}', ${unread})" title="${unread ? 'Mark as read' : (legacyLocked ? 'Read (older notification, cannot be marked unread)' : 'Mark as unread')}" ${legacyLocked ? 'disabled' : ''} style="background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px;"><i data-lucide="${unread ? 'check' : 'rotate-ccw'}" size="16"></i></button>
-                                <button onclick="deleteNotification('${esc(docId)}')" style="background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px; transition:color 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='var(--text-muted)'"><i data-lucide="x" style="width:16px; height:16px;"></i></button>
+                                <button onclick="deleteNotification('${esc(docId)}')" style="background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px; transition:color 0.2s;" onmouseover="this.style.color='var(--k-danger-text)'" onmouseout="this.style.color='var(--text-muted)'"><i data-lucide="x" style="width:16px; height:16px;"></i></button>
                                 </span>
                             </div>
                             <div class="notif-desc">${esc(data.message || 'No details provided.')}</div>

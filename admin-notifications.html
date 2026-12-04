@@ -987,10 +987,10 @@
                                     <span class="tag-pill tag-target">Target: ${target}</span>
                                 </div>
                                 <div style="display: flex; align-items: center; gap: 8px;">
-                                    <button onclick="window.toggleReadStatus('${item.id}', ${isUnread})" title="${isUnread ? 'Mark as read' : (legacyLocked ? 'Read (older notification, cannot be marked unread)' : 'Mark as unread')}" ${legacyLocked ? 'disabled' : ''} style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px;" onmouseover="this.style.color='#2563eb'" onmouseout="this.style.color='var(--text-muted)'">
+                                    <button onclick="window.toggleReadStatus('${item.id}', ${isUnread})" title="${isUnread ? 'Mark as read' : (legacyLocked ? 'Read (older notification, cannot be marked unread)' : 'Mark as unread')}" ${legacyLocked ? 'disabled' : ''} style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px;" onmouseover="this.style.color='var(--k-info-text)'" onmouseout="this.style.color='var(--text-muted)'">
                                         <i data-lucide="${isUnread ? 'check' : 'rotate-ccw'}" style="width: 16px; height: 16px;"></i>
                                     </button>
-                                    <button onclick="window.dismissNotification('${item.id}')" title="Dismiss notification" style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='var(--text-muted)'">
+                                    <button onclick="window.dismissNotification('${item.id}')" title="Dismiss notification" style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px;" onmouseover="this.style.color='var(--k-danger-text)'" onmouseout="this.style.color='var(--text-muted)'">
                                         <i data-lucide="x" style="width: 16px; height: 16px;"></i>
                                     </button>
                                 </div>

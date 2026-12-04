@@ -961,7 +961,7 @@
                     if (btn) { btn.className = 'btn-punch out'; }
                     if (btnText) btnText.textContent = 'Punch Out';
                     if (icon) icon.setAttribute('data-lucide', 'square');
-                    if (shiftState) { shiftState.textContent = 'Shift Active'; shiftState.style.color = '#10b981'; }
+                    if (shiftState) { shiftState.textContent = 'Shift Active'; shiftState.style.color = 'var(--k-success-text)'; }
 
                     // Prepend to local records immediately
                     const existingIdx = allRecords.findIndex(r => r.id === todayDocId);
@@ -997,7 +997,7 @@
                     if (btn) { btn.className = 'btn-punch in'; }
                     if (btnText) btnText.textContent = 'Punch In';
                     if (icon) icon.setAttribute('data-lucide', 'play');
-                    if (shiftState) { shiftState.textContent = 'Shift Completed'; shiftState.style.color = '#64748b'; }
+                    if (shiftState) { shiftState.textContent = 'Shift Completed'; shiftState.style.color = 'var(--k-muted)'; }
 
                     const existingIdx = allRecords.findIndex(r => r.id === todayDocId);
                     if (existingIdx >= 0) {
@@ -1073,7 +1073,7 @@
                 if (btn) btn.className = 'btn-punch out';
                 if (btnText) btnText.textContent = 'Punch Out';
                 if (icon) icon.setAttribute('data-lucide', 'square');
-                if (shiftState) { shiftState.textContent = 'Shift Active'; shiftState.style.color = '#10b981'; }
+                if (shiftState) { shiftState.textContent = 'Shift Active'; shiftState.style.color = 'var(--k-success-text)'; }
             }
 
             // Sync with Firebase Firestore Backend

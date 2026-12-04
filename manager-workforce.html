@@ -654,7 +654,7 @@
                             name: displayDept,
                             unitId: 'UNIT-' + displayDept.substring(0,3).toUpperCase() + '-' + Math.floor(Math.random() * 900 + 100),
                             icon: 'shield',
-                            color: '#3b82f6',
+                            color: 'var(--k-info-text)',
                             activeAgents: 1
                         };
                         currentDeptConfig = generatedConfig;
@@ -1157,15 +1157,15 @@
                                 <p style="font-size: 0.7rem; color: var(--k-muted); margin: 0;">${t.memberCount || 0} Operators &bull; ${t.leader ? 1 : (t.leaders?.length || 0)} Leader(s)</p>
                             </div>
                             <div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0; margin-left: 8px;">
-                                <button onclick="event.stopPropagation(); viewTeam('${t.id}')" title="View" style="display:inline-flex; align-items:center; gap:4px; background:var(--k-accent-soft); color:var(--k-accent-text); border:1.5px solid var(--k-accent-border); border-radius:8px; padding:5px 9px; font-size: 0.7rem; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap;" onmouseover="this.style.background='#dbeafe'" onmouseout="this.style.background='#eff6ff'">
+                                <button onclick="event.stopPropagation(); viewTeam('${t.id}')" title="View" style="display:inline-flex; align-items:center; gap:4px; background:var(--k-accent-soft); color:var(--k-accent-text); border:1.5px solid var(--k-accent-border); border-radius:8px; padding:5px 9px; font-size: 0.7rem; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap;" onmouseover="this.style.background='var(--k-info-soft)'" onmouseout="this.style.background='var(--k-info-soft)'">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg>
                                     View
                                 </button>
-                                <button onclick="event.stopPropagation(); showEditTeamForm('${t.id}')" title="Edit" style="display:inline-flex; align-items:center; gap:4px; background:var(--k-warning-soft); color:var(--k-warning-text); border:1.5px solid var(--k-warning-border); border-radius:8px; padding:5px 9px; font-size: 0.7rem; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap;" onmouseover="this.style.background='#fef3c7'" onmouseout="this.style.background='#fffbeb'">
+                                <button onclick="event.stopPropagation(); showEditTeamForm('${t.id}')" title="Edit" style="display:inline-flex; align-items:center; gap:4px; background:var(--k-warning-soft); color:var(--k-warning-text); border:1.5px solid var(--k-warning-border); border-radius:8px; padding:5px 9px; font-size: 0.7rem; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap;" onmouseover="this.style.background='var(--k-warning-soft)'" onmouseout="this.style.background='var(--k-warning-soft)'">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
                                     Edit
                                 </button>
-                                <button onclick="event.stopPropagation(); deleteTeam('${t.id}')" title="Delete" style="display:inline-flex; align-items:center; gap:4px; background:var(--k-danger-soft); color:var(--k-danger-text); border:1.5px solid var(--k-danger-border); border-radius:8px; padding:5px 9px; font-size: 0.7rem; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap;" onmouseover="this.style.background='#fee2e2'" onmouseout="this.style.background='#fff1f2'">
+                                <button onclick="event.stopPropagation(); deleteTeam('${t.id}')" title="Delete" style="display:inline-flex; align-items:center; gap:4px; background:var(--k-danger-soft); color:var(--k-danger-text); border:1.5px solid var(--k-danger-border); border-radius:8px; padding:5px 9px; font-size: 0.7rem; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap;" onmouseover="this.style.background='var(--k-danger-soft)'" onmouseout="this.style.background='var(--k-danger-soft)'">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
                                     Delete
                                 </button>

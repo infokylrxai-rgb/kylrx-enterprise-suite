@@ -5932,14 +5932,14 @@ window.showCustomAlert = function(title, msg, type = 'success') {
         if (type === 'error') {
             iconEl.setAttribute('data-lucide', 'alert-triangle');
             if (iconEl.parentElement) {
-                iconEl.parentElement.style.background = '#fee2e2';
-                iconEl.parentElement.style.color = '#ef4444';
+                iconEl.parentElement.style.background = 'var(--k-danger-soft)';
+                iconEl.parentElement.style.color = 'var(--k-danger-text)';
             }
         } else {
             iconEl.setAttribute('data-lucide', 'check-circle');
             if (iconEl.parentElement) {
-                iconEl.parentElement.style.background = '#dcfce7';
-                iconEl.parentElement.style.color = '#16a34a';
+                iconEl.parentElement.style.background = 'var(--k-success-soft)';
+                iconEl.parentElement.style.color = 'var(--k-success-text)';
             }
         }
         if (window.lucide) lucide.createIcons();

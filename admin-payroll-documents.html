@@ -972,7 +972,7 @@
                         </div>
                         <div style="display: flex; align-items: center; gap: 10px;">
                             <span style="font-size: 0.7rem; font-weight: 800; background: var(--k-success-soft); color: var(--k-success-text); padding: 2px 8px; border-radius: 100px;">${d.status}</span>
-                            <button onclick="downloadPayrollDoc('${d.id}')" style="background: none; border: none; cursor: pointer; color: var(--k-accent-text); display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background='none'">
+                            <button onclick="downloadPayrollDoc('${d.id}')" style="background: none; border: none; cursor: pointer; color: var(--k-accent-text); display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='var(--k-info-soft)'" onmouseout="this.style.background='none'">
                                 <i data-lucide="download" size="16"></i>
                             </button>
                         </div>
@@ -1109,10 +1109,10 @@
 
                 tbody.innerHTML = rows.map(r => {
                     const statusColor = (['paid','disbursed','settled'].includes(r.status.toLowerCase()))
-                        ? { bg: '#ecfdf5', color: '#059669', label: 'Settled' }
+                        ? { bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', label: 'Settled' }
                         : r.status.toLowerCase() === 'pending'
-                            ? { bg: '#fef3c7', color: '#d97706', label: 'Pending Auth' }
-                            : { bg: '#eff6ff', color: '#2563eb', label: r.status };
+                            ? { bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', label: 'Pending Auth' }
+                            : { bg: 'var(--k-info-soft)', color: 'var(--k-info-text)', label: r.status };
                     const bankDisplay = r.bankName !== '—' ? `${r.bankName} • ${r.bankAccount}` : '—';
                     const actionBtn = ['paid','disbursed','settled'].includes(r.status.toLowerCase())
                         ? `<button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.75rem;" onclick="showToast('Already settled: ${r.name}')"><i data-lucide="check" size="12"></i> Done</button>`

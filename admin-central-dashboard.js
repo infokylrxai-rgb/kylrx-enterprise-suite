@@ -1006,14 +1006,14 @@ function updateFirebaseBadge(connected, projectId = window.FIREBASE_PROJECT_ID |
     const text = document.getElementById('firebaseStatusText');
     if (!badge || !text) return;
     if (connected) {
-        badge.style.background = '#ecfdf5';
-        badge.style.borderColor = '#a7f3d0';
-        badge.style.color = '#065f46';
+        badge.style.background = 'var(--k-success-soft)';
+        badge.style.borderColor = 'var(--k-success-border)';
+        badge.style.color = 'var(--k-success-text)';
         text.textContent = `Firebase: ${projectId} (${state})`;
     } else {
-        badge.style.background = '#fef2f2';
-        badge.style.borderColor = '#fecaca';
-        badge.style.color = '#991b1b';
+        badge.style.background = 'var(--k-danger-soft)';
+        badge.style.borderColor = 'var(--k-danger-border)';
+        badge.style.color = 'var(--k-danger-text)';
         text.textContent = `Firebase: Disconnected`;
     }
 }

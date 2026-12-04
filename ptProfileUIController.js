@@ -61,7 +61,7 @@
         const hasServiceStatus = Boolean(service && typeof service.resolvePtStatusBadge === 'function');
         const statusBadge = hasServiceStatus
             ? service.resolvePtStatusBadge(isActive, isPtApplicable)
-            : { label: isActive ? 'Active PT' : 'Inactive', bg: '#ecfdf5', color: '#059669', border: '#a7f3d0' };
+            : { label: isActive ? 'Active PT' : 'Inactive', bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', border: 'var(--k-success-border)' };
 
         const overrides = ptDetails.overrides || {};
         const isOverride = Boolean(overrides.isManualOverride);

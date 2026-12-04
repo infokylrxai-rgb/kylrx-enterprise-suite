@@ -3,16 +3,16 @@
 import { db, auth, onSnapshot, collection, doc, setDoc, addDoc, serverTimestamp, getDocs, registerListener } from "./firebase-config.js";
 
 const CATEGORY_META = {
-    payrollStructure: { label: '1. Payroll Structure', icon: 'credit-card', color: '#4f46e5', bg: '#ede9fe' },
-    statutoryConfig: { label: '2. Statutory Configuration', icon: 'scale', color: '#0284c7', bg: '#e0f2fe' },
-    policies: { label: '3. Policies & Agreements', icon: 'shield-check', color: '#059669', bg: '#dcfce7' },
-    documentRequirements: { label: '4. Document Requirements', icon: 'file-text', color: '#d97706', bg: '#fef3c7' },
-    onboardingFlow: { label: '5. Onboarding Flow', icon: 'user-plus', color: '#8b5cf6', bg: '#f3e8ff' },
-    pms: { label: '6. PMS (Performance Model)', icon: 'target', color: '#e11d48', bg: '#ffe4e6' },
+    payrollStructure: { label: '1. Payroll Structure', icon: 'credit-card', color: 'var(--k-violet-text)', bg: 'var(--k-violet-soft)' },
+    statutoryConfig: { label: '2. Statutory Configuration', icon: 'scale', color: 'var(--k-info-text)', bg: 'var(--k-info-soft)' },
+    policies: { label: '3. Policies & Agreements', icon: 'shield-check', color: 'var(--k-success-text)', bg: 'var(--k-success-soft)' },
+    documentRequirements: { label: '4. Document Requirements', icon: 'file-text', color: 'var(--k-warning-text)', bg: 'var(--k-warning-soft)' },
+    onboardingFlow: { label: '5. Onboarding Flow', icon: 'user-plus', color: 'var(--k-violet-text)', bg: 'var(--k-violet-soft)' },
+    pms: { label: '6. PMS (Performance Model)', icon: 'target', color: 'var(--k-danger-text)', bg: 'var(--k-danger-soft)' },
     attendanceLeaveRules: { label: '7. Attendance / Leave Rules', icon: 'calendar', color: '#0d9488', bg: '#ccfbf1' },
-    exitFlow: { label: '8. Exit Separation Flow', icon: 'log-out', color: '#64748b', bg: '#f1f5f9' },
-    approvalFlow: { label: '9. Approval Flow Hierarchy', icon: 'user-check', color: '#2563eb', bg: '#dbeafe' },
-    alertRules: { label: '10. Alert & Escalation Rules', icon: 'bell', color: '#ea580c', bg: '#ffedd5' }
+    exitFlow: { label: '8. Exit Separation Flow', icon: 'log-out', color: 'var(--k-muted)', bg: '#f1f5f9' },
+    approvalFlow: { label: '9. Approval Flow Hierarchy', icon: 'user-check', color: 'var(--k-info-text)', bg: 'var(--k-info-soft)' },
+    alertRules: { label: '10. Alert & Escalation Rules', icon: 'bell', color: 'var(--k-warning-text)', bg: 'var(--k-warning-soft)' }
 };
 
 const API_HOST = (typeof window !== 'undefined' && window.API_BASE ? window.API_BASE : window.location.origin);
@@ -268,14 +268,14 @@ function updateFirebaseBadge(connected, projectId, label) {
     const badge = document.getElementById('firebaseLiveBadge');
     if (!text || !badge) return;
     if (connected) {
-        badge.style.background = '#ecfdf5';
-        badge.style.borderColor = '#a7f3d0';
-        badge.style.color = '#065f46';
+        badge.style.background = 'var(--k-success-soft)';
+        badge.style.borderColor = 'var(--k-success-border)';
+        badge.style.color = 'var(--k-success-text)';
         text.textContent = `Firebase: ${projectId} (${label || 'Connected'})`;
     } else {
-        badge.style.background = '#fef2f2';
-        badge.style.borderColor = '#fecaca';
-        badge.style.color = '#991b1b';
+        badge.style.background = 'var(--k-danger-soft)';
+        badge.style.borderColor = 'var(--k-danger-border)';
+        badge.style.color = 'var(--k-danger-text)';
         text.textContent = `Firebase: Offline / Cached`;
     }
 }
@@ -919,20 +919,20 @@ function showCenterAlertModal({
 
         if (iconBox && iconEl) {
             if (type === 'warning') {
-                iconBox.style.background = '#fef3c7';
-                iconBox.style.color = '#d97706';
+                iconBox.style.background = 'var(--k-warning-soft)';
+                iconBox.style.color = 'var(--k-warning-text)';
                 iconEl.setAttribute('data-lucide', 'alert-triangle');
             } else if (type === 'error' || type === 'danger') {
-                iconBox.style.background = '#fee2e2';
-                iconBox.style.color = '#dc2626';
+                iconBox.style.background = 'var(--k-danger-soft)';
+                iconBox.style.color = 'var(--k-danger-text)';
                 iconEl.setAttribute('data-lucide', 'alert-circle');
             } else if (type === 'info') {
-                iconBox.style.background = '#eff6ff';
-                iconBox.style.color = '#2563eb';
+                iconBox.style.background = 'var(--k-info-soft)';
+                iconBox.style.color = 'var(--k-info-text)';
                 iconEl.setAttribute('data-lucide', 'info');
             } else {
-                iconBox.style.background = '#dcfce7';
-                iconBox.style.color = '#15803d';
+                iconBox.style.background = 'var(--k-success-soft)';
+                iconBox.style.color = 'var(--k-success-text)';
                 iconEl.setAttribute('data-lucide', 'check-circle-2');
             }
         }

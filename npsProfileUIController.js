@@ -77,11 +77,11 @@
 
         const statusBadge = (service && typeof service.resolveNpsStatusBadge === 'function')
             ? service.resolveNpsStatusBadge(accountStatus, isNpsApplicable)
-            : { label: isNpsApplicable ? 'Active Subscriber' : 'Exempt', bg: '#ecfdf5', color: '#059669', border: '#a7f3d0' };
+            : { label: isNpsApplicable ? 'Active Subscriber' : 'Exempt', bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', border: 'var(--k-success-border)' };
 
         const craBadge = (service && typeof service.resolveCraBadge === 'function')
             ? service.resolveCraBadge(craAgency)
-            : { label: craAgency, bg: '#eff6ff', color: '#1e40af', border: '#bfdbfe' };
+            : { label: craAgency, bg: 'var(--k-info-soft)', color: 'var(--k-info-text)', border: 'var(--k-info-border)' };
 
         return `
         <div id="npsStatutoryMasterCard" class="modal-section-card" style="margin-bottom: 1.25rem; border: 1.5px solid #0284c7; border-radius: 16px; background: var(--k-surface); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08); overflow: hidden;">

@@ -33,7 +33,7 @@ class WorkflowBuilderService {
         trigger: {
             name: 'Trigger',
             label: 'Trigger',
-            color: '#6366f1',
+            color: 'var(--k-violet-text)',
             icon: 'fa-bolt',
             category: 'start',
             description: 'Starts the workflow on a business or schedule event',
@@ -42,7 +42,7 @@ class WorkflowBuilderService {
         condition: {
             name: 'Condition',
             label: 'Condition',
-            color: '#f59e0b',
+            color: 'var(--k-warning-text)',
             icon: 'fa-filter',
             category: 'logic',
             description: 'Pass / Fail evaluation gate based on employee or system fields',
@@ -51,7 +51,7 @@ class WorkflowBuilderService {
         branch: {
             name: 'Branch',
             label: 'Branch',
-            color: '#8b5cf6',
+            color: 'var(--k-violet-text)',
             icon: 'fa-code-branch',
             category: 'logic',
             description: 'Multi-way routing based on business rules or values',
@@ -60,7 +60,7 @@ class WorkflowBuilderService {
         approval: {
             name: 'Approval',
             label: 'Approval',
-            color: '#3b82f6',
+            color: 'var(--k-info-text)',
             icon: 'fa-user-check',
             category: 'human',
             description: 'Human sign-off gate with SLA deadline and escalation route',
@@ -87,7 +87,7 @@ class WorkflowBuilderService {
         action: {
             name: 'Action',
             label: 'Action',
-            color: '#10b981',
+            color: 'var(--k-success-text)',
             icon: 'fa-play',
             category: 'execute',
             description: 'Executes automated HR system action or external webhook',
@@ -96,7 +96,7 @@ class WorkflowBuilderService {
         notification: {
             name: 'Notification',
             label: 'Notification',
-            color: '#ec4899',
+            color: 'var(--k-danger-text)',
             icon: 'fa-paper-plane',
             category: 'execute',
             description: 'Dispatches multi-channel notice (email, in-app, Slack)',
@@ -123,7 +123,7 @@ class WorkflowBuilderService {
         end: {
             name: 'End',
             label: 'End',
-            color: '#ef4444',
+            color: 'var(--k-danger-text)',
             icon: 'fa-flag-checkered',
             category: 'terminal',
             description: 'Final step completing the workflow and recording status',

@@ -2097,8 +2097,8 @@
             if (!indicator) return;
             if (targetDashboardType === 'Employee Portal') {
                 indicator.innerHTML = '<i data-lucide="lock" style="width: 12px; height: 12px; display: inline-block; vertical-align: middle; margin-right: 3px;"></i> Light Pink (#ec4899) • Static Locked';
-                indicator.style.color = '#be185d';
-                indicator.style.background = '#fdf2f8';
+                indicator.style.color = 'var(--k-danger-text)';
+                indicator.style.background = 'var(--k-danger-soft)';
                 indicator.style.borderColor = '#fce7f3';
                 if (window.lucide) lucide.createIcons();
                 return;
@@ -2106,13 +2106,13 @@
             const cLower = (color || '').toLowerCase();
             if (cLower === '#3b82f6') {
                 indicator.textContent = 'Ocean Blue (#3b82f6) • Manager Default';
-                indicator.style.color = '#2563eb';
-                indicator.style.background = '#eff6ff';
-                indicator.style.borderColor = '#bfdbfe';
+                indicator.style.color = 'var(--k-info-text)';
+                indicator.style.background = 'var(--k-info-soft)';
+                indicator.style.borderColor = 'var(--k-info-border)';
             } else if (cLower === '#ec4899') {
                 indicator.textContent = 'Rose Pink (#ec4899) • Custom Manager Theme';
-                indicator.style.color = '#ec4899';
-                indicator.style.background = '#fdf2f8';
+                indicator.style.color = 'var(--k-danger-text)';
+                indicator.style.background = 'var(--k-danger-soft)';
                 indicator.style.borderColor = '#fce7f3';
             } else {
                 indicator.textContent = `Theme Preset (${color})`;
@@ -2144,7 +2144,7 @@
                     empLabel.style.borderColor = '#ec4899';
                     empLabel.style.background = 'linear-gradient(135deg, #fff5f9 0%, #fdf2f8 100%)';
                     empLabel.style.boxShadow = '0 0 20px rgba(236, 72, 153, 0.45), 0 4px 12px rgba(236, 72, 153, 0.2)';
-                    empLabel.style.color = '#be185d';
+                    empLabel.style.color = 'var(--k-danger-text)';
                 }
                 if (empPill) empPill.style.display = 'inline-block';
 
@@ -2178,7 +2178,7 @@
                     mgrLabel.style.borderColor = '#3b82f6';
                     mgrLabel.style.background = 'linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%)';
                     mgrLabel.style.boxShadow = '0 0 16px rgba(59, 130, 246, 0.3), 0 2px 8px rgba(59, 130, 246, 0.12)';
-                    mgrLabel.style.color = '#1e40af';
+                    mgrLabel.style.color = 'var(--k-info-text)';
                 }
                 if (empPill) empPill.style.display = 'none';
 
@@ -2795,7 +2795,7 @@
             const targetStyle = isManager ? 'background: rgba(59, 130, 246, 0.1); color: var(--k-info-text);' : 'background: rgba(236, 72, 153, 0.12); color: var(--k-danger-text); border: 1px solid rgba(236, 72, 153, 0.35); box-shadow: 0 0 8px rgba(236, 72, 153, 0.25);';
 
             if (!isManager) {
-                div.style.borderColor = '#fbcfe8';
+                div.style.borderColor = 'var(--k-danger-border)';
                 div.style.background = 'linear-gradient(145deg, #ffffff 0%, #fff5f9 100%)';
                 div.style.boxShadow = '0 10px 25px -5px rgba(236, 72, 153, 0.15), 0 0 15px rgba(236, 72, 153, 0.08)';
             }

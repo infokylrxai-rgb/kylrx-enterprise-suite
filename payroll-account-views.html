@@ -760,12 +760,12 @@
                 box.style.display = 'block';
 
                 if (!res.ok) {
-                    box.style.background = '#fee2e2';
-                    box.style.color = '#991b1b';
+                    box.style.background = 'var(--k-danger-soft)';
+                    box.style.color = 'var(--k-danger-text)';
                     box.innerHTML = `<strong>⚠️ Setup Rejected:</strong> ${escapeHtml(json.error)}`;
                 } else {
-                    box.style.background = '#ecfdf5';
-                    box.style.color = '#065f46';
+                    box.style.background = 'var(--k-success-soft)';
+                    box.style.color = 'var(--k-success-text)';
                     box.innerHTML = `<strong>✓ Rule Saved:</strong> ${escapeHtml(json.data.name)} (ID: ${json.data.id}). Status is <strong>${json.data.status}</strong>. Requires client approval before activation.`;
                     loadRules();
                     loadChangeHistory();
@@ -944,9 +944,9 @@
 
                 const json = await res.json();
                 if (!res.ok) {
-                    box.style.background = '#fef2f2';
+                    box.style.background = 'var(--k-danger-soft)';
                     box.style.border = '1px solid #fecdd3';
-                    box.style.color = '#991b1b';
+                    box.style.color = 'var(--k-danger-text)';
                     box.innerHTML = `<strong>🛡️ Guardrail Active:</strong> ${escapeHtml(json.error)}`;
                 }
             } catch (err) {

@@ -422,7 +422,7 @@
         // Tab Switching
         tabBtnRoles?.addEventListener('click', () => {
             tabBtnRoles.style.borderBottomColor = '#3b82f6';
-            tabBtnRoles.style.color = '#2563eb';
+            tabBtnRoles.style.color = 'var(--k-info-text)';
             tabBtnOverrides.style.borderBottomColor = 'transparent';
             tabBtnOverrides.style.color = 'var(--text-muted)';
             viewRoles.style.display = 'block';
@@ -431,7 +431,7 @@
 
         tabBtnOverrides?.addEventListener('click', () => {
             tabBtnOverrides.style.borderBottomColor = '#ec4899';
-            tabBtnOverrides.style.color = '#db2777';
+            tabBtnOverrides.style.color = 'var(--k-danger-text)';
             tabBtnRoles.style.borderBottomColor = 'transparent';
             tabBtnRoles.style.color = 'var(--text-muted)';
             viewRoles.style.display = 'none';

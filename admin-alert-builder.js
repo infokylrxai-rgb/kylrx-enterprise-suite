@@ -219,15 +219,15 @@ function updateFirebaseBadge(connected, projectId, label) {
     const badge = document.getElementById('firebaseLiveBadge');
     if (!text || !badge) return;
     if (connected) {
-        badge.style.background = '#ecfdf5';
-        badge.style.borderColor = '#a7f3d0';
-        badge.style.color = '#065f46';
+        badge.style.background = 'var(--k-success-soft)';
+        badge.style.borderColor = 'var(--k-success-border)';
+        badge.style.color = 'var(--k-success-text)';
         const zeroLabel = isZeroed ? ' • Slate Zeroed' : ' • Live Telemetry';
         text.textContent = `Firebase: ${projectId} (${label || 'Connected'})${zeroLabel}`;
     } else {
-        badge.style.background = '#fef2f2';
-        badge.style.borderColor = '#fecaca';
-        badge.style.color = '#991b1b';
+        badge.style.background = 'var(--k-danger-soft)';
+        badge.style.borderColor = 'var(--k-danger-border)';
+        badge.style.color = 'var(--k-danger-text)';
         text.textContent = `Firebase: Offline / Cached`;
     }
 }
@@ -884,9 +884,9 @@ async function zeroAllAlerts() {
     const badge = document.getElementById('firebaseLiveBadge');
     const text = document.getElementById('firebaseStatusText');
     if (badge && text) {
-        badge.style.background = '#ecfdf5';
-        badge.style.borderColor = '#a7f3d0';
-        badge.style.color = '#065f46';
+        badge.style.background = 'var(--k-success-soft)';
+        badge.style.borderColor = 'var(--k-success-border)';
+        badge.style.color = 'var(--k-success-text)';
         text.textContent = 'Firebase: Connected • Slate Zeroed';
     }
 }

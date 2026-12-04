@@ -157,7 +157,7 @@
                 label: 'Exempt / Not Enrolled',
                 status: 'EXEMPT',
                 bg: '#f1f5f9',
-                color: '#475569',
+                color: 'var(--k-text-2)',
                 border: '#cbd5e1',
                 icon: 'shield-off'
             };
@@ -167,9 +167,9 @@
             return {
                 label: 'Active Subscriber',
                 status: 'ACTIVE',
-                bg: '#ecfdf5',
-                color: '#059669',
-                border: '#a7f3d0',
+                bg: 'var(--k-success-soft)',
+                color: 'var(--k-success-text)',
+                border: 'var(--k-success-border)',
                 icon: 'check-circle'
             };
         }
@@ -177,9 +177,9 @@
             return {
                 label: 'Account Frozen',
                 status: 'FROZEN',
-                bg: '#eff6ff',
-                color: '#1d4ed8',
-                border: '#bfdbfe',
+                bg: 'var(--k-info-soft)',
+                color: 'var(--k-info-text)',
+                border: 'var(--k-info-border)',
                 icon: 'snowflake'
             };
         }
@@ -187,18 +187,18 @@
             return {
                 label: 'Suspended',
                 status: 'SUSPENDED',
-                bg: '#fef2f2',
-                color: '#dc2626',
-                border: '#fecaca',
+                bg: 'var(--k-danger-soft)',
+                color: 'var(--k-danger-text)',
+                border: 'var(--k-danger-border)',
                 icon: 'alert-octagon'
             };
         }
         return {
             label: 'Inactive',
             status: 'INACTIVE',
-            bg: '#fffbeb',
-            color: '#d97706',
-            border: '#fde68a',
+            bg: 'var(--k-warning-soft)',
+            color: 'var(--k-warning-text)',
+            border: 'var(--k-warning-border)',
             icon: 'alert-triangle'
         };
     }
@@ -209,15 +209,15 @@
     function resolveKycBadge(status = "VERIFIED") {
         const s = String(status).toUpperCase();
         if (s === 'VERIFIED') {
-            return { label: 'VERIFIED', bg: '#ecfdf5', color: '#047857', border: '#a7f3d0' };
+            return { label: 'VERIFIED', bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', border: 'var(--k-success-border)' };
         }
         if (s === 'PENDING') {
-            return { label: 'PENDING', bg: '#fffbeb', color: '#b45309', border: '#fde68a' };
+            return { label: 'PENDING', bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', border: 'var(--k-warning-border)' };
         }
         if (s === 'NOT_SEEDED') {
-            return { label: 'NOT SEEDED', bg: '#f1f5f9', color: '#64748b', border: '#cbd5e1' };
+            return { label: 'NOT SEEDED', bg: '#f1f5f9', color: 'var(--k-muted)', border: '#cbd5e1' };
         }
-        return { label: s, bg: '#fef2f2', color: '#b91c1c', border: '#fecaca' };
+        return { label: s, bg: 'var(--k-danger-soft)', color: 'var(--k-danger-text)', border: 'var(--k-danger-border)' };
     }
 
     /**
@@ -226,15 +226,15 @@
     function resolveCraBadge(craAgency = "Protean (NSDL)") {
         const s = String(craAgency);
         if (s.includes('Protean') || s.includes('NSDL')) {
-            return { label: 'Protean (NSDL)', bg: '#eff6ff', color: '#1e40af', border: '#bfdbfe' };
+            return { label: 'Protean (NSDL)', bg: 'var(--k-info-soft)', color: 'var(--k-info-text)', border: 'var(--k-info-border)' };
         }
         if (s.includes('KFintech')) {
-            return { label: 'KFintech', bg: '#f5f3ff', color: '#6d28d9', border: '#ddd6fe' };
+            return { label: 'KFintech', bg: 'var(--k-violet-soft)', color: 'var(--k-violet-text)', border: 'var(--k-violet-border)' };
         }
         if (s.includes('CAMS')) {
-            return { label: 'CAMS', bg: '#fdf2f8', color: '#be185d', border: '#fbcfe8' };
+            return { label: 'CAMS', bg: 'var(--k-danger-soft)', color: 'var(--k-danger-text)', border: 'var(--k-danger-border)' };
         }
-        return { label: s, bg: '#f8fafc', color: '#334155', border: '#cbd5e1' };
+        return { label: s, bg: '#f8fafc', color: 'var(--k-text-2)', border: '#cbd5e1' };
     }
 
     /**

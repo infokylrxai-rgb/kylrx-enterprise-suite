@@ -670,7 +670,7 @@
             const badge = document.getElementById('overallAcceptanceBadge');
             const container = document.getElementById('criteriaCardsGrid');
             badge.innerText = 'Checking…';
-            badge.style.color = '#64748b';
+            badge.style.color = 'var(--k-muted)';
             try {
                 const json = await api('/criteria-matrix');
                 const { criteria, overallStatus, passRate } = json.data;
@@ -698,7 +698,7 @@
                 renderLucideIcons();
             } catch (err) {
                 badge.innerText = 'Check failed';
-                badge.style.color = '#dc2626';
+                badge.style.color = 'var(--k-danger-text)';
                 container.innerHTML = `<p style="color: var(--k-danger-text); font-size: 0.875rem;">Could not run the acceptance checks: ${esc(err.message)}</p>`;
             }
         }

@@ -468,16 +468,16 @@
             descEl.textContent = message;
 
             if (type === 'success') {
-                iconBg.style.background = '#ecfdf5';
-                iconBg.style.color = '#10b981';
+                iconBg.style.background = 'var(--k-success-soft)';
+                iconBg.style.color = 'var(--k-success-text)';
                 icon.setAttribute('data-lucide', 'check-circle');
             } else if (type === 'error') {
-                iconBg.style.background = '#fee2e2';
-                iconBg.style.color = '#ef4444';
+                iconBg.style.background = 'var(--k-danger-soft)';
+                iconBg.style.color = 'var(--k-danger-text)';
                 icon.setAttribute('data-lucide', 'alert-circle');
             } else {
-                iconBg.style.background = '#eff6ff';
-                iconBg.style.color = '#3b82f6';
+                iconBg.style.background = 'var(--k-info-soft)';
+                iconBg.style.color = 'var(--k-info-text)';
                 icon.setAttribute('data-lucide', 'info');
             }
 

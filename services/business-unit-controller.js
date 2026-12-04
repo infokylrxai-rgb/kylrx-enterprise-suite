@@ -627,8 +627,8 @@
             noticeEl.style.marginTop = '6px';
             noticeEl.style.padding = '8px 12px';
             noticeEl.style.borderRadius = '8px';
-            noticeEl.style.backgroundColor = '#fef2f2';
-            noticeEl.style.color = '#991b1b';
+            noticeEl.style.backgroundColor = 'var(--k-danger-soft)';
+            noticeEl.style.color = 'var(--k-danger-text)';
             noticeEl.style.border = '1px solid #fecaca';
             noticeEl.style.fontSize = '0.78rem';
             noticeEl.style.lineHeight = '1.35';
@@ -1088,15 +1088,15 @@
         if (pill) {
             if (isChecked) {
                 pill.classList.add('active');
-                pill.style.background = '#dbeafe';
-                pill.style.color = '#1d4ed8';
-                pill.style.borderColor = '#93c5fd';
+                pill.style.background = 'var(--k-info-soft)';
+                pill.style.color = 'var(--k-info-text)';
+                pill.style.borderColor = 'var(--k-info-border)';
                 const icon = pill.querySelector('i');
                 if (icon) icon.className = 'fas fa-check-circle';
             } else {
                 pill.classList.remove('active');
                 pill.style.background = '#f1f5f9';
-                pill.style.color = '#64748b';
+                pill.style.color = 'var(--k-muted)';
                 pill.style.borderColor = '#cbd5e1';
                 const icon = pill.querySelector('i');
                 if (icon) icon.className = 'fas fa-circle';

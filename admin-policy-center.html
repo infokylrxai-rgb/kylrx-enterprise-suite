@@ -896,9 +896,9 @@
 
         // Icon and colour per audit entry type (only real violations are red)
         function auditStyle(type) {
-            if (type === 'violation') return { icon: 'alert-circle', color: '#ef4444', bg: '#fef2f2' };
-            if (type === 'retirement') return { icon: 'archive', color: '#64748b', bg: '#f1f5f9' };
-            return { icon: 'check-circle', color: '#10b981', bg: '#f0fdf4' };
+            if (type === 'violation') return { icon: 'alert-circle', color: 'var(--k-danger-text)', bg: 'var(--k-danger-soft)' };
+            if (type === 'retirement') return { icon: 'archive', color: 'var(--k-muted)', bg: '#f1f5f9' };
+            return { icon: 'check-circle', color: 'var(--k-success-text)', bg: 'var(--k-success-soft)' };
         }
 
         function updateAuditListUI(logs) {
@@ -993,7 +993,7 @@
                 if (!btn) return;
                 if (isEnabled) {
                     btn.classList.add('active');
-                    btn.style.background = '#eff6ff';
+                    btn.style.background = 'var(--k-info-soft)';
                     btn.style.borderColor = 'var(--primary-soft)';
                     btn.querySelector('h4').style.color = 'var(--primary)';
                 } else {

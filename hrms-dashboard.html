@@ -2435,7 +2435,7 @@
                     if(window.lucide) lucide.createIcons();
                     
                     setTimeout(() => {
-                        statusEl.style.color = '#10b981';
+                        statusEl.style.color = 'var(--k-success-text)';
                         statusEl.innerHTML = `<i data-lucide="check-circle" size="14"></i> Successfully queued ${records.length} personnel records for onboarding.`;
                         if(window.lucide) lucide.createIcons();
                     }, 1800);
@@ -2498,13 +2498,13 @@
                     
                     setTimeout(() => {
                         const count = Math.max(0, lines.filter(l => l.trim().length > 10).length - 1);
-                        statusEl.style.color = '#10b981';
+                        statusEl.style.color = 'var(--k-success-text)';
                         statusEl.innerHTML = `<i data-lucide="check-circle" size="14"></i> Successfully synced financial and payroll data for ${count} employee codes.`;
                         if(window.lucide) lucide.createIcons();
                     }, 1800);
 
                 } catch (error) {
-                    statusEl.style.color = '#ef4444';
+                    statusEl.style.color = 'var(--k-danger-text)';
                     statusEl.innerHTML = `<i data-lucide="alert-circle" size="14"></i> ${error.message}`;
                     if(window.lucide) lucide.createIcons();
                 }
@@ -2719,14 +2719,14 @@
                 confirmBtn.textContent = 'Confirm';
                 
                 if (isDelete) {
-                    iconContainer.style.background = '#fef2f2';
-                    iconContainer.style.color = '#ef4444';
+                    iconContainer.style.background = 'var(--k-danger-soft)';
+                    iconContainer.style.color = 'var(--k-danger-text)';
                     iconContainer.innerHTML = '<i data-lucide="trash-2" style="width: 28px; height: 28px;"></i>';
                     confirmBtn.style.background = '#ef4444';
                     confirmBtn.style.borderColor = '#ef4444';
                     confirmBtn.style.color = 'white';
                 } else {
-                    iconContainer.style.background = '#eff6ff';
+                    iconContainer.style.background = 'var(--k-info-soft)';
                     iconContainer.style.color = 'var(--primary)';
                     iconContainer.innerHTML = '<i data-lucide="help-circle" style="width: 28px; height: 28px;"></i>';
                     confirmBtn.style.background = 'var(--primary)';
@@ -2766,15 +2766,15 @@
                 if (cancelBtn) cancelBtn.style.display = 'none';
                 
                 if (type === 'error') {
-                    iconContainer.style.background = '#fef2f2';
-                    iconContainer.style.color = '#ef4444';
+                    iconContainer.style.background = 'var(--k-danger-soft)';
+                    iconContainer.style.color = 'var(--k-danger-text)';
                     iconContainer.innerHTML = '<i data-lucide="alert-circle" style="width: 28px; height: 28px;"></i>';
                 } else if (type === 'warning') {
-                    iconContainer.style.background = '#fffbeb';
-                    iconContainer.style.color = '#d97706';
+                    iconContainer.style.background = 'var(--k-warning-soft)';
+                    iconContainer.style.color = 'var(--k-warning-text)';
                     iconContainer.innerHTML = '<i data-lucide="alert-triangle" style="width: 28px; height: 28px;"></i>';
                 } else {
-                    iconContainer.style.background = '#eff6ff';
+                    iconContainer.style.background = 'var(--k-info-soft)';
                     iconContainer.style.color = 'var(--primary)';
                     iconContainer.innerHTML = '<i data-lucide="info" style="width: 28px; height: 28px;"></i>';
                 }
@@ -2822,8 +2822,8 @@
                 inputVal.value = '';
                 inputVal.placeholder = placeholder;
                 
-                iconContainer.style.background = '#f5f3ff';
-                iconContainer.style.color = '#8b5cf6';
+                iconContainer.style.background = 'var(--k-violet-soft)';
+                iconContainer.style.color = 'var(--k-violet-text)';
                 iconContainer.innerHTML = '<i data-lucide="plus-circle" style="width: 28px; height: 28px;"></i>';
                 confirmBtn.style.background = 'var(--primary)';
                 confirmBtn.style.borderColor = 'var(--primary)';
@@ -3087,10 +3087,10 @@
                 // Dynamic colors for avatar
                 const colors = [
                     { bg: 'var(--primary-light)', text: 'var(--primary)' },
-                    { bg: '#fef3c7', text: '#d97706' },
-                    { bg: '#ecfdf5', text: '#10b981' },
-                    { bg: '#f5f3ff', text: '#8b5cf6' },
-                    { bg: '#e0f2fe', text: '#0369a1' }
+                    { bg: 'var(--k-warning-soft)', text: 'var(--k-warning-text)' },
+                    { bg: 'var(--k-success-soft)', text: 'var(--k-success-text)' },
+                    { bg: 'var(--k-violet-soft)', text: 'var(--k-violet-text)' },
+                    { bg: 'var(--k-info-soft)', text: 'var(--k-info-text)' }
                 ];
                 const colorIndex = initials.charCodeAt(0) % colors.length;
                 const avatarColor = colors[colorIndex];

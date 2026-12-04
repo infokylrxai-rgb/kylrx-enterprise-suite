@@ -403,11 +403,11 @@ function setupPasswordStrength() {
         if (!emailRegex.test(val)) {
             emailFeedback.textContent = '✗ Invalid email format';
             emailFeedback.className = 'validation-feedback invalid';
-            emailFeedback.style.color = '#ef4444';
+            emailFeedback.style.color = 'var(--k-danger-text)';
         } else {
             emailFeedback.textContent = '✓ Valid corporate email format';
             emailFeedback.className = 'validation-feedback valid';
-            emailFeedback.style.color = '#10b981';
+            emailFeedback.style.color = 'var(--k-success-text)';
         }
     });
 
@@ -476,11 +476,11 @@ function evaluateConfirmPassword() {
     if (pw === cpw) {
         confirmFeedback.textContent = '✓ Passwords match';
         confirmFeedback.className = 'validation-feedback valid';
-        confirmFeedback.style.color = '#10b981';
+        confirmFeedback.style.color = 'var(--k-success-text)';
     } else {
         confirmFeedback.textContent = '✗ Passwords do not match';
         confirmFeedback.className = 'validation-feedback invalid';
-        confirmFeedback.style.color = '#ef4444';
+        confirmFeedback.style.color = 'var(--k-danger-text)';
     }
 }
 

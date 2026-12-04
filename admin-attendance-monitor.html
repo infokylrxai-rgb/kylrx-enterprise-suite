@@ -1496,10 +1496,10 @@
                 if (header) header.after(notice); else document.querySelector('.main-content')?.prepend(notice);
             }
             if (status.localTestDatabase) {
-                notice.style.background = '#eff6ff'; notice.style.color = '#1e40af'; notice.style.border = '1px solid #bfdbfe';
+                notice.style.background = 'var(--k-info-soft)'; notice.style.color = 'var(--k-info-text)'; notice.style.border = '1px solid #bfdbfe';
                 notice.textContent = 'Local test database: saves on this page go to the local copy of your Firebase data, not the live project.';
             } else {
-                notice.style.background = '#fffbeb'; notice.style.color = '#92400e'; notice.style.border = '1px solid #fde68a';
+                notice.style.background = 'var(--k-warning-soft)'; notice.style.color = 'var(--k-warning-text)'; notice.style.border = '1px solid #fde68a';
                 notice.textContent = 'Saving is paused: Firebase is not accepting changes right now (the daily Firestore write quota is used up). You can still view attendance; saves will work again after the quota resets.';
             }
         }

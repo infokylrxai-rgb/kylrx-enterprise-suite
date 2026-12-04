@@ -372,9 +372,9 @@
         }
 
         if (scrollIndicator) {
-            scrollIndicator.style.background = '#ecfdf5';
+            scrollIndicator.style.background = 'var(--k-success-soft)';
             scrollIndicator.style.borderColor = '#10b981';
-            scrollIndicator.style.color = '#047857';
+            scrollIndicator.style.color = 'var(--k-success-text)';
             scrollIndicator.innerHTML = `
                 <span>✅ Document read in full. You are authorized to digitally sign.</span>
                 <span>100%</span>
@@ -462,7 +462,7 @@
             if (auditDetails) {
                 const hashPreview = auditHash ? auditHash.substring(0, 12) + '…' : 'N/A';
                 auditDetails.textContent = `Signed on ${new Date(acknowledgedAt).toLocaleString()} (Ref: ${res.ackDocId} | Hash: ${hashPreview})`;
-                auditDetails.style.color = '#15803d';
+                auditDetails.style.color = 'var(--k-success-text)';
                 auditDetails.style.fontWeight = '700';
             }
 
@@ -563,7 +563,7 @@
             if (auditDetails) {
                 const ackDate = options.acknowledgement && options.acknowledgement.acknowledgedAt ? new Date(options.acknowledgement.acknowledgedAt).toLocaleString() : 'Already Verified';
                 auditDetails.textContent = `Acknowledged on ${ackDate}`;
-                auditDetails.style.color = '#15803d';
+                auditDetails.style.color = 'var(--k-success-text)';
             }
         } else {
             signBtn.classList.remove('signed');
@@ -571,9 +571,9 @@
             signBtn.innerHTML = `<span>🔒 I Agree and Acknowledge</span>`;
             if (scrollIndicator) {
                 scrollIndicator.style.display = 'flex';
-                scrollIndicator.style.background = '#eff6ff';
+                scrollIndicator.style.background = 'var(--k-info-soft)';
                 scrollIndicator.style.borderColor = '#3b82f6';
-                scrollIndicator.style.color = '#1d4ed8';
+                scrollIndicator.style.color = 'var(--k-info-text)';
                 scrollIndicator.innerHTML = `
                     <span>📜 Scroll to the bottom of the policy text to unlock agreement</span>
                     <span id="kpmScrollPct">0%</span>
@@ -581,7 +581,7 @@
             }
             if (auditDetails) {
                 auditDetails.textContent = `Pending Digital Signature for Employee ${employee.employeeId || employee.id}`;
-                auditDetails.style.color = '#64748b';
+                auditDetails.style.color = 'var(--k-muted)';
             }
         }
 

@@ -32,11 +32,11 @@
 
     // Color definitions for Approver Type pills
     const APPROVER_THEMES = {
-        'Reporting_Manager': { bg: '#eff6ff', text: '#1d4ed8', border: '#bfdbfe', icon: 'user-check', label: 'Reporting Manager (L1)' },
-        'Secondary_Manager': { bg: '#f5f3ff', text: '#6d28d9', border: '#ddd6fe', icon: 'users', label: 'Secondary Manager (L2)' },
-        'Department_Head': { bg: '#ecfdf5', text: '#047857', border: '#a7f3d0', icon: 'briefcase', label: 'Department Head' },
-        'Specific_Employee': { bg: '#fffbeb', text: '#b45309', border: '#fde68a', icon: 'user-plus', label: 'Specific Employee' },
-        'Role_Based': { bg: '#eef2ff', text: '#4338ca', border: '#c7d2fe', icon: 'shield', label: 'Role Based' }
+        'Reporting_Manager': { bg: 'var(--k-info-soft)', text: 'var(--k-info-text)', border: 'var(--k-info-border)', icon: 'user-check', label: 'Reporting Manager (L1)' },
+        'Secondary_Manager': { bg: 'var(--k-violet-soft)', text: 'var(--k-violet-text)', border: 'var(--k-violet-border)', icon: 'users', label: 'Secondary Manager (L2)' },
+        'Department_Head': { bg: 'var(--k-success-soft)', text: 'var(--k-success-text)', border: 'var(--k-success-border)', icon: 'briefcase', label: 'Department Head' },
+        'Specific_Employee': { bg: 'var(--k-warning-soft)', text: 'var(--k-warning-text)', border: 'var(--k-warning-border)', icon: 'user-plus', label: 'Specific Employee' },
+        'Role_Based': { bg: 'var(--k-violet-soft)', text: 'var(--k-violet-text)', border: 'var(--k-violet-border)', icon: 'shield', label: 'Role Based' }
     };
 
     /**

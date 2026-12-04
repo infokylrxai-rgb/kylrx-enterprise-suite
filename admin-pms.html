@@ -2055,20 +2055,20 @@
 
             if (iconContainer && icon) {
                 if (msgType === 'error') {
-                    iconContainer.style.background = '#fef2f2';
-                    iconContainer.style.color = '#ef4444';
+                    iconContainer.style.background = 'var(--k-danger-soft)';
+                    iconContainer.style.color = 'var(--k-danger-text)';
                     icon.setAttribute('data-lucide', 'alert-circle');
                 } else if (msgType === 'success') {
-                    iconContainer.style.background = '#ecfdf5';
-                    iconContainer.style.color = '#10b981';
+                    iconContainer.style.background = 'var(--k-success-soft)';
+                    iconContainer.style.color = 'var(--k-success-text)';
                     icon.setAttribute('data-lucide', 'check-circle-2');
                 } else if (msgType === 'warning') {
-                    iconContainer.style.background = '#fffbeb';
-                    iconContainer.style.color = '#f59e0b';
+                    iconContainer.style.background = 'var(--k-warning-soft)';
+                    iconContainer.style.color = 'var(--k-warning-text)';
                     icon.setAttribute('data-lucide', 'alert-triangle');
                 } else {
-                    iconContainer.style.background = '#eff6ff';
-                    iconContainer.style.color = '#2563eb';
+                    iconContainer.style.background = 'var(--k-info-soft)';
+                    iconContainer.style.color = 'var(--k-info-text)';
                     icon.setAttribute('data-lucide', 'info');
                 }
             }
@@ -2108,16 +2108,16 @@
 
                 if (iconContainer && icon) {
                     if (isDanger) {
-                        iconContainer.style.background = '#fee2e2';
-                        iconContainer.style.color = '#dc2626';
+                        iconContainer.style.background = 'var(--k-danger-soft)';
+                        iconContainer.style.color = 'var(--k-danger-text)';
                         icon.setAttribute('data-lucide', 'alert-circle');
                         if (okBtn) {
                             okBtn.style.background = '#dc2626';
                             okBtn.style.boxShadow = '0 4px 12px rgba(220, 38, 38, 0.25)';
                         }
                     } else {
-                        iconContainer.style.background = '#eff6ff';
-                        iconContainer.style.color = '#2563eb';
+                        iconContainer.style.background = 'var(--k-info-soft)';
+                        iconContainer.style.color = 'var(--k-info-text)';
                         icon.setAttribute('data-lucide', 'message-square');
                         if (okBtn) {
                             okBtn.style.background = '#2563eb';
