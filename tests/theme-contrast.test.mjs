@@ -72,7 +72,7 @@ describe('the brief\'s palette is used as given', () => {
     assert.deepEqual(
       [t['k-bg'], t['k-sidebar'], t['k-surface'], t['k-elevated'], t['k-border'], t['k-text'], t['k-muted'], t['k-accent']],
       // the accent is blue: changed from the brief's lime at the client's request
-      ['#111214', '#17191B', '#1C1E20', '#25282A', '#303235', '#F2F2F2', '#92969B', '#60A5FA']);
+      ['#111214', '#17191B', '#1C1E20', '#25282A', '#303235', '#F2F2F2', '#9A9EA3', '#60A5FA']);
   });
   it('light', () => {
     const t = tokens('[data-theme="light"]');

@@ -2375,7 +2375,7 @@
             const mRole = document.getElementById('modalAuthRole');
             if (mRole) {
                 mRole.textContent = 'HR_ADMIN';
-                mRole.style.background = '#f1f5f9';
+                mRole.style.background = 'var(--k-subtle)';
                 mRole.style.color = 'var(--k-text-2)';
             }
 
@@ -2881,7 +2881,7 @@
             }
             if (statusEl) {
                 statusEl.textContent = status;
-                statusEl.style.color = (status || '').toUpperCase() === 'APPROVED' ? '#059669' : '#64748b';
+                statusEl.style.color = (status || '').toUpperCase() === 'APPROVED' ? 'var(--k-success-text)' : 'var(--k-muted)';
             }
             if (badgeEl) {
                 const isApproved = (status || '').toUpperCase() === 'APPROVED';
@@ -3016,8 +3016,8 @@
                     listEl.innerHTML = issues.map(iss => {
                         const code = iss.code || iss.errorCode || 'EMP_ERR';
                         const isBlock = iss.severity === 'BLOCK' || iss.severity === 'BLOCKING' || !iss.severity;
-                        const pillBg = isBlock ? '#fee2e2' : '#fef3c7';
-                        const pillColor = isBlock ? '#b91c1c' : '#b45309';
+                        const pillBg = isBlock ? 'var(--k-danger-soft)' : 'var(--k-warning-soft)';
+                        const pillColor = isBlock ? 'var(--k-danger-text)' : 'var(--k-warning-text)';
                         const pillBorder = isBlock ? '#fca5a5' : '#fde68a';
                         const empLabel = iss.employee_id || iss.empId || 'Staff';
                         const message = iss.message || iss.suggested_fix || iss.suggestedFix || 'Correction required';
@@ -3736,7 +3736,7 @@
                             if (dateEl) dateEl.textContent = curr.paymentDate || '--';
                             if (statusEl) {
                                 statusEl.textContent = curr.status;
-                                statusEl.style.color = curr.status === 'APPROVED' ? '#059669' : '#64748b';
+                                statusEl.style.color = curr.status === 'APPROVED' ? 'var(--k-success-text)' : 'var(--k-muted)';
                             }
                             if (badgeEl) {
                                 badgeEl.className = `status-badge ${curr.status === 'APPROVED' ? 'approved' : 'pending'}`;

@@ -349,7 +349,7 @@
 
     // 2. Upload Zone Events
     uploadZone.addEventListener('click', () => fileUpload.click());
-    uploadZone.addEventListener('dragover', (e) => { e.preventDefault(); uploadZone.style.borderColor = '#2563eb'; });
+    uploadZone.addEventListener('dragover', (e) => { e.preventDefault(); uploadZone.style.borderColor = 'var(--k-info-text)'; });
     uploadZone.addEventListener('dragleave', () => { uploadZone.style.borderColor = 'var(--k-info-border)'; });
     uploadZone.addEventListener('drop', (e) => {
         e.preventDefault();

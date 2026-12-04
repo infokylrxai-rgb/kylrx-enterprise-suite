@@ -2304,8 +2304,8 @@
                 const isDoc = /\.(docx|doc|txt|md)$/i.test(f.name);
 
                 const iconName = isImg ? 'image' : isPdf ? 'file-text' : isSheet ? 'sheet' : isDoc ? 'file' : 'paperclip';
-                const iconColor = isImg ? '#8b5cf6' : isPdf ? '#ef4444' : isSheet ? '#10b981' : '#2563eb';
-                const iconBg = isImg ? '#f5f3ff' : isPdf ? '#fef2f2' : isSheet ? '#ecfdf5' : '#eff6ff';
+                const iconColor = isImg ? 'var(--k-violet-text)' : isPdf ? 'var(--k-danger-text)' : isSheet ? 'var(--k-success-text)' : 'var(--k-info-text)';
+                const iconBg = isImg ? 'var(--k-violet-soft)' : isPdf ? 'var(--k-danger-soft)' : isSheet ? 'var(--k-success-soft)' : 'var(--k-info-soft)';
 
                 const categoryBadge = f.source === 'cycle'
                     ? `<span class="cycle-badge badge-active" style="font-size: 0.7rem;">Cycle Guideline</span>`
@@ -2318,7 +2318,7 @@
                 const dateStr = f.uploadedAt ? new Date(f.uploadedAt).toLocaleDateString() : 'Recent';
 
                 return `
-                    <tr style="border-bottom: 1px solid var(--border); transition: 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'">
+                    <tr style="border-bottom: 1px solid var(--border); transition: 0.15s;" onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background='white'">
                         <td style="padding: 12px 14px;">
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <div style="width: 36px; height: 36px; border-radius: 10px; background: ${iconBg}; color: ${iconColor}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">

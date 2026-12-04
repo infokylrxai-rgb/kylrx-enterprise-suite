@@ -162,7 +162,7 @@
           <i data-lucide="mail" style="margin-left:14px; color:var(--k-muted); flex-shrink:0; width:18px; height:18px;"></i>
           <input type="email" id="forgotEmailInput" placeholder="your@email.com"
             style="width:100%; padding:12px 14px; border:none; outline:none; font-size: 0.875rem; font-family:inherit; color:var(--k-text); background:transparent;"
-            onfocus="document.getElementById('forgotEmailWrapper').style.borderColor='#2563eb'; document.getElementById('forgotEmailWrapper').style.boxShadow='0 0 0 4px #dbeafe';"
+            onfocus="document.getElementById('forgotEmailWrapper').style.borderColor='var(--k-info-text)'; document.getElementById('forgotEmailWrapper').style.boxShadow='0 0 0 4px #dbeafe';"
             onblur="document.getElementById('forgotEmailWrapper').style.borderColor='#e2e8f0'; document.getElementById('forgotEmailWrapper').style.boxShadow='none';"
           >
         </div>
@@ -172,7 +172,7 @@
 
       <div style="display:flex; gap:10px; margin-top: 1.5rem;">
         <button id="forgotCancelBtn" style="flex:1; padding:12px; background:var(--k-subtle); color:var(--k-text-2); border:1.5px solid var(--k-border); border-radius:12px; font-weight:700; font-size: 0.875rem; cursor:pointer; transition:0.2s;"
-          onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='#f8fafc'">Cancel</button>
+          onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background='var(--k-subtle)'">Cancel</button>
         <button id="forgotSubmitBtn" style="flex:2; padding:12px; background:linear-gradient(135deg,#2563eb,#1d4ed8); color:var(--k-on-accent); border:none; border-radius:12px; font-weight:700; font-size: 0.875rem; cursor:pointer; transition:0.2s; display:flex; align-items:center; justify-content:center; gap:8px;"
           onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
           <i data-lucide="send" style="width:16px; height:16px;"></i>

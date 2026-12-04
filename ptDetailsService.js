@@ -120,7 +120,7 @@
             return {
                 label: 'Exempt / NA',
                 status: 'EXEMPT',
-                bg: '#f1f5f9',
+                bg: 'var(--k-subtle)',
                 color: 'var(--k-text-2)',
                 border: '#cbd5e1',
                 icon: 'shield-off'

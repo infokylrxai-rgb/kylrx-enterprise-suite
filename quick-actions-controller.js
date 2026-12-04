@@ -958,7 +958,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
                 breakBtn.disabled = false;
                 breakBtn.style.opacity = "1";
                 breakBtn.style.cursor = "pointer";
-                breakBtn.style.borderColor = "#10b981";
+                breakBtn.style.borderColor = "var(--k-success-text)";
                 breakBtn.style.color = "var(--k-success-text)";
                 breakBtn.innerHTML = `<i data-lucide="play" style="width: 16px; height: 16px;"></i><span>Resume Shift</span>`;
             } else {
@@ -1604,7 +1604,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
 
         const toast = document.createElement("div");
         toast.className = "qa-toast";
-        const iconColor = type === "warning" ? "#f59e0b" : type === "info" ? "#38bdf8" : "#10b981";
+        const iconColor = type === "warning" ? "var(--k-warning-text)" : type === "info" ? "#38bdf8" : "var(--k-success-text)";
         const symbol = type === "warning" ? "⚠️" : type === "info" ? "ℹ️" : "✔";
         toast.innerHTML = `<span style="color: ${iconColor}; font-size: 1rem;">${symbol}</span><span>${message}</span>`;
         document.body.appendChild(toast);

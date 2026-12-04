@@ -628,7 +628,7 @@
             // Assignment Engine Interactivity
             document.getElementById('btnAutoAssign')?.addEventListener('click', async function() {
                 const isActive = this.classList.toggle('active');
-                this.style.background = isActive ? '#eff6ff' : '#f8fafc';
+                this.style.background = isActive ? 'var(--k-info-soft)' : 'var(--k-subtle)';
                 this.style.borderColor = isActive ? 'var(--primary-soft)' : 'transparent';
                 this.querySelector('h4').style.color = isActive ? 'var(--primary)' : 'var(--text-muted)';
                 
@@ -644,7 +644,7 @@
                     console.error("Error updating auto assign:", err);
                     alert("Failed to update setting: " + err.message);
                     const reverted = this.classList.toggle('active');
-                    this.style.background = reverted ? '#eff6ff' : '#f8fafc';
+                    this.style.background = reverted ? 'var(--k-info-soft)' : 'var(--k-subtle)';
                     this.style.borderColor = reverted ? 'var(--primary-soft)' : 'transparent';
                     this.querySelector('h4').style.color = reverted ? 'var(--primary)' : 'var(--text-muted)';
                 } finally {
@@ -690,7 +690,7 @@
             document.getElementById('btnAddLogic')?.addEventListener('click', () => {
                 const container = document.getElementById('logicContainer');
                 const row = document.createElement('div');
-                row.style = "display: grid; grid-template-columns: 1fr 1fr 40px; gap: 8px; align-items: center; background: #f1f5f9; padding: 10px; border-radius: 12px;";
+                row.style = "display: grid; grid-template-columns: 1fr 1fr 40px; gap: 8px; align-items: center; background: var(--k-subtle); padding: 10px; border-radius: 12px;";
                 row.innerHTML = `
                     <select class="input-box" style="padding: 6px; font-size: 0.75rem;">
                         <option>If Dept is...</option>
@@ -897,7 +897,7 @@
         // Icon and colour per audit entry type (only real violations are red)
         function auditStyle(type) {
             if (type === 'violation') return { icon: 'alert-circle', color: 'var(--k-danger-text)', bg: 'var(--k-danger-soft)' };
-            if (type === 'retirement') return { icon: 'archive', color: 'var(--k-muted)', bg: '#f1f5f9' };
+            if (type === 'retirement') return { icon: 'archive', color: 'var(--k-muted)', bg: 'var(--k-subtle)' };
             return { icon: 'check-circle', color: 'var(--k-success-text)', bg: 'var(--k-success-soft)' };
         }
 
@@ -973,7 +973,7 @@
                 depts.forEach(dept => {
                     const name = dept.name || dept.departmentName || 'Unnamed';
                     const div = document.createElement('div');
-                    div.style = "padding: 12px; background: #f8fafc; border-radius: 12px; display: flex; align-items: center; gap: 8px;";
+                    div.style = "padding: 12px; background: var(--k-subtle); border-radius: 12px; display: flex; align-items: center; gap: 8px;";
                     div.innerHTML = `
                         <input type="checkbox"> 
                         <span style="font-size: 0.8rem; font-weight: 600;">${name}</span>
@@ -998,7 +998,7 @@
                     btn.querySelector('h4').style.color = 'var(--primary)';
                 } else {
                     btn.classList.remove('active');
-                    btn.style.background = '#f8fafc';
+                    btn.style.background = 'var(--k-subtle)';
                     btn.style.borderColor = 'transparent';
                     btn.querySelector('h4').style.color = 'var(--text-muted)';
                 }

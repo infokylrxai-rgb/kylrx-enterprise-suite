@@ -962,7 +962,7 @@
 
             if (badgeCount) {
                 badgeCount.textContent = `${requests.length} Pending`;
-                badgeCount.style.background = requests.length > 0 ? '#eff6ff' : '#f1f5f9';
+                badgeCount.style.background = requests.length > 0 ? 'var(--k-info-soft)' : 'var(--k-subtle)';
                 badgeCount.style.color = requests.length > 0 ? 'var(--primary)' : 'var(--text-muted)';
             }
 
@@ -1065,9 +1065,9 @@
             container.innerHTML = '';
             filtered.forEach(req => {
                 const item = document.createElement('div');
-                item.style = "background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding: 1rem; display:flex; flex-direction:column; gap:8px;";
+                item.style = "background:var(--k-subtle); border:1px solid var(--border); border-radius:12px; padding: 1rem; display:flex; flex-direction:column; gap:8px;";
                 
-                let statusBg = '#eff6ff';
+                let statusBg = 'var(--k-info-soft)';
                 let statusColor = 'var(--primary)';
                 if (req.status === 'Approved') { statusBg = '#ecfdf5'; statusColor = '#059669'; }
                 else if (req.status === 'Rejected') { statusBg = '#fef2f2'; statusColor = '#ef4444'; }
@@ -1324,7 +1324,7 @@
                                 const displayPct = Math.min(100, Math.round((presentCount / 22) * 100));
 
                                 let pctColor = 'var(--text-muted)';
-                                let pctBg = '#f1f5f9';
+                                let pctBg = 'var(--k-subtle)';
                                 if (displayPct >= 85) { pctColor = '#059669'; pctBg = '#ecfdf5'; }
                                 else if (displayPct >= 65) { pctColor = 'var(--primary)'; pctBg = '#eff6ff'; }
                                 else if (displayPct > 0) { pctColor = '#d97706'; pctBg = '#fffbeb'; }

@@ -622,7 +622,7 @@
                         const val = input.value.trim();
                         if (val && !regex.test(val)) {
                             input.classList.add('is-invalid');
-                            input.style.borderColor = '#ef4444';
+                            input.style.borderColor = 'var(--k-danger-text)';
                         } else {
                             input.classList.remove('is-invalid');
                             input.style.borderColor = '';
@@ -638,7 +638,7 @@
             ifscInput.addEventListener('input', () => {
                 ifscInput.value = ifscInput.value.toUpperCase().replace(/\s+/g, '');
                 const valid = validateIfsc(ifscInput.value);
-                ifscInput.style.borderColor = valid ? '#10b981' : (ifscInput.value.length >= 11 ? '#ef4444' : '');
+                ifscInput.style.borderColor = valid ? 'var(--k-success-text)' : (ifscInput.value.length >= 11 ? 'var(--k-danger-text)' : '');
             });
         }
 
@@ -648,7 +648,7 @@
             accInput.addEventListener('input', () => {
                 accInput.value = accInput.value.replace(/\D/g, '');
                 const valid = validateAccountNumber(accInput.value);
-                accInput.style.borderColor = valid ? '#10b981' : (accInput.value.length >= 9 ? '#ef4444' : '');
+                accInput.style.borderColor = valid ? 'var(--k-success-text)' : (accInput.value.length >= 9 ? 'var(--k-danger-text)' : '');
             });
         }
     }

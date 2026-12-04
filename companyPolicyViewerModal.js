@@ -373,7 +373,7 @@
 
         if (scrollIndicator) {
             scrollIndicator.style.background = 'var(--k-success-soft)';
-            scrollIndicator.style.borderColor = '#10b981';
+            scrollIndicator.style.borderColor = 'var(--k-success-text)';
             scrollIndicator.style.color = 'var(--k-success-text)';
             scrollIndicator.innerHTML = `
                 <span>✅ Document read in full. You are authorized to digitally sign.</span>
@@ -572,7 +572,7 @@
             if (scrollIndicator) {
                 scrollIndicator.style.display = 'flex';
                 scrollIndicator.style.background = 'var(--k-info-soft)';
-                scrollIndicator.style.borderColor = '#3b82f6';
+                scrollIndicator.style.borderColor = 'var(--k-info-text)';
                 scrollIndicator.style.color = 'var(--k-info-text)';
                 scrollIndicator.innerHTML = `
                     <span>📜 Scroll to the bottom of the policy text to unlock agreement</span>

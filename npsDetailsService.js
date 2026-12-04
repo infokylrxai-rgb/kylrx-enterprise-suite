@@ -156,7 +156,7 @@
             return {
                 label: 'Exempt / Not Enrolled',
                 status: 'EXEMPT',
-                bg: '#f1f5f9',
+                bg: 'var(--k-subtle)',
                 color: 'var(--k-text-2)',
                 border: '#cbd5e1',
                 icon: 'shield-off'
@@ -215,7 +215,7 @@
             return { label: 'PENDING', bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', border: 'var(--k-warning-border)' };
         }
         if (s === 'NOT_SEEDED') {
-            return { label: 'NOT SEEDED', bg: '#f1f5f9', color: 'var(--k-muted)', border: '#cbd5e1' };
+            return { label: 'NOT SEEDED', bg: 'var(--k-subtle)', color: 'var(--k-muted)', border: '#cbd5e1' };
         }
         return { label: s, bg: 'var(--k-danger-soft)', color: 'var(--k-danger-text)', border: 'var(--k-danger-border)' };
     }
@@ -234,7 +234,7 @@
         if (s.includes('CAMS')) {
             return { label: 'CAMS', bg: 'var(--k-danger-soft)', color: 'var(--k-danger-text)', border: 'var(--k-danger-border)' };
         }
-        return { label: s, bg: '#f8fafc', color: 'var(--k-text-2)', border: '#cbd5e1' };
+        return { label: s, bg: 'var(--k-subtle)', color: 'var(--k-text-2)', border: '#cbd5e1' };
     }
 
     /**

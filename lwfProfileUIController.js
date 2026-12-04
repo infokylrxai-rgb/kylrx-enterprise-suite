@@ -365,8 +365,8 @@
                 const checked = inputApplicable.checked;
                 if (textAppBadge) {
                     textAppBadge.textContent = checked ? 'YES' : 'NO';
-                    textAppBadge.style.background = checked ? '#dcfce7' : '#fee2e2';
-                    textAppBadge.style.color = checked ? '#166534' : '#991b1b';
+                    textAppBadge.style.background = checked ? 'var(--k-success-soft)' : 'var(--k-danger-soft)';
+                    textAppBadge.style.color = checked ? 'var(--k-success-text)' : 'var(--k-danger-text)';
                 }
             };
         }

@@ -507,7 +507,7 @@
             in_progress: { bg: 'var(--k-success-soft)', text: 'var(--k-success-text)', border: 'var(--k-success-border)', label: 'In Progress' },
             paused: { bg: 'var(--k-warning-soft)', text: 'var(--k-warning-text)', border: 'var(--k-warning-border)', label: 'Paused' },
             completed: { bg: 'var(--k-danger-soft)', text: 'var(--k-danger-text)', border: 'var(--k-danger-border)', label: 'Completed' },
-            archived: { bg: '#f1f5f9', text: 'var(--k-muted)', border: '#cbd5e1', label: 'Archived' }
+            archived: { bg: 'var(--k-subtle)', text: 'var(--k-muted)', border: '#cbd5e1', label: 'Archived' }
         };
 
         const sc = statusColors[goal.status] || statusColors.active;
@@ -1121,12 +1121,12 @@
                 milestone_toggled: { icon: 'check-square', color: 'var(--k-violet-text)', bg: 'var(--k-violet-soft)', title: 'Milestone Updated' },
                 paused: { icon: 'pause-circle', color: 'var(--k-warning-text)', bg: 'var(--k-warning-soft)', title: 'Goal Paused' },
                 completed: { icon: 'check-circle-2', color: 'var(--k-success-text)', bg: 'var(--k-success-soft)', title: 'Goal Completed' },
-                archived: { icon: 'archive', color: 'var(--k-muted)', bg: '#f1f5f9', title: 'Goal Archived' },
+                archived: { icon: 'archive', color: 'var(--k-muted)', bg: 'var(--k-subtle)', title: 'Goal Archived' },
                 note_added: { icon: 'message-circle', color: '#06b6d4', bg: '#ecfeff', title: 'Note Added' }
             };
 
             timeline.innerHTML = history.map((item, idx) => {
-                const conf = actionIcons[item.action] || { icon: 'clock', color: 'var(--k-muted)', bg: '#f1f5f9', title: item.action };
+                const conf = actionIcons[item.action] || { icon: 'clock', color: 'var(--k-muted)', bg: 'var(--k-subtle)', title: item.action };
                 const formattedDate = new Date(item.timestamp).toLocaleString();
 
                 return `

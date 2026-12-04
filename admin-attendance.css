@@ -184,7 +184,7 @@
 
 .att-preset-btn.active {
     background: var(--k-surface);
-    color: var(--att-primary);
+    color: var(--k-accent-text);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
@@ -290,7 +290,7 @@
 
 .att-tab-item.active {
     background: var(--att-primary-soft);
-    color: var(--att-primary);
+    color: var(--k-accent-text);
 }
 
 .att-tab-count {
@@ -303,8 +303,8 @@
 }
 
 .att-tab-item.active .att-tab-count {
-    background: var(--att-primary);
-    color: white;
+    background: var(--k-accent);
+    color: var(--k-on-accent);
 }
 
 /* Centralized Attendance Data Table Card */

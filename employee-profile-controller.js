@@ -152,7 +152,7 @@
             'BANK_PROOF': { label: 'Bank Proof', color: '#0891b2', bg: '#ecfeff' },
             'EDUCATION_CERTIFICATE': { label: 'Education Degree', color: 'var(--k-violet-text)', bg: 'var(--k-violet-soft)' },
             'EXPERIENCE_LETTER': { label: 'Experience Letter', color: '#65a30d', bg: '#f7fee7' },
-            'OTHER': { label: 'Official Doc', color: 'var(--k-text-2)', bg: '#f1f5f9' }
+            'OTHER': { label: 'Official Doc', color: 'var(--k-text-2)', bg: 'var(--k-subtle)' }
         };
 
         const rowsHtml = state.documents.map(doc => {

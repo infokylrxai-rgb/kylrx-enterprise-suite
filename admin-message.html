@@ -1221,7 +1221,7 @@
 
             const timeStr = formatMessageTime(msg.timestamp);
             const senderLabel = isSent ? 'Super Admin' : (msg.senderName || 'Personnel');
-            const labelColor = isSent ? '#1d4ed8' : '#059669';
+            const labelColor = isSent ? 'var(--k-info-text)' : 'var(--k-success-text)';
 
             let html = `<div style="font-size: 0.7rem; font-weight:800; color:${labelColor}; margin-bottom:4px; text-transform:uppercase; display:flex; justify-content:space-between; gap:12px;"><span>${escapeHtml(senderLabel)}</span><span style="font-weight:500; opacity:0.75;">${escapeHtml(timeStr)}</span></div>`;
             html += `<div class="msg-body-text">${formatEscapedMessageText(msg.text)}</div>`;

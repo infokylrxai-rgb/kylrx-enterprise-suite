@@ -1926,7 +1926,7 @@
 
         // Initialize selected icon from the default selected option
         let selectedIcon = document.querySelector('.icon-option.selected')?.dataset.icon || 'layers';
-        let selectedPrimaryColor = '#3b82f6';
+        let selectedPrimaryColor = 'var(--k-info-text)';
         let selectedSidebarColor = '#ffffff';
         let targetDashboardType = 'Manager Suite';
 
@@ -2047,7 +2047,7 @@
             const note = document.getElementById('empStaticNote');
             
             if (isEmployee) {
-                selectedPrimaryColor = '#ec4899';
+                selectedPrimaryColor = 'var(--k-danger-text)';
                 circles.forEach(c => {
                     const cVal = (c.dataset.color || '').toLowerCase();
                     if (cVal === '#ec4899') {
@@ -2072,8 +2072,8 @@
                 });
                 if (notice) notice.style.display = 'none';
                 if (note) note.style.display = 'none';
-                if (selectedPrimaryColor === '#ec4899') {
-                    selectedPrimaryColor = '#3b82f6';
+                if (selectedPrimaryColor === 'var(--k-danger-text)') {
+                    selectedPrimaryColor = 'var(--k-info-text)';
                 }
                 window.setPrimaryColor(selectedPrimaryColor);
             }
@@ -2082,7 +2082,7 @@
 
         window.setPrimaryColor = (color) => {
             if (targetDashboardType === 'Employee Portal') {
-                selectedPrimaryColor = '#ec4899';
+                selectedPrimaryColor = 'var(--k-danger-text)';
             } else {
                 selectedPrimaryColor = color;
             }
@@ -2117,7 +2117,7 @@
             } else {
                 indicator.textContent = `Theme Preset (${color})`;
                 indicator.style.color = color;
-                indicator.style.background = '#f8fafc';
+                indicator.style.background = 'var(--k-subtle)';
                 indicator.style.borderColor = '#e2e8f0';
             }
         };
@@ -2133,7 +2133,7 @@
             if (type === 'Employee') {
                 if (empRadio) {
                     empRadio.checked = true;
-                    empRadio.style.accentColor = '#ec4899';
+                    empRadio.style.accentColor = 'var(--k-danger-text)';
                 }
                 if (mgrRadio) {
                     mgrRadio.checked = false;
@@ -2141,7 +2141,7 @@
 
                 // Radiant Pink Light styling
                 if (empLabel) {
-                    empLabel.style.borderColor = '#ec4899';
+                    empLabel.style.borderColor = 'var(--k-danger-text)';
                     empLabel.style.background = 'linear-gradient(135deg, #fff5f9 0%, #fdf2f8 100%)';
                     empLabel.style.boxShadow = '0 0 20px rgba(236, 72, 153, 0.45), 0 4px 12px rgba(236, 72, 153, 0.2)';
                     empLabel.style.color = 'var(--k-danger-text)';
@@ -2167,7 +2167,7 @@
             } else {
                 if (mgrRadio) {
                     mgrRadio.checked = true;
-                    mgrRadio.style.accentColor = '#3b82f6';
+                    mgrRadio.style.accentColor = 'var(--k-info-text)';
                 }
                 if (empRadio) {
                     empRadio.checked = false;
@@ -2175,7 +2175,7 @@
 
                 // Corporate Blue styling for Manager
                 if (mgrLabel) {
-                    mgrLabel.style.borderColor = '#3b82f6';
+                    mgrLabel.style.borderColor = 'var(--k-info-text)';
                     mgrLabel.style.background = 'linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%)';
                     mgrLabel.style.boxShadow = '0 0 16px rgba(59, 130, 246, 0.3), 0 2px 8px rgba(59, 130, 246, 0.12)';
                     mgrLabel.style.color = 'var(--k-info-text)';
@@ -2207,7 +2207,7 @@
                 if (!nameVal) {
                     if (deptNameInput) {
                         deptNameInput.focus();
-                        deptNameInput.style.borderColor = '#ef4444';
+                        deptNameInput.style.borderColor = 'var(--k-danger-text)';
                         deptNameInput.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.15)';
                     }
                     window.showCustomAlert("Required Field Missing", "Department Name is mandatory. Please enter a Department Name to proceed.", "error");
@@ -2230,7 +2230,7 @@
                 if (subDepartmentsList.length === 0) {
                     if (subDeptInput) {
                         subDeptInput.focus();
-                        subDeptInput.style.borderColor = '#ef4444';
+                        subDeptInput.style.borderColor = 'var(--k-danger-text)';
                         subDeptInput.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.15)';
                     }
                     window.showCustomAlert("Mandatory Field Missing", "Sub-Department is mandatory. Please add at least one Sub-Department before proceeding.", "error");
@@ -2527,7 +2527,7 @@
             updateSubDeptSuggestions(data.name || '');
             selectedIcon = data.icon || 'layers';
             targetDashboardType = data.targetType || 'Manager Suite';
-            selectedPrimaryColor = (targetDashboardType === 'Employee Portal') ? '#ec4899' : (data.primaryColor || '#3b82f6');
+            selectedPrimaryColor = (targetDashboardType === 'Employee Portal') ? 'var(--k-danger-text)' : (data.primaryColor || 'var(--k-info-text)');
 
             // Set Target UI and Lock Logic
             window.selectTarget(targetDashboardType === 'Manager Suite' ? 'Manager' : 'Employee');
@@ -2580,8 +2580,8 @@
 
             const icon = document.getElementById('customAlertIcon');
             icon.setAttribute('data-lucide', type === 'success' ? 'check-circle' : 'alert-circle');
-            icon.parentElement.style.color = type === 'success' ? '#10b981' : '#ef4444';
-            icon.parentElement.style.background = type === 'success' ? '#dcfce7' : '#fee2e2';
+            icon.parentElement.style.color = type === 'success' ? 'var(--k-success-text)' : 'var(--k-danger-text)';
+            icon.parentElement.style.background = type === 'success' ? 'var(--k-success-soft)' : 'var(--k-danger-soft)';
 
             lucide.createIcons();
             overlay.style.display = 'flex';
@@ -2907,7 +2907,7 @@
                 config[featureKey] = item.classList.contains('active');
             });
 
-            const finalPrimaryColor = (targetDashboardType === 'Employee Portal') ? '#ec4899' : selectedPrimaryColor;
+            const finalPrimaryColor = (targetDashboardType === 'Employee Portal') ? 'var(--k-danger-text)' : selectedPrimaryColor;
 
             // Auto-collect any typed sub-department not yet added as chip
             if (subDeptInput && subDeptInput.value.trim() && !subDepartmentsList.includes(subDeptInput.value.trim())) {

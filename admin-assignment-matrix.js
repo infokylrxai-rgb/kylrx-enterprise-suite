@@ -10,7 +10,7 @@ const CATEGORY_META = {
     onboardingFlow: { label: '5. Onboarding Flow', icon: 'user-plus', color: 'var(--k-violet-text)', bg: 'var(--k-violet-soft)' },
     pms: { label: '6. PMS (Performance Model)', icon: 'target', color: 'var(--k-danger-text)', bg: 'var(--k-danger-soft)' },
     attendanceLeaveRules: { label: '7. Attendance / Leave Rules', icon: 'calendar', color: '#0d9488', bg: '#ccfbf1' },
-    exitFlow: { label: '8. Exit Separation Flow', icon: 'log-out', color: 'var(--k-muted)', bg: '#f1f5f9' },
+    exitFlow: { label: '8. Exit Separation Flow', icon: 'log-out', color: 'var(--k-muted)', bg: 'var(--k-subtle)' },
     approvalFlow: { label: '9. Approval Flow Hierarchy', icon: 'user-check', color: 'var(--k-info-text)', bg: 'var(--k-info-soft)' },
     alertRules: { label: '10. Alert & Escalation Rules', icon: 'bell', color: 'var(--k-warning-text)', bg: 'var(--k-warning-soft)' }
 };

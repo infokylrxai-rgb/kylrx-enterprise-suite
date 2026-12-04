@@ -557,8 +557,8 @@
                 }
 
                 grid.innerHTML = assets.map(a => {
-                    const tagColor = a.status === 'Allocated' ? '#059669' : a.status === 'In Stock' ? '#3b82f6' : '#f59e0b';
-                    const tagBg = a.status === 'Allocated' ? '#ecfdf5' : a.status === 'In Stock' ? '#eff6ff' : '#fff7ed';
+                    const tagColor = a.status === 'Allocated' ? 'var(--k-success-text)' : a.status === 'In Stock' ? 'var(--k-info-text)' : 'var(--k-warning-text)';
+                    const tagBg = a.status === 'Allocated' ? 'var(--k-success-soft)' : a.status === 'In Stock' ? 'var(--k-info-soft)' : 'var(--k-warning-soft)';
                     
                     return `
                         <div class="asset-item-card">

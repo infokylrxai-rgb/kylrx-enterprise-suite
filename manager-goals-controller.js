@@ -335,9 +335,9 @@
                 in_progress: { bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', label: 'In Progress', icon: 'play' },
                 paused: { bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', label: 'Paused', icon: 'pause' },
                 completed: { bg: 'var(--k-info-soft)', color: 'var(--k-info-text)', label: 'Completed', icon: 'check-circle' },
-                archived: { bg: '#f1f5f9', color: 'var(--k-muted)', label: 'Archived', icon: 'archive' },
+                archived: { bg: 'var(--k-subtle)', color: 'var(--k-muted)', label: 'Archived', icon: 'archive' },
                 draft: { bg: 'var(--k-violet-soft)', color: 'var(--k-violet-text)', label: 'Draft', icon: 'file-edit' }
-            }[goal.status] || { bg: '#f1f5f9', color: 'var(--k-muted)', label: goal.status, icon: 'circle' };
+            }[goal.status] || { bg: 'var(--k-subtle)', color: 'var(--k-muted)', label: goal.status, icon: 'circle' };
 
             // Schedule calculation
             let scheduleBadge = '';

@@ -314,7 +314,7 @@
             return {
                 label: 'Exempt / NA',
                 status: 'EXEMPT',
-                bg: '#f1f5f9',
+                bg: 'var(--k-subtle)',
                 color: 'var(--k-text-2)',
                 border: '#cbd5e1',
                 icon: 'shield-off'
@@ -341,7 +341,7 @@
             'Half-Yearly': { label: 'Half-Yearly', bg: 'var(--k-violet-soft)', color: 'var(--k-violet-text)', border: 'var(--k-violet-border)' },
             'Annual': { label: 'Annual', bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', border: 'var(--k-success-border)' }
         };
-        return badges[norm] || { label: norm, bg: '#f1f5f9', color: 'var(--k-text-2)', border: '#cbd5e1' };
+        return badges[norm] || { label: norm, bg: 'var(--k-subtle)', color: 'var(--k-text-2)', border: '#cbd5e1' };
     }
 
     /**

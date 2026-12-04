@@ -57,8 +57,8 @@
         const hasServiceVerify = Boolean(service && typeof service.resolveVerificationBadge === 'function');
 
         const kycBadge = hasServiceKyc ? service.resolveKycBadge(kyc.overallStatus || 'NOT_INITIATED') : { label: 'Pending', bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', border: 'var(--k-warning-border)' };
-        const aadhaarBadge = hasServiceKyc ? service.resolveKycBadge(kyc.aadhaarKyc || 'NOT_SEEDED') : { label: 'Not Seeded', bg: '#f1f5f9', color: 'var(--k-muted)', border: '#cbd5e1' };
-        const panBadge = hasServiceKyc ? service.resolveKycBadge(kyc.panKyc || 'NOT_SEEDED') : { label: 'Not Seeded', bg: '#f1f5f9', color: 'var(--k-muted)', border: '#cbd5e1' };
+        const aadhaarBadge = hasServiceKyc ? service.resolveKycBadge(kyc.aadhaarKyc || 'NOT_SEEDED') : { label: 'Not Seeded', bg: 'var(--k-subtle)', color: 'var(--k-muted)', border: '#cbd5e1' };
+        const panBadge = hasServiceKyc ? service.resolveKycBadge(kyc.panKyc || 'NOT_SEEDED') : { label: 'Not Seeded', bg: 'var(--k-subtle)', color: 'var(--k-muted)', border: '#cbd5e1' };
         const bankBadge = hasServiceKyc ? service.resolveKycBadge(kyc.bankKyc || 'PENDING') : { label: 'Pending', bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', border: 'var(--k-warning-border)' };
 
         const uanBadge = hasServiceUan ? service.resolveUanBadge(pfDetails.uanStatus || 'ACTIVE') : { label: 'Active', bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', border: 'var(--k-success-border)' };

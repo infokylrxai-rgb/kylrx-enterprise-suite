@@ -842,14 +842,14 @@
                         const stage = c.stage || 'Applied';
                         
                         if (stage === 'Interview') {
-                            stageColor = '#f59e0b';
+                            stageColor = 'var(--k-warning-text)';
                             stageBg = '#f59e0b15';
                         } else if (stage === 'Offer' || stage === 'Hired') {
                             stageColor = 'var(--success)';
-                            stageBg = '#dcfce7';
+                            stageBg = 'var(--k-success-soft)';
                         } else if (stage === 'Rejected') {
                             stageColor = 'var(--danger)';
-                            stageBg = '#fff1f2';
+                            stageBg = 'var(--k-danger-soft)';
                         }
 
                         const dateStr = c.createdAt?.toDate ? c.createdAt.toDate().toLocaleDateString(undefined, {month: 'short', day: 'numeric'}) : (c.createdAt ? new Date(c.createdAt).toLocaleDateString(undefined, {month: 'short', day: 'numeric'}) : 'Just now');
@@ -993,21 +993,21 @@
                     let severity = (al.severity || al.level || 'info').toLowerCase();
                     let bg = '#f0fdf4';
                     let border = '#bbf7d0';
-                    let titleColor = '#166534';
-                    let msgColor = '#15803d';
+                    let titleColor = 'var(--k-success-text)';
+                    let msgColor = 'var(--k-success-text)';
                     let icon = 'shield-check';
 
                     if (severity === 'critical' || severity === 'high' || severity === 'error') {
                         bg = '#fff1f2';
                         border = '#fecaca';
-                        titleColor = '#991b1b';
-                        msgColor = '#ef4444';
+                        titleColor = 'var(--k-danger-text)';
+                        msgColor = 'var(--k-danger-text)';
                         icon = 'shield-alert';
                     } else if (severity === 'warning' || severity === 'medium') {
                         bg = '#fef3c7';
                         border = '#fde68a';
-                        titleColor = '#92400e';
-                        msgColor = '#d97706';
+                        titleColor = 'var(--k-warning-text)';
+                        msgColor = 'var(--k-warning-text)';
                         icon = 'alert-triangle';
                     }
 
@@ -1598,8 +1598,8 @@ window.viewTeam = async (id) => {
                 const reviews = await getPendingReviews();
                 if (badge) {
                     badge.textContent = `${reviews.length} Pending`;
-                    badge.style.background = reviews.length > 0 ? '#fee2e2' : '#ecfdf5';
-                    badge.style.color = reviews.length > 0 ? '#ef4444' : '#10b981';
+                    badge.style.background = reviews.length > 0 ? 'var(--k-danger-soft)' : 'var(--k-success-soft)';
+                    badge.style.color = reviews.length > 0 ? 'var(--k-danger-text)' : 'var(--k-success-text)';
                 }
                 if (reviews.length === 0) {
                     listEl.innerHTML = '<div style="text-align:center; color:var(--k-success-text); font-size: 0.8rem; padding: 1.5rem;">✅ All team EODs reviewed!</div>';
@@ -1645,8 +1645,8 @@ window.viewTeam = async (id) => {
                         </div>
                         <p style="font-size: 0.8rem; color:var(--k-text-2); line-height:1.6; margin-bottom: 1rem; background:var(--k-surface); padding:10px 12px; border-radius:10px; border:1px solid var(--k-border);">${r.summary || r.tasks || 'No summary provided.'}</p>
                         <div style="display:flex; gap:8px; align-items:center;">
-                            <input type="number" id="mgr-score-${r.id}" min="0" max="100" placeholder="0-100" style="width:80px; border:1px solid var(--k-border); border-radius:8px; padding:7px 10px; font-size: 0.8rem; outline:none; text-align:center;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e2e8f0'">
-                            <input type="text" id="mgr-comment-${r.id}" placeholder="Add feedback..." style="flex:1; border:1px solid var(--k-border); border-radius:8px; padding:7px 10px; font-size: 0.8rem; outline:none;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e2e8f0'">
+                            <input type="number" id="mgr-score-${r.id}" min="0" max="100" placeholder="0-100" style="width:80px; border:1px solid var(--k-border); border-radius:8px; padding:7px 10px; font-size: 0.8rem; outline:none; text-align:center;" onfocus="this.style.borderColor='var(--k-info-text)'" onblur="this.style.borderColor='#e2e8f0'">
+                            <input type="text" id="mgr-comment-${r.id}" placeholder="Add feedback..." style="flex:1; border:1px solid var(--k-border); border-radius:8px; padding:7px 10px; font-size: 0.8rem; outline:none;" onfocus="this.style.borderColor='var(--k-info-text)'" onblur="this.style.borderColor='#e2e8f0'">
                             <button onclick="mgrSubmitScore('${r.id}')" style="background:var(--k-accent); color:var(--k-on-accent); border:none; border-radius:8px; padding:7px 14px; font-size: 0.75rem; font-weight:700; cursor:pointer; white-space:nowrap; transition:0.2s;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter=''">✓ Approve</button>
                         </div>
                     </div>

@@ -218,14 +218,14 @@
             'Deduction': 'background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border);',
             'Reimbursement': 'background: var(--k-info-soft); color: var(--k-info-text); border: 1px solid var(--k-info-border);',
             'Employer_Contribution': 'background: var(--k-violet-soft); color: var(--k-violet-text); border: 1px solid var(--k-violet-border);'
-        }[c.componentType] || 'background: #f1f5f9; color: var(--k-text-2);';
+        }[c.componentType] || 'background: var(--k-subtle); color: var(--k-text-2);';
 
         const basisDisplay = c.calculationMethod === 'Percentage'
             ? `<span style="font-weight: 700; color: var(--k-text);">${c.defaultValueOrPercentage}%</span> <span style="font-size: 0.72rem; color: var(--k-muted); background: var(--k-subtle); padding: 2px 6px; border-radius: 4px;">of ${c.percentageBasis || 'BASIC'}</span>`
             : (c.defaultValueOrPercentage ? `₹${Number(c.defaultValueOrPercentage).toLocaleString('en-IN')}` : '-');
 
         return `
-            <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'">
+            <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s;" onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background='white'">
                 <td style="padding: 12px 16px;">
                     <div style="font-weight: 700; color: var(--k-text);">${c.componentName}</div>
                     <div style="font-size: 0.72rem; color: var(--k-muted); font-family: monospace;">${c.componentCode}</div>
@@ -283,9 +283,9 @@
     /**
      * Renders a clickable micro-toggle pill
      */
-    function renderFlagToggle(code, field, isTrue, activeColor = '#059669') {
+    function renderFlagToggle(code, field, isTrue, activeColor = 'var(--k-success-text)') {
         const bg = isTrue ? activeColor : '#e2e8f0';
-        const textColor = isTrue ? 'white' : '#64748b';
+        const textColor = isTrue ? 'white' : 'var(--k-muted)';
         const label = isTrue ? 'Yes' : 'No';
 
         return `

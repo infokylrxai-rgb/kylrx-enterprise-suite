@@ -95,7 +95,7 @@ function copyExcelHeaders() {
         if (btn) {
             const originalHtml = btn.innerHTML;
             btn.innerHTML = '<i data-lucide="check" style="color:var(--k-success-text);width:14px;height:14px;"></i> Copied!';
-            btn.style.borderColor = '#10b981';
+            btn.style.borderColor = 'var(--k-success-text)';
             btn.style.color = 'var(--k-success-text)';
             if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
             setTimeout(() => {
@@ -562,7 +562,7 @@ function updateStats() {
         : state.validCount === state.records.length 
             ? "All Clear" 
             : `${state.records.length - state.validCount} Issues`;
-    statStatus.style.color = state.validCount === state.records.length ? "#10b981" : "#ef4444";
+    statStatus.style.color = state.validCount === state.records.length ? "var(--k-success-text)" : "var(--k-danger-text)";
 }
 
 async function finalizePayroll() {

@@ -138,10 +138,10 @@
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">Tier Accounts</span>
                             <div style="display: flex; gap: 4px; align-items: center;">
-                                <span id="pillTier1Badge" style="font-size: 0.7rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; ${tier1Active ? 'background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border);' : 'background: #f1f5f9; color: var(--k-muted);'}">
+                                <span id="pillTier1Badge" style="font-size: 0.7rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; ${tier1Active ? 'background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border);' : 'background: var(--k-subtle); color: var(--k-muted);'}">
                                     Tier I: ${tier1Active ? 'ACTIVE' : 'OFF'}
                                 </span>
-                                <span id="pillTier2Badge" style="font-size: 0.7rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; ${tier2Active ? 'background: var(--k-info-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border);' : 'background: #f1f5f9; color: var(--k-muted);'}">
+                                <span id="pillTier2Badge" style="font-size: 0.7rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; ${tier2Active ? 'background: var(--k-info-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border);' : 'background: var(--k-subtle); color: var(--k-muted);'}">
                                     Tier II: ${tier2Active ? 'ACTIVE' : 'OFF'}
                                 </span>
                             </div>
@@ -357,8 +357,8 @@
                 const checked = inputApplicable.checked;
                 if (textAppBadge) {
                     textAppBadge.textContent = checked ? 'YES' : 'NO';
-                    textAppBadge.style.background = checked ? '#dcfce7' : '#fee2e2';
-                    textAppBadge.style.color = checked ? '#166534' : '#991b1b';
+                    textAppBadge.style.background = checked ? 'var(--k-success-soft)' : 'var(--k-danger-soft)';
+                    textAppBadge.style.color = checked ? 'var(--k-success-text)' : 'var(--k-danger-text)';
                 }
             };
         }

@@ -948,28 +948,28 @@
                 const legacyLocked = !isUnread && !canMarkUnread(item);
 
                 let icon = 'bell';
-                let iconColor = '#2563eb';
-                let iconBg = '#eff6ff';
+                let iconColor = 'var(--k-info-text)';
+                let iconBg = 'var(--k-info-soft)';
                 let priorityClass = 'tag-normal';
 
                 if (priority === 'critical') {
                     icon = 'alert-octagon';
-                    iconColor = '#dc2626';
-                    iconBg = '#fee2e2';
+                    iconColor = 'var(--k-danger-text)';
+                    iconBg = 'var(--k-danger-soft)';
                     priorityClass = 'tag-critical';
                 } else if (priority === 'high') {
                     icon = 'alert-triangle';
-                    iconColor = '#ea580c';
-                    iconBg = '#ffedd5';
+                    iconColor = 'var(--k-warning-text)';
+                    iconBg = 'var(--k-warning-soft)';
                     priorityClass = 'tag-high';
                 } else if (item.category === 'security') {
                     icon = 'shield-alert';
-                    iconColor = '#7c3aed';
-                    iconBg = '#f3e8ff';
+                    iconColor = 'var(--k-violet-text)';
+                    iconBg = 'var(--k-violet-soft)';
                 } else if (item.category === 'system') {
                     icon = 'cpu';
-                    iconColor = '#0284c7';
-                    iconBg = '#e0f2fe';
+                    iconColor = 'var(--k-info-text)';
+                    iconBg = 'var(--k-info-soft)';
                 }
 
                 const timeFormatted = formatRelativeTime(item.timestamp);

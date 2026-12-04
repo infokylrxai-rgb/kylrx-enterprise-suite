@@ -187,7 +187,7 @@ function showWarning(data) {
 
     icon.textContent = icons[data.level] || '⚠️';
     title.textContent = titles[data.level] || 'Warning';
-    title.style.color = colors[data.level] || '#f59e0b';
+    title.style.color = colors[data.level] || 'var(--k-warning-text)';
     msg.textContent = data.message;
     meta.textContent = `Tab switches today: ${data.count} | Warning level: ${data.level.toUpperCase()}`;
 
@@ -235,18 +235,18 @@ function updateDashboard(snap) {
     if (impactEl) {
         const impact = snap.salaryImpact;
         impactEl.textContent = (impact >= 0 ? '+' : '') + '₹' + Math.abs(Math.round(impact)).toLocaleString();
-        impactEl.style.color = impact >= 0 ? '#10b981' : '#ef4444';
+        impactEl.style.color = impact >= 0 ? 'var(--k-success-text)' : 'var(--k-danger-text)';
     }
 
     // Payroll view
     if (el('payBase')) el('payBase').textContent = '₹' + Math.round(snap.baseSalary).toLocaleString();
     if (el('payPenalty')) {
         el('payPenalty').textContent = snap.penaltyPct + '%';
-        el('payPenalty').style.color = parseFloat(snap.penaltyPct) > 0 ? '#ef4444' : '#10b981';
+        el('payPenalty').style.color = parseFloat(snap.penaltyPct) > 0 ? 'var(--k-danger-text)' : 'var(--k-success-text)';
     }
     if (el('payBonus')) {
         el('payBonus').textContent = snap.bonusPct + '%';
-        el('payBonus').style.color = parseFloat(snap.bonusPct) > 0 ? '#10b981' : '#64748b';
+        el('payBonus').style.color = parseFloat(snap.bonusPct) > 0 ? 'var(--k-success-text)' : 'var(--k-muted)';
     }
     if (el('payFinal')) el('payFinal').textContent = '₹' + Math.round(snap.finalSalary).toLocaleString();
 }
@@ -263,7 +263,7 @@ function renderTeamGrid(sessions) {
 
     grid.innerHTML = sessions.map(s => {
         const score = s.productivityScore || 0;
-        const scoreColor = score > 80 ? '#10b981' : score > 50 ? '#f59e0b' : '#ef4444';
+        const scoreColor = score > 80 ? 'var(--k-success-text)' : score > 50 ? 'var(--k-warning-text)' : 'var(--k-danger-text)';
         const label = score > 80 ? 'High Performer' : score > 50 ? 'Average' : 'Needs Attention';
         return `
             <div class="wf-card" data-status="${s.status || 'Offline'}" style="border-left-color:${scoreColor};">
@@ -290,7 +290,7 @@ function renderPayrollTable(sessions) {
 
     tbody.innerHTML = sessions.map(s => {
         const score = s.productivityScore || 0;
-        const scoreColor = score > 80 ? '#10b981' : score > 50 ? '#f59e0b' : '#ef4444';
+        const scoreColor = score > 80 ? 'var(--k-success-text)' : score > 50 ? 'var(--k-warning-text)' : 'var(--k-danger-text)';
         return `
             <tr style="border-bottom:1px solid var(--surface-border,var(--k-border));">
                 <td style="padding:10px;font-weight:600;">${s.userName || 'Unknown'}</td>

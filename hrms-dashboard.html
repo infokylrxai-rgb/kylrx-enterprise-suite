@@ -967,7 +967,7 @@
                     <a href="hrms-workflow-builder.html" style="background: rgba(255,255,255,0.12); color: white; padding: 10px 16px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; text-decoration: none; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; gap: 8px; transition: 0.2s;">
                         <i data-lucide="git-branch" style="width: 16px; height: 16px;"></i> Visual Workflow Builder
                     </a>
-                    <a href="hrms-settings.html" style="background: #6366f1; color: white; padding: 10px 16px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: 0.2s; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);">
+                    <a href="hrms-settings.html" style="background: var(--k-accent); color: var(--k-on-accent); padding: 10px 16px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: 0.2s; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);">
                         <i data-lucide="sliders" style="width: 16px; height: 16px;"></i> OS Configuration
                     </a>
                 </div>
@@ -1006,7 +1006,7 @@
                             <i data-lucide="download" size="16"></i> Download Template
                         </button>
                     </div>
-                    <div style="background: var(--k-subtle); border: 1px dashed var(--border); border-radius: 16px; padding: 2rem; text-align: center; cursor: pointer; transition: 0.3s;" onmouseover="this.style.borderColor='var(--primary)'; this.style.background='white';" onmouseout="this.style.borderColor='var(--border)'; this.style.background='#f8fafc';" onclick="document.getElementById('bulkUploadInput').click()">
+                    <div style="background: var(--k-subtle); border: 1px dashed var(--border); border-radius: 16px; padding: 2rem; text-align: center; cursor: pointer; transition: 0.3s;" onmouseover="this.style.borderColor='var(--primary)'; this.style.background='white';" onmouseout="this.style.borderColor='var(--border)'; this.style.background='var(--k-subtle)';" onclick="document.getElementById('bulkUploadInput').click()">
                         <i data-lucide="upload-cloud" style="width: 48px; height: 48px; color: var(--k-accent-text); margin-bottom: 1rem;"></i>
                         <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 0.5rem;">Upload Employee Data</h3>
                         <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.5rem;">Drag and drop or click to select Excel (.xlsx, .csv) file</p>
@@ -1165,7 +1165,7 @@
                             <div style="background: #fdf2f2; color: var(--k-danger-text); padding: 8px; border-radius: 10px;"><i data-lucide="trash-2"></i></div>
                         </div>
                         <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Profiles moved to trash after 3 days of suspension. Pending permanent deletion.</div>
-                        <button id="btnRetrieveTrash" style="width: 100%; background: #fdf2f2; color: var(--k-danger-text); border: none; padding: 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">Retrieve From Trash</button>
+                        <button id="btnRetrieveTrash" style="width: 100%; background: var(--k-danger-soft); color: var(--k-danger-text); border: none; padding: 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">Retrieve From Trash</button>
                     </div>
 
                     <!-- Permanent Deletion Config -->
@@ -1749,7 +1749,7 @@
                                     <span style="font-size: 0.875rem; font-weight: 600;">David Kim (Resigned)</span>
                                 </div>
                                 <div style="display: flex; gap: 8px;">
-                                    <span class="ai-badge" style="background: #fdf2f2; color: var(--k-danger-text);">Pending HRBP</span>
+                                    <span class="ai-badge" style="background: var(--k-danger-soft); color: var(--k-danger-text);">Pending HRBP</span>
                                     <i data-lucide="video" size="16" style="color: var(--k-accent-text); cursor: pointer;" title="Google Meet Scheduled"></i>
                                 </div>
                             </div>
@@ -1792,7 +1792,7 @@
                     </button>
                 </div>
                 
-                <div style="background: var(--k-subtle); border: 1px dashed var(--border); border-radius: 16px; padding: 2rem; text-align: center; cursor: pointer; transition: 0.3s;" onmouseover="this.style.borderColor='var(--primary)'; this.style.background='white';" onmouseout="this.style.borderColor='var(--border)'; this.style.background='#f8fafc';" onclick="document.getElementById('financeUploadInput').click()">
+                <div style="background: var(--k-subtle); border: 1px dashed var(--border); border-radius: 16px; padding: 2rem; text-align: center; cursor: pointer; transition: 0.3s;" onmouseover="this.style.borderColor='var(--primary)'; this.style.background='white';" onmouseout="this.style.borderColor='var(--border)'; this.style.background='var(--k-subtle)';" onclick="document.getElementById('financeUploadInput').click()">
                     <i data-lucide="upload-cloud" style="width: 48px; height: 48px; color: var(--k-accent-text); margin-bottom: 1rem;"></i>
                     <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 0.5rem;">Upload Employee Finances</h3>
                     <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.5rem;">Drag and drop or click to select Finance Excel (.xlsx, .csv) file</p>
@@ -1940,11 +1940,11 @@
                                         <th style="padding: 10px 12px; width: 40px; text-align: center; border-bottom: 1px solid var(--k-warning-border);">
                                             <input type="checkbox" id="selectAllHold" onchange="toggleSelectAllHold(this.checked)" style="cursor: pointer;">
                                         </th>
-                                        <th style="padding: 10px 12px; font-weight: 700; color: #78350f; border-bottom: 1px solid var(--k-warning-border);">Candidate Name</th>
-                                        <th style="padding: 10px 12px; font-weight: 700; color: #78350f; border-bottom: 1px solid var(--k-warning-border);">Personal Email</th>
-                                        <th style="padding: 10px 12px; font-weight: 700; color: #78350f; border-bottom: 1px solid var(--k-warning-border);">Missing Documents</th>
-                                        <th style="padding: 10px 12px; font-weight: 700; color: #78350f; text-align: center; border-bottom: 1px solid var(--k-warning-border);">Reminders</th>
-                                        <th style="padding: 10px 12px; font-weight: 700; color: #78350f; border-bottom: 1px solid var(--k-warning-border);">Last Alert</th>
+                                        <th style="padding: 10px 12px; font-weight: 700; color: var(--k-warning-text); border-bottom: 1px solid var(--k-warning-border);">Candidate Name</th>
+                                        <th style="padding: 10px 12px; font-weight: 700; color: var(--k-warning-text); border-bottom: 1px solid var(--k-warning-border);">Personal Email</th>
+                                        <th style="padding: 10px 12px; font-weight: 700; color: var(--k-warning-text); border-bottom: 1px solid var(--k-warning-border);">Missing Documents</th>
+                                        <th style="padding: 10px 12px; font-weight: 700; color: var(--k-warning-text); text-align: center; border-bottom: 1px solid var(--k-warning-border);">Reminders</th>
+                                        <th style="padding: 10px 12px; font-weight: 700; color: var(--k-warning-text); border-bottom: 1px solid var(--k-warning-border);">Last Alert</th>
                                     </tr>
                                 </thead>
                                 <tbody id="holdCandidatesBody">
@@ -2641,7 +2641,7 @@
                 
                 if (listContainer) {
                     const itemDiv = document.createElement('div');
-                    itemDiv.style = "display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f8fafc; border-radius: 8px; font-size: 0.875rem; font-weight: 600;";
+                    itemDiv.style = "display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--k-subtle); border-radius: 8px; font-size: 0.875rem; font-weight: 600;";
                     itemDiv.innerHTML = `
                         <span>${data.name}</span>
                         <i data-lucide="trash-2" size="14" style="color: var(--k-danger-text); cursor: pointer;" onclick="deleteLegalEntity('${id}', '${data.name.replace(/'/g, "\\'")}')"></i>
@@ -2683,7 +2683,7 @@
                 
                 if (listContainer) {
                     const itemDiv = document.createElement('div');
-                    itemDiv.style = "display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f8fafc; border-radius: 8px; font-size: 0.875rem; font-weight: 600;";
+                    itemDiv.style = "display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--k-subtle); border-radius: 8px; font-size: 0.875rem; font-weight: 600;";
                     itemDiv.innerHTML = `
                         <span>${data.name}</span>
                         <i data-lucide="trash-2" size="14" style="color: var(--k-danger-text); cursor: pointer;" onclick="deleteBusinessUnit('${id}', '${data.name.replace(/'/g, "\\'")}')"></i>
@@ -2723,7 +2723,7 @@
                     iconContainer.style.color = 'var(--k-danger-text)';
                     iconContainer.innerHTML = '<i data-lucide="trash-2" style="width: 28px; height: 28px;"></i>';
                     confirmBtn.style.background = '#ef4444';
-                    confirmBtn.style.borderColor = '#ef4444';
+                    confirmBtn.style.borderColor = 'var(--k-danger-text)';
                     confirmBtn.style.color = 'white';
                 } else {
                     iconContainer.style.background = 'var(--k-info-soft)';
@@ -2930,7 +2930,7 @@
                     const email = u.email;
                     
                     const row = document.createElement('div');
-                    row.style = 'display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #f8fafc; border-radius: 12px; border: 1px solid var(--border);';
+                    row.style = 'display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--k-subtle); border-radius: 12px; border: 1px solid var(--border);';
                     row.innerHTML = `
                         <div style="text-align: left;">
                             <div style="font-weight: 700; font-size: 0.875rem; color: var(--text-main);">${name}</div>
@@ -3208,7 +3208,7 @@
 
                 const initials = data.initials || (data.name ? data.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() : 'BK');
                 const isMT = initials === 'MT';
-                const avatarBg = isMT ? '#fdf2f2' : '#eff6ff';
+                const avatarBg = isMT ? '#fdf2f2' : 'var(--k-info-soft)';
                 const avatarText = isMT ? '#ef4444' : '#3b82f6';
 
                 approvalDiv.innerHTML = `
@@ -3848,8 +3848,8 @@
             try {
                 const reviews = await getPendingReviews();
                 badge.textContent = `${reviews.length} Pending`;
-                badge.style.background = reviews.length > 0 ? '#fee2e2' : '#ecfdf5';
-                badge.style.color = reviews.length > 0 ? '#ef4444' : '#10b981';
+                badge.style.background = reviews.length > 0 ? 'var(--k-danger-soft)' : 'var(--k-success-soft)';
+                badge.style.color = reviews.length > 0 ? 'var(--k-danger-text)' : 'var(--k-success-text)';
 
                 if (reviews.length === 0) {
                     listEl.innerHTML = '<div style="text-align:center; color:var(--k-success-text); font-size: 0.8rem; padding: 1rem;">✅ All EODs reviewed!</div>';
@@ -4519,20 +4519,20 @@
             <div style="display:flex; flex-direction:column; gap:12px;">
                 <div>
                     <label style="font-size: 0.7rem; font-weight:700; color:var(--k-muted); text-transform:uppercase; display:block; margin-bottom:4px;">Full Name *</label>
-                    <input id="candName" type="text" placeholder="e.g. Arjun Mehta" style="width:100%; padding:10px 14px; border:1px solid var(--k-border); border-radius:10px; font-size: 0.875rem; outline:none; font-family:inherit; box-sizing:border-box;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e2e8f0'">
+                    <input id="candName" type="text" placeholder="e.g. Arjun Mehta" style="width:100%; padding:10px 14px; border:1px solid var(--k-border); border-radius:10px; font-size: 0.875rem; outline:none; font-family:inherit; box-sizing:border-box;" onfocus="this.style.borderColor='var(--k-info-text)'" onblur="this.style.borderColor='#e2e8f0'">
                 </div>
                 <div>
                     <label style="font-size: 0.7rem; font-weight:700; color:var(--k-muted); text-transform:uppercase; display:block; margin-bottom:4px;">Role / Position *</label>
-                    <input id="candRole" type="text" placeholder="e.g. Lead Cloud Architect" style="width:100%; padding:10px 14px; border:1px solid var(--k-border); border-radius:10px; font-size: 0.875rem; outline:none; font-family:inherit; box-sizing:border-box;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e2e8f0'">
+                    <input id="candRole" type="text" placeholder="e.g. Lead Cloud Architect" style="width:100%; padding:10px 14px; border:1px solid var(--k-border); border-radius:10px; font-size: 0.875rem; outline:none; font-family:inherit; box-sizing:border-box;" onfocus="this.style.borderColor='var(--k-info-text)'" onblur="this.style.borderColor='#e2e8f0'">
                 </div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                     <div>
                         <label style="font-size: 0.7rem; font-weight:700; color:var(--k-muted); text-transform:uppercase; display:block; margin-bottom:4px;">Email</label>
-                        <input id="candEmail" type="email" placeholder="email@example.com" style="width:100%; padding:10px 14px; border:1px solid var(--k-border); border-radius:10px; font-size: 0.875rem; outline:none; font-family:inherit; box-sizing:border-box;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e2e8f0'">
+                        <input id="candEmail" type="email" placeholder="email@example.com" style="width:100%; padding:10px 14px; border:1px solid var(--k-border); border-radius:10px; font-size: 0.875rem; outline:none; font-family:inherit; box-sizing:border-box;" onfocus="this.style.borderColor='var(--k-info-text)'" onblur="this.style.borderColor='#e2e8f0'">
                     </div>
                     <div>
                         <label style="font-size: 0.7rem; font-weight:700; color:var(--k-muted); text-transform:uppercase; display:block; margin-bottom:4px;">Phone</label>
-                        <input id="candPhone" type="tel" placeholder="+91 XXXXX XXXXX" style="width:100%; padding:10px 14px; border:1px solid var(--k-border); border-radius:10px; font-size: 0.875rem; outline:none; font-family:inherit; box-sizing:border-box;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e2e8f0'">
+                        <input id="candPhone" type="tel" placeholder="+91 XXXXX XXXXX" style="width:100%; padding:10px 14px; border:1px solid var(--k-border); border-radius:10px; font-size: 0.875rem; outline:none; font-family:inherit; box-sizing:border-box;" onfocus="this.style.borderColor='var(--k-info-text)'" onblur="this.style.borderColor='#e2e8f0'">
                     </div>
                 </div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">

@@ -637,7 +637,7 @@
 
         const statusBadge = document.getElementById('monitorJobStatusBadge');
         if (statusBadge) {
-            statusBadge.style.background = '#f1f5f9';
+            statusBadge.style.background = 'var(--k-subtle)';
             statusBadge.style.color = 'var(--k-muted)';
             statusBadge.textContent = 'Standby';
         }
@@ -768,7 +768,7 @@
                 completed: { bg: 'var(--k-success-soft)', text: 'var(--k-success-text)', label: 'Completed' },
                 partially_completed: { bg: 'var(--k-warning-soft)', text: 'var(--k-warning-text)', label: 'Partially Completed' },
                 failed: { bg: 'var(--k-danger-soft)', text: 'var(--k-danger-text)', label: 'Failed' },
-                standby: { bg: '#f1f5f9', text: 'var(--k-muted)', label: 'Standby' }
+                standby: { bg: 'var(--k-subtle)', text: 'var(--k-muted)', label: 'Standby' }
             };
             const c = colorMap[job.status] || colorMap.completed;
             statusBadge.style.background = c.bg;
@@ -1091,8 +1091,8 @@
         const badge = document.getElementById('aiBuilderCurrentActorBadge');
         if (badge) {
             badge.textContent = newRole;
-            badge.style.background = (newRole === 'employee') ? '#fee2e2' : '#eff6ff';
-            badge.style.color = (newRole === 'employee') ? '#b91c1c' : '#2563eb';
+            badge.style.background = (newRole === 'employee') ? 'var(--k-danger-soft)' : 'var(--k-info-soft)';
+            badge.style.color = (newRole === 'employee') ? 'var(--k-danger-text)' : 'var(--k-info-text)';
         }
         showToast(`Simulation Operator role set to: ${newRole}`);
     };
@@ -1373,7 +1373,7 @@
             if (p.getAttribute('data-filter') === filterStatus) {
                 p.style.background = '#9333ea';
                 p.style.color = 'white';
-                p.style.borderColor = '#9333ea';
+                p.style.borderColor = 'var(--k-violet-text)';
             } else {
                 p.style.background = 'white';
                 p.style.color = 'var(--k-text-2)';

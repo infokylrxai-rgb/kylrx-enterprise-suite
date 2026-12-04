@@ -5178,27 +5178,27 @@ function renderParsedGratuityMasterPreview(fileName, sheetName, records, errors 
             const nominee = r['Nominee Details Status'] || r.nomineeStatus || 'VERIFIED';
             const payStatus = r['Payment Status'] || (r.settlement?.paymentStatus) || 'ACCRUING';
 
-            let eligColor = '#059669';
-            let eligBg = '#ecfdf5';
+            let eligColor = 'var(--k-success-text)';
+            let eligBg = 'var(--k-success-soft)';
             if (eligStatus === 'NOT_ELIGIBLE') {
-                eligColor = '#b45309';
-                eligBg = '#fffbeb';
+                eligColor = 'var(--k-warning-text)';
+                eligBg = 'var(--k-warning-soft)';
             } else if (eligStatus === 'EXEMPTED') {
-                eligColor = '#64748b';
-                eligBg = '#f1f5f9';
+                eligColor = 'var(--k-muted)';
+                eligBg = 'var(--k-subtle)';
             }
 
-            let payColor = '#334155';
-            let payBg = '#f8fafc';
+            let payColor = 'var(--k-text-2)';
+            let payBg = 'var(--k-subtle)';
             if (payStatus === 'DISBURSED') {
-                payColor = '#059669';
-                payBg = '#ecfdf5';
+                payColor = 'var(--k-success-text)';
+                payBg = 'var(--k-success-soft)';
             } else if (payStatus === 'PENDING_SETTLEMENT') {
-                payColor = '#c2410c';
-                payBg = '#fff7ed';
+                payColor = 'var(--k-warning-text)';
+                payBg = 'var(--k-warning-soft)';
             } else if (payStatus === 'APPROVED') {
-                payColor = '#2563eb';
-                payBg = '#eff6ff';
+                payColor = 'var(--k-info-text)';
+                payBg = 'var(--k-info-soft)';
             }
 
             return `
@@ -5363,11 +5363,11 @@ async function renderOnboardingGratuityMasterTable() {
                             const elig = r.eligibilityStatus || 'VESTED';
                             const pStatus = r.settlement?.paymentStatus || r.paymentStatus || 'ACCRUING';
 
-                            let eligBg = elig === 'VESTED' || elig === 'ELIGIBLE' ? '#ecfdf5' : (elig === 'NOT_ELIGIBLE' ? '#fffbeb' : '#f1f5f9');
-                            let eligColor = elig === 'VESTED' || elig === 'ELIGIBLE' ? '#059669' : (elig === 'NOT_ELIGIBLE' ? '#b45309' : '#64748b');
+                            let eligBg = elig === 'VESTED' || elig === 'ELIGIBLE' ? 'var(--k-success-soft)' : (elig === 'NOT_ELIGIBLE' ? 'var(--k-warning-soft)' : 'var(--k-subtle)');
+                            let eligColor = elig === 'VESTED' || elig === 'ELIGIBLE' ? 'var(--k-success-text)' : (elig === 'NOT_ELIGIBLE' ? 'var(--k-warning-text)' : 'var(--k-muted)');
 
-                            let payBg = pStatus === 'DISBURSED' ? '#ecfdf5' : (pStatus === 'PENDING_SETTLEMENT' ? '#fff7ed' : '#f8fafc');
-                            let payColor = pStatus === 'DISBURSED' ? '#059669' : (pStatus === 'PENDING_SETTLEMENT' ? '#c2410c' : '#334155');
+                            let payBg = pStatus === 'DISBURSED' ? 'var(--k-success-soft)' : (pStatus === 'PENDING_SETTLEMENT' ? 'var(--k-warning-soft)' : 'var(--k-subtle)');
+                            let payColor = pStatus === 'DISBURSED' ? 'var(--k-success-text)' : (pStatus === 'PENDING_SETTLEMENT' ? 'var(--k-warning-text)' : 'var(--k-text-2)');
 
                             return `
                                 <tr>
@@ -6410,7 +6410,7 @@ function renderParsedRolePermissionPreview(fileName, sheetName, records, firesto
     if (roleTotalActiveDisplay) roleTotalActiveDisplay.textContent = activeCount;
 
     if (parsedRolePermissionTableBody) {
-        const badgeHelper = window.KylrxRbacUIController ? window.KylrxRbacUIController.getBadgeStyle : (p) => 'background: #f1f5f9; color: var(--k-text-2);';
+        const badgeHelper = window.KylrxRbacUIController ? window.KylrxRbacUIController.getBadgeStyle : (p) => 'background: var(--k-subtle); color: var(--k-text-2);';
 
         parsedRolePermissionTableBody.innerHTML = records.map((r, i) => {
             const isRole = String(r.Role_Code_or_Employee_Code).startsWith('ROLE_');
@@ -6898,7 +6898,7 @@ function renderParsedPayrollComponentPreview(fileName, sheetName, records, fires
                 'Deduction': 'background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border);',
                 'Reimbursement': 'background: var(--k-info-soft); color: var(--k-info-text); border: 1px solid var(--k-info-border);',
                 'Employer_Contribution': 'background: var(--k-violet-soft); color: var(--k-violet-text); border: 1px solid var(--k-violet-border);'
-            }[r.Component_Type] || 'background: #f1f5f9; color: var(--k-text-2);';
+            }[r.Component_Type] || 'background: var(--k-subtle); color: var(--k-text-2);';
 
             const valDisplay = r.Calculation_Method === 'Percentage'
                 ? `${r.Value_or_Percentage}% of ${r.Percentage_Basis || 'BASIC'}`

@@ -675,7 +675,7 @@
                 const json = await api('/criteria-matrix');
                 const { criteria, overallStatus, passRate } = json.data;
                 badge.innerText = `${passRate} ${overallStatus}`;
-                badge.style.color = overallStatus === 'PASSED' ? '#059669' : '#d97706';
+                badge.style.color = overallStatus === 'PASSED' ? 'var(--k-success-text)' : 'var(--k-warning-text)';
 
                 container.innerHTML = '';
                 criteria.forEach(c => {

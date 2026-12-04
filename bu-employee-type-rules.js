@@ -1181,9 +1181,9 @@
                 if (icon) icon.className = 'fas fa-check-circle';
             } else {
                 pill.classList.remove('active');
-                pill.style.background = '#f1f5f9';
+                pill.style.background = 'var(--k-subtle)';
                 pill.style.color = 'var(--k-muted)';
-                pill.style.borderColor = '#cbd5e1';
+                pill.style.borderColor = 'var(--k-muted)';
                 const icon = pill.querySelector('i');
                 if (icon) icon.className = 'fas fa-circle';
             }

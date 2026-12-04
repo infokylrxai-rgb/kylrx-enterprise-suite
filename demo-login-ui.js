@@ -48,7 +48,7 @@ export const DEMO_MODAL_HTML = `  <!-- Demo Roles Selector Modal -->
 
       <div style="display:flex; flex-direction:column; gap:12px;">
         <!-- Super Admin Card -->
-        <div id="selectSuperAdmin" style="border:1.5px solid var(--k-border); border-radius:14px; padding:14px; cursor:pointer; transition:0.2s; background:var(--k-subtle);" onmouseover="this.style.borderColor='#2563eb'; this.style.background='var(--k-info-soft)';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
+        <div id="selectSuperAdmin" style="border:1.5px solid var(--k-border); border-radius:14px; padding:14px; cursor:pointer; transition:0.2s; background:var(--k-subtle);" onmouseover="this.style.borderColor='#2563eb'; this.style.background='var(--k-info-soft)';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='var(--k-subtle)';">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <span style="font-weight:700; font-size:0.95rem; color:var(--k-text);">Super Admin</span>
             <span style="font-size:0.7rem; font-weight:700; background:var(--k-accent-soft); color:var(--k-accent-text); padding:2px 8px; border-radius:20px;">Full Access</span>
@@ -58,7 +58,7 @@ export const DEMO_MODAL_HTML = `  <!-- Demo Roles Selector Modal -->
         </div>
 
         <!-- HR Admin Card -->
-        <div id="selectHrAdmin" style="border:1.5px solid var(--k-border); border-radius:14px; padding:14px; cursor:pointer; transition:0.2s; background:var(--k-subtle);" onmouseover="this.style.borderColor='#059669'; this.style.background='var(--k-success-soft)';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
+        <div id="selectHrAdmin" style="border:1.5px solid var(--k-border); border-radius:14px; padding:14px; cursor:pointer; transition:0.2s; background:var(--k-subtle);" onmouseover="this.style.borderColor='#059669'; this.style.background='var(--k-success-soft)';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='var(--k-subtle)';">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <span style="font-weight:700; font-size:0.95rem; color:var(--k-text);">HR Admin</span>
             <span style="font-size:0.7rem; font-weight:700; background:var(--k-success-soft); color:var(--k-success-text); padding:2px 8px; border-radius:20px;">HRMS Console</span>
@@ -68,7 +68,7 @@ export const DEMO_MODAL_HTML = `  <!-- Demo Roles Selector Modal -->
         </div>
 
         <!-- Manager Card -->
-        <div id="selectManager" style="border:1.5px solid var(--k-border); border-radius:14px; padding:14px; cursor:pointer; transition:0.2s; background:var(--k-subtle);" onmouseover="this.style.borderColor='#a855f7'; this.style.background='var(--k-violet-soft)';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
+        <div id="selectManager" style="border:1.5px solid var(--k-border); border-radius:14px; padding:14px; cursor:pointer; transition:0.2s; background:var(--k-subtle);" onmouseover="this.style.borderColor='#a855f7'; this.style.background='var(--k-violet-soft)';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='var(--k-subtle)';">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <span style="font-weight:700; font-size:0.95rem; color:var(--k-text);">Manager (Cybersecurity)</span>
             <span style="font-size:0.7rem; font-weight:700; background:var(--k-violet-soft); color:var(--k-violet-text); padding:2px 8px; border-radius:20px;">Command Center</span>
@@ -78,7 +78,7 @@ export const DEMO_MODAL_HTML = `  <!-- Demo Roles Selector Modal -->
         </div>
 
         <!-- Employee Card -->
-        <div id="selectEmployee" style="border:1.5px solid var(--k-border); border-radius:14px; padding:14px; cursor:pointer; transition:0.2s; background:var(--k-subtle);" onmouseover="this.style.borderColor='#f97316'; this.style.background='var(--k-warning-soft)';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
+        <div id="selectEmployee" style="border:1.5px solid var(--k-border); border-radius:14px; padding:14px; cursor:pointer; transition:0.2s; background:var(--k-subtle);" onmouseover="this.style.borderColor='#f97316'; this.style.background='var(--k-warning-soft)';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='var(--k-subtle)';">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <span style="font-weight:700; font-size:0.95rem; color:var(--k-text);">Employee (Engineering)</span>
             <span style="font-size:0.7rem; font-weight:700; background:var(--k-warning-soft); color:var(--k-warning-text); padding:2px 8px; border-radius:20px;">Self-Service</span>

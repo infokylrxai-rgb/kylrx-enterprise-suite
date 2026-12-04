@@ -1010,8 +1010,8 @@ async function syncWorkflowToBackendAndFirebase(workflow = currentWorkflow) {
         pill.innerHTML = backendSynced
             ? '<i data-lucide="database" size="12"></i> Firebase: Connected (Saved)'
             : '<i data-lucide="database" size="12"></i> Firebase: Not saved';
-        pill.style.background = backendSynced ? '#ecfdf5' : '#fef2f2';
-        pill.style.color = backendSynced ? '#059669' : '#b91c1c';
+        pill.style.background = backendSynced ? 'var(--k-success-soft)' : 'var(--k-danger-soft)';
+        pill.style.color = backendSynced ? 'var(--k-success-text)' : 'var(--k-danger-text)';
         pill.style.borderColor = backendSynced ? '#a7f3d0' : '#fecaca';
         if (window.lucide) lucide.createIcons();
     }

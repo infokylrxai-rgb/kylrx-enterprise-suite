@@ -178,7 +178,7 @@
                 return {
                     label: 'Not Seeded',
                     status: 'NOT_SEEDED',
-                    bg: '#f1f5f9',
+                    bg: 'var(--k-subtle)',
                     color: 'var(--k-muted)',
                     border: '#cbd5e1',
                     icon: 'minus-circle'
@@ -188,7 +188,7 @@
                 return {
                     label: 'Not Initiated',
                     status: 'NOT_INITIATED',
-                    bg: '#f8fafc',
+                    bg: 'var(--k-subtle)',
                     color: 'var(--k-muted)',
                     border: '#e2e8f0',
                     icon: 'shield-alert'
@@ -206,7 +206,7 @@
             case 'ACTIVE':
                 return { label: 'Active', bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', border: 'var(--k-success-border)' };
             case 'INACTIVE':
-                return { label: 'Inactive', bg: '#f1f5f9', color: 'var(--k-text-2)', border: '#cbd5e1' };
+                return { label: 'Inactive', bg: 'var(--k-subtle)', color: 'var(--k-text-2)', border: '#cbd5e1' };
             case 'BLOCKED':
                 return { label: 'Blocked', bg: 'var(--k-danger-soft)', color: 'var(--k-danger-text)', border: 'var(--k-danger-border)' };
             default:

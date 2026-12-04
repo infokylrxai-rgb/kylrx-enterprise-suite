@@ -1552,8 +1552,8 @@ function renderEmployeeCards(employees) {
         const l1Display = resolveMgrDisplay(l1Id);
         const l2Display = resolveMgrDisplay(l2Id);
 
-        const roleBg = isManager ? '#fee2e2' : ((emp.role || '').toLowerCase() === 'superadmin' ? '#e0e7ff' : ((emp.role || '').toLowerCase() === 'hradmin' || (emp.role || '').toLowerCase() === 'hrms' ? '#fce7f3' : '#dcfce7'));
-        const roleColor = isManager ? '#ef4444' : ((emp.role || '').toLowerCase() === 'superadmin' ? '#4338ca' : ((emp.role || '').toLowerCase() === 'hradmin' || (emp.role || '').toLowerCase() === 'hrms' ? '#db2777' : '#10b981'));
+        const roleBg = isManager ? 'var(--k-danger-soft)' : ((emp.role || '').toLowerCase() === 'superadmin' ? 'var(--k-violet-soft)' : ((emp.role || '').toLowerCase() === 'hradmin' || (emp.role || '').toLowerCase() === 'hrms' ? 'var(--k-danger-soft)' : 'var(--k-success-soft)'));
+        const roleColor = isManager ? 'var(--k-danger-text)' : ((emp.role || '').toLowerCase() === 'superadmin' ? 'var(--k-violet-text)' : ((emp.role || '').toLowerCase() === 'hradmin' || (emp.role || '').toLowerCase() === 'hrms' ? 'var(--k-danger-text)' : 'var(--k-success-text)'));
         const roleLabel = (emp.role || 'employee').toLowerCase() === 'hradmin' ? 'HR ADMIN' : (emp.role || 'employee').toUpperCase();
 
         return `

@@ -158,7 +158,7 @@
                 return {
                     label: 'Inactive',
                     status: 'INACTIVE',
-                    bg: '#f1f5f9',
+                    bg: 'var(--k-subtle)',
                     color: 'var(--k-text-2)',
                     border: '#cbd5e1',
                     icon: 'minus-circle'
@@ -185,7 +185,7 @@
                 return {
                     label: status || 'Pending',
                     status: 'PENDING',
-                    bg: '#f8fafc',
+                    bg: 'var(--k-subtle)',
                     color: 'var(--k-muted)',
                     border: '#e2e8f0',
                     icon: 'clock'
@@ -272,7 +272,7 @@
                 return {
                     label: 'Not Applicable',
                     status: 'NOT_APPLICABLE',
-                    bg: '#f8fafc',
+                    bg: 'var(--k-subtle)',
                     color: 'var(--k-muted)',
                     border: '#e2e8f0',
                     icon: 'minus'

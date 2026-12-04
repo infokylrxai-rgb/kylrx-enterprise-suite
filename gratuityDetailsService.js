@@ -314,7 +314,7 @@
             case 'NOT_ELIGIBLE':
                 return { label: 'Not Vested (<5 Yrs)', bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', border: 'var(--k-warning-border)', icon: 'clock' };
             case 'EXEMPTED':
-                return { label: 'Exempted', bg: '#f1f5f9', color: 'var(--k-text-2)', border: '#cbd5e1', icon: 'shield-off' };
+                return { label: 'Exempted', bg: 'var(--k-subtle)', color: 'var(--k-text-2)', border: '#cbd5e1', icon: 'shield-off' };
             default:
                 return { label: s, bg: 'var(--k-info-soft)', color: 'var(--k-info-text)', border: 'var(--k-info-border)', icon: 'help-circle' };
         }
@@ -336,7 +336,7 @@
                 return { label: 'Forfeited (§4(6))', bg: 'var(--k-danger-soft)', color: 'var(--k-danger-text)', border: 'var(--k-danger-border)', icon: 'x-circle' };
             case 'ACCRUING':
             default:
-                return { label: 'Accruing Liability', bg: '#f8fafc', color: 'var(--k-text-2)', border: '#e2e8f0', icon: 'trending-up' };
+                return { label: 'Accruing Liability', bg: 'var(--k-subtle)', color: 'var(--k-text-2)', border: '#e2e8f0', icon: 'trending-up' };
         }
     }
 
@@ -380,7 +380,7 @@
   <meta charset="UTF-8">
   <title>FORM I - Notice of Claim for Gratuity - ${empId}</title>
   <style>
-    body { font-family: 'Georgia', serif; color: var(--k-text); line-height: 1.6; margin: 0; padding: 40px; background: #f8fafc; }
+    body { font-family: 'Georgia', serif; color: var(--k-text); line-height: 1.6; margin: 0; padding: 40px; background: var(--k-subtle); }
     .form-container { max-width: 780px; margin: 0 auto; background: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
     .title-block { text-align: center; margin-bottom: 24px; border-bottom: 2px solid #0f172a; padding-bottom: 16px; }
     .title-block h2 { margin: 0; font-size: 20px; text-transform: uppercase; font-weight: 800; color: var(--k-text); }

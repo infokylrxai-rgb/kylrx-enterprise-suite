@@ -399,7 +399,7 @@ function renderPreviewResults(raw) {
             liveBadge.style.borderColor = 'var(--k-success-border)';
             liveBadge.innerHTML = `<span style="width: 6px; height: 6px; border-radius: 50%; background: var(--k-success); display: inline-block;"></span> Firebase Cloud Live (${data.collection || window.FIREBASE_PROJECT_ID || ''})`;
         } else {
-            liveBadge.style.background = '#f8fafc';
+            liveBadge.style.background = 'var(--k-subtle)';
             liveBadge.style.color = 'var(--k-muted)';
             liveBadge.style.borderColor = '#e2e8f0';
             liveBadge.innerHTML = `<span style="width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; display: inline-block;"></span> Baseline Model`;

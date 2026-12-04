@@ -109,7 +109,7 @@
                                     </span>
 
                                     <!-- Mandatory / Optional Flag -->
-                                    <span style="display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; font-size: 0.68rem; font-weight: 700; ${step.isMandatory ? 'background: var(--k-danger-soft); color: var(--k-danger-text);' : 'background: #f1f5f9; color: var(--k-muted);'}">
+                                    <span style="display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; font-size: 0.68rem; font-weight: 700; ${step.isMandatory ? 'background: var(--k-danger-soft); color: var(--k-danger-text);' : 'background: var(--k-subtle); color: var(--k-muted);'}">
                                         ${step.isMandatory ? 'Mandatory' : 'Optional'}
                                     </span>
                                 </div>

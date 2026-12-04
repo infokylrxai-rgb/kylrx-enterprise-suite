@@ -359,8 +359,8 @@
         }
 
         container.innerHTML = filtered.map(trigger => {
-            const severityColor = trigger.severity === 'critical' ? '#ef4444' : (trigger.severity === 'warning' ? '#f59e0b' : '#3b82f6');
-            const severityBg = trigger.severity === 'critical' ? '#fee2e2' : (trigger.severity === 'warning' ? '#fef3c7' : '#eff6ff');
+            const severityColor = trigger.severity === 'critical' ? 'var(--k-danger-text)' : (trigger.severity === 'warning' ? 'var(--k-warning-text)' : 'var(--k-info-text)');
+            const severityBg = trigger.severity === 'critical' ? 'var(--k-danger-soft)' : (trigger.severity === 'warning' ? 'var(--k-warning-soft)' : 'var(--k-info-soft)');
 
             const paramPills = (trigger.parameters || []).map(p => `
                 <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-family: monospace; font-size: 0.72rem; background: var(--k-subtle); color: var(--k-text-2); border: 1px solid var(--k-border);">
@@ -809,8 +809,8 @@ await eventBus.emit('${trigger.eventKey}', {<br/>
         if (!terminal) return;
 
         const isTriggered = result.conditionMet;
-        const verdictBg = isTriggered ? '#fee2e2' : '#f0fdf4';
-        const verdictColor = isTriggered ? '#991b1b' : '#166534';
+        const verdictBg = isTriggered ? 'var(--k-danger-soft)' : 'var(--k-success-soft)';
+        const verdictColor = isTriggered ? 'var(--k-danger-text)' : 'var(--k-success-text)';
         const verdictBorder = isTriggered ? '#f87171' : '#86efac';
 
         let html = `

@@ -231,7 +231,7 @@
             : `${rule.employerContributionRate}`;
 
         return `
-            <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s ease;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'">
+            <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s ease;" onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background='white'">
                 <td style="padding: 14px 18px;">
                     <div style="font-weight: 800; color: var(--k-text); font-size: 0.88rem;">${rule.complianceName}</div>
                     <div style="font-family: monospace; font-size: 0.72rem; color: var(--k-muted); margin-top: 2px;">${rule.complianceCode}</div>

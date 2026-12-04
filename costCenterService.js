@@ -724,7 +724,7 @@
                                     : '<span style="color: var(--k-danger-text); background: var(--k-danger-soft); padding: 3px 10px; border-radius: 20px; font-weight: 700; font-size: 0.75rem; border: 1px solid var(--k-danger-border);">Inactive (No)</span>';
 
                                 return `
-                                    <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'">
+                                    <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s;" onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background='white'">
                                         <td style="padding: 12px 16px; font-family: monospace; font-weight: 700; color: var(--k-accent-text);">
                                             ${cc.costCenterCode}
                                         </td>
