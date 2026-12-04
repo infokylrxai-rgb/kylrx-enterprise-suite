@@ -459,21 +459,23 @@
                 </div>
             </header>
             
+<!-- this unit's own figures (renderWorkforceData); they used to be fixed text: "Turnover 1.2%",
+     "4 open positions - 2 Engineering, 2 Design", "Talent AI Score High" -->
 <div class="widget-grid" style="grid-template-columns: 1fr 1fr 1fr;">
     <div class="card">
-        <div class="card-header"><h2>Turnover Rate</h2></div>
-        <div style="font-size: 2.25rem; font-weight: 800; color: var(--success);">1.2%</div>
-        <div style="font-size: 0.8rem; color: var(--success); font-weight: 700; margin-top: 5px;">Below industry average</div>
+        <div class="card-header"><h2>Team Members</h2></div>
+        <div style="font-size: 2.25rem; font-weight: 800; color: var(--text-main);" id="mgrTeamCount">-</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 5px;">People in this unit</div>
     </div>
     <div class="card">
-        <div class="card-header"><h2>Open Positions</h2></div>
-        <div style="font-size: 2.25rem; font-weight: 800; color: var(--text-main);">4</div>
-        <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 5px;">2 Engineering, 2 Design</div>
+        <div class="card-header"><h2>Active</h2></div>
+        <div style="font-size: 2.25rem; font-weight: 800; color: var(--text-main);" id="mgrActiveCount">-</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 5px;">Currently active</div>
     </div>
     <div class="card">
-        <div class="card-header"><h2>Talent AI Score</h2></div>
-        <div style="font-size: 2.25rem; font-weight: 800; color: var(--k-violet-text);">High</div>
-        <div style="font-size: 0.8rem; color: var(--k-violet-text); font-weight: 700; margin-top: 5px;">Excellent retention indicators</div>
+        <div class="card-header"><h2>Joined Recently</h2></div>
+        <div style="font-size: 2.25rem; font-weight: 800; color: var(--text-main);" id="mgrNewCount">-</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 5px;">In the last 90 days</div>
     </div>
 </div>
 <!-- Recruitment Copilot: an optional integration, shown only when the organization has it on -->
@@ -893,6 +895,11 @@
         }
 
         function renderWorkforceData(users) {
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            const since = Date.now() - 90 * 86400000;
+            set('mgrTeamCount', users.length);
+            set('mgrActiveCount', users.filter(u => /active|online/i.test(String(u.status || 'Active'))).length);
+            set('mgrNewCount', users.filter(u => { const d = new Date(u.joiningDate || u.dateOfJoining || 0); return !isNaN(d) && d.getTime() >= since; }).length);
             const tbody = document.querySelector('table tbody');
             if (!tbody) return;
             

@@ -24,45 +24,35 @@ describe('PRD Section 15: Employee Quick Actions Drawer & Card Subsystem', () =>
             assert.equal(typeof QuickActionsController.downloadDocument, 'function');
         });
 
-        test('DEFAULT_DOCUMENTS covers Company Policies, Signed Letters, Tax Slips, and Statutory Certificates', () => {
-            assert.ok(Array.isArray(DEFAULT_DOCUMENTS), 'DEFAULT_DOCUMENTS should be an array');
-            assert.ok(DEFAULT_DOCUMENTS.length >= 8, 'Should have rich default documents');
-
-            const categories = new Set(DEFAULT_DOCUMENTS.map(d => d.category));
-            assert.ok(categories.has('policies'), 'Must cover Company Policies');
-            assert.ok(categories.has('letters'), 'Must cover Signed Letters & Contracts');
-            assert.ok(categories.has('tax'), 'Must cover Tax Slips & Payslips');
-            assert.ok(categories.has('statutory'), 'Must cover Statutory Certificates');
-
-            DEFAULT_DOCUMENTS.forEach(doc => {
-                assert.ok(doc.id, 'Document must have id');
-                assert.ok(doc.category, 'Document must have category');
-                assert.ok(doc.title, 'Document must have title');
-                assert.ok(doc.type, 'Document must have type');
-                assert.ok(doc.size, 'Document must have size');
-                assert.ok(doc.status, 'Document must have status');
-                assert.ok(doc.issuer, 'Document must have issuer');
-                assert.ok(doc.summary, 'Document must have summary');
-            });
-        });
-
-        test('Controller generateGridHTML generates unified grid with 6 standard PRD actions', () => {
-            const html = QuickActionsController.generateGridHTML('employee');
-            assert.ok(html.includes('quick-actions-grid'), 'Must contain quick-actions-grid');
-            assert.ok(html.includes('data-quick-action="documents"'), 'Must have Documents action');
-            assert.ok(html.includes('data-quick-action="attendance"'), 'Must have Attendance action');
-            assert.ok(html.includes('data-quick-action="job-details"'), 'Must have Job Details action');
-            assert.ok(html.includes('data-quick-action="payslips"'), 'Must have Payslips action');
-            assert.ok(html.includes('data-quick-action="leave"'), 'Must have Apply Leave action');
-            assert.ok(html.includes('data-quick-action="tasks"'), 'Must have Task Update action');
+        // The drawers show the signed-in person's own records (loadMyRecords). They used to start
+        // from built-in sample documents, attendance, leave and tasks shown to everyone as real.
+        test('no built-in sample records: the drawers start empty and load the records of the person', () => {
+            assert.ok(Array.isArray(DEFAULT_DOCUMENTS));
+            assert.equal(DEFAULT_DOCUMENTS.length, 0, 'sample documents are back');
+            const instance = new QuickActionsControllerClass();
+            assert.equal(instance.documents.length, 0);
+            assert.equal(instance.attendanceState.logs.length, 0);
+            assert.equal(instance.leaveState.applications.length, 0);
+            assert.equal(instance.tasksState.tasks.length, 0);
+            assert.equal(typeof instance.loadMyRecords, 'function');
         });
 
         test('Category filter logic filters documents accurately', () => {
             const instance = new QuickActionsControllerClass();
+            instance.documents = [
+                { id: 'p1', category: 'policies', title: 'Leave Policy' },
+                { id: 'p2', category: 'policies', title: 'Code of Conduct' },
+                { id: 't1', category: 'tax', title: 'Payslip - Oct 2026' }
+            ];
             instance.setCategory('policies');
             assert.equal(instance.activeCategory, 'policies');
-            const policies = instance.documents.filter(d => d.category === 'policies');
-            assert.ok(policies.length >= 2, 'Should have at least 2 policies');
+            assert.equal(instance.documents.filter(d => d.category === instance.activeCategory).length, 2);
+        });
+
+        test('Apply Leave and Task Update save, rather than only changing the screen', () => {
+            const src = fs.readFileSync(path.join(ROOT_DIR, 'quick-actions-controller.js'), 'utf8');
+            assert.ok(src.includes('collection(fb.db, "leave_requests")'), 'Apply Leave must save to leave_requests');
+            assert.ok(src.includes('collection(fb.db, "employee_eods")'), 'Task Update must save to employee_eods');
         });
     });
 

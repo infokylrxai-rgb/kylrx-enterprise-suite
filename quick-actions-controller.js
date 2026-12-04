@@ -16,108 +16,13 @@
     }
 }(typeof self !== 'undefined' ? self : this, function () {
 
-// Sample Document Repository Data conforming to PRD Section 15
-const DEFAULT_DOCUMENTS = [
-    {
-        id: "DOC-POL-001",
-        category: "policies",
-        title: "Kylrx AI Employee Code of Conduct (v2.4)",
-        type: "PDF Policy",
-        size: "1.4 MB",
-        date: "2026-01-15",
-        status: "Active & Verified",
-        issuer: "People Operations & Compliance",
-        summary: "Comprehensive guidelines covering ethical conduct, confidentiality, non-solicitation, and workplace harassment policies."
-    },
-    {
-        id: "DOC-POL-002",
-        category: "policies",
-        title: "Information Security & Hybrid Work Protocol",
-        type: "PDF Policy",
-        size: "820 KB",
-        date: "2026-02-01",
-        status: "Active & Verified",
-        issuer: "Information Security Group",
-        summary: "Mandatory protocols for enterprise VPN access, biometric punch verification, clean desk policies, and device security."
-    },
-    {
-        id: "DOC-LTR-001",
-        category: "letters",
-        title: "Executive Employment Agreement & Offer Letter",
-        type: "Signed Contract",
-        size: "2.1 MB",
-        date: "2025-08-10",
-        status: "Digitally Signed",
-        issuer: "Executive HR & Talent Acquisition",
-        summary: "Official appointment contract detailing designation, compensation structure, notice period, and statutory terms."
-    },
-    {
-        id: "DOC-LTR-002",
-        category: "letters",
-        title: "Mutual Non-Disclosure Agreement (NDA)",
-        type: "Signed Agreement",
-        size: "950 KB",
-        date: "2025-08-10",
-        status: "Digitally Signed",
-        issuer: "Legal & Corporate Governance",
-        summary: "Proprietary information protection and intellectual property assignment covenants."
-    },
-    {
-        id: "DOC-TAX-001",
-        category: "tax",
-        title: "Form 16 Part-A & Part-B (AY 2026-27)",
-        type: "Statutory Tax Certificate",
-        size: "1.8 MB",
-        date: "2026-06-30",
-        status: "Digitally Certified",
-        issuer: "Finance & Payroll Department",
-        summary: "Annual TDS deduction statement and tax computation certificate verified under Section 203 of the Income-tax Act."
-    },
-    {
-        id: "DOC-TAX-002",
-        category: "tax",
-        title: "Monthly Salary Disbursement Voucher (Sep 2026)",
-        type: "Payslip Voucher",
-        size: "420 KB",
-        date: "2026-09-30",
-        status: "Processed & Reconciled",
-        issuer: "Kylrx Automated Payroll Engine",
-        summary: "Detailed breakdown of Basic, HRA, Special Allowance, PF, ESIC, Professional Tax, and net bank disbursement."
-    },
-    {
-        id: "DOC-STC-001",
-        category: "statutory",
-        title: "EPFO UAN Membership Card (Universal Account)",
-        type: "Statutory Identity",
-        size: "650 KB",
-        date: "2025-08-15",
-        status: "Verified with EPFO",
-        issuer: "Ministry of Labour & Employment",
-        summary: "Universal Account Number linkage certificate with KYC verification details."
-    },
-    {
-        id: "DOC-STC-002",
-        category: "statutory",
-        title: "ESIC Insurance Card (IP Verification)",
-        type: "Social Security",
-        size: "520 KB",
-        date: "2025-08-15",
-        status: "Verified with ESIC",
-        issuer: "Employees' State Insurance Corporation",
-        summary: "Insured Person (IP) identification certificate, registered dispensary details, and family benefits entitlement."
-    },
-    {
-        id: "DOC-STC-003",
-        category: "statutory",
-        title: "PAN & Aadhaar e-KYC Verification Certificate",
-        type: "Government Identity",
-        size: "1.1 MB",
-        date: "2025-08-12",
-        status: "UIDAI / NSDL Linked",
-        issuer: "Income Tax & UIDAI Gateway",
-        summary: "Verified statutory identity records linking Aadhaar, PAN, and employee bank account."
-    }
-];
+/*
+ * The drawers show the signed-in person's own records (loadMyRecords): their payslips, the
+ * organization's policies, their leave requests and task reports, their attendance. They used
+ * to start from built-in samples - a fixed code of conduct and letters, September punch times,
+ * leave balances of 8/10/14, four invented tasks - shown to every employee as if real.
+ */
+const DEFAULT_DOCUMENTS = [];
 
 class QuickActionsControllerClass {
     constructor() {
@@ -130,49 +35,36 @@ class QuickActionsControllerClass {
 
         // In-page interactive Attendance State
         this.attendanceState = {
-            isPunchedIn: true,
-            punchInTime: "09:14 AM",
-            shiftDuration: "6h 18m",
+            isPunchedIn: false,
+            punchInTime: "",
+            shiftDuration: "",
             isOnBreak: false,
             clockTimer: null,
-            logs: [
-                { date: "Today (30 Sep 2026)", in: "09:14 AM", out: "--:--", hours: "6h 18m", status: "Active Shift", type: "success" },
-                { date: "29 Sep 2026", in: "09:02 AM", out: "06:18 PM", hours: "8h 46m", status: "On Time", type: "success" },
-                { date: "28 Sep 2026", in: "09:28 AM", out: "06:35 PM", hours: "8h 37m", status: "Grace Used", type: "warning" },
-                { date: "27 Sep 2026", in: "08:55 AM", out: "06:10 PM", hours: "8h 45m", status: "Early Bird", type: "success" }
-            ]
+            logs: []
         };
 
         // In-page interactive Leave State
         this.leaveState = {
-            balances: { cl: 8, sl: 10, pl: 14, comp: 2 },
-            applications: [
-                { type: "Casual Leave (CL)", dates: "2026-10-14 to 2026-10-15", days: "2 Days", reason: "Family commitment", status: "Approved", statusClass: "success" },
-                { type: "Sick Leave (SL)", dates: "2026-09-18", days: "1 Day", reason: "Viral fever", status: "Approved", statusClass: "success" }
-            ]
+            balances: null,          // shown as "-" until the organization records balances
+            applications: []
         };
 
         // In-page interactive Tasks & Standup State
         this.tasksState = {
-            todayTarget: 4,
-            completedCount: 3,
-            inProgressCount: 1,
-            tasks: [
-                { id: "T-101", project: "Enterprise Suite Core", title: "Review in-page Quick Action submodules", hours: "3.0h", status: "Completed", done: true },
-                { id: "T-102", project: "Payroll Disbursement Engine", title: "Verify bank transfer batch authorization schema", hours: "2.0h", status: "Completed", done: true },
-                { id: "T-103", project: "AI Command Hub", title: "Check anomaly triggers & inactivity radar telemetry", hours: "1.5h", status: "Completed", done: true },
-                { id: "T-104", project: "Operations & Statutory", title: "Audit monthly Form 16 Part A/B digital signatures", hours: "1.0h", status: "In Progress", done: false }
-            ]
+            todayTarget: 0,
+            completedCount: 0,
+            inProgressCount: 0,
+            tasks: []
         };
 
         // TVC Workforce Telemetry Connection State
         this.tvcState = {
-            isConnected: true,
-            status: "Active", // 'Active' | 'Break' | 'Idle'
-            nodeId: "TVC-NODE-9021",
-            latency: "12ms",
-            focusScore: 98,
-            aiEfficiency: 94,
+            isConnected: false,
+            status: "Idle", // 'Active' | 'Break' | 'Idle'
+            nodeId: "",
+            latency: "",
+            focusScore: null,
+            aiEfficiency: null,
             isPanelOpen: true
         };
 
@@ -398,6 +290,7 @@ class QuickActionsControllerClass {
      * to preview and download company policies, signed letters, tax slips, and uploaded statutory certificates.
      */
     openDocumentDrawer(employeeId = null) {
+        this.loadMyRecords("documents");
         this.ensureDrawerDOM();
         const drawer = document.getElementById("quickActionsDocDrawer");
         const backdrop = document.getElementById("qaDrawerBackdrop");
@@ -887,9 +780,9 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
                 snapshot.forEach((docSnap) => {
                     const data = docSnap.data();
                     const docId = docSnap.id;
-                    const isForUser = data.userId === empId || docId.startsWith(`${empId}_`) || data.userId === 'EMP0001';
-                    
-                    if (isForUser || docId.includes(todayStr)) {
+                    // this person's records only (it used to include everyone's today, and EMP0001's)
+                    const isForUser = data.userId === empId || docId.startsWith(`${empId}_`);
+                    if (isForUser) {
                         const inFormatted = data.inTime || (data.punchIn ? this.formatTimestamp(data.punchIn) : "09:00 AM");
                         const outFormatted = data.outTime || (data.punchOut ? this.formatTimestamp(data.punchOut) : "--:--");
                         const dateFormatted = data.date === todayStr ? `Today (${new Date().toLocaleDateString([], { day: '2-digit', month: 'short' })})` : (data.date || "Recent");
@@ -906,16 +799,12 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
                     }
                 });
 
-                if (fetchedLogs.length > 0) {
-                    const merged = [...fetchedLogs];
-                    this.attendanceState.logs.forEach(defaultLog => {
-                        if (!merged.some(m => m.date === defaultLog.date)) {
-                            merged.push(defaultLog);
-                        }
-                    });
-                    this.attendanceState.logs = merged.slice(0, 6);
-                    this.renderAttendanceView();
-                }
+                fetchedLogs.sort((a, b) => String(b.id).localeCompare(String(a.id)));
+                this.attendanceState.logs = fetchedLogs.slice(0, 6);
+                const today = fetchedLogs.find(l => String(l.id).endsWith(todayStr));
+                this.attendanceState.isPunchedIn = !!(today && today.out === "--:--");
+                this.attendanceState.punchInTime = today ? today.in : "";
+                this.renderAttendanceView();
                 this.updateFirebaseBadge(true);
             }, (err) => {
                 console.warn("[QuickActionsController] Attendance snapshot note:", err.message);
@@ -1398,6 +1287,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
      * Quick Action: Apply Leave Route (In-Page Modal, Zero Navigation)
      */
     openLeave(employeeId = null) {
+        this.loadMyRecords("leave");
         this.ensureAllModalsDOM();
         const modal = document.getElementById("qaLeaveModal");
         if (modal) {
@@ -1415,20 +1305,24 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
         const plEl = document.getElementById("qaBalPL");
         const appsContainer = document.getElementById("qaLeaveHistoryBody");
 
-        if (clEl) clEl.textContent = this.leaveState.balances.cl;
-        if (slEl) slEl.textContent = this.leaveState.balances.sl;
-        if (plEl) plEl.textContent = this.leaveState.balances.pl;
+        const bal = this.leaveState.balances || {};
+        if (clEl) clEl.textContent = bal.cl != null ? bal.cl : "-";
+        if (slEl) slEl.textContent = bal.sl != null ? bal.sl : "-";
+        if (plEl) plEl.textContent = bal.pl != null ? bal.pl : "-";
 
-        if (appsContainer) {
+        if (appsContainer && !this.leaveState.applications.length) {
+            appsContainer.innerHTML = '<tr><td colspan="5" style="text-align:center; color: var(--k-muted); padding: 1rem;">No leave requests yet.</td></tr>';
+        } else if (appsContainer) {
+            const esc = (v) => this.escapeHtml ? this.escapeHtml(String(v == null ? "" : v)) : String(v == null ? "" : v);
             appsContainer.innerHTML = this.leaveState.applications.map(app => `
                 <tr>
-                    <td style="font-weight: 700; color: var(--k-text);">${app.type}</td>
-                    <td style="font-weight: 600; color: var(--k-text-2);">${app.dates}</td>
-                    <td style="font-weight: 700;">${app.days}</td>
-                    <td style="color: var(--k-muted); font-size: 0.78rem;">${app.reason}</td>
+                    <td style="font-weight: 700; color: var(--k-text);">${esc(app.type)}</td>
+                    <td style="font-weight: 600; color: var(--k-text-2);">${esc(app.dates)}</td>
+                    <td style="font-weight: 700;">${esc(app.days)}</td>
+                    <td style="color: var(--k-muted); font-size: 0.78rem;">${esc(app.reason)}</td>
                     <td>
                         <span class="qa-pill-status ${app.statusClass || 'info'}">
-                            ${app.status}
+                            ${esc(app.status)}
                         </span>
                     </td>
                 </tr>
@@ -1443,45 +1337,40 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
         if (endInput && !endInput.value) endInput.value = todayStr;
     }
 
-    submitLeaveRequest() {
+    /**
+     * Saves to leave_requests, the same record the Leave page writes and HR's leave queue reads.
+     * It used to change only what was on screen and say the request was routed to the manager.
+     */
+    async submitLeaveRequest() {
         const typeSelect = document.getElementById("qaLeaveType");
         const startInput = document.getElementById("qaLeaveStartDate");
         const endInput = document.getElementById("qaLeaveEndDate");
         const durationSelect = document.getElementById("qaLeaveDuration");
         const reasonInput = document.getElementById("qaLeaveReason");
 
-        const leaveType = typeSelect ? typeSelect.value : "Casual Leave (CL)";
+        const type = typeSelect ? typeSelect.value : "Casual Leave (CL)";
         const startDate = startInput && startInput.value ? startInput.value : new Date().toISOString().split("T")[0];
         const endDate = endInput && endInput.value ? endInput.value : startDate;
         const duration = durationSelect ? durationSelect.value : "Full Day";
-        const reason = reasonInput && reasonInput.value.trim() ? reasonInput.value.trim() : "Personal leave request";
+        const reason = reasonInput && reasonInput.value.trim() ? reasonInput.value.trim() : "";
+        if (!reason) { this.showToast("Please add a reason for the leave.", "error"); return; }
+        if (endDate < startDate) { this.showToast("The end date is before the start date.", "error"); return; }
 
-        // Deduct from local balances
-        if (leaveType.includes("Casual") && this.leaveState.balances.cl > 0) {
-            this.leaveState.balances.cl--;
-        } else if (leaveType.includes("Sick") && this.leaveState.balances.sl > 0) {
-            this.leaveState.balances.sl--;
-        } else if (leaveType.includes("Privilege") && this.leaveState.balances.pl > 0) {
-            this.leaveState.balances.pl--;
-        }
-
-        const dateDisplay = startDate === endDate ? startDate : `${startDate} to ${endDate}`;
-        const daysDisplay = duration.includes("Half") ? "0.5 Day" : "1 Day";
-
-        this.leaveState.applications.unshift({
-            type: leaveType,
-            dates: dateDisplay,
-            days: daysDisplay,
-            reason: reason,
-            status: "Pending L1 Review",
-            statusClass: "warning"
-        });
-
-        if (reasonInput) reasonInput.value = "";
-        this.renderLeaveView();
-        this.showToast(`Leave application for "${leaveType}" submitted! Auto-routed to L1 Manager & HR.`, "success");
-        if (window.lucide && typeof window.lucide.createIcons === "function") {
-            window.lucide.createIcons();
+        try {
+            const fb = await import("./firebase-config.js");
+            await fb.tenantReady;
+            const uid = fb.auth && fb.auth.currentUser ? fb.auth.currentUser.uid : null;
+            if (!uid) throw new Error("You are not signed in.");
+            await fb.addDoc(fb.collection(fb.db, "leave_requests"), {
+                uid, employeeId: uid, type, startDate, endDate, duration, reason,
+                status: "Pending", createdAt: fb.serverTimestamp()
+            });
+            if (reasonInput) reasonInput.value = "";
+            this.showToast("Leave request submitted for approval.", "success");
+            await this.loadMyRecords("leave");
+        } catch (err) {
+            console.error("[QuickActions] leave request not saved:", err);
+            this.showToast("The leave request was not saved: " + err.message, "error");
         }
     }
 
@@ -1493,6 +1382,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
      * Quick Action: Task Update Route (In-Page Modal, Zero Navigation)
      */
     openTasks(employeeId = null) {
+        this.loadMyRecords("tasks");
         this.ensureAllModalsDOM();
         const modal = document.getElementById("qaTaskModal");
         if (modal) {
@@ -1514,7 +1404,10 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
         if (completedEl) completedEl.textContent = this.tasksState.completedCount;
         if (inProgressEl) inProgressEl.textContent = this.tasksState.inProgressCount;
 
-        if (tasksContainer) {
+        if (tasksContainer && !this.tasksState.tasks.length) {
+            tasksContainer.innerHTML = '<div style="text-align:center; color: var(--k-muted); padding: 1rem;">No task reports yet. Add one below.</div>';
+        } else if (tasksContainer) {
+            const esc = (v) => this.escapeHtml ? this.escapeHtml(String(v == null ? "" : v)) : String(v == null ? "" : v);
             tasksContainer.innerHTML = this.tasksState.tasks.map((task, idx) => `
                 <div style="background: var(--k-surface); border: 1px solid var(--qa-border); border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
                     <div style="display: flex; align-items: center; gap: 12px; flex: 1;">
@@ -1522,70 +1415,143 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
                             style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--qa-primary);">
                         <div>
                             <div style="font-weight: 700; font-size: 0.88rem; color: var(--k-text); text-decoration: ${task.done ? 'line-through' : 'none'}; opacity: ${task.done ? '0.7' : '1'};">
-                                ${task.title}
+                                ${esc(task.title)}
                             </div>
                             <div style="font-size: 0.72rem; color: var(--k-muted); margin-top: 2px;">
-                                <span style="color: var(--k-accent-text); font-weight: 700;">${task.project}</span> • <span>${task.hours}</span>
+                                <span style="color: var(--k-accent-text); font-weight: 700;">${esc(task.project)}</span> • <span>${esc(task.hours)}</span>
                             </div>
                         </div>
                     </div>
                     <span class="qa-pill-status ${task.done ? 'success' : 'info'}">
-                        ${task.done ? 'Completed' : task.status}
+                        ${task.done ? 'Completed' : esc(task.status)}
                     </span>
                 </div>
             `).join("");
         }
     }
 
-    submitTaskUpdate() {
+    /**
+     * Saves the day's task report to employee_eods (what the HR console reads once a manager has
+     * reviewed it). It used to change only what was on screen and say it had been synced.
+     */
+    async submitTaskUpdate() {
         const projectSelect = document.getElementById("qaTaskProject");
         const titleInput = document.getElementById("qaTaskTitle");
         const statusSelect = document.getElementById("qaTaskStatus");
         const hoursInput = document.getElementById("qaTaskHours");
         const notesInput = document.getElementById("qaTaskNotes");
 
-        const project = projectSelect ? projectSelect.value : "Enterprise Suite Core";
-        const title = titleInput && titleInput.value.trim() ? titleInput.value.trim() : "Daily milestone status report";
-        const status = statusSelect ? statusSelect.value : "Completed";
-        const hours = (hoursInput ? hoursInput.value : "2.0") + "h";
-        const isDone = status === "Completed";
+        const project = projectSelect ? projectSelect.value : "";
+        const title = titleInput && titleInput.value.trim() ? titleInput.value.trim() : "";
+        const workStatus = statusSelect ? statusSelect.value : "Completed";
+        const hours = Number(hoursInput ? hoursInput.value : 0) || 0;
+        const notes = notesInput ? notesInput.value.trim() : "";
+        if (!title) { this.showToast("Please describe the task.", "error"); return; }
 
-        this.tasksState.todayTarget++;
-        if (isDone) this.tasksState.completedCount++;
-        else this.tasksState.inProgressCount++;
-
-        this.tasksState.tasks.unshift({
-            id: "T-" + (100 + this.tasksState.tasks.length + 1),
-            project: project,
-            title: title,
-            hours: hours,
-            status: status,
-            done: isDone
-        });
-
-        if (titleInput) titleInput.value = "";
-        if (notesInput) notesInput.value = "";
-        this.renderTasksView();
-        this.showToast("Daily status report recorded and synced successfully!", "success");
-        if (window.lucide && typeof window.lucide.createIcons === "function") {
-            window.lucide.createIcons();
+        try {
+            const fb = await import("./firebase-config.js");
+            await fb.tenantReady;
+            const uid = fb.auth && fb.auth.currentUser ? fb.auth.currentUser.uid : null;
+            if (!uid) throw new Error("You are not signed in.");
+            await fb.addDoc(fb.collection(fb.db, "employee_eods"), {
+                uid, employeeId: uid, project, title, workStatus, hours, notes,
+                date: new Date().toISOString().split("T")[0],
+                status: "Submitted", createdAt: fb.serverTimestamp()
+            });
+            if (titleInput) titleInput.value = "";
+            if (notesInput) notesInput.value = "";
+            this.showToast("Task report saved; your manager can review it.", "success");
+            await this.loadMyRecords("tasks");
+        } catch (err) {
+            console.error("[QuickActions] task report not saved:", err);
+            this.showToast("The task report was not saved: " + err.message, "error");
         }
     }
 
-    toggleTaskDone(idx) {
-        if (this.tasksState.tasks[idx]) {
-            const task = this.tasksState.tasks[idx];
-            task.done = !task.done;
-            task.status = task.done ? "Completed" : "In Progress";
-            if (task.done) {
-                this.tasksState.completedCount++;
-                if (this.tasksState.inProgressCount > 0) this.tasksState.inProgressCount--;
-                this.showToast(`Completed: "${task.title}"`, "success");
-            } else {
-                if (this.tasksState.completedCount > 0) this.tasksState.completedCount--;
-                this.tasksState.inProgressCount++;
-                this.showToast(`Marked as in progress: "${task.title}"`, "info");
-            }
+    // text people typed (reasons, task titles) is shown as text, never as page markup
+    escapeHtml(str) {
+        return String(str == null ? "" : str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    async toggleTaskDone(idx) {
+        const task = this.tasksState.tasks[idx];
+        if (!task || !task.id) return;
+        try {
+            const fb = await import("./firebase-config.js");
+            await fb.updateDoc(fb.doc(fb.db, "employee_eods", task.id), { workStatus: task.done ? "In Progress" : "Completed" });
+            await this.loadMyRecords("tasks");
+        } catch (err) {
+            this.showToast("Could not update the task: " + err.message, "error");
+        }
+    }
+
+    /**
+     * This person's own records for the drawers. which: "documents" | "leave" | "tasks" | undefined (all)
+     */
+    async loadMyRecords(which) {
+        let fb;
+        try {
+            fb = await import("./firebase-config.js");
+            await fb.tenantReady;
+        } catch (_) { return; }
+        const uid = fb.auth && fb.auth.currentUser ? fb.auth.currentUser.uid : null;
+        if (!uid) return;
+        const dateOf = (v) => (v && typeof v.toDate === "function" ? v.toDate() : (v ? new Date(v) : null));
+        const day = (v) => { const d = dateOf(v); return d && !isNaN(d) ? d.toISOString().split("T")[0] : ""; };
+        const list = async (name, field) => {
+            try { return (await fb.getDocs(fb.query(fb.collection(fb.db, name), fb.where(field, "==", uid)))).docs.map(d => ({ id: d.id, ...d.data() })); }
+            catch (err) { console.warn("[QuickActions] " + name + " not loaded:", err.message); return []; }
+        };
+
+        if (!which || which === "documents") {
+            const payslips = await list("payroll_documents", "employeeId");
+            let policies = [];
+            try { policies = (await fb.getDocs(fb.collection(fb.db, "policies"))).docs.map(d => ({ id: d.id, ...d.data() })); }
+            catch (err) { console.warn("[QuickActions] policies not loaded:", err.message); }
+            this.documents = [
+                ...payslips.map(p => ({
+                    id: p.id, category: "tax", title: "Payslip - " + (p.period || day(p.createdAt)), type: "Payslip",
+                    size: "-", date: day(p.createdAt), status: p.status || "Generated", issuer: "Payroll",
+                    summary: p.netPay != null ? "Net pay Rs " + Number(p.netPay).toLocaleString("en-IN") : "Monthly payslip"
+                })),
+                ...policies.filter(p => !/draft|archived|retired/i.test(String(p.status || ""))).map(p => ({
+                    id: p.id, category: "policies", title: p.title || p.name || p.policyName || "Policy", type: "Policy",
+                    size: "-", date: day(p.effectiveDate || p.updatedAt || p.createdAt), status: p.status || "Active",
+                    issuer: p.owner || p.department || "HR", summary: p.summary || p.description || ""
+                }))
+            ];
+            if (typeof this.renderDrawerDocuments === "function") this.renderDrawerDocuments();
+        }
+        if (!which || which === "leave") {
+            const reqs = await list("leave_requests", "uid");
+            reqs.sort((a, b) => String(b.startDate || "").localeCompare(String(a.startDate || "")));
+            this.leaveState.applications = reqs.slice(0, 10).map(q => {
+                const status = q.status || "Pending";
+                const days = q.startDate && q.endDate ? Math.round((new Date(q.endDate) - new Date(q.startDate)) / 86400000) + 1 : 1;
+                return {
+                    type: q.type || "Leave", dates: q.startDate === q.endDate || !q.endDate ? (q.startDate || "") : q.startDate + " to " + q.endDate,
+                    days: /half/i.test(q.duration || "") ? "0.5 Day" : days + (days === 1 ? " Day" : " Days"), reason: q.reason || "",
+                    status, statusClass: /approved/i.test(status) ? "success" : /reject/i.test(status) ? "danger" : "warning"
+                };
+            });
+            try {
+                const me = await fb.getDoc(fb.doc(fb.db, "users", uid));
+                const b = me.exists() ? (me.data().leaveBalances || me.data().leaveBalance || null) : null;
+                this.leaveState.balances = b ? { cl: b.cl ?? b.CL ?? b.casual, sl: b.sl ?? b.SL ?? b.sick, pl: b.pl ?? b.PL ?? b.privilege ?? b.earned } : null;
+            } catch (_) { this.leaveState.balances = null; }
+            this.renderLeaveView();
+        }
+        if (!which || which === "tasks") {
+            const today = new Date().toISOString().split("T")[0];
+            const eods = (await list("employee_eods", "uid")).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+            this.tasksState.tasks = eods.slice(0, 12).map(e => ({
+                id: e.id, project: e.project || "", title: e.title || e.summary || "Task report",
+                hours: (e.hours || 0) + "h", status: e.workStatus || e.status || "Submitted", done: /completed/i.test(e.workStatus || "")
+            }));
+            const todays = eods.filter(e => e.date === today);
+            this.tasksState.todayTarget = todays.length;
+            this.tasksState.completedCount = todays.filter(e => /completed/i.test(e.workStatus || "")).length;
+            this.tasksState.inProgressCount = todays.length - this.tasksState.completedCount;
             this.renderTasksView();
         }
     }
@@ -1699,7 +1665,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
                 <span style="font-size: 0.72rem; color: var(--qa-text-muted); font-weight: 600;">Verified Vault</span>
                 <button onclick="window.QuickActionsController.showAllDocumentsInVault()" 
                     style="background: none; border: none; color: var(--k-accent-text); font-size: 0.78rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px;">
-                    <span>View All 9 Records</span>
+                    <span>View all records</span>
                     <i data-lucide="layers" style="width: 14px; height: 14px;"></i>
                 </button>
             </div>

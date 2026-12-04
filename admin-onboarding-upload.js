@@ -613,8 +613,9 @@ function setupNavigationTabs() {
         }
         for (const btn of document.querySelectorAll('.statutory-master-btn')) {
             const on = btn.dataset.master === key;
-            btn.style.background = on ? 'var(--primary)' : '#fff';
-            btn.style.color = on ? '#fff' : 'var(--text-muted)';
+            // theme colours: a literal white button stayed white in the dark theme
+            btn.style.background = on ? 'var(--k-accent)' : 'var(--k-surface)';
+            btn.style.color = on ? 'var(--k-on-accent)' : 'var(--k-text-2)';
             btn.style.borderColor = on ? 'var(--primary)' : 'var(--border)';
             btn.setAttribute('aria-pressed', String(on));
         }
