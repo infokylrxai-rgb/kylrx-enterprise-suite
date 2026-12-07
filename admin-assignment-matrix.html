@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Employee Type + BU Assignment Engine | Kylrx Enterprise Suite</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -709,8 +710,28 @@
                 </div>
             </header>
 
+            <!-- Real assignments, read from the masters this organisation uploaded -->
+            <section class="input-dimensions-bar" id="uploadedAssignmentsSection" aria-labelledby="uploadedAssignmentsTitle">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <span id="uploadedAssignmentsTitle" style="font-weight: 800; font-size: 0.875rem; display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="upload-cloud" size="16" style="color:var(--k-accent-text);"></i>
+                        Employee assignments from your uploaded templates
+                    </span>
+                    <span id="uploadedAssignmentsSummary" class="cat-badge" style="background:var(--k-subtle); color:var(--k-text-2);">Choose an employee</span>
+                </div>
+                <p style="margin: 6px 0 12px; font-size: 0.8rem; color: var(--k-text-2);">Each employee is categorised by the codes on their record (employee type, business unit, sub-department, shift, attendance policy, location) matched against the masters uploaded in Onboarding Upload. Anything that does not match is listed so it can be fixed.</p>
+                <div class="filter-group" style="max-width: 420px;">
+                    <label class="filter-label" for="uploadedEmployeeSelect">Employee</label>
+                    <select class="filter-select" id="uploadedEmployeeSelect">
+                        <option value="">Loading employees…</option>
+                    </select>
+                </div>
+                <div class="modules-grid" id="uploadedAssignmentsGrid" style="margin-top: 14px;"></div>
+            </section>
+
             <!-- 7 Dimensions Input Bar -->
             <div class="input-dimensions-bar">
+                <p style="margin: 0 0 8px; font-size: 0.8rem; color: var(--k-text-2);"><strong>What-if simulator.</strong> Try combinations against the matrix rules below; this does not change anyone's assignment.</p>
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <span style="font-weight: 800; font-size: 0.875rem; display:flex; align-items:center; gap:6px;">
                         <i data-lucide="sliders-horizontal" size="16" style="color:var(--k-accent-text);"></i>

@@ -109,10 +109,10 @@ describe('the template customers download', () => {
     }
   });
 
-  it('is what both download buttons serve', () => {
+  it('is what the download button serves', () => {
     const html = fs.readFileSync(path.join(ROOT, 'admin-onboarding-upload.html'), 'utf8');
     const js = fs.readFileSync(path.join(ROOT, 'admin-onboarding-upload.js'), 'utf8');
-    assert.equal((html.match(/href="assets\/Kylrx-Import-Template\.xlsx"/g) || []).length, 2);
+    assert.equal((html.match(/href="assets\/Kylrx-Import-Template\.xlsx"/g) || []).length, 1, 'one download button (the duplicate header button was removed)');
     assert.match(js, /link\.href = 'assets\/Kylrx-Import-Template\.xlsx'/);
     assert.ok(!/href="assets\/Templates\.xlsx"/.test(html), 'the development workbook is still offered');
   });
