@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "orgId": "org_test",
+  "you": "u_admin",
+  "superAdminCount": 1,
+  "assignableRoles": [
+    { "value": "employee", "label": "Employee" },
+    { "value": "manager", "label": "Reporting Manager" },
+    { "value": "hr_admin", "label": "HR Admin" },
+    { "value": "hr_payroll", "label": "Payroll Specialist" },
+    { "value": "auditor", "label": "Auditor (view only)" },
+    { "value": "super_admin", "label": "Super Admin" }
+  ],
+  "members": [
+    { "uid": "u_admin", "email": "aarav.mehta@example.com", "name": "Aarav Mehta", "role": "super_admin", "hasLogin": true },
+    { "uid": "u_hr", "email": "diya.nair@example.com", "name": "Diya Nair", "role": "HRMS", "hasLogin": true },
+    { "uid": "u_pay", "email": "kabir.shah@example.com", "name": "Kabir Shah", "role": "hr_payroll", "hasLogin": true },
+    { "uid": "u_mgr", "email": "meera.iyer@example.com", "name": "Meera Iyer", "role": "manager", "hasLogin": true },
+    { "uid": "u_aud", "email": "rohan.das@example.com", "name": "Rohan Das", "role": "auditor", "hasLogin": true },
+    { "uid": "u_emp", "email": "sara.khan@example.com", "name": "Sara Khan", "role": "employee", "hasLogin": true },
+    { "uid": null, "email": "vikram.rao@example.com", "name": "Vikram Rao", "role": "employee", "hasLogin": false }
+  ]
+}
