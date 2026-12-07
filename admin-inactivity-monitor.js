@@ -92,7 +92,7 @@ async function refreshDashboard() {
         const o = (await api('/overview')) || {};
         overview = {
             ...o,
-            counts: { pending: 0, suspended: 0, trash: 0, undelivered: 0, ...(o.counts || {}) },
+            counts: { pending: 0, suspended: 0, trash: 0, undelivered: 0, invited: 0, responded: 0, ...(o.counts || {}) },
             rules: { thresholdSuspendHours: 3, thresholdTrashDays: 2, trashRetentionDays: 30, emailReminders: true, escalations: true, ...(o.rules || {}) },
             people: Array.isArray(o.people) ? o.people.map(p => ({ ...p, risk: p.risk || { level: 'low' } })) : [],
             logs: Array.isArray(o.logs) ? o.logs : []
@@ -125,7 +125,7 @@ function renderAll() {
 
     const open = people.filter(p => p.status !== 'Trash');
     const high = open.filter(p => p.risk.level === 'high').length;
-    set('aiInsightsSummary', open.length ? `${open.length} waiting · ${high} high risk · ${counts.responded} of ${counts.invited} invited have signed in` : `All ${counts.invited} invited people have signed in.`);
+    set('aiInsightsSummary', open.length ? `${open.length} waiting · ${high} high risk · ${counts.responded} of ${counts.invited} invited have signed in` : (counts.invited ? `All ${counts.invited} invited people have signed in.` : 'No invitations are waiting on a sign-in.'));
 
     renderInactivityList(currentFilter === 'suspended' ? open.filter(p => p.status === 'Suspended') : open);
     renderTrashTable(people.filter(p => p.status === 'Trash'));

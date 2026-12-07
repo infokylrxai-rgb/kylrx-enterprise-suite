@@ -1536,7 +1536,9 @@ function handleUploadedFile(file) {
     }
 
     if (typeof XLSX === 'undefined') {
-        window.showCustomAlert("Parser Error", "SheetJS parser is not loaded. Please reload the page.", "error");
+        // the reader loads after the page (utils/xlsx-lazy.js); wait for it, then carry on
+        window.loadXLSX().then(() => handleUploadedFile(file),
+            (err) => window.showCustomAlert("Parser Error", err.message, "error"));
         return;
     }
 

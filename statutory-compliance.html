@@ -6,23 +6,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Statutory Compliance Command Hub | Kylrx AI HRMS</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <!-- Tailwind CSS CDN -->
-  <script>
-    (function() {
-      const origWarn = console.warn;
-      console.warn = function(...args) {
-        if (typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com should not be used in production')) return;
-        origWarn.apply(console, args);
-      };
-    })();
-  </script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/statutory-compliance.tailwind.css">
   
   <link rel="stylesheet" href="admin-dashboard.css">
     <link rel="stylesheet" href="sidebar-lock.css">
@@ -67,33 +58,6 @@
     })();
   </script>
   
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            heading: ['Outfit', 'sans-serif'],
-          },
-          colors: {
-            primary: {
-              50: '#f0f7ff',
-              100: '#e0effe',
-              500: '#0284c7',
-              600: '#0369a1',
-              700: '#075985',
-            },
-            brand: {
-              blue: '#2563eb',
-              indigo: '#4f46e5',
-              dark: '#0f172a',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
     body {
       font-family: 'Inter', sans-serif;
@@ -316,7 +280,7 @@
     <!-- ========================================================================= -->
     <!-- UNIFIED STATUTORY ORCHESTRATION COMMAND BAR (FIREBASE BACKEND) -->
     <!-- ========================================================================= -->
-    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-6 text-white shadow-xl border border-indigo-500/20 relative overflow-hidden">
+    <div class="bg-slate-900 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-6 text-white shadow-xl border border-indigo-500/20 relative overflow-hidden">
       <div class="absolute -right-10 -bottom-10 w-64 h-64 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none"></div>
       
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
@@ -584,7 +548,7 @@
       </div>
 
       <!-- Pillar 2 & 5: 7-Stage Visual Compliance Stepper -->
-      <div class="border border-slate-200 rounded-xl p-5 bg-gradient-to-r from-slate-50 via-white to-slate-50">
+      <div class="border border-slate-200 rounded-xl p-5 bg-slate-50">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-200">
           <div>
             <div class="flex items-center space-x-2">
@@ -798,7 +762,7 @@
       </div>
 
       <!-- Pillar 2: 7-Stage Visual Compliance Stepper -->
-      <div class="border border-slate-200 rounded-xl p-5 bg-gradient-to-r from-purple-50/40 via-white to-slate-50">
+      <div class="border border-slate-200 rounded-xl p-5 bg-slate-50">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-200">
           <div>
             <div class="flex items-center space-x-2">
@@ -1267,7 +1231,7 @@
       </div>
 
       <!-- Pillar 2: Dynamic Canonical Field Mapping Matrix -->
-      <div class="border border-slate-200 rounded-xl p-5 bg-gradient-to-r from-slate-50 via-white to-slate-50">
+      <div class="border border-slate-200 rounded-xl p-5 bg-slate-50">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-200">
           <div>
             <div class="flex items-center space-x-2">
@@ -1467,7 +1431,7 @@
       <!-- ========================================================================= -->
       <!-- SECTION 6: 7-STAGE PROCESS FLOW STEPPER & CHALLAN RECONCILIATION -->
       <!-- ========================================================================= -->
-      <div class="border border-slate-200 rounded-xl p-5 bg-gradient-to-r from-slate-50 via-white to-slate-50 space-y-4">
+      <div class="border border-slate-200 rounded-xl p-5 bg-slate-50 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
           <div>
             <div class="flex items-center space-x-2">

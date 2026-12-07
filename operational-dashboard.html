@@ -14,15 +14,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="admin-dashboard.css">
     <link rel="stylesheet" href="sidebar-lock.css">
-  <script>
-    (function() {
-      const origWarn = console.warn;
-      console.warn = function(...args) {
-        if (typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com should not be used in production')) return;
-        origWarn.apply(console, args);
-      };
-    })();
-  </script>
   <!-- Lucide Icons: Local fallback first, then CDN fallback -->
   <script src="lucide.min.js"></script>
   <script>
@@ -52,34 +43,7 @@
     }
     window.addEventListener('load', renderLucideIcons);
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { outfit: ['Outfit', 'sans-serif'], mono: ['Roboto Mono', 'monospace'] },
-          colors: {
-            brand: { 50:'#eff6ff', 100:'#dbeafe', 200:'#bfdbfe', 400:'#60a5fa', 500:'#3b82f6', 600:'#2563eb', 700:'#1d4ed8', 900:'#1e3a8a' },
-          },
-          boxShadow: {
-            card: '0 1px 3px 0 rgb(0 0 0 / .08), 0 1px 2px -1px rgb(0 0 0 / .06)',
-            pop: '0 20px 40px -8px rgb(0 0 0 / .14), 0 8px 16px -4px rgb(0 0 0 / .08)',
-          },
-          keyframes: {
-            fadeUp:  { from: { opacity: '0', transform: 'translateY(16px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
-            shimmer: { '0%,100%': { opacity: '1' }, '50%': { opacity: '.5' } },
-            tabIn:   { from: { opacity: '0', transform: 'translateX(12px)' }, to: { opacity: '1', transform: 'translateX(0)' } },
-          },
-          animation: {
-            'fade-up': 'fadeUp .35s cubic-bezier(.4,0,.2,1) both',
-            shimmer:   'shimmer 1.6s ease-in-out infinite',
-            'tab-in':  'tabIn .28s cubic-bezier(.4,0,.2,1) both',
-          },
-        },
-      },
-    };
-  </script>
+  <link rel="stylesheet" href="assets/css/operational-dashboard.tailwind.css">
 
   <style>
     /* ── Base ── */
@@ -328,7 +292,7 @@
     </div>
 
     <!-- ══ AI OPS REVIEW ══ -->
-    <div class="bg-white rounded-2xl border border-violet-200 shadow-card p-5 mb-7 animate-fade-up" style="animation-delay:.08s; background: linear-gradient(135deg, #faf5ff, #ffffff 40%);">
+    <div class="bg-white rounded-2xl border border-violet-200 shadow-card p-5 mb-7 animate-fade-up" style="animation-delay:.08s; background: linear-gradient(135deg, var(--k-violet-soft), var(--k-surface) 40%);">
       <div class="flex items-start justify-between flex-wrap gap-4 mb-4">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-2xl bg-violet-100 flex items-center justify-center flex-shrink-0"><i data-lucide="sparkles" class="w-5 h-5 text-violet-600"></i></div>

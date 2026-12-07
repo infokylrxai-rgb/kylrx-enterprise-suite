@@ -53,7 +53,7 @@ ul { list-style: none; }
 .mobile-toggle { display: none; font-size: 1.5rem; color: var(--text-main); margin-left: auto; }
 
 /* ===== HERO ===== */
-.hero { padding: 8rem 0 6rem; background: radial-gradient(circle at top right, #eff6ff, transparent); }
+.hero { padding: 8rem 0 6rem; background: radial-gradient(circle at top right, var(--k-accent-soft, #eff6ff), transparent); }
 .hero-content { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; }
 .badge {
   display: inline-block; padding: 0.4rem 1rem; background: var(--primary-light);
@@ -145,7 +145,7 @@ ul { list-style: none; }
   background: var(--k-subtle); border-radius: 8px; border: 1px solid var(--border);
   position: relative; overflow: hidden;
 }
-.p-main > .p-card { height: 70px; background: linear-gradient(90deg, #eff6ff 0%, #fff 100%); }
+.p-main > .p-card { height: 70px; background: linear-gradient(90deg, var(--k-accent-soft, #eff6ff) 0%, var(--k-surface, #fff) 100%); }
 .p-main > .p-card::after { 
   content: ''; position: absolute; left: 15px; top: 20px; 
   width: 40%; height: 8px; border-radius: 4px; background: var(--primary-soft);

@@ -680,7 +680,7 @@
 }
 
 .qa-stat-card.highlight {
-    background: linear-gradient(135deg, #f8faff 0%, #eff6ff 100%);
+    background: linear-gradient(135deg, var(--k-surface), var(--k-accent-soft));
     border-color: var(--k-accent-border);
 }
 

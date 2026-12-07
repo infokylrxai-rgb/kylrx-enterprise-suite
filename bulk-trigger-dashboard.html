@@ -200,7 +200,7 @@
 
         /* ─── BUTTONS ─── */
         .btn-primary-trigger {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            background: var(--k-accent);
             color: var(--k-on-accent);
             border: none;
             padding: 12px 24px;
@@ -226,7 +226,7 @@
         }
 
         /* AI assist (compose, audience, pre-send check) */
-        .ai-assist-box { background: linear-gradient(135deg, #f5f3ff, #eff6ff); border: 1px solid var(--k-border); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
+        .ai-assist-box { background: linear-gradient(135deg, var(--k-violet-soft), var(--k-accent-soft)); border: 1px solid var(--k-border); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
         .ai-assist-title { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 800; color: var(--k-violet-text); text-transform: uppercase; letter-spacing: 0.3px; }
         .ai-assist-mode { margin-left: auto; font-size: 0.7rem; font-weight: 700; color: var(--k-violet-text); text-transform: none; letter-spacing: 0; }
         .ai-assist-box textarea, .ai-assist-box input, .ai-assist-box select { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--k-violet-border); font-size: 0.8rem; font-family: inherit; background: var(--k-surface); outline: none; box-sizing: border-box; }
@@ -747,7 +747,7 @@
             <!-- ================================================================= -->
             <div id="pane_ai_builder" class="bulk-tab-pane" style="display: none;">
                 <!-- PRD §2.4 Specification Header -->
-                <div style="background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); border: 1.5px solid var(--k-violet-border); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(147, 51, 234, 0.05);">
+                <div style="background: var(--k-violet-soft); border: 1.5px solid var(--k-violet-border); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(147, 51, 234, 0.05);">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
                         <div>
                             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">

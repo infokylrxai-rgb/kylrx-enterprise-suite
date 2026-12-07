@@ -45,7 +45,7 @@
     width: 44px;
     height: 44px;
     border-radius: 14px;
-    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+    background: var(--k-violet-soft);
     color: var(--k-danger-text);
     display: flex;
     align-items: center;

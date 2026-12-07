@@ -61,7 +61,7 @@
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    background: var(--k-accent);
     color: var(--k-on-accent);
     display: flex;
     align-items: center;
@@ -108,7 +108,7 @@
 }
 
 .btn-att-primary {
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    background: var(--k-accent);
     color: var(--k-on-accent);
     box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
 }
@@ -556,7 +556,7 @@
 
 /* Dynamic Live Calculation Preview Box */
 .att-calc-preview {
-    background: linear-gradient(135deg, #f8fafc, #eff6ff);
+    background: linear-gradient(135deg, var(--k-surface), var(--k-accent-soft));
     border: 1px solid var(--k-accent-border);
     border-radius: 12px;
     padding: 1rem 1.25rem;

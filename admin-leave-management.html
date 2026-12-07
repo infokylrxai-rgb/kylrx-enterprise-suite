@@ -12,8 +12,7 @@
     <link rel="stylesheet" href="admin-dashboard.css">
     <link rel="stylesheet" href="sidebar-lock.css">
     <script src="lucide.min.js" crossorigin="anonymous"></script>
-    <script src="utils/xlsx.full.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="utils/xlsx-lazy.js"></script>
     <style>
         .leave-grid {
             display: grid;
@@ -1394,9 +1393,9 @@
             URL.revokeObjectURL(url);
         };
 
-        window.downloadHolidayExcelTemplate = () => {
+        window.downloadHolidayExcelTemplate = async () => {
             if (typeof XLSX === 'undefined') {
-                return window.downloadHolidayCSVTemplate();
+                try { await window.loadXLSX(); } catch (_) { return window.downloadHolidayCSVTemplate(); }
             }
             const wb = XLSX.utils.book_new();
             const wsData = [
@@ -1426,9 +1425,9 @@
             URL.revokeObjectURL(url);
         };
 
-        window.downloadLeaveExcelTemplate = () => {
+        window.downloadLeaveExcelTemplate = async () => {
             if (typeof XLSX === 'undefined') {
-                return window.downloadLeaveCSVTemplate();
+                try { await window.loadXLSX(); } catch (_) { return window.downloadLeaveCSVTemplate(); }
             }
             const wb = XLSX.utils.book_new();
             const wsData = [
