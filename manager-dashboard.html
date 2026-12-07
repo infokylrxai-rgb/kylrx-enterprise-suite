@@ -274,6 +274,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="kylrx-sidebar.css">
     <link rel="stylesheet" href="kylrx-theme.css">
 </head>
 <body>
@@ -427,37 +428,37 @@
             </div>
             
             <nav class="nav-menu overflow-y-auto pr-1">
-                <div class="nav-label">MY WORKSPACE</div>
-                <div class="nav-item"><a href="manager-dashboard.html" class="nav-link active" id="overviewLink"><i data-lucide="layout-dashboard"></i><span>Dashboard Overview</span></a></div>
-                <div class="nav-item"><a href="manager-assets.html#goals" class="nav-link" id="navGoalsLink"><i data-lucide="target"></i><span>Manager Goals</span></a></div>
-                <div class="nav-item"><a href="#upcoming-birthdays" class="nav-link" id="navBirthdaysLink"><i data-lucide="cake"></i><span>Upcoming Birthdays</span></a></div>
-                <div class="nav-item"><a href="manager-calendar.html" class="nav-link " id="leaveHolidaysLink"><i data-lucide="calendar"></i><span>Leave & Holidays</span></a></div>
-                <div class="nav-item"><a href="manager-attendance.html" class="nav-link " id="navAttendanceLink"><i data-lucide="clock"></i><span>Attendance Log</span></a></div>
-                <div class="nav-item"><a href="manager-documents.html" class="nav-link " id="navDocsLink"><i data-lucide="file-text"></i><span>My Documents</span></a></div>
-
-                <div class="nav-label">INTELLIGENCE</div>
-                <div class="nav-item"><a href="manager-console.html" class="nav-link " id="navConsoleLink"><i data-lucide="bar-chart-3"></i><span>Strategic HR Console</span></a></div>
-                <div class="nav-item"><a href="manager-analysis.html" class="nav-link " id="navAnalysisLink"><i data-lucide="pie-chart"></i><span>Analytics Hub</span></a></div>
-                <div class="nav-item"><a href="manager-workforce.html" class="nav-link " id="navWorkforceLink"><i data-lucide="users"></i><span>Workforce</span></a></div>
-                <div class="nav-item"><a href="manager-security.html" class="nav-link " id="navSecurityLink"><i data-lucide="shield-check"></i><span>Security</span></a></div>
-                <div class="nav-item"><a href="manager-performance.html" class="nav-link " id="navPerformanceLink"><i data-lucide="trending-up"></i><span>Performance (PMS)</span></a></div>
-
-                <div class="nav-label">OPERATIONS</div>
+                <div class="nav-item"><a href="manager-dashboard.html" class="nav-link active" id="overviewLink"><i data-lucide="home"></i><span>Home</span></a></div>
                 <div class="nav-item"><a href="manager-notification.html" class="nav-link " id="navNotifLink"><i data-lucide="bell"></i><span>Notifications</span></a></div>
-                <div class="nav-item"><a href="manager-message.html" class="nav-link " id="navMsgLink"><i data-lucide="message-square"></i><span>Messages</span></a></div>
-                <div class="nav-item"><a href="#" class="nav-link" id="navTeamLink" onclick="if(typeof openTeamManager !== 'undefined') openTeamManager();"><i data-lucide="users-2"></i><span>Team Management</span></a></div>
+                <div class="nav-item"><a href="manager-message.html" class="nav-link " id="navMsgLink"><i data-lucide="mail"></i><span>Messages</span></a></div>
+
+                <div class="nav-label">My team</div>
+                <div class="nav-item"><a href="#" class="nav-link" id="navTeamLink" onclick="if(typeof openTeamManager !== 'undefined') openTeamManager();"><i data-lucide="users-2"></i><span>Team</span></a></div>
+                <div class="nav-item"><a href="manager-workforce.html" class="nav-link " id="navWorkforceLink"><i data-lucide="users"></i><span>Workforce</span></a></div>
+                <div class="nav-item"><a href="manager-attendance.html" class="nav-link " id="navAttendanceLink"><i data-lucide="clock"></i><span>Attendance</span></a></div>
+                <div class="nav-item"><a href="manager-calendar.html" class="nav-link " id="leaveHolidaysLink"><i data-lucide="calendar"></i><span>Leave &amp; Holidays</span></a></div>
+                <div class="nav-item"><a href="manager-performance.html" class="nav-link " id="navPerformanceLink"><i data-lucide="trending-up"></i><span>Performance</span></a></div>
+                <div class="nav-item"><a href="manager-assets.html#goals" class="nav-link" id="navGoalsLink"><i data-lucide="target"></i><span>Goals</span></a></div>
+                <div class="nav-item"><a href="#upcoming-birthdays" class="nav-link" id="navBirthdaysLink"><i data-lucide="cake"></i><span>Birthdays</span></a></div>
+
+                <div class="nav-label">Insights</div>
+                <div class="nav-item"><a href="manager-console.html" class="nav-link " id="navConsoleLink"><i data-lucide="bar-chart-3"></i><span>HR Console</span></a></div>
+                <div class="nav-item"><a href="manager-analysis.html" class="nav-link " id="navAnalysisLink"><i data-lucide="pie-chart"></i><span>Analytics</span></a></div>
+
+                <div class="nav-label">Me</div>
+                <div class="nav-item"><a href="manager-documents.html" class="nav-link " id="navDocsLink"><i data-lucide="file-text"></i><span>Documents</span></a></div>
+                <div class="nav-item"><a href="manager-assets.html" class="nav-link " id="navAssetsLink"><i data-lucide="monitor"></i><span>Assets</span></a></div>
+                <div class="nav-item"><a href="manager-policy.html" class="nav-link " id="navPolicyLink"><i data-lucide="book-open"></i><span>Policies</span></a></div>
+                <div class="nav-item"><a href="manager-security.html" class="nav-link " id="navSecurityLink"><i data-lucide="shield-check"></i><span>Security</span></a></div>
 
                 <div class="nav-label" style="display: flex; justify-content: space-between; align-items: center;">
-                    <span>CUSTOM APPS</span>
+                    <span>Custom Apps</span>
                     <button onclick="if(typeof openAppRegistryModal !== 'undefined') { openAppRegistryModal(); } else { window.location.href=new URLSearchParams(window.location.search).get('id') ? `manager-dashboard.html?id=${new URLSearchParams(window.location.search).get('id')}` : 'manager-dashboard.html'; }" style="background: none; border: none; color: var(--primary, var(--k-accent-text)); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 2px;" title="App Registry Control Panel">
                         <i data-lucide="settings" style="width: 14px; height: 14px;"></i>
                     </button>
                 </div>
-                <div id="customAppsList" style="display: flex; flex-direction: column; gap: 4px;"></div>
 
-                <div class="nav-label">RESOURCES</div>
-                <div class="nav-item"><a href="manager-policy.html" class="nav-link " id="navPolicyLink"><i data-lucide="book-open"></i><span>Policies</span></a></div>
-                <div class="nav-item"><a href="manager-assets.html" class="nav-link " id="navAssetsLink"><i data-lucide="monitor"></i><span>My Assets</span></a></div>
+                <div id="customAppsList" style="display: flex; flex-direction: column; gap: 4px;"></div>
             </nav>
 
             <!-- Bottom Pinned Section with Divider & Utility Links -->

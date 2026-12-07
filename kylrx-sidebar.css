@@ -5,7 +5,8 @@
  * rule here is prefixed with "html body" and marked !important to win over them.
  * Colours come from the theme tokens, so every palette and both modes keep working.
  */
-html body .sidebar {
+html body .sidebar,
+html body #sidebar.sidebar {
   --sb-fill: color-mix(in srgb, var(--k-muted) 16%, transparent);
   --sb-sep: color-mix(in srgb, var(--k-muted) 22%, transparent);
   background: var(--k-sidebar) !important;
@@ -50,9 +51,12 @@ html body .sidebar .kylrx-portal-tag {
   letter-spacing: 0 !important;
   text-transform: none !important;
 }
+/* top to bottom: title, portal caption, (manager) department card, menu, then everything else */
+html body .sidebar > * { order: 4; }
 html body .sidebar > a.logo { order: 0; }
-html body .sidebar > .nav-menu { order: 2; }
-html body .sidebar > .sidebar-bottom, html body .sidebar > .sidebar-footer { order: 3; }
+html body .sidebar > .kylrx-portal-tag { order: 1; }
+html body .sidebar > .dept-subcard { order: 2; }
+html body .sidebar > .nav-menu { order: 3; }
 
 /* the menu */
 html body .sidebar .nav-menu {
@@ -70,7 +74,8 @@ html body .sidebar .kylrx-nav-find {
   min-height: 36px !important; height: 36px;
   border: 0 !important;
   border-radius: 10px !important;
-  background: var(--sb-fill) !important;
+  /* opaque, so rows scrolling underneath do not show through */
+  background: color-mix(in srgb, var(--k-muted) 16%, var(--k-sidebar)) !important;
   box-shadow: 0 0 0 6px var(--k-sidebar);
   color: var(--k-text) !important;
   font-size: 0.875rem !important;
@@ -167,3 +172,18 @@ html body .sidebar .profile-mini .profile-name { color: var(--k-text) !important
 html body .sidebar .profile-mini .profile-role { color: var(--k-muted) !important; }
 html body .sidebar .btn-logout-mini { color: var(--k-muted) !important; background: none !important; border: 0 !important; }
 html body .sidebar .btn-logout-mini:hover { color: var(--k-danger-text) !important; }
+
+/* manager portal: the department card as a quiet grey tile */
+html body .sidebar .dept-subcard {
+  background: var(--sb-fill) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
+  margin: 0 0.25rem 0.75rem !important;
+}
+html body .sidebar .dept-subcard .dept-name { color: var(--k-text) !important; }
+html body .sidebar .dept-subcard p { color: var(--k-muted) !important; font-size: 0.75rem !important; margin: 0 !important; }
+html body .sidebar .dept-subcard { padding: 0.625rem 0.75rem !important; }
+html body .sidebar .dept-subcard .dept-code { background: none !important; color: var(--k-muted) !important; padding: 0 !important; }
+/* manager pages colour Log out inline with var(--danger); point that at the readable red */
+html body .sidebar #logoutBtn { --danger: var(--k-danger-text); }
