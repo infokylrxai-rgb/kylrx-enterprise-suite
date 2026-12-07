@@ -94,6 +94,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="admin-hero.css">
     <link rel="stylesheet" href="kylrx-theme.css">
 </head>
 <body class="admin-dashboard">
@@ -149,7 +150,7 @@
                 <div class="nav-item"><a href="admin-notifications.html" class="nav-link"><i data-lucide="bell"></i><span>Notifications</span></a></div>
                 <div class="nav-item"><a href="admin-message.html" class="nav-link"><i data-lucide="mail"></i><span>Messages</span></a></div>
                 <div class="nav-item"><a href="admin-onboarding-config.html" class="nav-link"><i data-lucide="settings"></i><span>Onboarding Config</span></a></div>
-                <div class="nav-item"><a href="admin-onboarding-upload.html" class="nav-link"><i data-lucide="upload-cloud"></i><span>Bulk Onboarding</span></a></div>
+                <div class="nav-item"><a href="admin-onboarding-upload.html" class="nav-link"><i data-lucide="upload-cloud"></i><span>Smart Onboarding</span></a></div>
 
                 <div class="nav-label">ACTIVE UNITS</div>
                 <div id="sidebar-active-commands" style="display: flex; flex-direction: column; gap: 4px;"></div>
@@ -808,8 +809,10 @@
                 const overdueEl = document.getElementById('overdueCount');
                 const blockedEl = document.getElementById('blockedMsg');
 
-                if (rateEl) rateEl.textContent = `${pulse.overallRate}%`;
-                if (overdueEl) overdueEl.textContent = `${pulse.overdueCount} Emp`;
+                // a pulse with no data yet shows a dash, not "undefined%"
+                const num = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
+                if (rateEl) rateEl.textContent = num(pulse && pulse.overallRate) === null ? '–' : `${pulse.overallRate}%`;
+                if (overdueEl) overdueEl.textContent = num(pulse && pulse.overdueCount) === null ? '–' : `${pulse.overdueCount} Emp`;
                 if (blockedEl) {
                     const box = blockedEl.closest('[style*="fef2f2"], [style*="fee2e2"]') || blockedEl.parentElement;
                     if (pulse.blockedCount > 0) {
