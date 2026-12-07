@@ -444,12 +444,11 @@
 
         .btn-primary:disabled,
         .btn-primary.btn-disabled {
-            opacity: 0.5 !important;
             cursor: not-allowed !important;
             pointer-events: none !important;
-            background: #94a3b8 !important;
-            border-color: #94a3b8 !important;
-            color: #ffffff !important;
+            background: var(--k-subtle) !important;
+            border-color: var(--k-border) !important;
+            color: var(--k-muted) !important;
             box-shadow: none !important;
         }
 
@@ -474,8 +473,8 @@
         }
 
         .issues-badge {
-            background: #94a3b8;
-            color: white;
+            background: var(--k-subtle);
+            color: var(--k-text-2);
             font-size: 0.7rem;
             font-weight: 800;
             width: 20px;
@@ -1805,7 +1804,7 @@
                                 </div>
 
                                 <div class="action-export-row">
-                                    <button class="btn btn-primary opacity-50 cursor-not-allowed pointer-events-none" onclick="generateBankFile()" disabled><i data-lucide="file-spreadsheet" size="15"></i> Generate Bank File</button>
+                                    <button class="btn btn-primary cursor-not-allowed pointer-events-none" onclick="generateBankFile()" disabled><i data-lucide="file-spreadsheet" size="15"></i> Generate Bank File</button>
                                     <button class="btn btn-outline opacity-50 cursor-not-allowed pointer-events-none" onclick="downloadExport('excel')" disabled><i data-lucide="download" size="15" style="color: var(--k-success-text);"></i> Download Excel</button>
                                     <button class="btn btn-outline opacity-50 cursor-not-allowed pointer-events-none" onclick="downloadExport('csv')" disabled><i data-lucide="file-text" size="15" style="color: var(--k-accent-text);"></i> Download CSV</button>
                                 </div>
@@ -3006,7 +3005,8 @@
 
             if (countEl) {
                 countEl.textContent = String(issues.length);
-                countEl.style.background = issues.length === 0 ? '#94a3b8' : '#ef4444';
+                countEl.style.background = issues.length === 0 ? 'var(--k-subtle)' : 'var(--k-danger)';
+                countEl.style.color = issues.length === 0 ? 'var(--k-text-2)' : 'var(--k-on-danger)';
             }
 
             if (listEl) {

@@ -409,9 +409,9 @@
             color: var(--k-accent-text);
         }
         .action-btn-chat.ai-refine {
-            background: #fdf2f8;
-            color: #db2777;
-            border: 1px solid #fbcfe8;
+            background: var(--k-violet-soft);
+            color: var(--k-violet-text);
+            border: 1px solid var(--k-violet-border);
             padding: 0 14px;
             width: auto;
             font-weight: 700;
@@ -872,16 +872,16 @@
             try {
                 const status = await checkBackendFirebaseStatus();
                 if (status.online) {
-                    pill.style.background = '#ecfdf5';
-                    pill.style.borderColor = '#a7f3d0';
-                    pill.style.color = '#059669';
-                    if (dot) dot.style.background = '#10b981';
+                    pill.style.background = 'var(--k-success-soft)';
+                    pill.style.borderColor = 'var(--k-success-border)';
+                    pill.style.color = 'var(--k-success-text)';
+                    if (dot) dot.style.background = 'var(--k-success)';
                     text.textContent = 'Firebase Backend Online';
                     text.title = `Project: ${status.projectId || window.FIREBASE_PROJECT_ID || ''} • Service: ${status.service || 'Firebase Admin'}`;
                 } else {
-                    pill.style.background = '#fefce8';
-                    pill.style.borderColor = '#fef08a';
-                    pill.style.color = '#ca8a04';
+                    pill.style.background = 'var(--k-warning-soft)';
+                    pill.style.borderColor = 'var(--k-warning-border)';
+                    pill.style.color = 'var(--k-warning-text)';
                     if (dot) dot.style.background = '#eab308';
                     text.textContent = 'Direct Cloud Line';
                     text.title = 'Connected to Firestore directly';

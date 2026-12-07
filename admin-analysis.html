@@ -363,10 +363,28 @@
             setInterval(() => { if (!document.hidden) load(); }, 120000);
         });
 
+        // An organisation with no employees, payroll or scores yet gets an empty (not missing) section
+        function withDefaults(d) {
+            d = d || {};
+            const arr = (v) => (Array.isArray(v) ? v : []);
+            return {
+                ...d,
+                generatedAt: d.generatedAt || new Date().toISOString(),
+                workforce: { headcount: 0, employees: 0, leadership: 0, retention: null, leavers: 0, ...(d.workforce || {}) },
+                productivity: { average: null, scored: 0, accuracy: null, accuracyScored: 0, ...(d.productivity || {}) },
+                payroll: { source: 'none', total: 0, fixed: 0, variable: 0, incentives: 0, profiles: 0, salaried: 0, ...(d.payroll || {}) },
+                forecast: { available: false, current: null, slope: 0, note: 'Not enough PMS history to forecast yet.', ...(d.forecast || {}) },
+                departments: arr(d.departments),
+                trend: arr(d.trend),
+                audit: arr(d.audit),
+                audiences: d.audiences || {}
+            };
+        }
+
         async function load() {
             const badge = document.getElementById('payrollLiveBadge');
             try {
-                data = (await api('/overview')).data;
+                data = withDefaults((await api('/overview')).data);
                 renderStats();
                 renderDepartments();
                 renderTrend();

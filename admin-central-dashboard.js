@@ -787,7 +787,7 @@ function renderRecentAutomationStream(logs = []) {
                     <i data-lucide="zap-off" style="color:#38bdf8; width:20px; height:20px;"></i>
                 </div>
                 <div style="font-weight:700; color:#f8fafc; font-size:0.85rem; margin-bottom:4px;">0 Active Pipeline Events</div>
-                <div style="font-size:0.72rem; color:var(--k-muted); max-width:280px; line-height:1.4;">
+                <div style="font-size:0.72rem; color:#94a3b8; max-width:280px; line-height:1.4;">
                     Common Automation Engine Stage 1–8 is currently at rest. All automated runs and approval triggers have executed cleanly.
                 </div>
             </div>

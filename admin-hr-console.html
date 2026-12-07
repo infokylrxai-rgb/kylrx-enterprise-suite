@@ -448,13 +448,30 @@
             renderCandidates();
         });
 
+        // A new organisation (no exits, no candidates, no scores) gets empty sections, not a stuck page
+        function withConsoleDefaults(d) {
+            d = d && !Array.isArray(d) ? d : {};
+            const m = d.metrics || {};
+            const p = d.pipeline || {};
+            return {
+                ...d,
+                metrics: { turnover: 0, leavers: 0, headcount: 0, hires90: 0, ...m, talentScore: { label: 'Not enough data', score: '–', reasons: ['Scores appear once EODs and reviews are recorded.'], ...(m.talentScore || {}) } },
+                activeCandidates: d.activeCandidates || 0,
+                departmentsWithOpenings: d.departmentsWithOpenings || 0,
+                departments: Array.isArray(d.departments) ? d.departments : [],
+                candidates: Array.isArray(d.candidates) ? d.candidates : [],
+                pipeline: { insights: Array.isArray(p.insights) ? p.insights : [], counts: p.counts && typeof p.counts === 'object' ? p.counts : {} },
+                retention: Array.isArray(d.retention) ? d.retention : []
+            };
+        }
+
         async function loadConsole() {
             const status = document.getElementById('recruitmentConnectionStatus');
             try {
                 const res = await fetch('/api/hr-console/overview', { headers: { Accept: 'application/json' } });
                 const json = await res.json().catch(() => ({}));
                 if (!res.ok || json.success === false) throw new Error(json.message || json.error || `HTTP ${res.status}`);
-                consoleData = json.data;
+                consoleData = withConsoleDefaults(json.data);
                 status.innerHTML = `<span style="font-size: 0.7rem; font-weight: 800; color: var(--success); text-transform: uppercase; display: flex; align-items: center; gap: 6px;"><span style="width: 6px; height: 6px; background: var(--success); border-radius: 50%; display: inline-block;"></span>Firebase · ${new Date().toLocaleTimeString()}</span>`;
                 renderMetrics();
                 renderDeptFilter();
@@ -464,7 +481,15 @@
                 updateChart();
             } catch (err) {
                 status.innerHTML = `<span style="font-size: 0.7rem; font-weight: 800; color: var(--danger);">NOT CONNECTED</span>`;
-                document.getElementById('recruitmentCopilotBody').innerHTML = `<div style="text-align:center;padding: 2rem;color:var(--k-danger-text);">Could not load HR data: ${esc(err.message)}</div>`;
+                const msg = `Could not load HR data: ${esc(err.message)}`;
+                const body = document.getElementById('recruitmentCopilotBody');
+                if (body) body.innerHTML = `<div style="text-align:center;padding: 2rem;color:var(--k-danger-text);">${msg}</div>`;
+                const risks = document.getElementById('retentionRisks');
+                if (risks) risks.innerHTML = `<div style="font-size: 0.8rem; color: var(--k-danger-text);">${msg}</div>`;
+                const reasons = document.getElementById('talentReasons');
+                if (reasons) reasons.textContent = 'Not available';
+                const label = document.getElementById('aiEngineLabel');
+                if (label) label.textContent = 'AI RETENTION ENGINE · NOT CONNECTED';
             }
             lucide.createIcons();
         }
@@ -478,7 +503,7 @@
             set('turnoverSub', `${metrics.leavers} leaver(s) in 12 months · ${metrics.headcount} active · ${metrics.hires90} hire(s) in 90 days`);
             set('openPositionsCount', activeCandidates);
             set('openPositionsSub', activeCandidates ? `In pipeline across ${departmentsWithOpenings} department(s)` : 'No active candidates');
-            set('talentScore', `${metrics.talentScore.label} · ${metrics.talentScore.score}`);
+            set('talentScore', metrics.talentScore.score === '–' ? '–' : `${metrics.talentScore.label} · ${metrics.talentScore.score}`);
             const reasons = document.getElementById('talentReasons');
             if (reasons) reasons.innerHTML = metrics.talentScore.reasons.slice(0, 3).map(r => `• ${esc(r)}`).join('<br>');
             set('aiEngineLabel', `AI RETENTION ENGINE · ${consoleData.retention.length} AT RISK`);
