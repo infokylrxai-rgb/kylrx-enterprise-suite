@@ -70,7 +70,8 @@ function setupEvents() {
     document.getElementById('btnConfirmVerification').onclick = confirmAndParse;
 }
 
-function downloadTemplate() {
+async function downloadTemplate() {
+    try { await window.loadXLSX(); } catch (err) { alert(err.message); return; }
     const headers = STANDARD_COLUMNS.map(c => c.name);
     const sampleRow = [
         "EMP-1048", "Rahul Deshmukh", 150000, 15000, 1800, 0, 4500, "100 Units", "10%", 12000, "Annual Performance", 5000

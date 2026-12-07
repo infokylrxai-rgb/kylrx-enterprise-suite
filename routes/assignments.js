@@ -3,6 +3,7 @@ const router = express.Router();
 const { confirmedWrite } = require('../config/firestore-write');
 const centralAssignmentEngine = require('../services/central-assignment-engine');
 const assignmentAi = require('../services/assignment-ai-service');
+const { resolveUploadedAssignments } = require('../services/uploaded-assignment-resolver');
 const eventBus = require('../services/event-bus');
 const { db, rawCollection } = require('../config/firebase');
 const { firebaseProjectInfo } = require('../config/firebase');
@@ -163,6 +164,24 @@ router.get('/history/:employeeId', authorize(ADMIN_HR_ROLES), async (req, res) =
         res.status(200).json({ success: true, employeeId: empId, count: history.length, data: history });
     } catch (error) {
         logger.error('[AssignmentsAPI] Error fetching history:', error);
+        res.status(500).json({ success: false, error: error.message });
+    }
+});
+
+// GET /api/assignments/uploaded/:employeeId - What the employee is assigned from the masters the
+// organisation uploaded (employee type, BU, sub-department, salary, shift, attendance policy,
+// holiday calendar, statutory rules, policies), each with its source or the reason it is missing.
+router.get('/uploaded/:employeeId', authorize(ADMIN_HR_ROLES), async (req, res) => {
+    try {
+        const empId = String(req.params.employeeId);
+        const owned = await loadOwnedEmployee(req, empId);
+        if (!owned) return res.status(404).json({ success: false, error: `Employee '${empId}' not found` });
+        const record = { ...(owned.user.exists ? owned.user.data() : {}), ...(owned.emp.exists ? owned.emp.data() : {}) };
+        const orgRef = rawCollection('organizations').doc(owned.orgId);
+        const data = await resolveUploadedAssignments(orgRef, empId, record);
+        res.status(200).json({ success: true, data });
+    } catch (error) {
+        logger.error('[AssignmentsAPI] Error resolving uploaded assignments:', error);
         res.status(500).json({ success: false, error: error.message });
     }
 });

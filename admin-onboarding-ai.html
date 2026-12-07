@@ -339,6 +339,7 @@
                 <div class="nav-item"><a href="admin-hr-console.html" class="nav-link"><i data-lucide="bar-chart-3"></i><span>Strategic HR Console</span></a></div>
                 <div class="nav-item"><a href="admin-analysis.html" class="nav-link"><i data-lucide="pie-chart"></i><span>Analytics Center</span></a></div>
                 <div class="nav-item"><a href="operational-dashboard.html" class="nav-link"><i data-lucide="bar-chart-2"></i><span>Operational Reports</span></a></div>
+                <div class="nav-item"><a href="admin-master-report.html" class="nav-link"><i data-lucide="table-2"></i><span>Master Report Centre</span></a></div>
                 <div class="nav-item"><a href="tvc-dashboard.html" class="nav-link"><i data-lucide="monitor"></i><span>TVC Workforce Monitor</span></a></div>
 
                 <div class="nav-label">GOVERNANCE & APPROVALS</div>
@@ -441,7 +442,7 @@
                     <div class="checklist-widget" id="diagnosticsChecklist">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
                             <div class="checklist-title" style="margin-bottom: 0;">AI Action Plan</div>
-                            <div id="checklistPercentage" style="font-size: 1rem; font-weight: 800; color: var(--k-danger-text);">0%</div>
+                            <div id="checklistPercentage" style="font-size: 1rem; font-weight: 800; color: #f87171;">0%</div>
                         </div>
                         <div style="height: 6px; background: #3f3f46; border-radius: 4px; margin-bottom: 1.5rem; overflow: hidden;">
                             <div id="checklistProgressBar" style="height: 100%; width: 0%; background: var(--k-danger); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);"></div>
@@ -677,7 +678,7 @@
             const items = document.querySelectorAll('#actionPlanItems .checklist-item');
             const checked = document.querySelectorAll('#actionPlanItems .checklist-item.checked');
             const percentage = items.length ? Math.round((checked.length / items.length) * 100) : 100;
-            const color = percentage >= 80 ? '#10b981' : percentage >= 40 ? '#f59e0b' : '#ef4444';
+            const color = percentage >= 80 ? '#34d399' : percentage >= 40 ? '#fbbf24' : '#f87171'; // on the dark checklist card
             const bar = document.getElementById('checklistProgressBar');
             const text = document.getElementById('checklistPercentage');
             if (bar) { bar.style.width = percentage + '%'; bar.style.background = color; }

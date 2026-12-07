@@ -89,7 +89,7 @@
 
   --k-text:          #202326;
   --k-text-2:        #3E4347;
-  --k-muted:         #686D70;
+  --k-muted:         #5E6366;
 
   --k-accent:        #2563EB;
   --k-accent-text:   #1D4ED8;
@@ -1123,3 +1123,21 @@ img, video, canvas, svg { max-width: 100%; }
 [data-theme] .hover\:bg-slate-50:hover,
 [data-theme] .hover\:bg-gray-50:hover,
 [data-theme] .hover\:bg-slate-100:hover { background-color: var(--k-subtle); }
+
+/* Panels that stay dark in every theme (terminals, code and file previews, built with Tailwind's
+   dark backgrounds): the text inside keeps light colours, or light mode would turn it dark-on-dark. */
+[data-theme] :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-gray-900, .bg-black, .bg-black\/80, .bg-black\/90) :is(.text-slate-300, .text-slate-400, .text-slate-500, .text-gray-400),
+[data-theme] :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-gray-900).text-slate-300,
+[data-theme] :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-gray-900).text-slate-400 { color: #a3adbb; }
+[data-theme] :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-gray-900, .bg-black, .bg-black\/80, .bg-black\/90) :is(.text-emerald-400, .text-emerald-500, .text-emerald-600, .text-green-400),
+[data-theme] :is(.bg-black, .bg-black\/80, .bg-black\/90).text-emerald-400 { color: #34d399; }
+[data-theme] :is(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-gray-900, .bg-black, .bg-black\/80, .bg-black\/90) :is(.text-blue-400, .text-blue-600, .text-blue-700) { color: #7fb2fb; }
+
+/* Panels painted with a literal dark gradient (hero banners, QA toolbars) stay dark in every theme.
+   Text inside them that uses theme tokens must read as on a dark surface, so the text tokens are
+   pinned to their dark-theme values within the panel. */
+.k-dark-panel, .admin-qa-toolbar {
+  --k-text: #F2F2F2; --k-text-2: #C7CACE; --k-muted: #A3ADBB;
+  --k-accent-text: #93C5FD; --k-success-text: #4ADE80; --k-danger-text: #FCA5A5;
+  --k-warning-text: #FCD34D; --k-info-text: #A9CDF8; --k-violet-text: #C4B5FD;
+}

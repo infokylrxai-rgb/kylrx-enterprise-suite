@@ -902,6 +902,8 @@ function setupFileUpload() {
     if (btnConfirmBuIngest) {
         btnConfirmBuIngest.onclick = async () => {
             if (!state.parsedBuDocs || state.parsedBuDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('businessUnit', state.parsedBuDocs);
+            if (!docsToSave) return;
 
             btnConfirmBuIngest.disabled = true;
             btnConfirmBuIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting Business Units...';
@@ -909,7 +911,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeBusinessUnitIngest(state.parsedBuDocs);
+                await executeBusinessUnitIngest(docsToSave);
             } catch (err) {
                 console.error("Business Unit ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest business units: " + err.message, "error");
@@ -933,6 +935,8 @@ function setupFileUpload() {
     if (btnConfirmCcIngest) {
         btnConfirmCcIngest.onclick = async () => {
             if (!state.parsedCcDocs || state.parsedCcDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('costCenter', state.parsedCcDocs);
+            if (!docsToSave) return;
 
             btnConfirmCcIngest.disabled = true;
             btnConfirmCcIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting Cost Centers...';
@@ -940,7 +944,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeCostCenterIngest(state.parsedCcDocs);
+                await executeCostCenterIngest(docsToSave);
             } catch (err) {
                 console.error("Cost Center ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest cost centers: " + err.message, "error");
@@ -964,6 +968,8 @@ function setupFileUpload() {
     if (btnConfirmSubDeptIngest) {
         btnConfirmSubDeptIngest.onclick = async () => {
             if (!state.parsedSubDeptDocs || state.parsedSubDeptDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('subDepartment', state.parsedSubDeptDocs);
+            if (!docsToSave) return;
 
             btnConfirmSubDeptIngest.disabled = true;
             btnConfirmSubDeptIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting Sub-Departments...';
@@ -971,7 +977,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeSubDepartmentIngest(state.parsedSubDeptDocs);
+                await executeSubDepartmentIngest(docsToSave);
             } catch (err) {
                 console.error("Sub-Department ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest sub-departments: " + err.message, "error");
@@ -995,6 +1001,8 @@ function setupFileUpload() {
     if (btnConfirmShiftIngest) {
         btnConfirmShiftIngest.onclick = async () => {
             if (!state.parsedShiftDocs || state.parsedShiftDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('shift', state.parsedShiftDocs);
+            if (!docsToSave) return;
 
             btnConfirmShiftIngest.disabled = true;
             btnConfirmShiftIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting Shifts...';
@@ -1002,7 +1010,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeShiftIngest(state.parsedShiftDocs);
+                await executeShiftIngest(docsToSave);
             } catch (err) {
                 console.error("Shift ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest shift schedules: " + err.message, "error");
@@ -1026,6 +1034,8 @@ function setupFileUpload() {
     if (btnConfirmPolicyIngest) {
         btnConfirmPolicyIngest.onclick = async () => {
             if (!state.parsedPolicyDocs || state.parsedPolicyDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('policy', state.parsedPolicyDocs);
+            if (!docsToSave) return;
 
             btnConfirmPolicyIngest.disabled = true;
             btnConfirmPolicyIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting Policies...';
@@ -1033,7 +1043,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executePolicyIngest(state.parsedPolicyDocs);
+                await executePolicyIngest(docsToSave);
             } catch (err) {
                 console.error("Policy ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest attendance policies: " + err.message, "error");
@@ -1057,6 +1067,8 @@ function setupFileUpload() {
     if (btnConfirmEmployeeTypeIngest) {
         btnConfirmEmployeeTypeIngest.onclick = async () => {
             if (!state.parsedEmployeeTypeDocs || state.parsedEmployeeTypeDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('employeeType', state.parsedEmployeeTypeDocs);
+            if (!docsToSave) return;
 
             btnConfirmEmployeeTypeIngest.disabled = true;
             btnConfirmEmployeeTypeIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting Employee Types...';
@@ -1064,7 +1076,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeEmployeeTypeIngest(state.parsedEmployeeTypeDocs);
+                await executeEmployeeTypeIngest(docsToSave);
             } catch (err) {
                 console.error("Employee Type ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest employee types: " + err.message, "error");
@@ -1088,6 +1100,8 @@ function setupFileUpload() {
     if (btnConfirmLegacyEmpFinanceIngest) {
         btnConfirmLegacyEmpFinanceIngest.onclick = async () => {
             if (!state.parsedFinanceDocs || state.parsedFinanceDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('employeeFinance', state.parsedFinanceDocs);
+            if (!docsToSave) return;
 
             btnConfirmLegacyEmpFinanceIngest.disabled = true;
             btnConfirmLegacyEmpFinanceIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting Employee Finance...';
@@ -1095,7 +1109,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeEmployeeFinanceIngest(state.parsedFinanceDocs);
+                await executeEmployeeFinanceIngest(docsToSave);
             } catch (err) {
                 console.error("Employee Finance ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest employee finance records: " + err.message, "error");
@@ -1119,6 +1133,8 @@ function setupFileUpload() {
     if (btnConfirmEpfoMasterIngest) {
         btnConfirmEpfoMasterIngest.onclick = async () => {
             if (!state.parsedEpfoDocs || state.parsedEpfoDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('epfoMaster', state.parsedEpfoDocs);
+            if (!docsToSave) return;
 
             btnConfirmEpfoMasterIngest.disabled = true;
             btnConfirmEpfoMasterIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting EPFO Master...';
@@ -1126,7 +1142,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeEpfoMasterIngest(state.parsedEpfoDocs);
+                await executeEpfoMasterIngest(docsToSave);
             } catch (err) {
                 console.error("EPFO Master ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest EPFO statutory master records: " + err.message, "error");
@@ -1150,6 +1166,8 @@ function setupFileUpload() {
     if (btnConfirmEsicMasterIngest) {
         btnConfirmEsicMasterIngest.onclick = async () => {
             if (!state.parsedEsicDocs || state.parsedEsicDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('esicMaster', state.parsedEsicDocs);
+            if (!docsToSave) return;
 
             btnConfirmEsicMasterIngest.disabled = true;
             btnConfirmEsicMasterIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting ESIC Master...';
@@ -1157,7 +1175,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeEsicMasterIngest(state.parsedEsicDocs);
+                await executeEsicMasterIngest(docsToSave);
             } catch (err) {
                 console.error("ESIC Master ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest ESIC statutory master records: " + err.message, "error");
@@ -1181,6 +1199,8 @@ function setupFileUpload() {
     if (btnConfirmPtMasterIngest) {
         btnConfirmPtMasterIngest.onclick = async () => {
             if (!state.parsedPtDocs || state.parsedPtDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('ptMaster', state.parsedPtDocs);
+            if (!docsToSave) return;
 
             btnConfirmPtMasterIngest.disabled = true;
             btnConfirmPtMasterIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting PT Master...';
@@ -1188,7 +1208,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executePtMasterIngest(state.parsedPtDocs);
+                await executePtMasterIngest(docsToSave);
             } catch (err) {
                 console.error("PT Master ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest Professional Tax statutory master records: " + err.message, "error");
@@ -1212,6 +1232,8 @@ function setupFileUpload() {
     if (btnConfirmLwfMasterIngest) {
         btnConfirmLwfMasterIngest.onclick = async () => {
             if (!state.parsedLwfDocs || state.parsedLwfDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('lwfMaster', state.parsedLwfDocs);
+            if (!docsToSave) return;
 
             btnConfirmLwfMasterIngest.disabled = true;
             btnConfirmLwfMasterIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting LWF Master...';
@@ -1219,7 +1241,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeLwfMasterIngest(state.parsedLwfDocs);
+                await executeLwfMasterIngest(docsToSave);
             } catch (err) {
                 console.error("LWF Master ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest Labour Welfare Fund statutory master records: " + err.message, "error");
@@ -1243,6 +1265,8 @@ function setupFileUpload() {
     if (btnConfirmNpsMasterIngest) {
         btnConfirmNpsMasterIngest.onclick = async () => {
             if (!state.parsedNpsDocs || state.parsedNpsDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('npsMaster', state.parsedNpsDocs);
+            if (!docsToSave) return;
 
             btnConfirmNpsMasterIngest.disabled = true;
             btnConfirmNpsMasterIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting NPS Master...';
@@ -1250,7 +1274,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeNpsMasterIngest(state.parsedNpsDocs);
+                await executeNpsMasterIngest(docsToSave);
             } catch (err) {
                 console.error("NPS Master ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest National Pension System statutory master records: " + err.message, "error");
@@ -1274,6 +1298,8 @@ function setupFileUpload() {
     if (btnConfirmGratuityMasterIngest) {
         btnConfirmGratuityMasterIngest.onclick = async () => {
             if (!state.parsedGratuityDocs || state.parsedGratuityDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('gratuityMaster', state.parsedGratuityDocs);
+            if (!docsToSave) return;
 
             btnConfirmGratuityMasterIngest.disabled = true;
             btnConfirmGratuityMasterIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting Gratuity Master...';
@@ -1281,7 +1307,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeGratuityMasterIngest(state.parsedGratuityDocs);
+                await executeGratuityMasterIngest(docsToSave);
             } catch (err) {
                 console.error("Gratuity Master ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest Gratuity statutory master records: " + err.message, "error");
@@ -1305,6 +1331,8 @@ function setupFileUpload() {
     if (btnConfirmSalaryStructureIngest) {
         btnConfirmSalaryStructureIngest.onclick = async () => {
             if (!state.parsedSalaryStructureDocs || state.parsedSalaryStructureDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('salaryStructure', state.parsedSalaryStructureDocs);
+            if (!docsToSave) return;
 
             btnConfirmSalaryStructureIngest.disabled = true;
             btnConfirmSalaryStructureIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting Salary Structures...';
@@ -1312,7 +1340,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeSalaryStructureIngest(state.parsedSalaryStructureDocs);
+                await executeSalaryStructureIngest(docsToSave);
             } catch (err) {
                 console.error("Salary Structure ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest salary structures: " + err.message, "error");
@@ -1336,6 +1364,8 @@ function setupFileUpload() {
     if (btnConfirmHolidayCalendarIngest) {
         btnConfirmHolidayCalendarIngest.onclick = async () => {
             if (!state.parsedHolidayDocs || state.parsedHolidayDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('holidayCalendar', state.parsedHolidayDocs);
+            if (!docsToSave) return;
 
             btnConfirmHolidayCalendarIngest.disabled = true;
             btnConfirmHolidayCalendarIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting Holiday Calendars...';
@@ -1343,7 +1373,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeHolidayCalendarIngest(state.parsedHolidayDocs);
+                await executeHolidayCalendarIngest(docsToSave);
             } catch (err) {
                 console.error("Holiday Calendar ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest holiday calendars: " + err.message, "error");
@@ -1367,6 +1397,8 @@ function setupFileUpload() {
     if (btnConfirmStatutoryComplianceIngest) {
         btnConfirmStatutoryComplianceIngest.onclick = async () => {
             if (!state.parsedStatutoryDocs || state.parsedStatutoryDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('statutory', state.parsedStatutoryDocs);
+            if (!docsToSave) return;
 
             btnConfirmStatutoryComplianceIngest.disabled = true;
             btnConfirmStatutoryComplianceIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting Statutory Rules...';
@@ -1374,7 +1406,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeStatutoryComplianceIngest(state.parsedStatutoryDocs);
+                await executeStatutoryComplianceIngest(docsToSave);
             } catch (err) {
                 console.error("Statutory Compliance ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest statutory compliance rules: " + err.message, "error");
@@ -1398,6 +1430,8 @@ function setupFileUpload() {
     if (btnConfirmRolePermissionIngest) {
         btnConfirmRolePermissionIngest.onclick = async () => {
             if (!state.parsedRoleDocs || state.parsedRoleDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('rolePermission', state.parsedRoleDocs);
+            if (!docsToSave) return;
 
             btnConfirmRolePermissionIngest.disabled = true;
             btnConfirmRolePermissionIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting Role Permissions...';
@@ -1405,7 +1439,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeRolePermissionIngest(state.parsedRoleDocs);
+                await executeRolePermissionIngest(docsToSave);
             } catch (err) {
                 console.error("Role Permission ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest role permissions: " + err.message, "error");
@@ -1429,6 +1463,8 @@ function setupFileUpload() {
     if (btnConfirmWorkflowRulesIngest) {
         btnConfirmWorkflowRulesIngest.onclick = async () => {
             if (!state.parsedWorkflowDocs || state.parsedWorkflowDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('workflowRules', state.parsedWorkflowDocs);
+            if (!docsToSave) return;
 
             btnConfirmWorkflowRulesIngest.disabled = true;
             btnConfirmWorkflowRulesIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting Workflow Rules...';
@@ -1436,7 +1472,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executeWorkflowRulesIngest(state.parsedWorkflowDocs);
+                await executeWorkflowRulesIngest(docsToSave);
             } catch (err) {
                 console.error("Workflow Rules ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest workflow rules: " + err.message, "error");
@@ -1460,6 +1496,8 @@ function setupFileUpload() {
     if (btnConfirmPayrollComponentsIngest) {
         btnConfirmPayrollComponentsIngest.onclick = async () => {
             if (!state.parsedPayrollComponentDocs || state.parsedPayrollComponentDocs.length === 0 || state.isProcessing) return;
+            const docsToSave = await guardRules('payrollComponent', state.parsedPayrollComponentDocs);
+            if (!docsToSave) return;
 
             btnConfirmPayrollComponentsIngest.disabled = true;
             btnConfirmPayrollComponentsIngest.innerHTML = '<i data-lucide="loader" class="animate-spin"></i> Ingesting Payroll Components...';
@@ -1467,7 +1505,7 @@ function setupFileUpload() {
             state.isProcessing = true;
 
             try {
-                await executePayrollComponentIngest(state.parsedPayrollComponentDocs);
+                await executePayrollComponentIngest(docsToSave);
             } catch (err) {
                 console.error("Payroll Components ingest failed:", err);
                 window.showCustomAlert("Ingest Error", "Failed to ingest payroll components: " + err.message, "error");
@@ -1498,7 +1536,9 @@ function handleUploadedFile(file) {
     }
 
     if (typeof XLSX === 'undefined') {
-        window.showCustomAlert("Parser Error", "SheetJS parser is not loaded. Please reload the page.", "error");
+        // the reader loads after the page (utils/xlsx-lazy.js); wait for it, then carry on
+        window.loadXLSX().then(() => handleUploadedFile(file),
+            (err) => window.showCustomAlert("Parser Error", err.message, "error"));
         return;
     }
 
@@ -2420,6 +2460,15 @@ function renderParsedBuPreview(fileName, sheetName, records, errors = []) {
  * Commits parsed Business Units to Cloud Firestore:
  * Path: organizations/{orgId}/business_units/{businessUnitCode}
  */
+/**
+ * Values outside the expected statutory rules (PF %, ESI %, TDS %, ...) stop the save with a clear
+ * error; the admin can override at their own risk after a confirmation (onboarding-rule-checks.js).
+ * Resolves with the docs to save, or null when the admin chose to fix the file.
+ */
+async function guardRules(kind, docs) {
+    if (!window.KylrxRuleGuard) return docs;
+    return window.KylrxRuleGuard.review(kind, docs);
+}
 async function executeBusinessUnitIngest(buDocs) {
     const orgId = state.orgId || getActiveOrgId() || missingOrg();
     console.log(`🚀 Ingesting ${buDocs.length} Business Units into organizations/${orgId}/business_units...`);

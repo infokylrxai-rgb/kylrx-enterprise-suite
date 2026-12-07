@@ -88,7 +88,21 @@ async function saveWrites(tab) {
       const layers = [];
       for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
         const cs = getComputedStyle(n);
-        if (cs.backgroundImage && cs.backgroundImage !== 'none') return null;          // gradient/image: skip
+        if (cs.backgroundImage && cs.backgroundImage !== 'none') {
+          // a picture: unknowable, skip. A colour-only gradient: its average colour (an inline
+          // light gradient used to hide light-on-light text in dark mode from this audit)
+          if (/url\(/.test(cs.backgroundImage)) return null;
+          if (/text/.test(cs.backgroundClip || cs.webkitBackgroundClip || '')) return null;   // gradient-filled text
+          const stops = (cs.backgroundImage.match(/rgba?\([^)]+\)/g) || []).map(parse).filter(Boolean);
+          if (!stops.length) return null;
+          // transparent stops add see-through, not their (meaningless) colour
+          const wa = stops.reduce((s, c) => s + c.a, 0);
+          if (wa > 0) {
+            const avg = k => stops.reduce((s, c) => s + c[k] * c.a, 0) / wa;
+            const g = { r: avg('r'), g: avg('g'), b: avg('b'), a: wa / stops.length };
+            layers.push(g); if (g.a >= 1) break;
+          }
+        }
         const c = parse(cs.backgroundColor);
         if (c && c.a > 0) { layers.push(c); if (c.a >= 1) break; }
       }

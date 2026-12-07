@@ -14,7 +14,7 @@
     "deploy:firebase": "node scripts/firebase-deploy.js",
     "start:local": "node scripts/start-local.js",
     "test:all": "node scripts/test-all.js",
-    "test:emulator": "npm run test:rules && npm run test:rules-scoping && npm run test:onboarding-rules && npm run test:page-reads && npm run test:bank-transfers && npm run test:storage-rules && npm run test:tenant && firebase emulators:exec --only firestore --project demo-users-security \"node scripts/test-all.js tests/firestore-users-security.test.mjs\"",
+    "test:emulator": "npm run test:rules && npm run test:rules-scoping && npm run test:onboarding-rules && npm run test:page-reads && npm run test:bank-transfers && npm run test:record-ownership && npm run test:storage-rules && npm run test:tenant && firebase emulators:exec --only firestore --project demo-users-security \"node scripts/test-all.js tests/firestore-users-security.test.mjs\"",
     "test:rules": "firebase emulators:exec --only firestore --project kylrx-rules-test \"node --test --test-force-exit tests/firestore-rules.test.mjs\"",
     "test:tenant": "firebase emulators:exec --only firestore --project demo-leak \"node --test --test-force-exit tests/tenant-leak.test.mjs\"",
     "start:static": "node tools/start_5500_server.js",
@@ -24,7 +24,8 @@
     "test:rules-scoping": "firebase emulators:exec --only firestore --project kylrx-scoping-test \"node --test --test-force-exit tests/tenant-read-scoping.rules.test.mjs\"",
     "test:onboarding-rules": "firebase emulators:exec --only firestore --project kylrx-onboarding-writes \"node --test --test-force-exit tests/onboarding-writes.rules.test.mjs\"",
     "test:page-reads": "firebase emulators:exec --only firestore --project kylrx-page-reads \"node --test --test-force-exit tests/page-reads.rules.test.mjs\"",
-    "test:bank-transfers": "firebase emulators:exec --only firestore --project kylrx-bank-transfers \"node --test --test-force-exit tests/bank-transfers.rules.test.mjs\""
+    "test:bank-transfers": "firebase emulators:exec --only firestore --project kylrx-bank-transfers \"node --test --test-force-exit tests/bank-transfers.rules.test.mjs\"",
+    "test:record-ownership": "firebase emulators:exec --only firestore --project kylrx-record-ownership \"node --test --test-force-exit tests/record-ownership.rules.test.mjs\""
   },
   "repository": {
     "type": "git",

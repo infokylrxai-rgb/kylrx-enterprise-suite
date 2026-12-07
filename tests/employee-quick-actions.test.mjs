@@ -151,30 +151,29 @@ describe('PRD Section 15: Employee Quick Actions Drawer & Card Subsystem', () =>
                 const isDrawerActive = await page.$eval('#quickActionsDocDrawer', el => el.classList.contains('active'));
                 assert.equal(isDrawerActive, true, 'Slide-over drawer #quickActionsDocDrawer must have .active class');
 
-                // Verify Document cards rendered
-                const docCardCount = await page.$$eval('.qa-doc-card', cards => cards.length);
-                assert.ok(docCardCount >= 8, `Expected at least 8 document cards, got ${docCardCount}`);
+                // The drawer lists the signed-in person's real documents (no built-in samples since
+                // 2026-12-04), so it shows either their cards or the empty state - never nothing
+                const hasCardsOrEmpty = async () => page.evaluate(() =>
+                    document.querySelectorAll('.qa-doc-card').length > 0 ||
+                    /No documents match your filter/.test((document.querySelector('#quickActionsDocDrawer') || {}).textContent || ''));
+                assert.ok(await hasCardsOrEmpty(), 'Documents drawer shows document cards or the empty state');
 
-                // Click "Company Policies" tab
+                // The "Company Policies" tab filters (cards or empty state again)
                 await page.$eval('.qa-tab-btn[data-cat="policies"]', el => el.click());
                 await new Promise(r => setTimeout(r, 300));
+                assert.ok(await hasCardsOrEmpty(), 'Policies tab shows policy cards or the empty state');
 
-                // Verify filtered policies
-                const policyCardCount = await page.$$eval('.qa-doc-card', cards => cards.length);
-                assert.ok(policyCardCount >= 2, `Policies tab should show at least 2 cards, got ${policyCardCount}`);
-
-                // Click Preview button on first card
-                await page.$eval('.qa-btn-action', el => el.click());
-                await new Promise(r => setTimeout(r, 400));
-
-                const isPreviewActive = await page.$eval('#qaPreviewOverlay', el => el.classList.contains('active'));
-                assert.equal(isPreviewActive, true, 'Preview modal #qaPreviewOverlay must have .active class');
-
-                // Close preview modal
-                await page.$eval('#qaPreviewOverlay .qa-drawer-close', el => el.click());
-                await new Promise(r => setTimeout(r, 300));
-                const isPreviewClosed = await page.$eval('#qaPreviewOverlay', el => !el.classList.contains('active'));
-                assert.equal(isPreviewClosed, true, 'Preview modal should be closed');
+                // Preview opens and closes when there is a document to preview
+                if (await page.$('.qa-doc-card .qa-btn-action')) {
+                    await page.$eval('.qa-doc-card .qa-btn-action', el => el.click());
+                    await new Promise(r => setTimeout(r, 400));
+                    const isPreviewActive = await page.$eval('#qaPreviewOverlay', el => el.classList.contains('active'));
+                    assert.equal(isPreviewActive, true, 'Preview modal #qaPreviewOverlay must have .active class');
+                    await page.$eval('#qaPreviewOverlay .qa-drawer-close', el => el.click());
+                    await new Promise(r => setTimeout(r, 300));
+                    const isPreviewClosed = await page.$eval('#qaPreviewOverlay', el => !el.classList.contains('active'));
+                    assert.equal(isPreviewClosed, true, 'Preview modal should be closed');
+                }
 
                 // Close slide-over drawer
                 await page.$eval('#quickActionsDocDrawer .qa-drawer-close', el => el.click());

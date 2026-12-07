@@ -563,6 +563,11 @@ class AdminAttendanceControllerClass {
      * Formats official enterprise report matching Templates.xlsx schema
      */
     exportAttendanceExcel() {
+        // the reader loads after the page (utils/xlsx-lazy.js): wait once, then export (CSV if it never came)
+        if (!window.XLSX && window.loadXLSX && !this._xlsxTried) {
+            this._xlsxTried = true;
+            return window.loadXLSX().catch(() => {}).then(() => this.exportAttendanceExcel());
+        }
         try {
             const filtered = this.getFilteredRecords();
             if (filtered.length === 0) {

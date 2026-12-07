@@ -40,6 +40,7 @@ const hrOsRoutes = require("./routes/hr-os");
 const policiesRoutes = require("./routes/policies");
 const assetsRoutes = require("./routes/assets");
 const exitsRoutes = require("./routes/exits");
+const reportsRoutes = require("./routes/reports");
 const attendanceAdminRoutes = require("./routes/attendance-admin");
 const leaveAdminRoutes = require("./routes/leave-admin");
 const managerGoalsRoutes = require("./routes/manager-goals");
@@ -311,7 +312,7 @@ const STATIC_BROWSER_SERVICES = new Set([
     'employee-finance-service', 'employee-type-parser', 'employee-type-service', 'rbac-ui-controller',
     'salary-structure-parser', 'salary-structure-service', 'shift-parser', 'statutory-compliance-ui-controller',
     'sub-department-parser', 'template-parser-service', 'payroll-components-ui-controller'
-].map(n => `/services/${n}.js`).concat(['/services/payroll/payrollcalculationengine.js' /* compared lowercased */, '/utils/xlsx.full.min.js', '/utils/sortable.min.js']));
+].map(n => `/services/${n}.js`).concat(['/services/payroll/payrollcalculationengine.js' /* compared lowercased */, '/utils/xlsx.full.min.js', '/utils/xlsx-lazy.js', '/utils/sortable.min.js']));
 app.use((req, res, next) => {
     let p;
     try {
@@ -356,6 +357,7 @@ app.use("/api/hr-os", hrOsRoutes);
 app.use("/api/policies", policiesRoutes);
 app.use("/api/assets", assetsRoutes);
 app.use("/api/exits", exitsRoutes);
+app.use("/api/reports", reportsRoutes);
 app.use("/api/attendance-admin", attendanceAdminRoutes);
 app.use("/api/leave-admin", leaveAdminRoutes);
 app.use("/api/manager-goals", managerGoalsRoutes);

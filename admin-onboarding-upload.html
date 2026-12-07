@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="lucide.min.js" crossorigin="anonymous"></script>
-    <script src="utils/xlsx.full.min.js"></script>
+    <script src="utils/xlsx-lazy.js"></script>
     <script>
         (function() {
             const isLoggedIn = localStorage.getItem('hr_logged_in') === 'true';
@@ -407,7 +407,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            background: var(--k-success-soft);
             border: 1.5px solid var(--k-success-border);
             border-radius: 18px;
             padding: 1.5rem 2rem;
@@ -509,6 +509,7 @@
                 <div class="nav-item"><a href="admin-hr-console.html" class="nav-link"><i data-lucide="bar-chart-3"></i><span>Strategic HR Console</span></a></div>
                 <div class="nav-item"><a href="admin-analysis.html" class="nav-link"><i data-lucide="pie-chart"></i><span>Analytics Center</span></a></div>
                 <div class="nav-item"><a href="operational-dashboard.html" class="nav-link"><i data-lucide="bar-chart-2"></i><span>Operational Reports</span></a></div>
+                <div class="nav-item"><a href="admin-master-report.html" class="nav-link"><i data-lucide="table-2"></i><span>Master Report Centre</span></a></div>
                 <div class="nav-item"><a href="tvc-dashboard.html" class="nav-link"><i data-lucide="monitor"></i><span>TVC Workforce Monitor</span></a></div>
 
                 <div class="nav-label">GOVERNANCE & APPROVALS</div>
@@ -2369,6 +2370,7 @@
     <script src="holidayCalendarParser.js"></script>
     <script src="holidayCalendarService.js"></script>
     <script src="statutoryComplianceParser.js"></script>
+    <script src="onboarding-rule-checks.js"></script>
     <script src="statutoryComplianceService.js"></script>
     <script src="services/statutory-compliance-ui-controller.js"></script>
     <script src="rolePermissionParser.js"></script>

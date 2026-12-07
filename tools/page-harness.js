@@ -141,7 +141,8 @@ async function prepareTab(tab, { theme = 'dark', palette = process.env.PALETTE |
   } catch (_) {} }, theme, palette);
   const pageErrors = [];
   tab.on('pageerror', (e) => pageErrors.push(String(e.message || e)));
-  tab.on('console', (m) => { if (m.type() === 'error' || allConsole) pageErrors.push('console(' + m.type() + '): ' + m.text()); });
+  // The harness origin is plain http, so Chrome warns about every download; production is HTTPS.
+  tab.on('console', (m) => { if ((m.type() === 'error' || allConsole) && !/loaded over an insecure connection/.test(m.text())) pageErrors.push('console(' + m.type() + '): ' + m.text()); });
   const templates = templatesFixture();
   const csp = serverCsp();
   let failedOnce = false;

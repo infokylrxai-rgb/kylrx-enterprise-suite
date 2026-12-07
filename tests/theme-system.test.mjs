@@ -58,7 +58,7 @@ function boot({ stored = null, storageThrows = false, topbar = false, chart = nu
   const ctx = {
     window, document, localStorage,
     CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init && init.detail; } },
-    getComputedStyle: () => ({ getPropertyValue: (n) => (n === '--k-muted' ? (attrs['data-theme'] === 'light' ? '#686D70' : '#9A9EA3') : '') })
+    getComputedStyle: () => ({ getPropertyValue: (n) => (n === '--k-muted' ? (attrs['data-theme'] === 'light' ? '#5E6366' : '#9A9EA3') : '') })
   };
   ctx.window.window = ctx.window;
   // what the theme is the instant the script finishes, before any later callback
@@ -118,7 +118,7 @@ describe('charts follow the theme', () => {
     p.listeners.load();
     assert.equal(chart.defaults.color, '#9A9EA3', 'dark theme muted');
     p.toggle().listeners.click();
-    assert.equal(chart.defaults.color, '#686D70', 'light theme muted');
+    assert.equal(chart.defaults.color, '#5E6366', 'light theme muted');
     assert.ok(redraws >= 2, 'live charts redraw');
   });
 

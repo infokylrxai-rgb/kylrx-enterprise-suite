@@ -232,7 +232,7 @@
         }
 
         /* AI assist */
-        .ai-panel { background: linear-gradient(135deg, #f5f3ff, #eff6ff); border: 1px solid var(--k-border); border-radius: 16px; padding: 14px 18px; margin-bottom: 1.5rem; }
+        .ai-panel { background: linear-gradient(135deg, var(--k-violet-soft), var(--k-accent-soft)); border: 1px solid var(--k-border); border-radius: 16px; padding: 14px 18px; margin-bottom: 1.5rem; }
         .ai-panel-title { display: flex; align-items: center; gap: 6px; font-size: 0.875rem; font-weight: 800; color: var(--k-violet-text); }
         .ai-mode { font-size: 0.7rem; font-weight: 700; color: var(--k-violet-text); margin-left: 6px; }
         .ai-risk { font-size: 0.8rem; padding: 6px 10px; border-radius: 8px; margin-top: 6px; }
@@ -287,6 +287,7 @@
                 <div class="nav-item"><a href="admin-hr-console.html" class="nav-link"><i data-lucide="bar-chart-3"></i><span>Strategic HR Console</span></a></div>
                 <div class="nav-item"><a href="admin-analysis.html" class="nav-link"><i data-lucide="pie-chart"></i><span>Analytics Center</span></a></div>
                 <div class="nav-item"><a href="operational-dashboard.html" class="nav-link"><i data-lucide="bar-chart-2"></i><span>Operational Reports</span></a></div>
+                <div class="nav-item"><a href="admin-master-report.html" class="nav-link"><i data-lucide="table-2"></i><span>Master Report Centre</span></a></div>
                 <div class="nav-item"><a href="tvc-dashboard.html" class="nav-link"><i data-lucide="monitor"></i><span>TVC Workforce Monitor</span></a></div>
 
                 <div class="nav-label">GOVERNANCE & APPROVALS</div>
@@ -398,7 +399,7 @@
             <!-- TAB 1: 4.1 COMMON PLATFORM REQUIREMENTS                           -->
             <!-- ================================================================= -->
             <div id="pane_controls" class="tab-pane active">
-                <div class="card-surface" style="background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);">
+                <div class="card-surface" style="background: var(--k-surface);">
                     <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--k-text); margin: 0 0 6px 0;">4.1 Common Platform Telemetry & Controls</h3>
                     <p style="font-size: 0.8rem; color: var(--k-muted); margin: 0; line-height: 1.4;">
                         Core architectural pillars enforced across all modules: Permissions, Audit, Security, Reliability, Usability, and Operational Reporting.
@@ -938,7 +939,7 @@
             const container = document.getElementById('certificateContainer');
             container.style.display = 'block';
             container.innerHTML = `
-                <div style="background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 2px solid var(--k-success-border); border-radius: 14px; padding: 1.25rem;">
+                <div style="background: var(--k-success-soft); border: 2px solid var(--k-success-border); border-radius: 14px; padding: 1.25rem;">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
                         <div>
                             <span class="badge-pill badge-green" style="margin-bottom: 4px;">CERTIFIED & SEALED</span>

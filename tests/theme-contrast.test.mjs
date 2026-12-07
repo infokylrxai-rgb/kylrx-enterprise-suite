@@ -78,6 +78,6 @@ describe('the brief\'s palette is used as given', () => {
     const t = tokens('[data-theme="light"]');
     assert.deepEqual(
       [t['k-bg'], t['k-sidebar'], t['k-surface'], t['k-elevated'], t['k-border'], t['k-text'], t['k-muted'], t['k-accent']],
-      ['#F4F5F3', '#ECEEEC', '#FFFFFF', '#FFFFFF', '#E2E5E1', '#202326', '#686D70', '#2563EB']);
+      ['#F4F5F3', '#ECEEEC', '#FFFFFF', '#FFFFFF', '#E2E5E1', '#202326', '#5E6366', '#2563EB']);
   });
 });

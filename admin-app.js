@@ -324,7 +324,7 @@ function populateWidgetContent(id) {
             
         case 'tvc-monitor':
             container.innerHTML = `
-                <div id="tvc-alert-stream" style="background: #0f172a; padding: 1rem; border-radius: 12px; font-family: monospace; font-size: 0.75rem; color: var(--k-success-text); min-height: 140px; overflow-y: auto; max-height: 200px;">
+                <div id="tvc-alert-stream" style="background: #0f172a; padding: 1rem; border-radius: 12px; font-family: monospace; font-size: 0.75rem; color: #4ade80; min-height: 140px; overflow-y: auto; max-height: 200px;">
                     <div style="margin-bottom: 5px; opacity: 0.7;">[SYSTEM] Initializing Secure TVC Link...</div>
                     <div class="tvc-log-container" id="tvc-logs"></div>
                     <div class="cursor" style="display: inline-block; width: 8px; height: 14px; background: var(--k-success); animation: blink 1s infinite;"></div>

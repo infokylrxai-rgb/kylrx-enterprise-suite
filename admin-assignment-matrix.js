@@ -9,7 +9,7 @@ const CATEGORY_META = {
     documentRequirements: { label: '4. Document Requirements', icon: 'file-text', color: 'var(--k-warning-text)', bg: 'var(--k-warning-soft)' },
     onboardingFlow: { label: '5. Onboarding Flow', icon: 'user-plus', color: 'var(--k-violet-text)', bg: 'var(--k-violet-soft)' },
     pms: { label: '6. PMS (Performance Model)', icon: 'target', color: 'var(--k-danger-text)', bg: 'var(--k-danger-soft)' },
-    attendanceLeaveRules: { label: '7. Attendance / Leave Rules', icon: 'calendar', color: '#0d9488', bg: '#ccfbf1' },
+    attendanceLeaveRules: { label: '7. Attendance / Leave Rules', icon: 'calendar', color: 'var(--k-success-text)', bg: 'var(--k-success-soft)' },
     exitFlow: { label: '8. Exit Separation Flow', icon: 'log-out', color: 'var(--k-muted)', bg: 'var(--k-subtle)' },
     approvalFlow: { label: '9. Approval Flow Hierarchy', icon: 'user-check', color: 'var(--k-info-text)', bg: 'var(--k-info-soft)' },
     alertRules: { label: '10. Alert & Escalation Rules', icon: 'bell', color: 'var(--k-warning-text)', bg: 'var(--k-warning-soft)' }
@@ -19,30 +19,8 @@ const API_HOST = (typeof window !== 'undefined' && window.API_BASE ? window.API_
 const API_BASE = `${API_HOST}/api/assignments`;
 
 // Dynamic Employee Registry cached from Cloud Firestore
-let employeesMap = new Map([
-    ['EMP_ALEX_042', {
-        id: 'EMP_ALEX_042',
-        employeeId: 'EMP-042',
-        name: 'Alex Mercer',
-        employeeType: 'Contractor',
-        businessUnit: 'Technology',
-        department: 'Engineering',
-        legalEntity: 'Kylrx Technologies India Pvt Ltd',
-        location: 'Bengaluru HQ',
-        grade: 'L3'
-    }],
-    ['EMP_PRIYA_07', {
-        id: 'EMP_PRIYA_07',
-        employeeId: 'EMP-007',
-        name: 'Priya Sharma',
-        employeeType: 'Full Time',
-        businessUnit: 'Technology',
-        department: 'Engineering',
-        legalEntity: 'Kylrx Technologies India Pvt Ltd',
-        location: 'Bengaluru HQ',
-        grade: 'L3'
-    }]
-]);
+// Employees of this organisation, filled from Firestore (no sample people)
+let employeesMap = new Map();
 
 const DEFAULT_MATRIX_RULES = [
     {
@@ -158,16 +136,6 @@ async function initFirebaseRealtimeSync() {
                         console.log(`🔥 [Firebase Firestore] Loaded ${rulesFromCloud.length} live rules from Cloud Firestore.`);
                         resolveAndUpdateAssignments();
                     }
-                } else {
-                    // Seed initial rules to Firestore if empty
-                    DEFAULT_MATRIX_RULES.forEach(async (rule) => {
-                        try {
-                            await setDoc(doc(db, 'assignment_rules', rule.id), {
-                                ...rule,
-                                syncedAt: serverTimestamp()
-                            }, { merge: true });
-                        } catch (e) {}
-                    });
                 }
             }, (err) => {
                 console.warn('Firestore rules listener notice:', err.message);
@@ -208,8 +176,8 @@ function initFirestoreEmployeesListener() {
                     role: u.role || 'employee',
                     businessUnit: (u.departmentCode && u.departmentCode.includes('CYB')) ? 'Cybersecurity' : (u.businessUnit || 'Technology'),
                     department: u.departmentName || u.department || 'Engineering',
-                    legalEntity: 'Kylrx Technologies India Pvt Ltd',
-                    location: 'Bengaluru HQ',
+                    legalEntity: u.legalEntity || '',
+                    location: u.locationCode || u.location || '',
                     grade: u.grade || 'L3'
                 });
             });
@@ -235,8 +203,8 @@ function initFirestoreEmployeesListener() {
                     employeeType: empType,
                     businessUnit: e.businessUnit || 'Technology',
                     department: e.department || 'Engineering',
-                    legalEntity: 'Kylrx Technologies India Pvt Ltd',
-                    location: e.location || 'Bengaluru HQ',
+                    legalEntity: e.legalEntity || '',
+                    location: e.locationCode || e.location || '',
                     grade: e.grade || 'L3'
                 });
             });
@@ -248,6 +216,7 @@ function initFirestoreEmployeesListener() {
 }
 
 function populateEmployeeDropdown() {
+    populateUploadedPicker();
     const select = document.getElementById('simEmployeeId');
     if (!select) return;
     const currentVal = select.value;
@@ -262,6 +231,93 @@ function populateEmployeeDropdown() {
         select.value = currentVal;
     }
 }
+
+// ---- Employee assignments from the uploaded masters (GET /api/assignments/uploaded/:id) ----
+
+const UPLOADED_META = {
+    employeeType: { label: 'Employee type', icon: 'contact-2' },
+    businessUnit: { label: 'Business unit', icon: 'building-2' },
+    subDepartment: { label: 'Department / sub-department', icon: 'network' },
+    salary: { label: 'Salary structure', icon: 'credit-card' },
+    shift: { label: 'Shift', icon: 'clock' },
+    attendancePolicy: { label: 'Attendance policy', icon: 'calendar-check' },
+    holidayCalendar: { label: 'Holiday calendar', icon: 'calendar' },
+    statutoryRules: { label: 'Statutory rules', icon: 'scale' },
+    policies: { label: 'Company policies', icon: 'shield-check' }
+};
+const UPLOADED_STATUS = {
+    assigned: { text: 'From upload', color: 'var(--k-success-text)', bg: 'var(--k-success-soft)' },
+    default: { text: 'Org default', color: 'var(--k-info-text)', bg: 'var(--k-info-soft)' },
+    missing: { text: 'Needs fixing', color: 'var(--k-danger-text)', bg: 'var(--k-danger-soft)' },
+    not_uploaded: { text: 'Not uploaded', color: 'var(--k-warning-text)', bg: 'var(--k-warning-soft)' }
+};
+
+function populateUploadedPicker() {
+    const select = document.getElementById('uploadedEmployeeSelect');
+    if (!select) return;
+    const current = select.value;
+    const people = [...employeesMap.values()].sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    select.innerHTML = people.length
+        ? '<option value="">Choose an employee</option>' + people.map(e => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.name)} (${escapeHtml(e.employeeId)})</option>`).join('')
+        : '<option value="">No employees yet: upload the employee master first</option>';
+    if (current && employeesMap.has(current)) select.value = current;
+}
+
+async function loadUploadedAssignments(id) {
+    const grid = document.getElementById('uploadedAssignmentsGrid');
+    const summary = document.getElementById('uploadedAssignmentsSummary');
+    if (!grid) return;
+    if (!id) { grid.innerHTML = ''; if (summary) summary.textContent = 'Choose an employee'; return; }
+    grid.innerHTML = '<p style="color: var(--k-text-2); font-size: 0.85rem;">Reading the uploaded masters…</p>';
+    try {
+        const res = await fetch(`${API_BASE}/uploaded/${encodeURIComponent(id)}`);
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok || !body.data) throw new Error(body.error || `HTTP ${res.status}`);
+        renderUploadedAssignments(body.data);
+    } catch (e) {
+        grid.innerHTML = `<p style="color: var(--k-danger-text); font-size: 0.85rem;">Could not read this employee's assignments: ${escapeHtml(e.message)}</p>`;
+        if (summary) summary.textContent = 'Not loaded';
+    }
+}
+
+function renderUploadedAssignments(data) {
+    const grid = document.getElementById('uploadedAssignmentsGrid');
+    const summary = document.getElementById('uploadedAssignmentsSummary');
+    const counts = data.counts || {};
+    const problems = (counts.missing || 0) + (counts.not_uploaded || 0);
+    if (summary) {
+        summary.textContent = problems ? `${problems} to fix` : 'All categories assigned';
+        summary.style.background = problems ? 'var(--k-warning-soft)' : 'var(--k-success-soft)';
+        summary.style.color = problems ? 'var(--k-warning-text)' : 'var(--k-success-text)';
+    }
+    grid.innerHTML = Object.entries(UPLOADED_META).map(([key, meta]) => {
+        const c = (data.categories || {})[key] || { status: 'not_uploaded', message: 'Not available' };
+        const st = UPLOADED_STATUS[c.status] || UPLOADED_STATUS.missing;
+        const lines = [];
+        if (c.label) lines.push(`<div class="cat-item"><span class="cat-item-val" style="font-weight:700;">${escapeHtml(c.label)}</span></div>`);
+        if (Array.isArray(c.items) && c.items.length) lines.push(`<div class="cat-item" style="display:block;font-size:0.8rem;color:var(--k-text-2);">${c.items.slice(0, 8).map(escapeHtml).join(', ')}${c.items.length > 8 ? ` and ${c.items.length - 8} more` : ''}</div>`);
+        if (c.details && c.details.next) lines.push(`<div class="cat-item" style="font-size:0.8rem;color:var(--k-text-2);">Next: ${escapeHtml(c.details.next)}</div>`);
+        if (c.message) lines.push(`<div class="cat-item" style="font-size:0.8rem;color:${c.status === 'assigned' || c.status === 'default' ? 'var(--k-text-2)' : st.color};">${escapeHtml(c.message)}</div>`);
+        if (c.warning) lines.push(`<div class="cat-item" style="font-size:0.8rem;color:var(--k-warning-text);">${escapeHtml(c.warning)}</div>`);
+        if (c.source) lines.push(`<div class="cat-item" style="font-size:0.72rem;color:var(--k-muted);font-family:monospace;">${escapeHtml(c.source)}</div>`);
+        return `
+            <div class="category-card">
+                <div class="cat-header">
+                    <div class="cat-title-box">
+                        <div class="cat-icon-box" style="background: var(--k-accent-soft); color: var(--k-accent-text);"><i data-lucide="${meta.icon}" size="18"></i></div>
+                        <span class="cat-name">${meta.label}</span>
+                    </div>
+                    <span class="cat-badge" style="background: ${st.bg}; color: ${st.color};">${st.text}</span>
+                </div>
+                <div class="cat-content-list">${lines.join('')}</div>
+            </div>`;
+    }).join('');
+    if (window.lucide) lucide.createIcons();
+}
+
+document.addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'uploadedEmployeeSelect') loadUploadedAssignments(e.target.value);
+});
 
 function updateFirebaseBadge(connected, projectId, label) {
     const text = document.getElementById('firebaseStatusText');
