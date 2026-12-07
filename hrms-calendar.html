@@ -240,6 +240,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="kylrx-sidebar.css">
     <link rel="stylesheet" href="kylrx-theme.css">
 </head>
 <body class="admin-dashboard">
@@ -253,138 +254,36 @@
             </a>
 
             <nav class="nav-menu">
-                <div class="nav-label">Strategic Hub</div>
-                <div class="nav-item">
-                    <a href="hrms-dashboard.html" class="nav-link">
-                        <i data-lucide="layout-dashboard"></i>
-                        <span>Dashboard Overview</span>
-                    </a>
-                </div>
-                <div class="nav-item">
-                    <a href="hrms-dashboard.html#bulk-onboarding" class="nav-link">
-                        <i data-lucide="user-plus"></i>
-                        <span>Onboarding Engine</span>
-                    </a>
-                </div>
-                <div class="nav-item">
-                    <a href="hrms-dashboard.html#compliance" class="nav-link">
-                        <i data-lucide="shield-check"></i>
-                        <span>Compliance Tracker</span>
-                    </a>
-                </div>
-                <div class="nav-item">
-                    <a href="hrms-workflow-builder.html" class="nav-link">
-                        <i data-lucide="git-branch"></i>
-                        <span>Workflow Studio</span>
-                    </a>
-                </div>
+                <div class="nav-item"><a href="hrms-dashboard.html" class="nav-link"><i data-lucide="home"></i><span>Home</span></a></div>
+                <div class="nav-item"><a href="admin-master-report.html" class="nav-link"><i data-lucide="table-2"></i><span>Master Report</span></a></div>
+                <div class="nav-item"><a href="hrms-notification.html" class="nav-link"><i data-lucide="bell"></i><span>Notifications</span></a></div>
+                <div class="nav-item"><a href="hrms-message.html" class="nav-link"><i data-lucide="mail"></i><span>Messages</span></a></div>
 
-                <div class="nav-label">Operations</div>
-                <div class="nav-item">
-                    <a href="hrms-calendar.html" class="nav-link active">
-                        <i data-lucide="calendar-check"></i>
-                        <span>Leave & Attendance</span>
-                    </a>
-                </div>
-                <div class="nav-item">
-                    <a href="hrms-dashboard.html#payroll" class="nav-link">
-                        <i data-lucide="banknote"></i>
-                        <span>Payroll &amp; Finances</span>
-                    </a>
-                </div>
-                <div class="nav-item">
-                    <a href="payroll-disbursement.html" class="nav-link">
-                        <i data-lucide="credit-card"></i>
-                        <span>Payroll Disbursement</span>
-                    </a>
-                </div>
-                <div class="nav-item">
-                    <a href="statutory-compliance.html" class="nav-link">
-                        <i data-lucide="scale"></i>
-                        <span>Statutory Compliance</span>
-                    </a>
-                </div>
-                <div class="nav-item">
-                    <a href="hrms-dashboard.html#pms" class="nav-link">
-                        <i data-lucide="trending-up"></i>
-                        <span>Performance (PMS)</span>
-                    </a>
-                </div>
+                <div class="nav-label">People</div>
+                <div class="nav-item"><a href="admin-onboarding-upload.html" class="nav-link"><i data-lucide="user-plus"></i><span>Smart Onboarding</span></a></div>
+                <div class="nav-item"><a href="hrms-dashboard.html#bulk-onboarding" class="nav-link"><i data-lucide="user-round-plus"></i><span>Onboarding</span></a></div>
+                <div class="nav-item"><a href="hrms-dashboard.html#recruitment" class="nav-link"><i data-lucide="user-search"></i><span>Recruitment</span></a></div>
+                <div class="nav-item"><a href="hrms-dashboard.html#lifecycle" class="nav-link"><i data-lucide="arrow-right-left"></i><span>Lifecycle</span></a></div>
+                <div class="nav-item"><a href="hrms-dashboard.html#org-structure" class="nav-link"><i data-lucide="network"></i><span>Org Structure</span></a></div>
+                <div class="nav-item"><a href="hrms-dashboard.html#assets" class="nav-link"><i data-lucide="monitor"></i><span>Assets</span></a></div>
 
-                <div class="nav-label">Intelligence</div>
-                <div class="nav-item">
-                    <a href="hrms-dashboard.html#recruitment" class="nav-link">
-                        <i data-lucide="user-search"></i>
-                        <span>Recruitment (ATS)</span>
-                    </a>
-                </div>
-                <div class="nav-item">
-                    <a href="hrms-dashboard.html#analytics" class="nav-link">
-                        <i data-lucide="brain-circuit"></i>
-                        <span>AI Insights</span>
-                    </a>
-                </div>
-                <div class="nav-item">
-                    <a href="admin-master-report.html" class="nav-link">
-                        <i data-lucide="table-2"></i>
-                        <span>Master Report Centre</span>
-                    </a>
-                </div>
-                <div class="nav-item">
-                    <a href="admin-onboarding-upload.html" class="nav-link">
-                        <i data-lucide="upload-cloud"></i>
-                        <span>Smart Onboarding</span>
-                    </a>
-                </div>
-                <div class="nav-item">
-                    <a href="hrms-dashboard.html#expenses" class="nav-link">
-                        <i data-lucide="receipt"></i>
-                        <span>Expense Claims</span>
-                    </a>
-                </div>
+                <div class="nav-label">Time &amp; Pay</div>
+                <div class="nav-item"><a href="hrms-calendar.html" class="nav-link active"><i data-lucide="calendar-check"></i><span>Leave &amp; Attendance</span></a></div>
+                <div class="nav-item"><a href="hrms-dashboard.html#payroll" class="nav-link"><i data-lucide="banknote"></i><span>Payroll</span></a></div>
+                <div class="nav-item"><a href="payroll-disbursement.html" class="nav-link"><i data-lucide="credit-card"></i><span>Disbursement</span></a></div>
+                <div class="nav-item"><a href="hrms-dashboard.html#expenses" class="nav-link"><i data-lucide="receipt"></i><span>Expenses</span></a></div>
+                <div class="nav-item"><a href="statutory-compliance.html" class="nav-link"><i data-lucide="scale"></i><span>Statutory</span></a></div>
+                <div class="nav-item"><a href="hrms-dashboard.html#compliance" class="nav-link"><i data-lucide="shield-check"></i><span>Compliance</span></a></div>
 
-                <div class="nav-label">Communication</div>
-                <div class="nav-item">
-                    <a href="hrms-message.html" class="nav-link">
-                        <i data-lucide="message-square"></i>
-                        <span>Messages</span>
-                    </a>
-                </div>
-                <div class="nav-item">
-                    <a href="hrms-notification.html" class="nav-link">
-                        <i data-lucide="bell"></i>
-                        <span>Notifications</span>
-                    </a>
-                </div>
+                <div class="nav-label">Insights</div>
+                <div class="nav-item"><a href="hrms-dashboard.html#analytics" class="nav-link"><i data-lucide="sparkles"></i><span>AI Insights</span></a></div>
+                <div class="nav-item"><a href="hrms-dashboard.html#pms" class="nav-link"><i data-lucide="trending-up"></i><span>Performance</span></a></div>
 
-                <div class="nav-label">Lifecycle</div>
-                <div class="nav-item">
-                    <a href="hrms-dashboard.html#lifecycle" class="nav-link">
-                        <i data-lucide="briefcase"></i>
-                        <span>Employee Lifecycle</span>
-                    </a>
-                </div>
-                <div class="nav-item">
-                    <a href="hrms-dashboard.html#assets" class="nav-link">
-                        <i data-lucide="laptop"></i>
-                        <span>Asset Management</span>
-                    </a>
-                </div>
-                <div class="nav-item">
-                    <a href="hrms-dashboard.html#org-structure" class="nav-link">
-                        <i data-lucide="building-2"></i>
-                        <span>Org Structure</span>
-                    </a>
-                </div>
+                <div class="nav-label">Workspace</div>
+                <div class="nav-item"><a href="hrms-workflow-builder.html" class="nav-link"><i data-lucide="workflow"></i><span>Workflows</span></a></div>
+                <div class="nav-item"><a href="hrms-settings.html" class="nav-link"><i data-lucide="settings"></i><span>Settings</span></a></div>
 
-                <div class="nav-label">Configuration</div>
-                <div class="nav-item">
-                    <a href="hrms-settings.html" class="nav-link">
-                        <i data-lucide="sliders"></i>
-                        <span>OS Configuration</span>
-                    </a>
-                </div>
-            </nav>
+                </nav>
 
             <div class="sidebar-bottom">
                 <div class="profile-mini">

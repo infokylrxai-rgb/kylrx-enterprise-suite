@@ -1,3 +1,6 @@
+// Retired: this wrote the old flat admin menu. The sidebar now comes from tools/sync-sidebars.js.
+console.error('scripts/sync-admin-sidebar.mjs is retired - run: node tools/sync-sidebars.js');
+process.exit(1);
 import fs from 'fs';
 import path from 'path';
 
