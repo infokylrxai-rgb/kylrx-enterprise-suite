@@ -620,7 +620,9 @@
    * needs changing.
    */
   var FOLD_KEY = 'kylrx_nav_folded';
-  function readFolded() { try { return JSON.parse(localStorage.getItem(FOLD_KEY) || '{}') || {}; } catch (_) { return {}; } }
+  // until someone folds or opens a section themselves, the two least-used groups start folded
+  var FOLD_DEFAULT = { Workspace: true, Build: true };
+  function readFolded() { try { var v = localStorage.getItem(FOLD_KEY); return v ? (JSON.parse(v) || {}) : Object.assign({}, FOLD_DEFAULT); } catch (_) { return Object.assign({}, FOLD_DEFAULT); } }
   function writeFolded(v) { try { localStorage.setItem(FOLD_KEY, JSON.stringify(v)); } catch (_) {} }
 
   function sections(menu) {
