@@ -807,11 +807,11 @@ function showConfirmModal({
 
         if (iconBox) {
             if (danger) {
-                iconBox.style.background = '#fee2e2';
-                iconBox.style.color = '#dc2626';
+                iconBox.style.background = 'var(--k-danger-soft)';
+                iconBox.style.color = 'var(--k-danger-text)';
             } else {
-                iconBox.style.background = '#eff6ff';
-                iconBox.style.color = '#2563eb';
+                iconBox.style.background = 'var(--k-info-soft)';
+                iconBox.style.color = 'var(--k-info-text)';
             }
         }
 
@@ -894,16 +894,16 @@ function showAlertModal({
 
         if (iconBox && iconEl) {
             if (type === 'warning') {
-                iconBox.style.background = '#fef3c7';
-                iconBox.style.color = '#d97706';
+                iconBox.style.background = 'var(--k-warning-soft)';
+                iconBox.style.color = 'var(--k-warning-text)';
                 iconEl.setAttribute('data-lucide', 'alert-triangle');
             } else if (type === 'success') {
-                iconBox.style.background = '#dcfce7';
-                iconBox.style.color = '#15803d';
+                iconBox.style.background = 'var(--k-success-soft)';
+                iconBox.style.color = 'var(--k-success-text)';
                 iconEl.setAttribute('data-lucide', 'check-circle-2');
             } else {
-                iconBox.style.background = '#eff6ff';
-                iconBox.style.color = '#2563eb';
+                iconBox.style.background = 'var(--k-info-soft)';
+                iconBox.style.color = 'var(--k-info-text)';
                 iconEl.setAttribute('data-lucide', 'info');
             }
             if (window.lucide && typeof window.lucide.createIcons === 'function') {
@@ -1010,8 +1010,8 @@ async function syncWorkflowToBackendAndFirebase(workflow = currentWorkflow) {
         pill.innerHTML = backendSynced
             ? '<i data-lucide="database" size="12"></i> Firebase: Connected (Saved)'
             : '<i data-lucide="database" size="12"></i> Firebase: Not saved';
-        pill.style.background = backendSynced ? '#ecfdf5' : '#fef2f2';
-        pill.style.color = backendSynced ? '#059669' : '#b91c1c';
+        pill.style.background = backendSynced ? 'var(--k-success-soft)' : 'var(--k-danger-soft)';
+        pill.style.color = backendSynced ? 'var(--k-success-text)' : 'var(--k-danger-text)';
         pill.style.borderColor = backendSynced ? '#a7f3d0' : '#fecaca';
         if (window.lucide) lucide.createIcons();
     }

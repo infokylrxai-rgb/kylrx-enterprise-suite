@@ -423,8 +423,8 @@
                                     <p style="font-size: 0.75rem; color: var(--text-muted);">Submitted: ${data.submittedAt?.toDate().toLocaleDateString() || 'Today'}</p>
                                 </div>
                             </div>
-                            <span class="status-badge" style="background: ${data.status === 'Resubmitted' ? 'var(--k-warning-soft); color:var(--k-warning-text)' : '#dcfce7; color:var(--k-success-text)'}">
-                                <i data-lucide="${data.status === 'Resubmitted' ? 'alert-circle' : 'clock'}" size="12"></i> ${data.status}
+                            <span class="status-badge" style="background: ${data.status === 'Resubmitted' ? 'var(--k-warning-soft); color:var(--k-warning-text)' : 'var(--k-success-soft); color:var(--k-success-text)'}">
+                                <i data-lucide="${data.status === 'Resubmitted' ? 'alert-circle' : 'clock'}" size="12"></i> ${data.changeRequested ? 'Bank account change' : data.status}
                             </span>
                         </div>
                         <div class="card-body">
@@ -435,6 +435,7 @@
                             <div class="data-point">
                                 <label>Account Number</label>
                                 <p>•••• •••• ${data.accountNum ? data.accountNum.slice(-4) : '****'}</p>
+                                ${data.changeRequested && data.approvedAccount && data.approvedAccount.accountNum ? `<p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Replaces account ending ${String(data.approvedAccount.accountNum).slice(-4)}</p>` : ''}
                             </div>
                             <div class="data-point">
                                 <label>Routing Code (IFSC)</label>
@@ -467,16 +468,16 @@
             descEl.textContent = message;
 
             if (type === 'success') {
-                iconBg.style.background = '#ecfdf5';
-                iconBg.style.color = '#10b981';
+                iconBg.style.background = 'var(--k-success-soft)';
+                iconBg.style.color = 'var(--k-success-text)';
                 icon.setAttribute('data-lucide', 'check-circle');
             } else if (type === 'error') {
-                iconBg.style.background = '#fee2e2';
-                iconBg.style.color = '#ef4444';
+                iconBg.style.background = 'var(--k-danger-soft)';
+                iconBg.style.color = 'var(--k-danger-text)';
                 icon.setAttribute('data-lucide', 'alert-circle');
             } else {
-                iconBg.style.background = '#eff6ff';
-                iconBg.style.color = '#3b82f6';
+                iconBg.style.background = 'var(--k-info-soft)';
+                iconBg.style.color = 'var(--k-info-text)';
                 icon.setAttribute('data-lucide', 'info');
             }
 

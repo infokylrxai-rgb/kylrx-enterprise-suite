@@ -706,7 +706,7 @@
             
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-height: 480px; overflow-y: auto; padding-right: 4px;">
                 <!-- 1. Trigger -->
-                <div onclick="selectElementType('trigger')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='#8b5cf6'" onmouseout="this.style.borderColor='var(--border)'">
+                <div onclick="selectElementType('trigger')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--k-violet-text)'" onmouseout="this.style.borderColor='var(--border)'">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-trigger"><i data-lucide="zap" size="14"></i> Trigger</span>
                     </div>
@@ -715,7 +715,7 @@
                 </div>
 
                 <!-- 2. Condition -->
-                <div onclick="selectElementType('condition')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='#0284c7'" onmouseout="this.style.borderColor='var(--border)'">
+                <div onclick="selectElementType('condition')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--k-info-text)'" onmouseout="this.style.borderColor='var(--border)'">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-condition"><i data-lucide="filter" size="14"></i> Condition</span>
                     </div>
@@ -724,7 +724,7 @@
                 </div>
 
                 <!-- 3. Branch -->
-                <div onclick="selectElementType('branch')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='#d97706'" onmouseout="this.style.borderColor='var(--border)'">
+                <div onclick="selectElementType('branch')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--k-warning-text)'" onmouseout="this.style.borderColor='var(--border)'">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-branch"><i data-lucide="git-branch" size="14"></i> Branch</span>
                     </div>
@@ -733,7 +733,7 @@
                 </div>
 
                 <!-- 4. Approval -->
-                <div onclick="selectElementType('approval')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='#4f46e5'" onmouseout="this.style.borderColor='var(--border)'">
+                <div onclick="selectElementType('approval')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--k-violet-text)'" onmouseout="this.style.borderColor='var(--border)'">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-approval"><i data-lucide="user-check" size="14"></i> Approval</span>
                     </div>
@@ -742,7 +742,7 @@
                 </div>
 
                 <!-- 5. Wait -->
-                <div onclick="selectElementType('wait')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='#475569'" onmouseout="this.style.borderColor='var(--border)'">
+                <div onclick="selectElementType('wait')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--k-text-2)'" onmouseout="this.style.borderColor='var(--border)'">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-wait"><i data-lucide="clock" size="14"></i> Wait</span>
                     </div>
@@ -751,7 +751,7 @@
                 </div>
 
                 <!-- 6. Escalation -->
-                <div onclick="selectElementType('escalation')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='#e11d48'" onmouseout="this.style.borderColor='var(--border)'">
+                <div onclick="selectElementType('escalation')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--k-danger-text)'" onmouseout="this.style.borderColor='var(--border)'">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-escalation"><i data-lucide="alert-triangle" size="14"></i> Escalation</span>
                     </div>
@@ -760,7 +760,7 @@
                 </div>
 
                 <!-- 7. Action -->
-                <div onclick="selectElementType('action')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='#059669'" onmouseout="this.style.borderColor='var(--border)'">
+                <div onclick="selectElementType('action')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--k-success-text)'" onmouseout="this.style.borderColor='var(--border)'">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-action"><i data-lucide="play-circle" size="14"></i> Action</span>
                     </div>
@@ -769,7 +769,7 @@
                 </div>
 
                 <!-- 8. Notification -->
-                <div onclick="selectElementType('notification')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='#0284c7'" onmouseout="this.style.borderColor='var(--border)'">
+                <div onclick="selectElementType('notification')" style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--k-info-text)'" onmouseout="this.style.borderColor='var(--border)'">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-notification"><i data-lucide="bell" size="14"></i> Notification</span>
                     </div>

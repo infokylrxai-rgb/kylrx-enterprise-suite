@@ -308,7 +308,7 @@
                             : 'background:var(--k-violet-soft); color:var(--k-violet-text);';
 
                         return `
-                            <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s ease;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'">
+                            <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s ease;" onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background='white'">
                                 <td style="padding: 12px 16px;">
                                     <div style="font-weight: 800; color: var(--k-text);">${escapeHtml(policy.policyName)}</div>
                                     <div style="font-size: 0.72rem; color: var(--k-accent-text); font-weight: 700;">${escapeHtml(policy.policyCode)}</div>
@@ -365,9 +365,9 @@
 
         document.querySelectorAll('.pol-filter-btn').forEach(btn => {
             const isMatch = btn.textContent.toLowerCase().includes(type.toLowerCase()) || (type === 'ALL' && btn.textContent.includes('All'));
-            btn.style.background = isMatch ? '#eff6ff' : 'white';
-            btn.style.color = isMatch ? '#1d4ed8' : '#64748b';
-            btn.style.borderColor = isMatch ? '#2563eb' : '#e2e8f0';
+            btn.style.background = isMatch ? 'var(--k-info-soft)' : 'white';
+            btn.style.color = isMatch ? 'var(--k-info-text)' : 'var(--k-muted)';
+            btn.style.borderColor = isMatch ? 'var(--k-info-text)' : '#e2e8f0';
         });
     }
 

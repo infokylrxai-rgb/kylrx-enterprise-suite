@@ -795,7 +795,7 @@
             const statusEl = document.getElementById(`status_${nameSuffix}`);
             if (statusEl) {
                 statusEl.innerText = "🔄 Uploading...";
-                statusEl.style.color = "#3b82f6";
+                statusEl.style.color = "var(--k-info-text)";
             }
 
             setTimeout(async () => {
@@ -829,7 +829,7 @@
 
                 if (statusEl) {
                     statusEl.innerText = "✅ Uploaded (" + file.name + ")";
-                    statusEl.style.color = "#10b981";
+                    statusEl.style.color = "var(--k-success-text)";
                 }
 
                 const skipCheck = document.getElementById(`skip_${nameSuffix}`);
@@ -871,10 +871,10 @@
                 const statusEl = document.getElementById(`status_${nameSuffix}`);
                 if (statusEl && !checked) {
                     statusEl.innerText = "⚠️ Pending";
-                    statusEl.style.color = "#f59e0b";
+                    statusEl.style.color = "var(--k-warning-text)";
                 } else if (statusEl && checked) {
                     statusEl.innerText = "⏭️ Skipped";
-                    statusEl.style.color = "#94a3b8";
+                    statusEl.style.color = "var(--k-muted)";
                 }
             } catch (e) {
                 console.error("Firestore sync error:", e);

@@ -2055,20 +2055,20 @@
 
             if (iconContainer && icon) {
                 if (msgType === 'error') {
-                    iconContainer.style.background = '#fef2f2';
-                    iconContainer.style.color = '#ef4444';
+                    iconContainer.style.background = 'var(--k-danger-soft)';
+                    iconContainer.style.color = 'var(--k-danger-text)';
                     icon.setAttribute('data-lucide', 'alert-circle');
                 } else if (msgType === 'success') {
-                    iconContainer.style.background = '#ecfdf5';
-                    iconContainer.style.color = '#10b981';
+                    iconContainer.style.background = 'var(--k-success-soft)';
+                    iconContainer.style.color = 'var(--k-success-text)';
                     icon.setAttribute('data-lucide', 'check-circle-2');
                 } else if (msgType === 'warning') {
-                    iconContainer.style.background = '#fffbeb';
-                    iconContainer.style.color = '#f59e0b';
+                    iconContainer.style.background = 'var(--k-warning-soft)';
+                    iconContainer.style.color = 'var(--k-warning-text)';
                     icon.setAttribute('data-lucide', 'alert-triangle');
                 } else {
-                    iconContainer.style.background = '#eff6ff';
-                    iconContainer.style.color = '#2563eb';
+                    iconContainer.style.background = 'var(--k-info-soft)';
+                    iconContainer.style.color = 'var(--k-info-text)';
                     icon.setAttribute('data-lucide', 'info');
                 }
             }
@@ -2108,16 +2108,16 @@
 
                 if (iconContainer && icon) {
                     if (isDanger) {
-                        iconContainer.style.background = '#fee2e2';
-                        iconContainer.style.color = '#dc2626';
+                        iconContainer.style.background = 'var(--k-danger-soft)';
+                        iconContainer.style.color = 'var(--k-danger-text)';
                         icon.setAttribute('data-lucide', 'alert-circle');
                         if (okBtn) {
                             okBtn.style.background = '#dc2626';
                             okBtn.style.boxShadow = '0 4px 12px rgba(220, 38, 38, 0.25)';
                         }
                     } else {
-                        iconContainer.style.background = '#eff6ff';
-                        iconContainer.style.color = '#2563eb';
+                        iconContainer.style.background = 'var(--k-info-soft)';
+                        iconContainer.style.color = 'var(--k-info-text)';
                         icon.setAttribute('data-lucide', 'message-square');
                         if (okBtn) {
                             okBtn.style.background = '#2563eb';
@@ -2304,8 +2304,8 @@
                 const isDoc = /\.(docx|doc|txt|md)$/i.test(f.name);
 
                 const iconName = isImg ? 'image' : isPdf ? 'file-text' : isSheet ? 'sheet' : isDoc ? 'file' : 'paperclip';
-                const iconColor = isImg ? '#8b5cf6' : isPdf ? '#ef4444' : isSheet ? '#10b981' : '#2563eb';
-                const iconBg = isImg ? '#f5f3ff' : isPdf ? '#fef2f2' : isSheet ? '#ecfdf5' : '#eff6ff';
+                const iconColor = isImg ? 'var(--k-violet-text)' : isPdf ? 'var(--k-danger-text)' : isSheet ? 'var(--k-success-text)' : 'var(--k-info-text)';
+                const iconBg = isImg ? 'var(--k-violet-soft)' : isPdf ? 'var(--k-danger-soft)' : isSheet ? 'var(--k-success-soft)' : 'var(--k-info-soft)';
 
                 const categoryBadge = f.source === 'cycle'
                     ? `<span class="cycle-badge badge-active" style="font-size: 0.7rem;">Cycle Guideline</span>`
@@ -2318,7 +2318,7 @@
                 const dateStr = f.uploadedAt ? new Date(f.uploadedAt).toLocaleDateString() : 'Recent';
 
                 return `
-                    <tr style="border-bottom: 1px solid var(--border); transition: 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'">
+                    <tr style="border-bottom: 1px solid var(--border); transition: 0.15s;" onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background='white'">
                         <td style="padding: 12px 14px;">
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <div style="width: 36px; height: 36px; border-radius: 10px; background: ${iconBg}; color: ${iconColor}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">

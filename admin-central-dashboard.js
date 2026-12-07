@@ -354,9 +354,9 @@ function renderWorkforceWidget(wf) {
     if (elHeadcount) elHeadcount.textContent = count;
     if (elPill) {
         elPill.textContent = isZero ? '0 Active (Firebase)' : `${count} Active (Firebase)`;
-        elPill.style.background = isZero ? '#f1f5f9' : '#ecfdf5';
-        elPill.style.color = isZero ? '#64748b' : '#065f46';
-        elPill.style.borderColor = isZero ? '#cbd5e1' : '#a7f3d0';
+        elPill.style.background = isZero ? 'var(--k-subtle)' : 'var(--k-success-soft)';
+        elPill.style.color = isZero ? 'var(--k-muted)' : 'var(--k-success-text)';
+        elPill.style.borderColor = isZero ? 'var(--k-muted)' : '#a7f3d0';
         elPill.title = isZero ? 'Firebase Firestore: 0 active employees' : `Connected to Firebase Firestore backend: ${count} active employees`;
     }
     if (elHires) elHires.textContent = hires;
@@ -1006,14 +1006,14 @@ function updateFirebaseBadge(connected, projectId = window.FIREBASE_PROJECT_ID |
     const text = document.getElementById('firebaseStatusText');
     if (!badge || !text) return;
     if (connected) {
-        badge.style.background = '#ecfdf5';
-        badge.style.borderColor = '#a7f3d0';
-        badge.style.color = '#065f46';
+        badge.style.background = 'var(--k-success-soft)';
+        badge.style.borderColor = 'var(--k-success-border)';
+        badge.style.color = 'var(--k-success-text)';
         text.textContent = `Firebase: ${projectId} (${state})`;
     } else {
-        badge.style.background = '#fef2f2';
-        badge.style.borderColor = '#fecaca';
-        badge.style.color = '#991b1b';
+        badge.style.background = 'var(--k-danger-soft)';
+        badge.style.borderColor = 'var(--k-danger-border)';
+        badge.style.color = 'var(--k-danger-text)';
         text.textContent = `Firebase: Disconnected`;
     }
 }

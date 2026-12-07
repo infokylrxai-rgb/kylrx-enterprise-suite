@@ -35,7 +35,7 @@
 
   --k-text:          #F2F2F2;
   --k-text-2:        #C7CACE;
-  --k-muted:         #92969B;
+  --k-muted:         #9A9EA3;
 
   --k-accent:        #60A5FA;
   --k-accent-text:   #93C5FD;
@@ -453,12 +453,14 @@ img, video, canvas, svg { max-width: 100%; }
 [data-theme] .bg-slate-50\/50,
 [data-theme] .bg-slate-50\/60,
 [data-theme] .bg-slate-50\/70,
+[data-theme] .bg-slate-50\/75,
 [data-theme] .bg-slate-50\/80,
 [data-theme] .bg-slate-50\/90,
 [data-theme] .bg-slate-100,
 [data-theme] .bg-slate-100\/50,
 [data-theme] .bg-slate-100\/60,
 [data-theme] .bg-slate-100\/70,
+[data-theme] .bg-slate-100\/75,
 [data-theme] .bg-slate-100\/80,
 [data-theme] .bg-slate-100\/90,
 [data-theme] .bg-slate-200,

@@ -57,3 +57,18 @@ describe('bank transfers', () => {
   });
   it('nobody deletes a transfer', () => assertFails(deleteDoc(doc(sa2(), 'bank_transfers', 't1'))));
 });
+
+describe('bank verifications (the salary account of an employee)', () => {
+  it('the employee submits their own account for review', () =>
+    assertSucceeds(setDoc(doc(emp(), 'bank_verifications', 'emp_a'), { orgId: 'orgA', employeeId: 'emp_a', bankName: 'HDFC', accountNum: '111122223333', routingCode: 'HDFC0000001', status: 'Under Review' })));
+  it('the employee cannot approve it', () =>
+    assertFails(updateDoc(doc(emp(), 'bank_verifications', 'emp_a'), { status: 'Approved' })));
+  it('HR approves it', () =>
+    assertSucceeds(updateDoc(doc(hr(), 'bank_verifications', 'emp_a'), { status: 'Approved', reviewedBy: 'hr_a' })));
+  it('the employee asks to change an approved account (back to review)', () =>
+    assertSucceeds(updateDoc(doc(emp(), 'bank_verifications', 'emp_a'), { status: 'Resubmitted', changeRequested: true, accountNum: '999988887777' })));
+  it('another employee cannot rewrite it (salary redirection)', () =>
+    assertFails(updateDoc(doc(empOther(), 'bank_verifications', 'emp_a'), { accountNum: '000011112222', status: 'Resubmitted' })));
+  it('another employee cannot read it', () => assertFails(getDoc(doc(empOther(), 'bank_verifications', 'emp_a'))));
+  it('nobody deletes it', () => assertFails(deleteDoc(doc(hr(), 'bank_verifications', 'emp_a'))));
+});

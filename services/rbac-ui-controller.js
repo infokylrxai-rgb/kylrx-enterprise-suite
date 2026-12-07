@@ -75,10 +75,10 @@
             case 'DISBURSE_ONLY':
                 return 'background: #ccfbf1; color: #115e59; border: 1px solid #99f6e4; font-weight: 700;';
             case 'SELF':
-                return 'background: #f1f5f9; color: var(--k-text-2); border: 1px solid #e2e8f0; font-weight: 600;';
+                return 'background: var(--k-subtle); color: var(--k-text-2); border: 1px solid #e2e8f0; font-weight: 600;';
             case 'NONE':
             default:
-                return 'background: #f8fafc; color: var(--k-muted); border: 1px solid #e2e8f0; font-weight: 500;';
+                return 'background: var(--k-subtle); color: var(--k-muted); border: 1px solid #e2e8f0; font-weight: 500;';
         }
     }
 
@@ -421,8 +421,8 @@
 
         // Tab Switching
         tabBtnRoles?.addEventListener('click', () => {
-            tabBtnRoles.style.borderBottomColor = '#3b82f6';
-            tabBtnRoles.style.color = '#2563eb';
+            tabBtnRoles.style.borderBottomColor = 'var(--k-info-text)';
+            tabBtnRoles.style.color = 'var(--k-info-text)';
             tabBtnOverrides.style.borderBottomColor = 'transparent';
             tabBtnOverrides.style.color = 'var(--text-muted)';
             viewRoles.style.display = 'block';
@@ -430,8 +430,8 @@
         });
 
         tabBtnOverrides?.addEventListener('click', () => {
-            tabBtnOverrides.style.borderBottomColor = '#ec4899';
-            tabBtnOverrides.style.color = '#db2777';
+            tabBtnOverrides.style.borderBottomColor = 'var(--k-danger-text)';
+            tabBtnOverrides.style.color = 'var(--k-danger-text)';
             tabBtnRoles.style.borderBottomColor = 'transparent';
             tabBtnRoles.style.color = 'var(--text-muted)';
             viewRoles.style.display = 'none';

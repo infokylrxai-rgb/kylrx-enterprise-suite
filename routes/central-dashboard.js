@@ -478,6 +478,10 @@ router.post('/approvals/:id/action', authorize(ADMIN_HR_ROLES, 'Manager'), async
                 const owner = snap.exists ? (snap.get('orgId') || LEGACY_ORG_ID) : null;
                 if (owner && owner === orgId) {
                     await ref.update({ ...source.update, resolvedBy: req.user.email || req.user.id, resolvedAt: new Date().toISOString() });
+                    if (source.name === 'attendance_regularizations') {
+                        const { emailRegularizationDecision } = require('../services/regularization-email');
+                        await emailRegularizationDecision({ orgId, requestId: id, reg: snap.data(), decision: decision === 'rejected' ? 'reject' : 'approve', decidedBy: req.user.name || req.user.email });
+                    }
                     approval = { id, source: source.name, ...snap.data() };
                     overviewCache.delete(orgId);
                     break;

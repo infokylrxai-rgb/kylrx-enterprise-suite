@@ -349,12 +349,12 @@ class UpcomingBirthdaysController {
             .toUpperCase() || 'TM';
 
         const colorSchemes = [
-            { bg: '#fee2e2', text: '#dc2626' }, // rose
-            { bg: '#fef3c7', text: '#d97706' }, // amber
-            { bg: '#ecfdf5', text: '#059669' }, // emerald
-            { bg: '#eff6ff', text: '#2563eb' }, // blue
-            { bg: '#f5f3ff', text: '#7c3aed' }, // violet
-            { bg: '#fdf2f8', text: '#db2777' }  // pink
+            { bg: 'var(--k-danger-soft)', text: 'var(--k-danger-text)' }, // rose
+            { bg: 'var(--k-warning-soft)', text: 'var(--k-warning-text)' }, // amber
+            { bg: 'var(--k-success-soft)', text: 'var(--k-success-text)' }, // emerald
+            { bg: 'var(--k-info-soft)', text: 'var(--k-info-text)' }, // blue
+            { bg: 'var(--k-violet-soft)', text: 'var(--k-violet-text)' }, // violet
+            { bg: 'var(--k-danger-soft)', text: 'var(--k-danger-text)' }  // pink
         ];
 
         const charCode = (initials.charCodeAt(0) || 65) + (initials.charCodeAt(1) || 66);

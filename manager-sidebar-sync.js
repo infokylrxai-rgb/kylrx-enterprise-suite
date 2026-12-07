@@ -119,15 +119,15 @@ export function initManagerSidebar() {
         try {
             const res = await checkBackendFirebaseStatus();
             if (res && res.online) {
-                pill.style.background = '#ecfdf5';
-                pill.style.color = '#059669';
-                pill.style.borderColor = '#a7f3d0';
+                pill.style.background = 'var(--k-success-soft)';
+                pill.style.color = 'var(--k-success-text)';
+                pill.style.borderColor = 'var(--k-success-border)';
                 if (dot) dot.style.background = '#10b981';
                 text.textContent = 'Firebase Backend Online';
             } else {
-                pill.style.background = '#fef2f2';
-                pill.style.color = '#dc2626';
-                pill.style.borderColor = '#fecaca';
+                pill.style.background = 'var(--k-danger-soft)';
+                pill.style.color = 'var(--k-danger-text)';
+                pill.style.borderColor = 'var(--k-danger-border)';
                 if (dot) dot.style.background = '#ef4444';
                 text.textContent = 'Firebase Offline';
             }

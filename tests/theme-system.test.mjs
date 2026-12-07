@@ -58,7 +58,7 @@ function boot({ stored = null, storageThrows = false, topbar = false, chart = nu
   const ctx = {
     window, document, localStorage,
     CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init && init.detail; } },
-    getComputedStyle: () => ({ getPropertyValue: (n) => (n === '--k-muted' ? (attrs['data-theme'] === 'light' ? '#686D70' : '#92969B') : '') })
+    getComputedStyle: () => ({ getPropertyValue: (n) => (n === '--k-muted' ? (attrs['data-theme'] === 'light' ? '#686D70' : '#9A9EA3') : '') })
   };
   ctx.window.window = ctx.window;
   // what the theme is the instant the script finishes, before any later callback
@@ -116,7 +116,7 @@ describe('charts follow the theme', () => {
     const chart = { defaults: { color: '#666', borderColor: '#000' }, instances: { a: { update: () => redraws++ } } };
     const p = boot({ chart });
     p.listeners.load();
-    assert.equal(chart.defaults.color, '#92969B', 'dark theme muted');
+    assert.equal(chart.defaults.color, '#9A9EA3', 'dark theme muted');
     p.toggle().listeners.click();
     assert.equal(chart.defaults.color, '#686D70', 'light theme muted');
     assert.ok(redraws >= 2, 'live charts redraw');
@@ -180,6 +180,7 @@ describe('no white panel is left in the dark theme', () => {
   const ALLOWED = {
     'admin-app.js': 'welcome email',
     'controllers/adminController.js': 'emails',
+    'services/login-invite.js': 'login invite email',
     'routes/email.js': 'emails',
     'pms-service.js': 'email',
     'recruitment-service.js': 'email',

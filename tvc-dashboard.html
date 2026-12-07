@@ -1147,7 +1147,7 @@
 
             const eff = config.eff || 0;
             const roleLower = (config.role || 'employee').toLowerCase();
-            const roleBadgeColor = roleLower === 'manager' ? '#7c3aed' : '#0ea5e9';
+            const roleBadgeColor = roleLower === 'manager' ? 'var(--k-violet-text)' : 'var(--k-info-text)';
             const roleLabel = roleLower === 'manager' ? 'MANAGER' : (config.isCommander ? 'ADMIN' : 'EMPLOYEE');
 
             return `
@@ -1517,7 +1517,7 @@
             let alertHtml = '';
             
             const focusColor = avgFocus < 70 ? 'var(--danger)' : 'var(--success)';
-            const focusBg = avgFocus < 70 ? '#fef2f2' : '#f0fdf4';
+            const focusBg = avgFocus < 70 ? 'var(--k-danger-soft)' : 'var(--k-success-soft)';
             const focusBorder = avgFocus < 70 ? '#fecaca' : '#bbf7d0';
 
             alertHtml += `
@@ -1610,7 +1610,7 @@
             const eff = config.eff || 0;
             const isHighPerformer = eff > 90 || config.isCommander;
             const roleLower = (config.role || 'employee').toLowerCase();
-            const roleBadgeColor = roleLower === 'manager' ? '#7c3aed' : '#0ea5e9';
+            const roleBadgeColor = roleLower === 'manager' ? 'var(--k-violet-text)' : 'var(--k-info-text)';
             const roleLabel = roleLower === 'manager' ? 'MANAGER' : (config.isCommander ? 'ADMIN' : 'EMPLOYEE');
 
             // Under-hours warning stripe
@@ -1795,11 +1795,11 @@
                 const consistencyEl = document.getElementById('focusConsistency');
                 consistencyEl.textContent = consistency;
                 if (avgEff >= 80) {
-                    consistencyEl.style.color = '#16a34a';
+                    consistencyEl.style.color = 'var(--k-success-text)';
                 } else if (avgEff >= 60) {
-                    consistencyEl.style.color = '#f59e0b';
+                    consistencyEl.style.color = 'var(--k-warning-text)';
                 } else {
-                    consistencyEl.style.color = '#ef4444';
+                    consistencyEl.style.color = 'var(--k-danger-text)';
                 }
                 
             } catch (err) {

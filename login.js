@@ -280,11 +280,11 @@ function showAlert(title, msg, icon = 'info', type = 'info') {
     iconEl.innerHTML = `<i data-lucide="${icon}"></i>`;
     
     if (type === 'error' || title.toLowerCase().includes('denied') || title.toLowerCase().includes('restricted')) {
-        iconEl.style.color = '#ef4444';
+        iconEl.style.color = 'var(--k-danger-text)';
         btnEl.style.background = '#ef4444';
         cardEl.style.borderTop = '6px solid #ef4444';
     } else {
-        iconEl.style.color = '#2563eb';
+        iconEl.style.color = 'var(--k-info-text)';
         btnEl.style.background = '#2563eb';
         cardEl.style.borderTop = 'none';
     }

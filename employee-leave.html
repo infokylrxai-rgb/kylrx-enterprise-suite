@@ -162,7 +162,7 @@
                     <div class="profile-name" id="userNameDisplay">Employee</div>
                     <div class="profile-role" id="userRoleDisplay">Employee</div>
                 </div>
-                <button onclick="handleLogout()" style="background: none; border: none; cursor: pointer; color: var(--text-muted); transition: 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='var(--text-muted)'">
+                <button onclick="handleLogout()" style="background: none; border: none; cursor: pointer; color: var(--text-muted); transition: 0.2s;" onmouseover="this.style.color='var(--k-danger-text)'" onmouseout="this.style.color='var(--text-muted)'">
                     <i data-lucide="log-out" size="18"></i>
                 </button>
             </div>
@@ -316,16 +316,16 @@
             try {
                 const status = await checkBackendFirebaseStatus();
                 if (status.online) {
-                    pill.style.background = '#ecfdf5';
-                    pill.style.borderColor = '#a7f3d0';
-                    pill.style.color = '#059669';
+                    pill.style.background = 'var(--k-success-soft)';
+                    pill.style.borderColor = 'var(--k-success-border)';
+                    pill.style.color = 'var(--k-success-text)';
                     if (dot) dot.style.background = '#10b981';
                     text.textContent = 'Firebase Backend Online';
                     text.title = `Project: ${status.projectId || window.FIREBASE_PROJECT_ID || ''} • Service: ${status.service || 'Firebase Admin'}`;
                 } else {
-                    pill.style.background = '#fefce8';
-                    pill.style.borderColor = '#fef08a';
-                    pill.style.color = '#ca8a04';
+                    pill.style.background = 'var(--k-warning-soft)';
+                    pill.style.borderColor = 'var(--k-warning-border)';
+                    pill.style.color = 'var(--k-warning-text)';
                     if (dot) dot.style.background = '#eab308';
                     text.textContent = 'Direct Cloud Line';
                     text.title = 'Connected to Firestore directly';

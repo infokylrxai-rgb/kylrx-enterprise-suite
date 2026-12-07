@@ -120,8 +120,8 @@
             return {
                 label: 'Exempt / NA',
                 status: 'EXEMPT',
-                bg: '#f1f5f9',
-                color: '#475569',
+                bg: 'var(--k-subtle)',
+                color: 'var(--k-text-2)',
                 border: '#cbd5e1',
                 icon: 'shield-off'
             };
@@ -130,18 +130,18 @@
             return {
                 label: 'Active PT',
                 status: 'ACTIVE',
-                bg: '#ecfdf5',
-                color: '#059669',
-                border: '#a7f3d0',
+                bg: 'var(--k-success-soft)',
+                color: 'var(--k-success-text)',
+                border: 'var(--k-success-border)',
                 icon: 'check-circle'
             };
         }
         return {
             label: 'Inactive',
             status: 'INACTIVE',
-            bg: '#fffbeb',
-            color: '#d97706',
-            border: '#fde68a',
+            bg: 'var(--k-warning-soft)',
+            color: 'var(--k-warning-text)',
+            border: 'var(--k-warning-border)',
             icon: 'alert-triangle'
         };
     }
@@ -152,9 +152,9 @@
     function resolveSlabBadge(state, slabCode) {
         return {
             label: slabCode || `${(state || 'KA').slice(0, 2).toUpperCase()}_DEFAULT`,
-            bg: '#eff6ff',
-            color: '#2563eb',
-            border: '#bfdbfe',
+            bg: 'var(--k-info-soft)',
+            color: 'var(--k-info-text)',
+            border: 'var(--k-info-border)',
             icon: 'tag'
         };
     }

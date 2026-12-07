@@ -349,8 +349,8 @@
 
     // 2. Upload Zone Events
     uploadZone.addEventListener('click', () => fileUpload.click());
-    uploadZone.addEventListener('dragover', (e) => { e.preventDefault(); uploadZone.style.borderColor = '#2563eb'; });
-    uploadZone.addEventListener('dragleave', () => { uploadZone.style.borderColor = '#93c5fd'; });
+    uploadZone.addEventListener('dragover', (e) => { e.preventDefault(); uploadZone.style.borderColor = 'var(--k-info-text)'; });
+    uploadZone.addEventListener('dragleave', () => { uploadZone.style.borderColor = 'var(--k-info-border)'; });
     uploadZone.addEventListener('drop', (e) => {
         e.preventDefault();
         if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);

@@ -1390,7 +1390,7 @@
                                     : '<span style="background: var(--k-subtle); color: var(--k-text-2); padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-left: 6px;">Distinct</span>';
 
                                 return `
-                                    <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'">
+                                    <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s;" onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background='white'">
                                         <td style="padding: 12px 16px; color: var(--k-muted); font-weight: 600;">${idx + 1}</td>
                                         <td style="padding: 12px 16px; font-weight: 800; color: var(--k-text); font-family: monospace;">${sub.subDepartmentCode}</td>
                                         <td style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">${sub.subDepartmentName}</td>

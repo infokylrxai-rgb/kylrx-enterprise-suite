@@ -338,4 +338,31 @@ router.post('/send-notification', authorize(ADMIN_HR_ROLES, 'Manager'), async (r
     }
 });
 
+/**
+ * POST /api/notifications/regularization/:id/decision-email
+ * Managers approve and reject regularizations from their pages (attendance-service.js), which
+ * save the decision directly; this then emails the employee. Only for a request in the caller's
+ * organization that has already been decided, and only once (services/regularization-email.js).
+ */
+router.post('/regularization/:id/decision-email', authorize(ADMIN_HR_ROLES, 'Manager'), async (req, res) => {
+    try {
+        const ref = rawCollection('attendance_regularizations').doc(String(req.params.id));
+        const snap = await ref.get();
+        const reg = snap.exists ? snap.data() : null;
+        if (!reg || reg.orgId !== req.user.orgId) return res.status(404).json({ success: false, message: 'Regularization request not found in your organization.' });
+        const status = String(reg.status || '');
+        if (!/^(approved|rejected)$/i.test(status)) return res.status(409).json({ success: false, message: 'This request has not been decided yet.' });
+        const { emailRegularizationDecision } = require('../services/regularization-email');
+        const email = await emailRegularizationDecision({
+            orgId: req.user.orgId, requestId: snap.id, reg,
+            decision: /^approved$/i.test(status) ? 'approve' : 'reject',
+            note: reg.rejectionComment || reg.approvalNote || '',
+            decidedBy: req.user.name || req.user.email
+        });
+        res.json({ success: true, email });
+    } catch (err) {
+        res.status(500).json({ success: false, message: err.message });
+    }
+});
+
 module.exports = router;

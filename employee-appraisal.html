@@ -1316,12 +1316,12 @@
 
             if (icon) {
                 if (type === 'success') {
-                    icon.style.background = '#ecfdf5';
-                    icon.style.color = '#10b981';
+                    icon.style.background = 'var(--k-success-soft)';
+                    icon.style.color = 'var(--k-success-text)';
                     icon.innerHTML = '<i data-lucide="check-circle" size="30"></i>';
                 } else if (type === 'error') {
-                    icon.style.background = '#fff1f2';
-                    icon.style.color = '#f43f5e';
+                    icon.style.background = 'var(--k-danger-soft)';
+                    icon.style.color = 'var(--k-danger-text)';
                     icon.innerHTML = '<i data-lucide="alert-circle" size="30"></i>';
                 } else {
                     icon.style.background = 'var(--primary-light)';

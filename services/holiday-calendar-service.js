@@ -808,7 +808,7 @@
                                     ${holidays.length === 0 ? `
                                         <tr><td colspan="7" style="text-align: center; padding: 2rem; color: var(--k-muted);">No holidays scheduled under this calendar. Click '+ Add Holiday' to create entries.</td></tr>
                                     ` : holidays.map((h, i) => `
-                                        <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'">
+                                        <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s;" onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background='white'">
                                             <td style="padding: 14px 16px; font-weight: 700; color: var(--k-text); font-family: monospace;">
                                                 ${h.holidayDate}
                                             </td>
@@ -821,7 +821,7 @@
                                                 </span>
                                             </td>
                                             <td style="padding: 14px 16px; text-align: center;">
-                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isOptional" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; ${h.isOptional ? 'background: var(--k-warning-soft); color: var(--k-warning-text);' : 'background: #f1f5f9; color: var(--k-muted);'}">
+                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isOptional" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; ${h.isOptional ? 'background: var(--k-warning-soft); color: var(--k-warning-text);' : 'background: var(--k-subtle); color: var(--k-muted);'}">
                                                     ${h.isOptional ? 'YES (Floating)' : 'NO (Mandatory)'}
                                                 </button>
                                             </td>
@@ -831,7 +831,7 @@
                                                 </button>
                                             </td>
                                             <td style="padding: 14px 16px; text-align: center;">
-                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isActive" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; ${h.isActive !== false ? 'background: var(--k-success-soft); color: var(--k-success-text);' : 'background: #f1f5f9; color: var(--k-muted);'}">
+                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isActive" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; ${h.isActive !== false ? 'background: var(--k-success-soft); color: var(--k-success-text);' : 'background: var(--k-subtle); color: var(--k-muted);'}">
                                                     ${h.isActive !== false ? 'ACTIVE' : 'INACTIVE'}
                                                 </button>
                                             </td>

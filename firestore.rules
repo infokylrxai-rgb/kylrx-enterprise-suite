@@ -359,6 +359,21 @@ service cloud.firestore {
     }
 
     // Payment Batches (Disbursement lifecycle & 4-Eyes Check)
+    // An employee's bank account for salary, verified by HR (Bank Verifications). It used to fall
+    // under the generic tenant rule, so any member of the organization could rewrite any
+    // employee's account - or approve their own. The employee submits or changes their own
+    // (Under Review / Resubmitted, never a review decision); staff review; nobody deletes.
+    match /bank_verifications/{employeeId} {
+      allow read: if tenantRead() && (canView() || ownsEmployeeId(employeeId));
+      allow create: if tenantCreate() && (canAccessStaff()
+        || (ownsEmployeeId(employeeId) && request.resource.data.status == 'Under Review'));
+      allow update: if tenantUpdate() && (canAccessStaff()
+        || (ownsEmployeeId(employeeId)
+            && request.resource.data.status in ['Under Review', 'Resubmitted']
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['reviewedBy', 'reviewedAt', 'adminFeedback'])));
+      allow delete: if false;
+    }
+
     // One record per bank transfer from the Bank Transfer page. These used to be written into
     // bank_verifications/{employeeId}, the employee's own bank-account verification, which put an
     // approved account back to "Under Review" and replaced its details with the transfer's.
@@ -593,7 +608,7 @@ service cloud.firestore {
         'compliance_returns', 'statutory_exceptions', 'bank_files', 'bank_reconciliations',
         'disbursement_logs', 'candidates', 'recruitment_events', 'users',
         'bu_employee_type_rules', 'alert_trigger_registry', 'workflows', 'employees', 'audit_logs', 'notifications',
-        'bank_transfers'
+        'bank_transfers', 'bank_verifications'
       ];
     }
   }

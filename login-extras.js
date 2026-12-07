@@ -61,7 +61,7 @@ async function init() {
 
     // "Ready" follows what the server said, not a fixed label
     const ready = document.querySelector('#btnQuickSuperAdmin').closest('div').parentElement.querySelector('span:last-child');
-    const setReady = (ok) => { ready.textContent = ok ? '● Ready' : '● Unavailable'; ready.style.color = ok ? '#059669' : '#dc2626'; };
+    const setReady = (ok) => { ready.textContent = ok ? '● Ready' : '● Unavailable'; ready.style.color = ok ? 'var(--k-success-text)' : 'var(--k-danger-text)'; };
     setReady(true);
 
     const modal = document.getElementById('demoRolesModal');

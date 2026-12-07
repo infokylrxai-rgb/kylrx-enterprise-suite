@@ -112,6 +112,15 @@ export async function processRegularization(requestId, actorId, action, comment 
             );
         }
 
+        // and an email to the employee, sent by the server (it records it, so it is sent once)
+        try {
+            const base = (typeof window !== 'undefined' && window.API_BASE) || (typeof window !== 'undefined' ? window.location.origin : '');
+            const res = await fetch(`${base}/api/notifications/regularization/${encodeURIComponent(requestId)}/decision-email`, { method: 'POST' });
+            if (!res.ok) console.warn('[REGULARIZATION] the decision is saved; the email was not sent (HTTP ' + res.status + ')');
+        } catch (mailErr) {
+            console.warn('[REGULARIZATION] the decision is saved; the email was not sent:', mailErr.message);
+        }
+
         return { success: true };
     } catch (err) {
         console.error('[ATTENDANCE] Action failed:', err);

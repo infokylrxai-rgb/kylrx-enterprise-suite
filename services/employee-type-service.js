@@ -1001,7 +1001,7 @@
                         </thead>
                         <tbody>
                             ${types.map(t => `
-                                <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background=''">
+                                <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s;" onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background=''">
                                     <td style="padding: 12px 16px; font-weight: 700; color: var(--k-text);">
                                         <code>${t.categoryCode}</code>
                                     </td>

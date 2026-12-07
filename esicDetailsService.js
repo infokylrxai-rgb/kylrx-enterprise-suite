@@ -149,17 +149,17 @@
                 return {
                     label: 'Active IP',
                     status: 'ACTIVE',
-                    bg: '#ecfdf5',
-                    color: '#059669',
-                    border: '#a7f3d0',
+                    bg: 'var(--k-success-soft)',
+                    color: 'var(--k-success-text)',
+                    border: 'var(--k-success-border)',
                     icon: 'check-circle'
                 };
             case 'INACTIVE':
                 return {
                     label: 'Inactive',
                     status: 'INACTIVE',
-                    bg: '#f1f5f9',
-                    color: '#475569',
+                    bg: 'var(--k-subtle)',
+                    color: 'var(--k-text-2)',
                     border: '#cbd5e1',
                     icon: 'minus-circle'
                 };
@@ -167,26 +167,26 @@
                 return {
                     label: 'Suspended',
                     status: 'SUSPENDED',
-                    bg: '#fffbeb',
-                    color: '#d97706',
-                    border: '#fde68a',
+                    bg: 'var(--k-warning-soft)',
+                    color: 'var(--k-warning-text)',
+                    border: 'var(--k-warning-border)',
                     icon: 'alert-triangle'
                 };
             case 'EXEMPTED':
                 return {
                     label: 'Exempted',
                     status: 'EXEMPTED',
-                    bg: '#eff6ff',
-                    color: '#2563eb',
-                    border: '#bfdbfe',
+                    bg: 'var(--k-info-soft)',
+                    color: 'var(--k-info-text)',
+                    border: 'var(--k-info-border)',
                     icon: 'shield-off'
                 };
             default:
                 return {
                     label: status || 'Pending',
                     status: 'PENDING',
-                    bg: '#f8fafc',
-                    color: '#64748b',
+                    bg: 'var(--k-subtle)',
+                    color: 'var(--k-muted)',
                     border: '#e2e8f0',
                     icon: 'clock'
                 };
@@ -205,18 +205,18 @@
                 return {
                     label: 'Aadhaar Seeded',
                     status: 'VERIFIED',
-                    bg: '#ecfdf5',
-                    color: '#059669',
-                    border: '#a7f3d0',
+                    bg: 'var(--k-success-soft)',
+                    color: 'var(--k-success-text)',
+                    border: 'var(--k-success-border)',
                     icon: 'shield-check'
                 };
             case 'PENDING':
                 return {
                     label: 'Seeding Pending',
                     status: 'PENDING',
-                    bg: '#fffbeb',
-                    color: '#d97706',
-                    border: '#fde68a',
+                    bg: 'var(--k-warning-soft)',
+                    color: 'var(--k-warning-text)',
+                    border: 'var(--k-warning-border)',
                     icon: 'clock'
                 };
             case 'NOT_SEEDED':
@@ -224,9 +224,9 @@
                 return {
                     label: 'Not Seeded',
                     status: 'NOT_SEEDED',
-                    bg: '#fef2f2',
-                    color: '#dc2626',
-                    border: '#fecaca',
+                    bg: 'var(--k-danger-soft)',
+                    color: 'var(--k-danger-text)',
+                    border: 'var(--k-danger-border)',
                     icon: 'alert-circle'
                 };
         }
@@ -244,27 +244,27 @@
                 return {
                     label: 'Family Verified',
                     status: 'VERIFIED',
-                    bg: '#ecfdf5',
-                    color: '#059669',
-                    border: '#a7f3d0',
+                    bg: 'var(--k-success-soft)',
+                    color: 'var(--k-success-text)',
+                    border: 'var(--k-success-border)',
                     icon: 'users'
                 };
             case 'SUBMITTED':
                 return {
                     label: 'Family Submitted',
                     status: 'SUBMITTED',
-                    bg: '#faf5ff',
-                    color: '#7c3aed',
-                    border: '#e9d5ff',
+                    bg: 'var(--k-violet-soft)',
+                    color: 'var(--k-violet-text)',
+                    border: 'var(--k-violet-border)',
                     icon: 'file-text'
                 };
             case 'PENDING':
                 return {
                     label: 'Family Pending',
                     status: 'PENDING',
-                    bg: '#fffbeb',
-                    color: '#d97706',
-                    border: '#fde68a',
+                    bg: 'var(--k-warning-soft)',
+                    color: 'var(--k-warning-text)',
+                    border: 'var(--k-warning-border)',
                     icon: 'clock'
                 };
             case 'NOT_APPLICABLE':
@@ -272,8 +272,8 @@
                 return {
                     label: 'Not Applicable',
                     status: 'NOT_APPLICABLE',
-                    bg: '#f8fafc',
-                    color: '#64748b',
+                    bg: 'var(--k-subtle)',
+                    color: 'var(--k-muted)',
                     border: '#e2e8f0',
                     icon: 'minus'
                 };
@@ -291,18 +291,18 @@
             return {
                 label: 'IP Verified',
                 status: 'VERIFIED',
-                bg: '#ecfdf5',
-                color: '#059669',
-                border: '#a7f3d0',
+                bg: 'var(--k-success-soft)',
+                color: 'var(--k-success-text)',
+                border: 'var(--k-success-border)',
                 icon: 'check-circle'
             };
         }
         return {
             label: 'Unverified',
             status: 'UNVERIFIED',
-            bg: '#fffbeb',
-            color: '#d97706',
-            border: '#fde68a',
+            bg: 'var(--k-warning-soft)',
+            color: 'var(--k-warning-text)',
+            border: 'var(--k-warning-border)',
             icon: 'alert-triangle'
         };
     }

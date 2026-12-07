@@ -374,7 +374,7 @@
                     <div class="profile-name" id="userNameDisplay">--</div>
                     <div class="profile-role" id="userRoleDisplay">--</div>
                 </div>
-                <button onclick="handleLogout()" style="background: none; border: none; cursor: pointer; color: var(--text-muted); transition: 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='var(--text-muted)'">
+                <button onclick="handleLogout()" style="background: none; border: none; cursor: pointer; color: var(--text-muted); transition: 0.2s;" onmouseover="this.style.color='var(--k-danger-text)'" onmouseout="this.style.color='var(--text-muted)'">
                     <i data-lucide="log-out" size="18"></i>
                 </button>
             </div>
@@ -488,16 +488,16 @@
             try {
                 const status = await checkBackendFirebaseStatus();
                 if (status.online) {
-                    pill.style.background = '#ecfdf5';
-                    pill.style.borderColor = '#a7f3d0';
-                    pill.style.color = '#059669';
+                    pill.style.background = 'var(--k-success-soft)';
+                    pill.style.borderColor = 'var(--k-success-border)';
+                    pill.style.color = 'var(--k-success-text)';
                     if (dot) dot.style.background = '#10b981';
                     text.textContent = 'Firebase Backend Online';
                     text.title = `Project: ${status.projectId || window.FIREBASE_PROJECT_ID || ''} • Service: ${status.service || 'Firebase Admin'}`;
                 } else {
-                    pill.style.background = '#fefce8';
-                    pill.style.borderColor = '#fef08a';
-                    pill.style.color = '#ca8a04';
+                    pill.style.background = 'var(--k-warning-soft)';
+                    pill.style.borderColor = 'var(--k-warning-border)';
+                    pill.style.color = 'var(--k-warning-text)';
                     if (dot) dot.style.background = '#eab308';
                     text.textContent = 'Direct Cloud Line';
                     text.title = 'Connected to Firestore directly';
@@ -751,7 +751,7 @@
                 } else if (titleLower.includes('attendance') || textLower.includes('attendance') || textLower.includes('hours')) {
                     icon = 'clock';
                     iconBg = 'rgba(59, 130, 246, 0.1)';
-                    iconColor = '#2563eb';
+                    iconColor = 'var(--k-info-text)';
                 }
 
                 const safeId = esc(n.id || '');
@@ -766,7 +766,7 @@
                                 <button onclick="event.stopPropagation(); toggleMarkAsRead('${safeId}', ${!isRead})" title="${!isRead ? 'Mark as read' : (legacyLocked ? 'Read (older notification, cannot be marked unread)' : 'Mark as unread')}" ${legacyLocked ? 'disabled' : ''} style="background:none; border:none; color:var(--text-muted); cursor:pointer;">
                                     <i data-lucide="${!isRead ? 'check' : 'rotate-ccw'}" style="width:16px; height:16px;"></i>
                                 </button>
-                                <button onclick="event.stopPropagation(); deleteNotification('${safeId}')" title="Clear notification" style="background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px; transition:color 0.2s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='var(--text-muted)'">
+                                <button onclick="event.stopPropagation(); deleteNotification('${safeId}')" title="Clear notification" style="background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px; transition:color 0.2s;" onmouseover="this.style.color='var(--k-danger-text)'" onmouseout="this.style.color='var(--text-muted)'">
                                     <i data-lucide="x" style="width:16px; height:16px;"></i>
                                 </button>
                             </div>

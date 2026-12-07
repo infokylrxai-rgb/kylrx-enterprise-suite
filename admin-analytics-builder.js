@@ -171,14 +171,14 @@ function updateFirebaseBadge(connected, projectId, label) {
     const badge = document.getElementById('firebaseLiveBadge');
     if (!text || !badge) return;
     if (connected) {
-        badge.style.background = '#ecfdf5';
-        badge.style.borderColor = '#a7f3d0';
-        badge.style.color = '#065f46';
+        badge.style.background = 'var(--k-success-soft)';
+        badge.style.borderColor = 'var(--k-success-border)';
+        badge.style.color = 'var(--k-success-text)';
         text.textContent = `Firebase: ${projectId} (${label || 'Connected'})`;
     } else {
-        badge.style.background = '#fef2f2';
-        badge.style.borderColor = '#fecaca';
-        badge.style.color = '#991b1b';
+        badge.style.background = 'var(--k-danger-soft)';
+        badge.style.borderColor = 'var(--k-danger-border)';
+        badge.style.color = 'var(--k-danger-text)';
         text.textContent = `Firebase: Offline / Cached`;
     }
 }
@@ -394,13 +394,13 @@ function renderPreviewResults(raw) {
     const liveBadge = document.getElementById('chartLiveSourceBadge');
     if (liveBadge) {
         if (data.source === 'firebase_live') {
-            liveBadge.style.background = '#ecfdf5';
-            liveBadge.style.color = '#047857';
-            liveBadge.style.borderColor = '#a7f3d0';
+            liveBadge.style.background = 'var(--k-success-soft)';
+            liveBadge.style.color = 'var(--k-success-text)';
+            liveBadge.style.borderColor = 'var(--k-success-border)';
             liveBadge.innerHTML = `<span style="width: 6px; height: 6px; border-radius: 50%; background: var(--k-success); display: inline-block;"></span> Firebase Cloud Live (${data.collection || window.FIREBASE_PROJECT_ID || ''})`;
         } else {
-            liveBadge.style.background = '#f8fafc';
-            liveBadge.style.color = '#64748b';
+            liveBadge.style.background = 'var(--k-subtle)';
+            liveBadge.style.color = 'var(--k-muted)';
             liveBadge.style.borderColor = '#e2e8f0';
             liveBadge.innerHTML = `<span style="width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; display: inline-block;"></span> Baseline Model`;
         }

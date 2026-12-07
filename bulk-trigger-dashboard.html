@@ -72,7 +72,7 @@
         /* ─── ACTION SELECTOR CARDS ─── */
         .action-cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
             gap: 1rem;
             margin-bottom: 1.5rem;
         }
@@ -397,45 +397,54 @@
                 <!-- Action Selection (PRD §2.1: An authorised user selects an action) -->
                 <div style="margin-bottom: 1.25rem;">
                     <h3 style="font-size: 1rem; font-weight: 800; color: var(--k-text); margin-bottom: 8px;">1. Select Trigger Action</h3>
+                    <!-- What the hub is for: inviting added employees, alerts, important updates,
+                         messages and custom automations. (Template Setup is still reached from
+                         Document Templates, which opens this page with the template chosen.) -->
                     <div class="action-cards-grid">
-                        <div class="action-select-card active" data-action="EMAIL_NOTIFICATION">
+                        <div class="action-select-card active" data-action="INVITE_EMPLOYEES" role="button" tabindex="0">
                             <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 6px;">
                                 <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--k-accent-soft); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center;">
-                                    <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
+                                    <i data-lucide="user-plus" style="width: 18px; height: 18px;"></i>
                                 </div>
-                                <strong style="font-size: 0.875rem; color: var(--k-text);">Bulk Email</strong>
+                                <strong style="font-size: 0.875rem; color: var(--k-text);">Invite Employees</strong>
                             </div>
-                            <p style="font-size: 0.75rem; color: var(--k-muted); margin: 0; line-height: 1.4;">Notifications, invitations, policy broadcasts with rate limits & consent.</p>
+                            <p style="font-size: 0.75rem; color: var(--k-muted); margin: 0; line-height: 1.4;">Send login invites to employees you have added: a fresh temporary password and the portal link.</p>
                         </div>
-
-                        <div class="action-select-card" data-action="OTP_VERIFICATION">
+                        <div class="action-select-card" data-action="ALERT" role="button" tabindex="0">
                             <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 6px;">
-                                <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center;">
-                                    <i data-lucide="key" style="width: 18px; height: 18px;"></i>
+                                <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--k-danger-soft); color: var(--k-danger-text); display: flex; align-items: center; justify-content: center;">
+                                    <i data-lucide="alert-triangle" style="width: 18px; height: 18px;"></i>
                                 </div>
-                                <strong style="font-size: 0.875rem; color: var(--k-text);">OTP Verification</strong>
+                                <strong style="font-size: 0.875rem; color: var(--k-text);">Alerts</strong>
                             </div>
-                            <p style="font-size: 0.75rem; color: var(--k-muted); margin: 0; line-height: 1.4;">Single-use, expiring passcodes with attempt limits for secure gating.</p>
+                            <p style="font-size: 0.75rem; color: var(--k-muted); margin: 0; line-height: 1.4;">Urgent notices that need attention now, marked high priority in the app and by email.</p>
                         </div>
-
-                        <div class="action-select-card" data-action="TEMPLATE_SETUP_DISPATCH">
-                            <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 6px;">
-                                <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--k-success-soft); color: var(--k-success-text); display: flex; align-items: center; justify-content: center;">
-                                    <i data-lucide="layout-template" style="width: 18px; height: 18px;"></i>
-                                </div>
-                                <strong style="font-size: 0.875rem; color: var(--k-text);">Template Setup</strong>
-                            </div>
-                            <p style="font-size: 0.75rem; color: var(--k-muted); margin: 0; line-height: 1.4;">Bulk triggering during template setup across selected employee cohorts.</p>
-                        </div>
-
-                        <div class="action-select-card" data-action="CUSTOM_WORKFLOW">
+                        <div class="action-select-card" data-action="IMPORTANT_UPDATE" role="button" tabindex="0">
                             <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 6px;">
                                 <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--k-warning-soft); color: var(--k-warning-text); display: flex; align-items: center; justify-content: center;">
+                                    <i data-lucide="megaphone" style="width: 18px; height: 18px;"></i>
+                                </div>
+                                <strong style="font-size: 0.875rem; color: var(--k-text);">Important Updates</strong>
+                            </div>
+                            <p style="font-size: 0.75rem; color: var(--k-muted); margin: 0; line-height: 1.4;">Policy changes, holidays and announcements everyone should read.</p>
+                        </div>
+                        <div class="action-select-card" data-action="MESSAGE" role="button" tabindex="0">
+                            <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 6px;">
+                                <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--k-info-soft); color: var(--k-info-text); display: flex; align-items: center; justify-content: center;">
+                                    <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
+                                </div>
+                                <strong style="font-size: 0.875rem; color: var(--k-text);">Messages</strong>
+                            </div>
+                            <p style="font-size: 0.75rem; color: var(--k-muted); margin: 0; line-height: 1.4;">A message to the people you choose, in the app and by email.</p>
+                        </div>
+                        <div class="action-select-card" data-action="CUSTOM_WORKFLOW" role="button" tabindex="0">
+                            <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 6px;">
+                                <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center;">
                                     <i data-lucide="git-merge" style="width: 18px; height: 18px;"></i>
                                 </div>
-                                <strong style="font-size: 0.875rem; color: var(--k-text);">Custom Automation</strong>
+                                <strong style="font-size: 0.875rem; color: var(--k-text);">Custom</strong>
                             </div>
-                            <p style="font-size: 0.75rem; color: var(--k-muted); margin: 0; line-height: 1.4;">Dispatch custom automated tasks, stage progression, or multi-step logic.</p>
+                            <p style="font-size: 0.75rem; color: var(--k-muted); margin: 0; line-height: 1.4;">Your own automated task, stage progression or multi-step logic.</p>
                         </div>
                     </div>
                 </div>

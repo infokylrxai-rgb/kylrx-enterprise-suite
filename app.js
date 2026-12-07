@@ -216,7 +216,7 @@ function updateCharts() {
       labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Today'],
       datasets: [
         { label: 'Present', data: [210, 218, 205, 214, presentCount], backgroundColor: '#3b82f6', borderRadius: 6 },
-        { label: 'Absent', data: [15, 12, 18, 14, absentCount], backgroundColor: '#fee2e2', borderRadius: 6 },
+        { label: 'Absent', data: [15, 12, 18, 14, absentCount], backgroundColor: 'var(--k-danger-soft)', borderRadius: 6 },
         { label: 'Late', data: [23, 18, 25, 20, lateCount], backgroundColor: '#fbbf24', borderRadius: 6 },
       ]
     },
@@ -648,12 +648,12 @@ document.querySelectorAll('.ftab').forEach(tab => {
 
 // ===== PAYROLL DATA (Initialized from Firestore) =====
 let payrollData = [
-  { name: 'Alice Johnson', initials: 'AJ', color: '#3b82f6', position: 'Senior Engineer', base: '₹9,500', bonus: '₹800', deductions: '₹1,200', net: '₹9,100', status: 'paid' },
-  { name: 'Bob Martinez', initials: 'BM', color: '#8b5cf6', position: 'Marketing Lead', base: '₹7,200', bonus: '₹400', deductions: '₹950', net: '₹6,650', status: 'paid' },
-  { name: 'Carol White', initials: 'CW', color: '#10b981', position: 'UI/UX Designer', base: '₹6,800', bonus: '₹300', deductions: '₹880', net: '₹6,220', status: 'pending' },
-  { name: 'David Lee', initials: 'DL', color: '#f59e0b', position: 'HR Specialist', base: '₹5,500', bonus: '₹200', deductions: '₹720', net: '₹4,980', status: 'paid' },
-  { name: 'Emma Davis', initials: 'ED', color: '#ef4444', position: 'Finance Analyst', base: '₹6,200', bonus: '₹350', deductions: '₹800', net: '₹5,750', status: 'pending' },
-  { name: 'Frank Chen', initials: 'FC', color: '#6366f1', position: 'Backend Engineer', base: '₹8,800', bonus: '₹600', deductions: '₹1,100', net: '₹8,300', status: 'paid' },
+  { name: 'Alice Johnson', initials: 'AJ', color: 'var(--k-info-text)', position: 'Senior Engineer', base: '₹9,500', bonus: '₹800', deductions: '₹1,200', net: '₹9,100', status: 'paid' },
+  { name: 'Bob Martinez', initials: 'BM', color: 'var(--k-violet-text)', position: 'Marketing Lead', base: '₹7,200', bonus: '₹400', deductions: '₹950', net: '₹6,650', status: 'paid' },
+  { name: 'Carol White', initials: 'CW', color: 'var(--k-success-text)', position: 'UI/UX Designer', base: '₹6,800', bonus: '₹300', deductions: '₹880', net: '₹6,220', status: 'pending' },
+  { name: 'David Lee', initials: 'DL', color: 'var(--k-warning-text)', position: 'HR Specialist', base: '₹5,500', bonus: '₹200', deductions: '₹720', net: '₹4,980', status: 'paid' },
+  { name: 'Emma Davis', initials: 'ED', color: 'var(--k-danger-text)', position: 'Finance Analyst', base: '₹6,200', bonus: '₹350', deductions: '₹800', net: '₹5,750', status: 'pending' },
+  { name: 'Frank Chen', initials: 'FC', color: 'var(--k-violet-text)', position: 'Backend Engineer', base: '₹8,800', bonus: '₹600', deductions: '₹1,100', net: '₹8,300', status: 'paid' },
 ];
 
 function renderPayroll() {
@@ -698,11 +698,11 @@ renderReports();
 
 // ===== WEEKLY ABSENCE DATA (Live) =====
 let absenceData = [
-  { name: 'Emma Davis', initials: 'ED', color: '#ef4444', dept: 'Finance', reason: 'Medical Leave', dates: 'Apr 27 - May 01', status: 'approved' },
-  { name: 'Carol White', initials: 'CW', color: '#10b981', dept: 'Design', reason: 'Personal', dates: 'Apr 29 - Apr 30', status: 'approved' },
-  { name: 'Michael Scott', initials: 'MS', color: '#3b82f6', dept: 'Sales', reason: 'Vacation', dates: 'Apr 30 - May 10', status: 'pending' },
-  { name: 'Pam Beesly', initials: 'PB', color: '#ec4899', dept: 'HR', reason: 'Sick Leave', dates: 'Apr 30 - Apr 30', status: 'approved' },
-  { name: 'Jim Halpert', initials: 'JH', color: '#6366f1', dept: 'Engineering', reason: 'Paternity', dates: 'May 01 - May 14', status: 'pending' },
+  { name: 'Emma Davis', initials: 'ED', color: 'var(--k-danger-text)', dept: 'Finance', reason: 'Medical Leave', dates: 'Apr 27 - May 01', status: 'approved' },
+  { name: 'Carol White', initials: 'CW', color: 'var(--k-success-text)', dept: 'Design', reason: 'Personal', dates: 'Apr 29 - Apr 30', status: 'approved' },
+  { name: 'Michael Scott', initials: 'MS', color: 'var(--k-info-text)', dept: 'Sales', reason: 'Vacation', dates: 'Apr 30 - May 10', status: 'pending' },
+  { name: 'Pam Beesly', initials: 'PB', color: 'var(--k-danger-text)', dept: 'HR', reason: 'Sick Leave', dates: 'Apr 30 - Apr 30', status: 'approved' },
+  { name: 'Jim Halpert', initials: 'JH', color: 'var(--k-violet-text)', dept: 'Engineering', reason: 'Paternity', dates: 'May 01 - May 14', status: 'pending' },
 ];
 
 async function loadLeaveRequests() {
@@ -1570,8 +1570,8 @@ const btnProfile = document.getElementById('btnProfile');
 const profileDropdown = document.getElementById('profileDropdown');
 
 const messages = [
-  { id: 1, user: 'AJ', name: 'Alice Johnson', text: 'Hey, did you review the payroll?', time: '5m ago', color: '#3b82f6', unread: true },
-  { id: 2, user: 'MK', name: 'Mike King', text: 'Requesting sick leave for tomorrow.', time: '20m ago', color: '#f59e0b', unread: true }
+  { id: 1, user: 'AJ', name: 'Alice Johnson', text: 'Hey, did you review the payroll?', time: '5m ago', color: 'var(--k-info-text)', unread: true },
+  { id: 2, user: 'MK', name: 'Mike King', text: 'Requesting sick leave for tomorrow.', time: '20m ago', color: 'var(--k-warning-text)', unread: true }
 ];
 
 function renderMessages() {

@@ -145,14 +145,14 @@
         }
 
         const typeLabels = {
-            'OFFER_LETTER': { label: 'Offer Letter', color: '#2563eb', bg: '#eff6ff' },
-            'SIGNED_NDA': { label: 'Signed NDA', color: '#7c3aed', bg: '#f5f3ff' },
-            'AADHAAR_CARD': { label: 'Aadhaar Card', color: '#059669', bg: '#ecfdf5' },
-            'PAN_CARD': { label: 'PAN Card', color: '#d97706', bg: '#fffbeb' },
+            'OFFER_LETTER': { label: 'Offer Letter', color: 'var(--k-info-text)', bg: 'var(--k-info-soft)' },
+            'SIGNED_NDA': { label: 'Signed NDA', color: 'var(--k-violet-text)', bg: 'var(--k-violet-soft)' },
+            'AADHAAR_CARD': { label: 'Aadhaar Card', color: 'var(--k-success-text)', bg: 'var(--k-success-soft)' },
+            'PAN_CARD': { label: 'PAN Card', color: 'var(--k-warning-text)', bg: 'var(--k-warning-soft)' },
             'BANK_PROOF': { label: 'Bank Proof', color: '#0891b2', bg: '#ecfeff' },
-            'EDUCATION_CERTIFICATE': { label: 'Education Degree', color: '#4f46e5', bg: '#eef2ff' },
+            'EDUCATION_CERTIFICATE': { label: 'Education Degree', color: 'var(--k-violet-text)', bg: 'var(--k-violet-soft)' },
             'EXPERIENCE_LETTER': { label: 'Experience Letter', color: '#65a30d', bg: '#f7fee7' },
-            'OTHER': { label: 'Official Doc', color: '#475569', bg: '#f1f5f9' }
+            'OTHER': { label: 'Official Doc', color: 'var(--k-text-2)', bg: 'var(--k-subtle)' }
         };
 
         const rowsHtml = state.documents.map(doc => {

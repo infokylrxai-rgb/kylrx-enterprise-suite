@@ -56,10 +56,10 @@
         const hasServiceFamily = Boolean(service && typeof service.resolveFamilyBadge === 'function');
         const hasServiceVerify = Boolean(service && typeof service.resolveVerificationBadge === 'function');
 
-        const ipBadge = hasServiceIp ? service.resolveIpStatusBadge(esicDetails.insuredPersonStatus || 'ACTIVE') : { label: 'Active IP', bg: '#ecfdf5', color: '#059669', border: '#a7f3d0' };
-        const aadhaarBadge = hasServiceAadhaar ? service.resolveAadhaarBadge(esicDetails.aadhaarSeeding || 'NOT_SEEDED') : { label: 'Not Seeded', bg: '#fef2f2', color: '#dc2626', border: '#fecaca' };
-        const familyBadge = hasServiceFamily ? service.resolveFamilyBadge(esicDetails.familyDependentDetails || 'PENDING') : { label: 'Family Pending', bg: '#fffbeb', color: '#d97706', border: '#fde68a' };
-        const verifyBadge = hasServiceVerify ? service.resolveVerificationBadge(esicDetails.isInsuranceNumberVerified) : { label: 'Unverified', bg: '#fffbeb', color: '#d97706', border: '#fde68a' };
+        const ipBadge = hasServiceIp ? service.resolveIpStatusBadge(esicDetails.insuredPersonStatus || 'ACTIVE') : { label: 'Active IP', bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', border: 'var(--k-success-border)' };
+        const aadhaarBadge = hasServiceAadhaar ? service.resolveAadhaarBadge(esicDetails.aadhaarSeeding || 'NOT_SEEDED') : { label: 'Not Seeded', bg: 'var(--k-danger-soft)', color: 'var(--k-danger-text)', border: 'var(--k-danger-border)' };
+        const familyBadge = hasServiceFamily ? service.resolveFamilyBadge(esicDetails.familyDependentDetails || 'PENDING') : { label: 'Family Pending', bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', border: 'var(--k-warning-border)' };
+        const verifyBadge = hasServiceVerify ? service.resolveVerificationBadge(esicDetails.isInsuranceNumberVerified) : { label: 'Unverified', bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', border: 'var(--k-warning-border)' };
 
         const ipNumber = esicDetails.ipNumber || employeeInfo.esiNumber || '—';
         const employerCode = esicDetails.esicEmployerCode || '53000123450000001';

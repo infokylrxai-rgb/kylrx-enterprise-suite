@@ -1037,14 +1037,14 @@
             try {
                 const res = await checkBackendFirebaseStatus();
                 if (res.online) {
-                    statusPill.style.background = '#ecfdf5';
-                    statusPill.style.borderColor = '#a7f3d0';
-                    statusPill.style.color = '#065f46';
+                    statusPill.style.background = 'var(--k-success-soft)';
+                    statusPill.style.borderColor = 'var(--k-success-border)';
+                    statusPill.style.color = 'var(--k-success-text)';
                     statusText.innerText = 'Connected: Cloud Firebase & API';
                 } else {
-                    statusPill.style.background = '#eff6ff';
-                    statusPill.style.borderColor = '#bfdbfe';
-                    statusPill.style.color = '#1e40af';
+                    statusPill.style.background = 'var(--k-info-soft)';
+                    statusPill.style.borderColor = 'var(--k-info-border)';
+                    statusPill.style.color = 'var(--k-info-text)';
                     statusText.innerText = 'Cloud Firestore: Active';
                 }
             } catch (_) {

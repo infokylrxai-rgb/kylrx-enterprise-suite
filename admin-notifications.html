@@ -948,28 +948,28 @@
                 const legacyLocked = !isUnread && !canMarkUnread(item);
 
                 let icon = 'bell';
-                let iconColor = '#2563eb';
-                let iconBg = '#eff6ff';
+                let iconColor = 'var(--k-info-text)';
+                let iconBg = 'var(--k-info-soft)';
                 let priorityClass = 'tag-normal';
 
                 if (priority === 'critical') {
                     icon = 'alert-octagon';
-                    iconColor = '#dc2626';
-                    iconBg = '#fee2e2';
+                    iconColor = 'var(--k-danger-text)';
+                    iconBg = 'var(--k-danger-soft)';
                     priorityClass = 'tag-critical';
                 } else if (priority === 'high') {
                     icon = 'alert-triangle';
-                    iconColor = '#ea580c';
-                    iconBg = '#ffedd5';
+                    iconColor = 'var(--k-warning-text)';
+                    iconBg = 'var(--k-warning-soft)';
                     priorityClass = 'tag-high';
                 } else if (item.category === 'security') {
                     icon = 'shield-alert';
-                    iconColor = '#7c3aed';
-                    iconBg = '#f3e8ff';
+                    iconColor = 'var(--k-violet-text)';
+                    iconBg = 'var(--k-violet-soft)';
                 } else if (item.category === 'system') {
                     icon = 'cpu';
-                    iconColor = '#0284c7';
-                    iconBg = '#e0f2fe';
+                    iconColor = 'var(--k-info-text)';
+                    iconBg = 'var(--k-info-soft)';
                 }
 
                 const timeFormatted = formatRelativeTime(item.timestamp);
@@ -987,10 +987,10 @@
                                     <span class="tag-pill tag-target">Target: ${target}</span>
                                 </div>
                                 <div style="display: flex; align-items: center; gap: 8px;">
-                                    <button onclick="window.toggleReadStatus('${item.id}', ${isUnread})" title="${isUnread ? 'Mark as read' : (legacyLocked ? 'Read (older notification, cannot be marked unread)' : 'Mark as unread')}" ${legacyLocked ? 'disabled' : ''} style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px;" onmouseover="this.style.color='#2563eb'" onmouseout="this.style.color='var(--text-muted)'">
+                                    <button onclick="window.toggleReadStatus('${item.id}', ${isUnread})" title="${isUnread ? 'Mark as read' : (legacyLocked ? 'Read (older notification, cannot be marked unread)' : 'Mark as unread')}" ${legacyLocked ? 'disabled' : ''} style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px;" onmouseover="this.style.color='var(--k-info-text)'" onmouseout="this.style.color='var(--text-muted)'">
                                         <i data-lucide="${isUnread ? 'check' : 'rotate-ccw'}" style="width: 16px; height: 16px;"></i>
                                     </button>
-                                    <button onclick="window.dismissNotification('${item.id}')" title="Dismiss notification" style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='var(--text-muted)'">
+                                    <button onclick="window.dismissNotification('${item.id}')" title="Dismiss notification" style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px;" onmouseover="this.style.color='var(--k-danger-text)'" onmouseout="this.style.color='var(--text-muted)'">
                                         <i data-lucide="x" style="width: 16px; height: 16px;"></i>
                                     </button>
                                 </div>

@@ -331,13 +331,13 @@
 
         container.innerHTML = state.filteredGoals.map(goal => {
             const statusConfig = {
-                active: { bg: '#dcfce7', color: '#15803d', label: 'Active / In Progress', icon: 'play' },
-                in_progress: { bg: '#dcfce7', color: '#15803d', label: 'In Progress', icon: 'play' },
-                paused: { bg: '#fef3c7', color: '#b45309', label: 'Paused', icon: 'pause' },
-                completed: { bg: '#eff6ff', color: '#1d4ed8', label: 'Completed', icon: 'check-circle' },
-                archived: { bg: '#f1f5f9', color: '#64748b', label: 'Archived', icon: 'archive' },
-                draft: { bg: '#f3e8ff', color: '#7e22ce', label: 'Draft', icon: 'file-edit' }
-            }[goal.status] || { bg: '#f1f5f9', color: '#64748b', label: goal.status, icon: 'circle' };
+                active: { bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', label: 'Active / In Progress', icon: 'play' },
+                in_progress: { bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', label: 'In Progress', icon: 'play' },
+                paused: { bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', label: 'Paused', icon: 'pause' },
+                completed: { bg: 'var(--k-info-soft)', color: 'var(--k-info-text)', label: 'Completed', icon: 'check-circle' },
+                archived: { bg: 'var(--k-subtle)', color: 'var(--k-muted)', label: 'Archived', icon: 'archive' },
+                draft: { bg: 'var(--k-violet-soft)', color: 'var(--k-violet-text)', label: 'Draft', icon: 'file-edit' }
+            }[goal.status] || { bg: 'var(--k-subtle)', color: 'var(--k-muted)', label: goal.status, icon: 'circle' };
 
             // Schedule calculation
             let scheduleBadge = '';

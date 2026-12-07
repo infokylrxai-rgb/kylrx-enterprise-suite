@@ -924,12 +924,12 @@
         // Icon + color per category
         const categoryStyle = (category = '') => {
             const c = category.toLowerCase();
-            if (c.includes('laptop') || c.includes('computer')) return { icon: 'laptop', bg: '#eff6ff', color: '#3b82f6' };
-            if (c.includes('phone') || c.includes('mobile'))     return { icon: 'smartphone', bg: '#f0fdf4', color: '#10b981' };
-            if (c.includes('monitor') || c.includes('display'))  return { icon: 'monitor', bg: '#fdf4ff', color: '#8b5cf6' };
-            if (c.includes('keyboard') || c.includes('mouse'))   return { icon: 'mouse-pointer', bg: '#fffbeb', color: '#f59e0b' };
-            if (c.includes('headset') || c.includes('audio'))    return { icon: 'headphones', bg: '#fff1f2', color: '#ef4444' };
-            return { icon: 'package', bg: '#f8fafc', color: '#64748b' };
+            if (c.includes('laptop') || c.includes('computer')) return { icon: 'laptop', bg: 'var(--k-info-soft)', color: 'var(--k-info-text)' };
+            if (c.includes('phone') || c.includes('mobile'))     return { icon: 'smartphone', bg: 'var(--k-success-soft)', color: 'var(--k-success-text)' };
+            if (c.includes('monitor') || c.includes('display'))  return { icon: 'monitor', bg: 'var(--k-violet-soft)', color: 'var(--k-violet-text)' };
+            if (c.includes('keyboard') || c.includes('mouse'))   return { icon: 'mouse-pointer', bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)' };
+            if (c.includes('headset') || c.includes('audio'))    return { icon: 'headphones', bg: 'var(--k-danger-soft)', color: 'var(--k-danger-text)' };
+            return { icon: 'package', bg: 'var(--k-subtle)', color: 'var(--k-muted)' };
         };
 
         const fmtDate = (ts) => {

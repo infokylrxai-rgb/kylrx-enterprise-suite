@@ -794,11 +794,11 @@ class AdminAttendanceControllerClass {
         if (durationEl) durationEl.textContent = `${metrics.totalHoursWorked} hrs`;
         if (lateEl) {
             lateEl.textContent = metrics.isLate ? `+${metrics.lateMinutes}m Late` : `On-Time`;
-            lateEl.style.color = metrics.isLate ? "#d97706" : "#059669";
+            lateEl.style.color = metrics.isLate ? "var(--k-warning-text)" : "var(--k-success-text)";
         }
         if (overtimeEl) {
             overtimeEl.textContent = metrics.isOvertime ? `+${metrics.overtimeHours}h OT` : `Standard`;
-            overtimeEl.style.color = metrics.isOvertime ? "#2563eb" : "#64748b";
+            overtimeEl.style.color = metrics.isOvertime ? "var(--k-info-text)" : "var(--k-muted)";
         }
     }
 

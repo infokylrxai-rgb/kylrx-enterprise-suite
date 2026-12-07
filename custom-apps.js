@@ -84,7 +84,7 @@ export function renderApps(rawApps) {
     const registry = document.getElementById('registryAppsList');
     if (registry) {
         registry.replaceChildren(...apps.map(app => el('div', {
-            style: 'display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 0.85rem; margin-bottom: 8px;',
+            style: 'display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--k-subtle); border: 1px solid #e2e8f0; border-radius: 12px; font-size: 0.85rem; margin-bottom: 8px;',
             children: [
                 el('div', {
                     style: 'display: flex; align-items: center; gap: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 80%;',

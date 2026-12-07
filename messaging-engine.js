@@ -355,11 +355,11 @@ export function stringToColor(str) {
 
 export function getRoleBadgeStyle(role) {
     const styles = {
-        admin:    { bg: '#fef3c7', color: '#b45309', label: 'Admin' },
-        hrms:     { bg: '#ede9fe', color: '#7c3aed', label: 'HRMS' },
-        hr:       { bg: '#ede9fe', color: '#7c3aed', label: 'HR' },
-        manager:  { bg: '#fee2e2', color: '#dc2626', label: 'Manager' },
-        employee: { bg: '#dcfce7', color: '#16a34a', label: 'Employee' },
+        admin:    { bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', label: 'Admin' },
+        hrms:     { bg: 'var(--k-violet-soft)', color: 'var(--k-violet-text)', label: 'HRMS' },
+        hr:       { bg: 'var(--k-violet-soft)', color: 'var(--k-violet-text)', label: 'HR' },
+        manager:  { bg: 'var(--k-danger-soft)', color: 'var(--k-danger-text)', label: 'Manager' },
+        employee: { bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', label: 'Employee' },
     };
     return styles[(role || '').toLowerCase()] || styles.employee;
 }

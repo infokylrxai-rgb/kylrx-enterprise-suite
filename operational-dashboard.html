@@ -116,7 +116,7 @@
     .tab-btn {
       flex: 1; padding: 0.5rem 1rem; border-radius: 10px; border: none; cursor: pointer;
       font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.8rem;
-      color: var(--k-muted); background: transparent; transition: all .22s cubic-bezier(.4,0,.2,1);
+      color: var(--k-text-2); background: transparent; transition: all .22s cubic-bezier(.4,0,.2,1);
       white-space: nowrap; display: flex; align-items: center; gap: .45rem; justify-content: center;
     }
     .tab-btn.active {
@@ -979,7 +979,7 @@ function exportXlsx() {
 <Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
   <Styles>
     <Style ss:ID="Bold"><Font ss:Bold="1"/></Style>
-    <Style ss:ID="Header"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#1E40AF" ss:Pattern="Solid"/></Style>
+    <Style ss:ID="Header"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="var(--k-info-text)" ss:Pattern="Solid"/></Style>
   </Styles>
   <Worksheet ss:Name="${x(meta.label.substring(0,31))}"><Table>${rows}</Table></Worksheet>
 </Workbook>`;
