@@ -162,6 +162,7 @@ async function prepareTab(tab, { theme = 'dark', palette = process.env.PALETTE |
     }
     if (url.pathname.startsWith('/api/')) {
       const body = url.pathname === '/api/document-templates' ? { success: true, data: templates }
+        : url.pathname === '/api/admin/org-members' ? JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'org-members.json'), 'utf8'))
         : url.pathname.startsWith('/api/firestore/write-status') ? { accepting: true }
         : { success: true, data: [] };
       return req.respond({ contentType: 'application/json', body: JSON.stringify(body) });
