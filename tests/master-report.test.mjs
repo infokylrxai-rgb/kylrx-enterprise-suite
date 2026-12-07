@@ -59,3 +59,12 @@ test('the route is admin/HR only, org-scoped, and mounted', () => {
     const server = fs.readFileSync(new URL('../server.js', import.meta.url), 'utf8');
     assert.match(server, /app\.use\("\/api\/reports", reportsRoutes\)/);
 });
+
+test('the Master Report Centre page is linked from the admin sidebar and loads its script', () => {
+    const page = fs.readFileSync(new URL('../admin-master-report.html', import.meta.url), 'utf8');
+    assert.match(page, /<script type="module" src="admin-master-report\.js"><\/script>/);
+    for (const s of ['All', 'Active', 'Resigned', 'Exited']) assert.match(page, new RegExp(`data-status="${s}"`));
+    for (const s of ['master', 'job', 'finance']) assert.match(page, new RegExp(`data-section="${s}"`));
+    const dash = fs.readFileSync(new URL('../admin-dashboard.html', import.meta.url), 'utf8');
+    assert.match(dash, /href="admin-master-report\.html"/);
+});
