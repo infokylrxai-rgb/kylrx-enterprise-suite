@@ -591,7 +591,73 @@ service cloud.firestore {
       allow delete: if canAccessAdmin() && tenantRead();
     }
 
-    // Every other top-level collection (attendance, messages,
+    // ── Personal records: leave requests, attendance, EODs ─────────────────────────────
+    // Reads stay organisation-wide (team calendars and dashboards list them), but writes are
+    // limited: the owner writes their own, managers / HR / admins write any in their organisation,
+    // and nobody approves or scores their own (only a super admin may change the status of
+    // their own leave). Owners never touch the approval, regularisation or review fields.
+    function ownsRecord(d) {
+      return d.get('uid', null) == request.auth.uid
+        || d.get('userId', null) == request.auth.uid
+        || d.get('employeeUid', null) == request.auth.uid
+        || (d.get('employeeId', null) is string && d.get('employeeId', null) == request.auth.uid);
+    }
+
+    function touches(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasAny(keys);
+    }
+
+    match /leave_requests/{requestId} {
+      allow read: if tenantRead();
+      allow create: if tenantCreate() && (
+        isStaff()
+        || (ownsRecord(request.resource.data) && request.resource.data.get('status', 'Pending') in ['Pending', 'pending'])
+      );
+      allow update: if tenantUpdate() && (
+        (isStaff() && (!ownsRecord(resource.data) || isSuperAdmin() || !touches(['status']) || request.resource.data.status in ['Cancelled', 'cancelled', 'Withdrawn']))
+        || (ownsRecord(resource.data) && ownsRecord(request.resource.data)
+            && (!touches(['status']) || request.resource.data.status in ['Cancelled', 'cancelled', 'Withdrawn'])
+            && !touches(['approvedBy', 'approvedAt', 'rejectedBy', 'rejectedAt', 'reviewedBy', 'reviewedAt', 'approverId', 'managerComment', 'managerNote', 'approvalHistory']))
+      );
+      allow delete: if tenantRead() && (isStaff() || (ownsRecord(resource.data) && resource.data.get('status', '') in ['Pending', 'pending']));
+    }
+
+    match /attendance/{recordId} {
+      allow read: if tenantRead();
+      allow create: if tenantCreate() && (
+        isStaff()
+        || (ownsRecord(request.resource.data) && request.resource.data.get('regularized', false) != true)
+      );
+      allow update: if tenantUpdate() && (
+        isStaff()
+        || (ownsRecord(resource.data) && ownsRecord(request.resource.data)
+            && !touches(['regularized', 'regularizedAt', 'regularizedBy', 'approvedBy', 'overriddenBy', 'override']))
+      );
+      allow delete: if tenantRead() && isStaff();
+    }
+
+    function eodReviewKeys() {
+      return ['status', 'score', 'rating', 'managerScore', 'managerRating', 'managerComments', 'managerFeedback', 'accuracy',
+              'scoredBy', 'scoredAt', 'reviewedBy', 'reviewedAt', 'reviewStatus', 'pmsScore'];
+    }
+
+    match /employee_eods/{eodId} {
+      allow read: if tenantRead();
+      allow create: if tenantCreate() && (
+        isStaff()
+        || (ownsRecord(request.resource.data) && request.resource.data.get('managerScore', 0) == 0
+            && !(request.resource.data.get('status', '') in ['Reviewed', 'reviewed', 'Approved']))
+      );
+      allow update: if tenantUpdate() && (
+        (isStaff() && (!ownsRecord(resource.data) || isSuperAdmin()
+            || !touches(eodReviewKeys())))
+        || (ownsRecord(resource.data) && ownsRecord(request.resource.data)
+            && !touches(eodReviewKeys()))
+      );
+      allow delete: if tenantRead() && isStaff();
+    }
+
+    // Every other top-level collection (messages,
     // payroll_profiles, holidays, ...): same organization only. Collections with
     // an explicit rule above are excluded so this fallback never loosens them.
     match /{collection}/{document} {
@@ -608,7 +674,7 @@ service cloud.firestore {
         'compliance_returns', 'statutory_exceptions', 'bank_files', 'bank_reconciliations',
         'disbursement_logs', 'candidates', 'recruitment_events', 'users',
         'bu_employee_type_rules', 'alert_trigger_registry', 'workflows', 'employees', 'audit_logs', 'notifications',
-        'bank_transfers', 'bank_verifications'
+        'bank_transfers', 'bank_verifications', 'leave_requests', 'attendance', 'employee_eods'
       ];
     }
   }

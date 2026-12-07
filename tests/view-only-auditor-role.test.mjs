@@ -111,8 +111,10 @@ describe('the auditor role in the Firestore rules', () => {
     assert.equal(count(/allow (write|create|update|delete)[^;]*canAccessAdmin\(\)/g), 47);
     // +2 (2026-11-29): bank_transfers create and update; +2 (2026-12-02): bank_verifications create and update
     assert.equal(count(/allow (write|create|update|delete)[^;]*canAccessStaff\(\)/g), 10);
-    assert.equal(count(/allow (write|create|update|delete)[^;]*isStaff\(\)/g), 16);
-    assert.equal(count(/allow (write|create|update|delete)[^;]*(canAccessAdmin|canAccessStaff|isStaff)\(\)/g), 72);
+    // +9 (2026-12-07): leave_requests, attendance and employee_eods create / update / delete
+    // (they used to fall through to the catch-all tenant rule; isStaff() does not include the auditor)
+    assert.equal(count(/allow (write|create|update|delete)[^;]*isStaff\(\)/g), 25);
+    assert.equal(count(/allow (write|create|update|delete)[^;]*(canAccessAdmin|canAccessStaff|isStaff)\(\)/g), 81);
   });
 
   it('left no read rule behind on a helper that also guards writes', () => {
