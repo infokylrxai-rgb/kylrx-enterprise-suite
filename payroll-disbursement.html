@@ -1439,9 +1439,10 @@
                     <p style="color: var(--text-muted); font-size: 0.875rem; font-weight: 500;">Live workforce overview, disbursement gate, and administrative controls</p>
                 </div>
                 <div style="display: flex; gap: 12px; align-items: center;">
-                    <span style="background: var(--primary-light); color: var(--k-accent-text); border: 1px solid var(--primary-soft); padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; gap: 6px;">
-                        <i data-lucide="calendar" style="width: 16px; height: 16px;"></i> September 2026
-                    </span>
+                    <label for="disbursementPeriodPicker" title="Pay period shown on this page" style="background: var(--primary-light); color: var(--k-accent-text); border: 1px solid var(--primary-soft); padding: 6px 12px; border-radius: 12px; font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+                        <input type="month" id="disbursementPeriodPicker" aria-label="Pay period" style="border: none; background: transparent; color: inherit; font: inherit; cursor: pointer;">
+                    </label>
                     <button class="btn btn-outline" style="padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 0.875rem;" onclick="window.location.href='admin-settings.html'">
                         <i data-lucide="sliders" style="width: 16px; height: 16px;"></i> Configure Departments
                     </button>
@@ -2125,6 +2126,34 @@
         let isMakerCheckerBypassChecked = true;
         let isUnmaskPiiChecked = false;
         let cachedEmployeeRecords = [];
+
+        // ── PAY PERIOD ──
+        // Picked in the header (?period=YYYY-MM); this month by default. Payroll records store it as "Month YYYY".
+        const PERIOD_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        function resolvePayPeriod(search) {
+            const m = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(new URLSearchParams(search).get('period') || '');
+            const now = new Date();
+            const year = m ? Number(m[1]) : now.getFullYear();
+            const month = m ? Number(m[2]) : now.getMonth() + 1;
+            const mm = String(month).padStart(2, '0');
+            const lastDay = String(new Date(year, month, 0).getDate()).padStart(2, '0');
+            const short = PERIOD_MONTHS[month - 1].slice(0, 3);
+            return { key: `${year}-${mm}`, label: `${PERIOD_MONTHS[month - 1]} ${year}`, short, year, payDate: `${lastDay}-${mm}-${year}` };
+        }
+        const PAY_PERIOD = resolvePayPeriod(window.location.search);
+        const CURRENT_PERIOD = PAY_PERIOD.label;
+        {
+            const picker = document.getElementById('disbursementPeriodPicker');
+            if (picker) {
+                picker.value = PAY_PERIOD.key;
+                picker.addEventListener('change', () => {
+                    if (!/^\d{4}-\d{2}$/.test(picker.value)) return;
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('period', picker.value);
+                    window.location.href = url.toString();
+                });
+            }
+        }
         const BATCH_CREATOR_MAKER_ID = ''; // Simulated batch creator for 4-Eyes Maker-Checker validation
 
         // Resilient Lucide Icon Renderer with Polling & Retries
@@ -2516,7 +2545,7 @@
             const records = cachedEmployeeRecords || [];
             const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
             if (!records.length) {
-                exportBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding: 1.5rem; color: var(--k-text-2);">No payroll records for this period yet.</td></tr>`;
+                exportBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding: 1.5rem; color: var(--k-text-2);">No payroll records for ${CURRENT_PERIOD} yet.</td></tr>`;
             }
 
             const showRawPii = true; // HR and admins see full account numbers so they can check them
@@ -3323,7 +3352,6 @@
         };
 
         // ── LIVE FIRESTORE SDK INTEGRATION ──
-        const CURRENT_PERIOD = 'September 2026';
 
         function updateKpiCards(kpis = {}) {
             const grossEl = document.getElementById('kpiGross');
@@ -3374,7 +3402,7 @@
 
             const exportBody = document.getElementById('exportPreviewBody');
             if (exportBody) {
-                exportBody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">No employee records found for period: September 2026.</td></tr>';
+                exportBody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">No employee records found for ${CURRENT_PERIOD}.</td></tr>`;
             }
 
             const exportBtns = document.querySelectorAll('button[onclick="generateBankFile()"], button[onclick*="downloadExport"], .generic-export-header button, .action-export-row button');
@@ -3432,7 +3460,7 @@
                     }
                 };
 
-                // 1. Listen to Live Payroll Runs Collection for period == 'September 2026'
+                // 1. Listen to Live Payroll Runs Collection for the chosen pay period
                 const runsQuery = query(
                     collection(db, "payroll_runs"),
                     where("period", "==", CURRENT_PERIOD)
@@ -3464,7 +3492,7 @@
                     updateKpiCards({ gross: 0, deductions: 0, net: 0, contributions: 0 });
                 });
 
-                // 2. Listen to Live Employees Collection filtered by wagePeriod == 'September 2026' (and period == 'September 2026')
+                // 2. Listen to Live Employees Collection filtered by wagePeriod == the chosen pay period
                 const empQuery = query(
                     collection(db, "employees"),
                     where("wagePeriod", "==", CURRENT_PERIOD)
@@ -3518,9 +3546,9 @@
                             account: rawAcc ? maskAccountNumber(rawAcc) : '••••••••',
                             ifsc: data.ifsc || data.ifsc_code || '--',
                             net: netSalary,
-                            date: data.paymentDate || data.payment_date || '30-09-2026',
-                            ref: data.paymentReference || data.payment_reference || `SAL-SEP-${String(count).padStart(3, '0')}`,
-                            remarks: data.remarks || 'Salary Sep 2026'
+                            date: data.paymentDate || data.payment_date || PAY_PERIOD.payDate,
+                            ref: data.paymentReference || data.payment_reference || `SAL-${PAY_PERIOD.short.toUpperCase()}${PAY_PERIOD.year}-${String(count).padStart(3, '0')}`,
+                            remarks: data.remarks || `Salary ${PAY_PERIOD.short} ${PAY_PERIOD.year}`
                         });
                     });
 
@@ -3617,7 +3645,7 @@
                     });
                 });
 
-                // 4. Listen to Live Payment Batches Filtered by period == 'September 2026'
+                // 4. Listen to Live Payment Batches Filtered by the chosen pay period
                 const batchesQuery = query(
                     collection(db, "payment_batches"),
                     where("period", "==", CURRENT_PERIOD)
