@@ -190,10 +190,11 @@ service cloud.firestore {
         allow write: if canAccessAdmin() && isSameTenant(orgId);
       }
 
-      // Full Aadhaar numbers: HR and admins only. Employee and user records are readable by the
-      // whole organization, so the 12-digit number is kept here and only the last 4 go there.
+      // Retired: briefly held full Aadhaar numbers. Aadhaar is now always masked and only the
+      // last 4 digits are stored, so no app user may read or write here. Named explicitly so the
+      // org-wide catch-all below never opens it; leftover documents are deleted from the console.
       match /employee_identity/{empId} {
-        allow read, write: if (isSuperAdmin() || isHrRole()) && isSameTenant(orgId);
+        allow read, write: if false;
       }
 
       // Statutory Compliance Rules (PRD §§ 1, 4, 11, & 13)

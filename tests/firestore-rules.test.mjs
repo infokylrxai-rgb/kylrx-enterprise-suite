@@ -423,23 +423,15 @@ describe('demo organization isolation', () => {
   });
 });
 
-// Full Aadhaar numbers: HR and admins only, never the rest of the organization
-describe('employee_identity (full Aadhaar)', () => {
+// Retired full-Aadhaar store: Aadhaar is always masked now, so nobody reads or writes it
+describe('employee_identity (retired full Aadhaar store)', () => {
   const path = 'organizations/orgA/employee_identity/emp_a';
-  it('super admin reads and writes it', async () => {
-    await ok(getDoc(doc(ctx.saA(), path)));
-    await ok(setDoc(doc(ctx.saA(), 'organizations/orgA/employee_identity/emp_x'), { orgId: 'orgA', aadhaarNumber: '345678901234' }));
-  });
-  it('HR reads and writes it', async () => {
-    await ok(getDoc(doc(ctx.hr(), path)));
-    await ok(setDoc(doc(ctx.hr(), path), { aadhaarNumber: '234567890124' }, { merge: true }));
-  });
-  it('a manager cannot read it', () => no(getDoc(doc(ctx.mgr(), path))));
-  it('the employee cannot read or change it', async () => {
-    await no(getDoc(doc(ctx.emp(), path)));
-    await no(setDoc(doc(ctx.emp(), path), { aadhaarNumber: '999999999999' }, { merge: true }));
-  });
-  it('another organization cannot read it', () => no(getDoc(doc(ctx.saB(), path))));
+  for (const [who, db] of [['super admin', () => ctx.saA()], ['HR', () => ctx.hr()], ['manager', () => ctx.mgr()], ['employee', () => ctx.emp()], ['other org', () => ctx.saB()]]) {
+    it(`${who} cannot read or write it`, async () => {
+      await no(getDoc(doc(db(), path)));
+      await no(setDoc(doc(db(), path), { aadhaarNumber: '234567890124' }, { merge: true }));
+    });
+  }
 });
 
 // Gaps found by this suite that need a product decision before changing; flip to no() once fixed

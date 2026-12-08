@@ -46,24 +46,24 @@ test('status: an open exit is Resigned, a finalised or inactive one is Exited', 
     assert.equal(bilal.job.resignationDate, '2026-12-01');
 });
 
-test('Aadhaar: full for admins and HR, last 4 for others, last 4 when only that is on record', () => {
-    const identity = { u1: { aadhaarNumber: '234567890123' } };
-    const full = buildMasterReport({ users, finance, identity, today: '2026-12-07' }).rows[0];
-    assert.equal(full.finance.aadhaar, '2345 6789 0123');
-    const masked = buildMasterReport({ users, finance, identity, today: '2026-12-07', maskIdentifiers: true }).rows[0];
-    assert.equal(masked.finance.aadhaar, '•••• •••• 0123');
-    const legacy = buildMasterReport({ users: [{ ...users[0], aadhaarLast4: '4321' }], today: '2026-12-07' }).rows[0];
-    assert.equal(legacy.finance.aadhaar, '•••• •••• 4321');
+test('Aadhaar is masked for every role, admins and HR included', () => {
+    const withLast4 = [{ ...users[0], aadhaarLast4: '4321' }];
+    for (const maskIdentifiers of [false, true]) {
+        const row = buildMasterReport({ users: withLast4, today: '2026-12-07', maskIdentifiers }).rows[0];
+        assert.equal(row.finance.aadhaar, '•••• •••• 4321');
+    }
+    assert.equal(buildMasterReport({ users, today: '2026-12-07' }).rows[0].finance.aadhaar, '');
 });
 
-test('the full Aadhaar number lives only in the HR/admin-only collection, never on the employee record', () => {
+test('the full Aadhaar number is never stored: the form keeps the last 4, the old store is locked', () => {
     const app = fs.readFileSync(new URL('../admin-app.js', import.meta.url), 'utf8');
-    assert.match(app, /'employee_identity'/);
+    assert.ok(!app.includes("'employee_identity'"), 'the form must not write the full number anywhere');
     assert.match(app, /delete data\.aadhaarNumber;/);
+    assert.match(app, /data\.aadhaarLast4 = aadhaarDigits\.slice\(-4\)/);
     const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
-    assert.match(rules, /match \/employee_identity\/\{empId\} \{\s*allow read, write: if \(isSuperAdmin\(\) \|\| isHrRole\(\)\) && isSameTenant\(orgId\);/);
-    assert.match(rules, /'employee_identity'\s*\]/);
-    assert.match(fs.readFileSync(new URL('../routes/reports.js', import.meta.url), 'utf8'), /collection\('employee_identity'\)/);
+    assert.match(rules, /match \/employee_identity\/\{empId\} \{\s*allow read, write: if false;/);
+    assert.match(rules, /'employee_identity'\s*\]/, 'kept out of the org-wide catch-all');
+    assert.ok(!fs.readFileSync(new URL('../routes/reports.js', import.meta.url), 'utf8').includes('employee_identity'));
 });
 
 test('masked for anyone who is not admin or HR (e.g. an auditor)', () => {

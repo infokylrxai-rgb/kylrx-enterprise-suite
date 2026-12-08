@@ -20,24 +20,21 @@ router.get('/master', authorize(ADMIN_HR_ROLES), async (req, res) => {
         if (!wanted) return res.status(400).json({ success: false, error: `status must be one of ${STATUSES.join(', ')}` });
 
         const orgRef = rawCollection('organizations').doc(orgId);
-        const [users, employees, exits, bankDocs, financeSnap, salarySnap, identitySnap] = await Promise.all([
+        const [users, employees, exits, bankDocs, financeSnap, salarySnap] = await Promise.all([
             orgDocs(rawCollection, 'users', orgId, 5000),
             orgDocs(rawCollection, 'employees', orgId, 5000),
             orgDocs(rawCollection, 'employee_exits', orgId, 5000),
             orgDocs(rawCollection, 'bank_verifications', orgId, 5000),
             orgRef.collection('employee_finance').limit(5000).get(),
-            orgRef.collection('salary_structures').limit(10000).get(),
-            orgRef.collection('employee_identity').limit(5000).get() // full Aadhaar numbers
+            orgRef.collection('salary_structures').limit(10000).get()
         ]);
-        const identity = {};
-        identitySnap.docs.forEach(d => { identity[d.id] = d.data(); });
         const finance = {};
         financeSnap.docs.forEach(d => { const v = d.data(); finance[v.employeeId || d.id] = v; });
         const bank = {};
         bankDocs.forEach(b => { bank[b.id] = b; });
 
         const report = buildMasterReport({
-            users, employees, exits, bank, finance, identity,
+            users, employees, exits, bank, finance,
             salaries: salarySnap.docs.map(d => d.data()),
             maskIdentifiers: !seesFullIdentifiers(req.user)
         });
