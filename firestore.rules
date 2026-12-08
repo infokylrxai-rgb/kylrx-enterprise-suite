@@ -190,6 +190,13 @@ service cloud.firestore {
         allow write: if canAccessAdmin() && isSameTenant(orgId);
       }
 
+      // Retired: briefly held full Aadhaar numbers. Aadhaar is now always masked and only the
+      // last 4 digits are stored, so no app user may read or write here. Named explicitly so the
+      // org-wide catch-all below never opens it; leftover documents are deleted from the console.
+      match /employee_identity/{empId} {
+        allow read, write: if false;
+      }
+
       // Statutory Compliance Rules (PRD §§ 1, 4, 11, & 13)
       match /statutory_rules/{complianceCode} {
         allow read: if signedIn() && isSameTenant(orgId);
@@ -281,7 +288,7 @@ service cloud.firestore {
           'counters', 'audit_logs', 'employees', 'statutory_rules', 'roles',
           'user_permission_overrides', 'user_permissions', 'workflows', 'payroll_components',
           'workflow_instances', 'approval_tasks', 'employee_pt_details',
-          'employee_esic_details', 'employee_pf_details'
+          'employee_esic_details', 'employee_pf_details', 'employee_identity'
         ];
       }
 

@@ -4,6 +4,10 @@ import { collection, getDocs, setDoc, doc, getDoc, runTransaction, serverTimesta
 import { allocateAtomicEmployeeIds } from "./services/atomic-counter-service.js";
 import { fillEmployeeFormOptions } from "./employee-form-options.js";
 
+/* Aadhaar is always masked: the form takes the 12-digit number to check it, and only the last
+ * 4 digits are saved. The full number is never stored anywhere. */
+function isValidAadhaar(d) { return /^[2-9]\d{11}$/.test(d); }
+
 function escapeHtml(str) {
     if (!str && str !== 0) return '';
     return String(str)
@@ -2352,6 +2356,15 @@ function setupEventListeners() {
             }
         }
 
+        // Aadhaar: check the full 12 digits, keep only the last 4 (it is always shown masked)
+        const aadhaarDigits = String(data.aadhaarNumber || '').replace(/\D/g, '');
+        if (aadhaarDigits && !isValidAadhaar(aadhaarDigits)) {
+            showError('Aadhaar number: it has 12 digits and does not start with 0 or 1. Please check it.');
+            return;
+        }
+        if (aadhaarDigits) data.aadhaarLast4 = aadhaarDigits.slice(-4);
+        delete data.aadhaarNumber;
+
         const email = data.email;
         const send_email_now = data.dispatch_action === 'email';
         
@@ -2976,6 +2989,12 @@ window.openEditModal = async (id) => {
         }
         if (form.aadhaarLast4) {
             form.aadhaarLast4.value = emp.aadhaarLast4 || emp['Aadhaar_Last_4'] || emp.statutory?.aadhaarLast4 || '';
+        }
+        if (form.aadhaarNumber) {
+            // only the last 4 are on record: show them masked; typing a new number replaces them
+            form.aadhaarNumber.value = '';
+            form.aadhaarNumber.placeholder = form.aadhaarLast4 && form.aadhaarLast4.value
+                ? '•••• •••• ' + form.aadhaarLast4.value + '  (type to replace)' : 'e.g. 2345 6789 0123';
         }
 
         if (window.updateRolesForDept) window.updateRolesForDept();

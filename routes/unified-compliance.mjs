@@ -27,7 +27,7 @@
 import { Router } from 'express';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { verifyToken, authorize, ADMIN_HR_ROLES } = require('../middleware/authMiddleware.js');
+const { verifyToken, authorize, ADMIN_HR_ROLES, seesFullIdentifiers } = require('../middleware/authMiddleware.js');
 import {
   globalUnifiedStatutoryOrchestrator,
   STATUTORY_RULE_VERSIONS,
@@ -50,7 +50,7 @@ router.post('/orchestrate', async (req, res) => {
       triggered_by: req.user?.id || req.body?.triggered_by || 'api-user',
     });
 
-    const isRaw = req.query.raw === 'true' || req.headers['x-privileged-export'] === 'true';
+    const isRaw = seesFullIdentifiers(req.user) || req.query.raw === 'true' || req.headers['x-privileged-export'] === 'true';
     const responseData = isRaw
       ? manifest
       : globalUnifiedStatutoryOrchestrator.maskForUiPresentation(manifest);
@@ -75,7 +75,7 @@ router.post('/orchestrate', async (req, res) => {
 router.get('/staging/:source_payroll_id', (req, res) => {
   try {
     const sourcePayrollId = sanitizeId(req.params.source_payroll_id);
-    const isRaw = req.query.raw === 'true' || req.headers['x-privileged-export'] === 'true';
+    const isRaw = seesFullIdentifiers(req.user) || req.query.raw === 'true' || req.headers['x-privileged-export'] === 'true';
 
     const stagingData = globalUnifiedStatutoryOrchestrator.getStagingRecords(sourcePayrollId, {
       mask: !isRaw,
@@ -97,7 +97,7 @@ router.get('/staging/:source_payroll_id', (req, res) => {
 router.get('/exceptions', (req, res) => {
   try {
     const { scheme, source_payroll_id, unresolved_only, raw } = req.query;
-    const isRaw = raw === 'true' || req.headers['x-privileged-export'] === 'true';
+    const isRaw = seesFullIdentifiers(req.user) || raw === 'true' || req.headers['x-privileged-export'] === 'true';
 
     const exceptions = globalUnifiedStatutoryOrchestrator.getSharedExceptions(
       {
@@ -133,7 +133,7 @@ router.get('/audit-manifest/:id', (req, res) => {
       });
     }
 
-    const isRaw = req.query.raw === 'true' || req.headers['x-privileged-export'] === 'true';
+    const isRaw = seesFullIdentifiers(req.user) || req.query.raw === 'true' || req.headers['x-privileged-export'] === 'true';
     const responseData = isRaw
       ? manifest
       : globalUnifiedStatutoryOrchestrator.maskForUiPresentation(manifest);

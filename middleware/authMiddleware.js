@@ -188,4 +188,8 @@ const requireOrg = (req, res, next) => {
     return res.status(403).json({ success: false, message: 'No organization found for the signed-in user.' });
 };
 
-module.exports = { verifyToken, authorize, requireOrg, ALLOWED_ROLES, ADMIN_HR_ROLES, READ_ONLY_ROLES, isReadOnlyRole };
+// Admins and HR see bank account, PAN, Aadhaar, UAN and similar numbers in full - on screen and in
+// downloads - because they verify them with employees. Everyone else (auditors included) gets them masked.
+const seesFullIdentifiers = (user) => ADMIN_HR_ROLES.map(normalizeRole).includes(normalizeRole(user && user.role));
+
+module.exports = { verifyToken, authorize, requireOrg, ALLOWED_ROLES, ADMIN_HR_ROLES, READ_ONLY_ROLES, isReadOnlyRole, seesFullIdentifiers };

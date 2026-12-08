@@ -367,7 +367,7 @@ describe('🛡️ PF Compliance Access Control, Data Masking & Unified Audit Sui
 
     it('GET /profiles returns masked UAN and Member ID for unprivileged users', async () => {
       const res = await fetch(`${baseUrl}/profiles`, {
-        headers: asRole('hr_admin'),
+        headers: asRole('auditor'),
       });
       assert.equal(res.status, 200);
       const body = await res.json();
@@ -399,7 +399,7 @@ describe('🛡️ PF Compliance Access Control, Data Masking & Unified Audit Sui
     it('GET /profiles/:id returns masked view for unprivileged user and unmasked for Payroll Admin', async () => {
       // Non-privileged
       const resUnpriv = await fetch(`${baseUrl}/profiles/EMP_SEC_02`, {
-        headers: asRole('hr_admin'),
+        headers: asRole('auditor'),
       });
       assert.equal(resUnpriv.status, 200);
       const bodyUnpriv = await resUnpriv.json();
@@ -419,7 +419,7 @@ describe('🛡️ PF Compliance Access Control, Data Masking & Unified Audit Sui
     });
 
     it('role claimed via x-user-role header or ?role= is ignored; the token role decides', async () => {
-      const spoof = { ...asRole('hr_admin'), 'x-user-role': 'PAYROLL_ADMIN', 'x-user-id': 'attacker' };
+      const spoof = { ...asRole('auditor'), 'x-user-role': 'PAYROLL_ADMIN', 'x-user-id': 'attacker' };
       const res = await fetch(`${baseUrl}/profiles?role=PAYROLL_ADMIN&user_role=PAYROLL_ADMIN`, { headers: spoof });
       assert.equal(res.status, 200);
       const body = await res.json();
@@ -428,14 +428,21 @@ describe('🛡️ PF Compliance Access Control, Data Masking & Unified Audit Sui
       assert.equal(exp.status, 403);
     });
 
-    it('a user whose role has no compliance privilege gets masked data by default', async () => {
-      const res = await fetch(`${baseUrl}/profiles`, { headers: asRole('HRMS') });
+    it('a user whose role has no compliance privilege (view-only auditor) gets masked data', async () => {
+      const res = await fetch(`${baseUrl}/profiles`, { headers: asRole('auditor') });
       assert.equal((await res.json()).data.is_masked, true);
+    });
+
+    it('admins and HR see PF identifiers in full, however the role is spelled', async () => {
+      for (const role of ['HRMS', 'hr_admin', 'super_admin', 'Super Admin', 'hr_payroll']) {
+        const res = await fetch(`${baseUrl}/profiles`, { headers: asRole(role) });
+        assert.equal((await res.json()).data.is_masked, false, role);
+      }
     });
 
     it('GET /export/:batch_id rejects unprivileged callers with 403 Forbidden', async () => {
       const res = await fetch(`${baseUrl}/export/BATCH_SEC_EXP_01`, {
-        headers: asRole('hr_admin'),
+        headers: asRole('auditor'),
       });
       assert.equal(res.status, 403);
       const body = await res.json();

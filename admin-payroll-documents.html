@@ -1089,7 +1089,7 @@
                         code: data.employeeCode || data.employeeId || d.id.substring(0,8).toUpperCase(),
                         dept: data.designation || data.department || '—',
                         bankName: data.bankName || '—',
-                        bankAccount: data.bankAccount ? `****${String(data.bankAccount).slice(-4)}` : '—',
+                        bankAccount: data.bankAccount ? String(data.bankAccount).replace(/[^0-9A-Za-z -]/g, '') : '—',
                         ifsc: data.ifscCode || '—',
                         gross,
                         deductions,

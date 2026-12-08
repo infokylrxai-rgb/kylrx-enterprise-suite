@@ -59,6 +59,7 @@ async function seed() {
     await set('organizations/orgA/approval_tasks/t1', { assignedApproverId: 'mgr_a', initiatorId: 'emp_a', status: 'PENDING' });
     await set('organizations/orgA/approval_tasks/t_mgr', { assignedApproverId: 'mgr_a', initiatorId: 'mgr_a', status: 'PENDING' });
     await set('organizations/orgA/business_units/bu1', { name: 'BU' });
+    await set('organizations/orgA/employee_identity/emp_a', { orgId: 'orgA', employeeId: 'emp_a', aadhaarNumber: '234567890123' });
     await set('payroll_profiles/pp1', { orgId: 'orgA', employeeId: 'emp_a', ctc: 100 });
     await set('organizations/orgA/config/admin_custom_apps', { customApps: [{ name: 'Datadog', url: 'https://app.datadoghq.com/' }] });
     await set('notifications/n1',        { orgId: 'orgA', title: 'Policy update', message: 'Read it', target: 'all', readBy: [], clearedBy: [] });
@@ -420,6 +421,17 @@ describe('demo organization isolation', () => {
     await env.withSecurityRulesDisabled(c => setDoc(doc(c.firestore(), 'organizations/org_demo/business_units/d1'), { orgId: 'org_demo' }));
     await no(getDoc(doc(ctx.saA(), 'organizations/org_demo/business_units/d1')));
   });
+});
+
+// Retired full-Aadhaar store: Aadhaar is always masked now, so nobody reads or writes it
+describe('employee_identity (retired full Aadhaar store)', () => {
+  const path = 'organizations/orgA/employee_identity/emp_a';
+  for (const [who, db] of [['super admin', () => ctx.saA()], ['HR', () => ctx.hr()], ['manager', () => ctx.mgr()], ['employee', () => ctx.emp()], ['other org', () => ctx.saB()]]) {
+    it(`${who} cannot read or write it`, async () => {
+      await no(getDoc(doc(db(), path)));
+      await no(setDoc(doc(db(), path), { aadhaarNumber: '234567890124' }, { merge: true }));
+    });
+  }
 });
 
 // Gaps found by this suite that need a product decision before changing; flip to no() once fixed

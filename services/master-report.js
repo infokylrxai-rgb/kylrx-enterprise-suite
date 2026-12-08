@@ -4,7 +4,8 @@
  * employment status of Active, Resigned (exit in progress) or Exited.
  *
  * Pure: takes the org's documents, returns rows. The route reads them (org-scoped) and passes them in.
- * Account numbers are always masked; full numbers never leave the server.
+ * Account and PAN numbers come back in full for admins and HR (they verify them with employees);
+ * pass { maskIdentifiers: true } for anyone else.
  */
 
 const str = (v) => (v === undefined || v === null ? '' : String(v).trim());
@@ -19,6 +20,7 @@ const toIso = (v) => {
     return '';
 };
 const mask = (acc) => { const s = str(acc).replace(/\s/g, ''); return s ? `•••• ${s.slice(-4)}` : ''; };
+const maskPan = (pan) => { const s = str(pan); return s ? `${s.slice(0, 2)}•••••${s.slice(-3)}` : ''; };
 
 const EXITED = /exited|relieved|terminated|separated|inactive|absconded/i;
 const RESIGNED = /resign|notice|serving|exit initiated|clearance|f&f/i;
@@ -48,7 +50,7 @@ function annualCtc(s) {
  * users / employees: arrays of { id, ...data }. finance: { employeeId -> doc }. salaries: array of
  * salary_structures docs. exits: array of employee_exits docs. bank: { uid -> bank_verifications doc }.
  */
-function buildMasterReport({ users = [], employees = [], finance = {}, salaries = [], exits = [], bank = {}, today } = {}) {
+function buildMasterReport({ users = [], employees = [], finance = {}, salaries = [], exits = [], bank = {}, today, maskIdentifiers = false } = {}) {
     const day = today || new Date().toISOString().slice(0, 10);
     const empById = new Map(employees.map(e => [e.id, e]));
     const empByNumber = new Map(employees.filter(e => e.employeeId).map(e => [str(e.employeeId), e]));
@@ -79,6 +81,7 @@ function buildMasterReport({ users = [], employees = [], finance = {}, salaries 
         const banking = fin.banking || {};
         const statutory = fin.statutory || {};
         const bv = bank[id] || {};
+        const aadhaarLast4 = first(p.aadhaarLast4, p.Aadhaar_Last_4, p.statutory && p.statutory.aadhaarLast4);
         const exit = exitBy.get(id) || exitBy.get(number);
         const salary = latestSalary(salaryBy.get(number) || salaryBy.get(id), day);
         const status = employmentStatus(p, exit);
@@ -110,10 +113,14 @@ function buildMasterReport({ users = [], employees = [], finance = {}, salaries 
             },
             finance: {
                 bankName: first(banking.bankName, bv.bankName),
-                account: mask(banking.accountNumber || banking.maskedAccountNumber || bv.accountNumber),
+                // the full number when one is on record; a stored masked copy is all some records have
+                account: maskIdentifiers ? mask(banking.accountNumber || banking.maskedAccountNumber || bv.accountNumber)
+                    : first(banking.accountNumber, bv.accountNumber, banking.maskedAccountNumber).replace(/\s/g, ''),
                 ifsc: first(banking.ifsc, bv.ifsc, bv.ifscCode),
                 bankStatus: first(bv.status, banking.verificationStatus),
-                pan: p.pan || p.panNumber ? `${str(p.pan || p.panNumber).slice(0, 2)}•••••${str(p.pan || p.panNumber).slice(-3)}` : '',
+                pan: maskIdentifiers ? maskPan(p.pan || p.panNumber) : str(p.pan || p.panNumber),
+                // Aadhaar is always masked, for every role; only the last 4 digits are stored
+                aadhaar: aadhaarLast4 ? `•••• •••• ${String(aadhaarLast4).slice(-4)}` : '',
                 uan: first(statutory.uanNumber, p.uan, p.uanNumber),
                 esic: first(statutory.esicNumber, p.esicNumber),
                 salaryStructure: salary ? first(salary.structureName, salary.salaryStructureName, salary.templateName, `Effective ${toIso(salary.effectiveFrom)}`) : '',

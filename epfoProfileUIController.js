@@ -243,7 +243,9 @@
 
                 const uan = (uanInput ? uanInput.value.trim() : '') || '100904829102';
                 const pan = (panInput ? panInput.value.trim() : '') || 'ABCDE1234F';
-                const aadhaarLast4 = (aadhaarInput ? aadhaarInput.value.trim() : '') || '9021';
+                const fullAadhaarInput = form ? form.aadhaarNumber : document.getElementById('aadhaarNumberInput');
+                const typedAadhaar = (fullAadhaarInput ? fullAadhaarInput.value : '').replace(/[^0-9]/g, '');
+                const aadhaarLast4 = typedAadhaar.slice(-4) || (aadhaarInput ? aadhaarInput.value.trim() : '') || '9021';
 
                 const orgId = options.orgId || (typeof window !== 'undefined' && window.getActiveOrgId ? window.getActiveOrgId() : null);
                 if (!orgId) { window.showCustomAlert ? window.showCustomAlert('Organization Missing', 'No organization found for the signed-in user. Sign in again.', 'error') : alert('No organization found for the signed-in user. Sign in again.'); return; }
