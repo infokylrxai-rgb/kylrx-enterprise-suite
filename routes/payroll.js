@@ -244,10 +244,12 @@ router.get(['/runs/:runId/summary', '/payroll-runs/:runId/summary'], async (req,
         let netSalary = 0;
         let employerContributions = 0;
         let headcount = 0;
+        let runPeriod = null;
 
         if (db) {
             // 1. First check if a locked/approved PayrollRun document exists
             const runDoc = await db.collection('payroll_runs').doc(runId).get();
+            if (runDoc.exists) runPeriod = runDoc.data().period || runDoc.data().cycle_month || null;
             if (runDoc.exists && runDoc.data().totals) {
                 const totals = runDoc.data().totals;
                 grossPayroll = Number(totals.total_gross_earnings || 0);
@@ -313,7 +315,7 @@ router.get(['/runs/:runId/summary', '/payroll-runs/:runId/summary'], async (req,
         return res.json({
             success: true,
             run_id: runId,
-            period: req.query.period || 'August 2026',
+            period: runPeriod || req.query.period || null,
             summary: {
                 gross_payroll: grossPayroll,
                 employee_deductions: employeeDeductions,
@@ -788,6 +790,17 @@ router.post(['/batches/:batchId/resolve-issue', '/payroll-batches/:batchId/resol
     }
 });
 
+// A bank file or submission is built only from the records and pay period the caller sends.
+// Nothing is filled in: a missing period or empty record list is refused, never replaced by a sample.
+const PAY_PERIOD_RE = /^(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/;
+function batchInput(body = {}) {
+    const records = Array.isArray(body.records) ? body.records : [];
+    if (records.length === 0) return { error: 'Send the payroll records for this batch.' };
+    const period = typeof body.period === 'string' ? body.period.trim() : '';
+    if (!PAY_PERIOD_RE.test(period)) return { error: 'Send the pay period as "Month YYYY", for example "December 2026".' };
+    return { records, period };
+}
+
 /**
  * Idempotency & Pre-Execution Protected File Generation Endpoint
  * POST /api/payroll/batches/:batchId/generate-file OR POST /batches/:batchId/generate-file
@@ -798,12 +811,12 @@ router.post(['/batches/:batchId/generate-file', '/payroll-batches/:batchId/gener
         const { IdempotencyUniquenessEngine, InstructionExecutionLedger } = await import('../services/idempotency-uniqueness-engine.mjs');
         const engine = new IdempotencyUniquenessEngine();
 
-        let records = req.body.records || [
-            { employee_id: 'EMP101', employee_name: 'Aditi Rao', net_payable_amount: 45000, bank_account_version: 1 }
-        ];
+        const input = batchInput(req.body);
+        if (input.error) return res.status(400).json({ success: false, error: input.error });
+        const { records, period } = input;
 
         const stamped = engine.stampBatchInstructions({
-            period: req.body.period || 'September 2026',
+            period,
             batch_type: req.body.batch_type || 'SALARY',
         }, records);
 
@@ -840,12 +853,12 @@ router.post(['/batches/:batchId/submit', '/payroll-batches/:batchId/submit'], as
         const { IdempotencyUniquenessEngine } = await import('../services/idempotency-uniqueness-engine.mjs');
         const engine = new IdempotencyUniquenessEngine();
 
-        let records = req.body.records || [
-            { employee_id: 'EMP101', employee_name: 'Aditi Rao', net_payable_amount: 45000, bank_account_version: 1 }
-        ];
+        const input = batchInput(req.body);
+        if (input.error) return res.status(400).json({ success: false, error: input.error });
+        const { records, period } = input;
 
         const stamped = engine.stampBatchInstructions({
-            period: req.body.period || 'September 2026',
+            period,
             batch_type: req.body.batch_type || 'SALARY',
         }, records);
 
@@ -878,6 +891,7 @@ router.post(['/batches/:batchId/submit', '/payroll-batches/:batchId/submit'], as
 });
 
 module.exports = router;
+module.exports.batchInput = batchInput;
 
 
 
