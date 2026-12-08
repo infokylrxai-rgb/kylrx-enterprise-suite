@@ -65,9 +65,9 @@
 
         .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; text-decoration: none; color: var(--text-main); }
         .logo-icon { width: 40px; height: 40px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--k-on-accent); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
-        .logo-text { font-size: 1.5rem; font-weight: 800; letter-spacing: -1px; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; letter-spacing: -1px; }
 
-        .nav-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.15em; margin: 2rem 0 1rem 0.5rem; opacity: 0.8; }
+        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin: 2rem 0 1rem 0.5rem; opacity: 0.8; }
         .nav-link {
             display: flex; align-items: center; gap: 12px; padding: 12px 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.875rem; border-radius: 14px; transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1); margin-bottom: 4px;
         }
@@ -84,7 +84,7 @@
         }
 
         .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; }
-        h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -1.5px; color: var(--k-text); margin-bottom: 8px; }
+        h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -1.5px; color: var(--k-text); margin-bottom: 8px; }
 
         .approval-card {
             background: var(--k-surface);
@@ -111,10 +111,10 @@
         }
 
         .emp-meta { display: flex; align-items: center; gap: 16px; }
-        .emp-avatar { width: 52px; height: 52px; border-radius: 16px; background: var(--primary); color: var(--k-on-accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.25rem; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2); }
+        .emp-avatar { width: 52px; height: 52px; border-radius: 16px; background: var(--primary); color: var(--k-on-accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.25rem; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2); }
         
         .card-body { padding: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-        .data-point label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+        .data-point label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none; margin-bottom: 8px; letter-spacing: normal; }
         .data-point p { font-weight: 700; font-size: 1rem; color: var(--k-text); }
 
         .card-footer {
@@ -130,12 +130,12 @@
             padding: 6px 14px;
             border-radius: 100px;
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            text-transform: none;
+            letter-spacing: normal;
         }
 
         .btn {
@@ -293,7 +293,7 @@
 
             <!-- Bank transfers submitted from the Bank Transfer page (bank_transfers) -->
             <section style="margin-top: 2rem;">
-                <h2 style="font-size: 1.125rem; font-weight: 800; margin: 0 0 4px; color: var(--k-text);">Bank transfers awaiting approval</h2>
+                <h2 style="font-size: 1.125rem; font-weight: 700; margin: 0 0 4px; color: var(--k-text);">Bank transfers awaiting approval</h2>
                 <p style="font-size: 0.8rem; color: var(--k-muted); margin: 0 0 0.75rem;">Submitted on the Bank Transfer page. Approve or reject each one here.</p>
                 <div id="transferApprovalsList" style="font-size: 0.875rem; color: var(--k-muted);">Loading…</div>
             </section>
@@ -303,9 +303,9 @@
     <!-- Rejection Modal -->
     <div class="modal-overlay" id="rejectModal">
         <div class="modal">
-            <h2 style="font-weight: 800; margin-bottom: 1rem;">Reject Details</h2>
+            <h2 style="font-weight: 700; margin-bottom: 1rem;">Reject Details</h2>
             <div style="margin-bottom: 1.5rem;">
-                <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Rejection Reason</label>
+                <label style="display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: none; margin-bottom: 8px;">Rejection Reason</label>
                 <textarea id="rejectReason" rows="4" style="width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-family: inherit;"></textarea>
             </div>
             <div style="display: flex; gap: 1rem; justify-content: flex-end;">
@@ -321,7 +321,7 @@
             <div style="width: 64px; height: 64px; background: var(--k-accent-soft); color: var(--k-accent-text); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
                 <i data-lucide="check-square" size="32"></i>
             </div>
-            <h2 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--k-text);" id="confirmModalTitle">Approve Bank Details</h2>
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--k-text);" id="confirmModalTitle">Approve Bank Details</h2>
             <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 2rem; line-height: 1.6;" id="confirmModalDesc">Are you sure you want to approve these bank details? This will sync to payroll.</p>
             <div style="display: flex; gap: 12px;">
                 <button class="btn btn-outline" style="flex: 1; padding: 14px; border-radius: 12px; justify-content: center;" onclick="document.getElementById('confirmModal').style.display='none'">Cancel</button>
@@ -336,7 +336,7 @@
             <div id="alertModalIconBg" style="width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
                 <i id="alertModalIcon" data-lucide="info" size="32"></i>
             </div>
-            <h2 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--k-text);" id="alertModalTitle">Notification</h2>
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--k-text);" id="alertModalTitle">Notification</h2>
             <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 2rem; line-height: 1.6;" id="alertModalDesc">Description</p>
             <button class="btn btn-primary" style="width: 100%; padding: 14px; border-radius: 12px; justify-content: center;" onclick="document.getElementById('alertModal').style.display='none'">Dismiss</button>
         </div>
@@ -360,7 +360,7 @@
                 if (!rows.length) { box.textContent = 'No bank transfers are waiting for approval.'; return; }
                 box.innerHTML = rows.map(t => {
                     return '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:12px 14px; margin-bottom:8px; border:1px solid var(--k-border); border-radius:12px; background: var(--k-surface); color: var(--k-text);">' +
-                        '<div style="flex:1; min-width:220px;"><div style="font-weight:800;">' + escT(t.employeeName || t.employeeId) + ' &middot; &#8377;' + escT(Number(t.amount || 0).toLocaleString('en-IN')) + '</div>' +
+                        '<div style="flex:1; min-width:220px;"><div style="font-weight:700;">' + escT(t.employeeName || t.employeeId) + ' &middot; &#8377;' + escT(Number(t.amount || 0).toLocaleString('en-IN')) + '</div>' +
                         '<div style="font-size:0.8rem; color: var(--k-muted);">' + escT(t.bankName) + ' &middot; account ending ' + escT(String(t.accountNum || '').slice(-4)) + ' &middot; IFSC ' + escT(t.ifsc) + '</div></div>' +
                         ('<input id="reason-' + t.id + '" placeholder="Reason, if rejecting" style="padding:6px 10px; border-radius:8px; border:1px solid var(--k-border-strong); background: var(--k-subtle); color: var(--k-text); font-size:0.8rem;">' +
                               '<button class="btn btn-outline" data-transfer="' + escT(t.id) + '" data-decision="Rejected">Reject</button>' +
@@ -411,7 +411,7 @@
                     list.innerHTML = `
                         <div style="text-align: center; padding: 2rem; background: var(--k-surface); border-radius: 32px; border: 1px dashed var(--border);">
                             <i data-lucide="check-circle" size="48" style="color: var(--success); margin-bottom: 1rem; opacity: 0.5;"></i>
-                            <h3 style="font-weight: 800;">Queue is Empty</h3>
+                            <h3 style="font-weight: 700;">Queue is Empty</h3>
                             <p style="color: var(--text-muted);">All employee bank details have been verified.</p>
                         </div>
                     `;
@@ -429,7 +429,7 @@
                             <div class="emp-meta">
                                 <div class="emp-avatar">${data.employeeId ? data.employeeId.substring(0,2).toUpperCase() : '??'}</div>
                                 <div>
-                                    <h4 style="font-weight: 800;">ID: ${data.employeeId}</h4>
+                                    <h4 style="font-weight: 700;">ID: ${data.employeeId}</h4>
                                     <p style="font-size: 0.75rem; color: var(--text-muted);">Submitted: ${data.submittedAt?.toDate().toLocaleDateString() || 'Today'}</p>
                                 </div>
                             </div>
@@ -565,7 +565,7 @@
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: var(--k-text) !important;
                 margin-bottom: 4px;
@@ -584,9 +584,9 @@
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -617,7 +617,7 @@
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -631,9 +631,9 @@
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }

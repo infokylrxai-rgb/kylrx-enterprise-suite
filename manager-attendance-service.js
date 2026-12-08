@@ -19,7 +19,7 @@ class ManagerAttendanceService {
                 <div id="statusModalIcon" style="width: 64px; height: 64px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
                     <i data-lucide="info"></i>
                 </div>
-                <h2 id="statusModalTitle" style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">Status</h2>
+                <h2 id="statusModalTitle" style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Status</h2>
                 <p id="statusModalDesc" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; line-height: 1.6; text-align: center;">Message content goes here.</p>
                 <button class="alert-btn" style="margin-top: 0; display: block; width: 100%;" id="closeStatusModalBtn">Dismiss</button>
             </div>

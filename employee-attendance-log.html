@@ -59,7 +59,7 @@
         }
         .back-btn:hover { color: var(--text); }
 
-        .page-title { font-size: 1.875rem; font-weight: 800; letter-spacing: -0.5px; margin-top: 0.75rem; }
+        .page-title { font-size: 1.875rem; font-weight: 700; letter-spacing: -0.5px; margin-top: 0.75rem; }
         .page-subtitle { color: var(--text-muted); font-size: 0.875rem; margin-top: 4px; }
 
         /* Summary Cards */
@@ -83,7 +83,7 @@
 
         .summary-value {
             font-size: 1.875rem;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: -1px;
             margin-bottom: 4px;
         }
@@ -91,8 +91,8 @@
             font-size: 0.7rem;
             font-weight: 700;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            text-transform: none;
+            letter-spacing: normal;
         }
 
         /* Filter Bar */
@@ -139,10 +139,10 @@
             text-align: left;
             padding: 1.25rem 1.5rem;
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            text-transform: none;
+            letter-spacing: normal;
             background: var(--k-surface);
             border-bottom: 1px solid var(--border);
         }
@@ -164,9 +164,9 @@
             padding: 4px 12px;
             border-radius: 100px;
             font-size: 0.7rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: normal;
         }
         .status-present { background: var(--k-success-soft); color: var(--k-success-text); }
         .status-short { background: var(--k-warning-soft); color: var(--k-warning-text); }
@@ -176,7 +176,7 @@
 
         .duration-pill {
             font-family: monospace;
-            font-weight: 800;
+            font-weight: 700;
             font-size: 0.875rem;
         }
 
@@ -192,10 +192,10 @@
         .month-header td {
             background: var(--bg);
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-accent-text);
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            text-transform: none;
+            letter-spacing: normal;
             padding: 0.75rem 1.5rem;
             border-bottom: 1px solid var(--border);
         }
@@ -213,12 +213,12 @@
         .sidebar::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.1); border-radius: 10px; }
         .sidebar:hover::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.2); }
         .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; text-decoration: none; color: var(--k-accent-text); }
-        .logo-text { font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -1px; }
-        .nav-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin: 1.5rem 0 0.75rem 0.5rem; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -1px; }
+        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin: 1.5rem 0 0.75rem 0.5rem; }
         .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.875rem; border-radius: 14px; transition: 0.2s; margin-bottom: 4px; }
         .nav-link:hover, .nav-link.active { background: var(--k-accent-soft); color: var(--k-accent-text); }
         .profile-mini { margin-top: auto; background: var(--k-accent-soft); padding: 1rem; border-radius: 16px; display: flex; align-items: center; gap: 12px; }
-        .avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--k-on-accent); }
+        .avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--k-on-accent); }
         .profile-info { flex: 1; min-width: 0; }
         .profile-name { font-size: 0.875rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
         .profile-role { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
@@ -362,7 +362,7 @@
             <div style="background:var(--k-surface); padding: 2rem; border-radius:20px; width: 100%; max-width: min(440px, 92%); box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.25rem;">
                     <div>
-                        <h3 style="font-weight:800; font-size: 1.25rem; margin:0;">Request Regularization</h3>
+                        <h3 style="font-weight:700; font-size: 1.25rem; margin:0;">Request Regularization</h3>
                         <p style="font-size: 0.75rem; color:var(--text-muted); margin-top:2px;">Submit missed or late punch correction to HR</p>
                     </div>
                     <button id="btnCloseEmpRegModal" style="background:none; border:none; cursor:pointer; color:var(--text-muted); padding:4px;"><i data-lucide="x"></i></button>
@@ -513,7 +513,7 @@
                 const dayLabel = !isNaN(dt.getTime()) ? dt.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }) : '—';
                 let actionHtml = '<span style="color:var(--text-muted); font-size: 0.75rem;">—</span>';
                 if (r.regularized) {
-                    actionHtml = `<span style="font-size: 0.7rem; font-weight:800; color:var(--k-success-text); background:var(--k-success-soft); padding:3px 8px; border-radius:6px; border:1px solid var(--k-success-border);">Regularized</span>`;
+                    actionHtml = `<span style="font-size: 0.7rem; font-weight:700; color:var(--k-success-text); background:var(--k-success-soft); padding:3px 8px; border-radius:6px; border:1px solid var(--k-success-border);">Regularized</span>`;
                 } else if (r.status !== 'Present') {
                     actionHtml = `<button class="btn-regularize" data-date="${r.date}" data-status="${r.status}" style="background:var(--primary); color:var(--k-on-accent); border:none; padding:5px 12px; border-radius:8px; font-size: 0.75rem; font-weight:700; cursor:pointer; transition:0.2s;">Regularize</button>`;
                 }

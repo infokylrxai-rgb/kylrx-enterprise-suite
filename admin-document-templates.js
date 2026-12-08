@@ -561,7 +561,7 @@ function openDocumentModal({ title, subtitle, generateKey }) {
                             <i data-lucide="file-text" style="width:20px;height:20px;"></i>
                         </div>
                         <div style="min-width:0;">
-                            <h2 style="font-size:1.05rem;font-weight:800;color:var(--k-text);margin:0;">${escapeHtmlTpl(title)}</h2>
+                            <h2 style="font-size:1.05rem;font-weight:700;color:var(--k-text);margin:0;">${escapeHtmlTpl(title)}</h2>
                             <p style="font-size:0.75rem;color:var(--text-muted);margin:2px 0 0 0;">${escapeHtmlTpl(subtitle)}</p>
                         </div>
                     </div>
@@ -611,8 +611,8 @@ function renderPreviewContent(data) {
             <!-- Official Header -->
             <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px solid var(--k-accent);padding-bottom:1.5rem;margin-bottom:2rem;">
                 <div>
-                    <h1 style="font-size:1.4rem;font-weight:800;color:var(--k-text);margin:0;letter-spacing:-0.5px;text-transform:uppercase;">${escapeHtmlTpl(companyName)}</h1>
-                    <p style="font-size:0.75rem;color:var(--k-muted);margin:2px 0 0 0;text-transform:uppercase;letter-spacing:1px;font-weight:700;">${data.docId ? `Document ${escapeHtmlTpl(data.docId)}` : 'Preview · Sample Values'}</p>
+                    <h1 style="font-size:1.4rem;font-weight:700;color:var(--k-text);margin:0;letter-spacing:-0.5px;text-transform:none;">${escapeHtmlTpl(companyName)}</h1>
+                    <p style="font-size:0.75rem;color:var(--k-muted);margin:2px 0 0 0;text-transform:none;letter-spacing:normal;font-weight:700;">${data.docId ? `Document ${escapeHtmlTpl(data.docId)}` : 'Preview · Sample Values'}</p>
                 </div>
                 <div style="text-align:right;font-size:0.75rem;color:var(--k-muted);">
                     <div>Version: <strong>${escapeHtmlTpl(data.versionNumber || 'v1.0')}</strong></div>
@@ -726,7 +726,7 @@ function quickGenerate(templateKey) {
                             <i data-lucide="file-plus" style="width:20px;height:20px;"></i>
                         </div>
                         <div>
-                            <h2 style="font-size:1.1rem;font-weight:800;color:var(--k-text);margin:0;">Generate — ${escapeHtmlTpl(template.name)}</h2>
+                            <h2 style="font-size:1.1rem;font-weight:700;color:var(--k-text);margin:0;">Generate — ${escapeHtmlTpl(template.name)}</h2>
                             <p style="font-size:0.75rem;color:var(--text-muted);margin:2px 0 0 0;">Version ${escapeHtmlTpl(approvedVer.versionNumber)} · ${fieldMappings.length} token fields</p>
                         </div>
                     </div>
@@ -739,7 +739,7 @@ function quickGenerate(templateKey) {
                 <div style="flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px;" id="gen-modal-fields-container">
                     <!-- AI Fill -->
                     <div style="background:linear-gradient(135deg,#f5f3ff,#eff6ff);border:1px solid var(--k-border);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
-                        <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:800;color:#5b21b6;">
+                        <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:700;color:#5b21b6;">
                             <i data-lucide="sparkles" style="width:16px;height:16px;"></i> AI Fill from employee record
                         </div>
                         <div style="display:flex;gap:8px;">
@@ -759,7 +759,7 @@ function quickGenerate(templateKey) {
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;" id="gen-fields">
                         ${fieldMappings.map(f => `
                         <div>
-                            <label style="font-size:0.72rem;font-weight:700;color:var(--k-text-2);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">
+                            <label style="font-size:0.72rem;font-weight:700;color:var(--k-text-2);text-transform:none;letter-spacing:normal;display:block;margin-bottom:5px;">
                                 ${escapeHtmlTpl(f.label)} ${f.required ? '<span style="color:var(--k-danger-text);">*</span>' : ''}
                             </label>
                             <input type="text" placeholder="e.g. ${escapeHtmlTpl(f.sample || 'value')}"
@@ -772,7 +772,7 @@ function quickGenerate(templateKey) {
                     </div>
 
                     <div>
-                        <label style="font-size:0.72rem;font-weight:700;color:var(--k-text-2);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;">Caller Authorization Module</label>
+                        <label style="font-size:0.72rem;font-weight:700;color:var(--k-text-2);text-transform:none;letter-spacing:normal;display:block;margin-bottom:5px;">Caller Authorization Module</label>
                         <select id="gen-module" style="width:100%;background:var(--k-surface);border:1px solid var(--k-border);border-radius:10px;color:var(--k-text);font-size:0.85rem;padding:10px 12px;font-family:inherit;outline:none;">
                             ${(template.permittedModules || ['hr_admin']).map(m => `<option value="${escapeHtmlTpl(m)}">${escapeHtmlTpl(MODULE_LABELS[m]?.label || m)}</option>`).join('')}
                         </select>
@@ -1004,7 +1004,7 @@ async function openNewVersionModal(templateKey) {
             <div style="background:var(--k-surface);border:1px solid var(--border);border-radius:20px;width:94vw;max-width:820px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);" onclick="event.stopPropagation()">
                 <div style="padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--k-subtle);">
                     <div>
-                        <h2 style="font-size:1.1rem;font-weight:800;color:var(--k-text);margin:0;">Create Draft Version — ${escapeHtmlTpl(template.name)}</h2>
+                        <h2 style="font-size:1.1rem;font-weight:700;color:var(--k-text);margin:0;">Create Draft Version — ${escapeHtmlTpl(template.name)}</h2>
                         <p style="font-size:0.75rem;color:var(--text-muted);margin:2px 0 0 0;">Starts from ${escapeHtmlTpl(base?.versionNumber || 'the current version')}. Drafts must be approved before they are used.</p>
                     </div>
                     <button onclick="document.getElementById('${modalId}').remove()" style="background:var(--k-subtle);border:1px solid var(--border);border-radius:10px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--k-muted);cursor:pointer;">
@@ -1015,7 +1015,7 @@ async function openNewVersionModal(templateKey) {
                     <!-- AI Draft -->
                     <div style="background:linear-gradient(135deg,#f5f3ff,#eff6ff);border:1px solid var(--k-border);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                            <span style="display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:800;color:#5b21b6;"><i data-lucide="sparkles" style="width:16px;height:16px;"></i> AI Draft</span>
+                            <span style="display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:700;color:#5b21b6;"><i data-lucide="sparkles" style="width:16px;height:16px;"></i> AI Draft</span>
                             <span id="draft-ai-mode" style="font-size:0.68rem;font-weight:700;color:#6d28d9;"></span>
                         </div>
                         <div style="display:flex;gap:8px;">
@@ -1105,7 +1105,7 @@ async function aiReviewVersion(templateKey, versionNumber) {
         <div style="position:fixed;inset:0;background:rgba(15,23,42,0.5);backdrop-filter:blur(4px);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)this.parentElement.remove()">
             <div style="background:var(--k-surface);border-radius:18px;width:92vw;max-width:560px;max-height:85vh;overflow-y:auto;padding:20px 22px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);" onclick="event.stopPropagation()">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                    <h2 style="font-size:1.05rem;font-weight:800;color:var(--k-text);margin:0;display:flex;align-items:center;gap:8px;"><i data-lucide="sparkles" style="width:18px;height:18px;color:#7c3aed;"></i> AI Review — ${escapeHtmlTpl(versionNumber)}</h2>
+                    <h2 style="font-size:1.05rem;font-weight:700;color:var(--k-text);margin:0;display:flex;align-items:center;gap:8px;"><i data-lucide="sparkles" style="width:18px;height:18px;color:#7c3aed;"></i> AI Review — ${escapeHtmlTpl(versionNumber)}</h2>
                     <button onclick="document.getElementById('${modalId}').remove()" style="background:var(--k-subtle);border:1px solid var(--border);border-radius:10px;width:32px;height:32px;cursor:pointer;color:var(--k-muted);">✕</button>
                 </div>
                 <div id="ai-review-body"><span style="font-size:0.8rem;color:var(--k-muted);">Reviewing…</span></div>
@@ -1128,11 +1128,11 @@ function renderAiReview(container, review) {
     container.innerHTML = `
         <div style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--k-surface);display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;align-items:center;gap:10px;">
-                <div style="font-size:1.4rem;font-weight:800;color:${color};">${review.score}<span style="font-size:0.75rem;color:var(--k-muted);">/100</span></div>
+                <div style="font-size:1.4rem;font-weight:700;color:${color};">${review.score}<span style="font-size:0.75rem;color:var(--k-muted);">/100</span></div>
                 <div style="font-size:0.75rem;color:var(--k-muted);">${review.issues.length ? `${review.issues.length} issue(s) to fix` : 'No blocking issues found'} · ${review.source === 'openai' ? 'rules + AI model' : 'rule-based checks'}</div>
             </div>
             ${review.issues.map(i => `<div style="font-size:0.78rem;padding:6px 10px;border-radius:8px;background:${sev[i.severity][0]};color:${sev[i.severity][1]};"><strong>${escapeHtmlTpl(i.severity.toUpperCase())}</strong> · ${escapeHtmlTpl(i.message)}</div>`).join('')}
-            ${review.suggestions.length ? `<div style="font-size:0.72rem;font-weight:800;color:#5b21b6;margin-top:4px;">SUGGESTIONS</div>${review.suggestions.map(s => `<div style="font-size:0.78rem;color:var(--k-text-2);">• ${escapeHtmlTpl(s)}</div>`).join('')}` : ''}
+            ${review.suggestions.length ? `<div style="font-size:0.72rem;font-weight:700;color:#5b21b6;margin-top:4px;">SUGGESTIONS</div>${review.suggestions.map(s => `<div style="font-size:0.78rem;color:var(--k-text-2);">• ${escapeHtmlTpl(s)}</div>`).join('')}` : ''}
         </div>`;
 }
 
@@ -1323,7 +1323,7 @@ function renderAdminCustomTemplates(templates) {
         grid.innerHTML = `
             <div style="grid-column: 1 / -1; padding: 3rem; text-align: center; background: var(--k-surface); border: 1px dashed var(--border); border-radius: var(--radius);">
                 <i data-lucide="layout-template" style="width: 32px; height: 32px; color: var(--text-muted); margin: 0 auto 10px;"></i>
-                <h4 style="margin: 0 0 6px 0; color: var(--text-primary); font-size: 1.1rem; font-weight: 800;">No Module Templates Found</h4>
+                <h4 style="margin: 0 0 6px 0; color: var(--text-primary); font-size: 1.1rem; font-weight: 700;">No Module Templates Found</h4>
                 <p style="margin: 0; color: var(--text-muted); font-size: 0.85rem;">No custom templates found for the selected module filter.</p>
             </div>
         `;
@@ -1340,7 +1340,7 @@ function renderAdminCustomTemplates(templates) {
             <div class="template-card" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid ${isDraft ? '#f59e0b' : '#7c3aed'};">
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
-                        <span class="tag tag-purple" style="text-transform: uppercase; font-size: 0.7rem; font-weight: 800;">
+                        <span class="tag tag-purple" style="text-transform: none; font-size: 0.7rem; font-weight: 700;">
                             ${escapeHtmlTpl(String(tpl.module).toUpperCase())}
                         </span>
                         <span class="badge ${isDraft ? 'badge-draft' : 'badge-approved'}" style="font-size: 0.7rem;">
@@ -1348,7 +1348,7 @@ function renderAdminCustomTemplates(templates) {
                         </span>
                     </div>
 
-                    <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--text-primary); margin: 0 0 8px 0;">
+                    <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px 0;">
                         ${escapeHtmlTpl(tpl.name)}
                     </h3>
                     <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; margin: 0 0 14px 0;">
@@ -1402,7 +1402,7 @@ function openCreateModuleTemplateModal() {
         <div class="modal-card" style="max-width: 600px; text-align: left;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                 <div>
-                    <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;">Create New Module Template</h2>
+                    <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0;">Create New Module Template</h2>
                     <p style="font-size: 0.78rem; color: var(--k-muted); margin: 2px 0 0 0;">Define module structure, permitted fields, and locked corporate clauses</p>
                 </div>
                 <button class="btn-ghost" onclick="document.getElementById('create-module-template-modal').remove()"><i data-lucide="x"></i></button>
@@ -1411,12 +1411,12 @@ function openCreateModuleTemplateModal() {
             <form onsubmit="submitCreateModuleTemplate(event)">
                 <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 1.5rem;">
                     <div>
-                        <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Template Name *</label>
+                        <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Template Name *</label>
                         <input type="text" id="adminTplName" required placeholder="e.g. Employee Retention & Merit Increment Template" style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.88rem; outline: none; background: var(--k-subtle);" />
                     </div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                         <div>
-                            <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Module *</label>
+                            <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Module *</label>
                             <select id="adminTplModule" required style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.88rem; outline: none; background: var(--k-subtle);">
                                 <option value="goals">Goals & Objectives</option>
                                 <option value="onboarding">Onboarding</option>
@@ -1427,28 +1427,28 @@ function openCreateModuleTemplateModal() {
                             </select>
                         </div>
                         <div>
-                            <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Category</label>
+                            <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Category</label>
                             <input type="text" id="adminTplCategory" value="Operational Excellence" style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.88rem; outline: none; background: var(--k-subtle);" />
                         </div>
                     </div>
                     <div>
-                        <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Description</label>
+                        <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Description</label>
                         <textarea id="adminTplDesc" rows="2" placeholder="Overview of what this template provides..." style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.85rem; outline: none; background: var(--k-subtle); font-family: inherit;"></textarea>
                     </div>
                     <div>
-                        <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">User Instructions *</label>
+                        <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">User Instructions *</label>
                         <textarea id="adminTplInstructions" rows="2" required placeholder="Guidelines for permitted users editing fields in this template..." style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.85rem; outline: none; background: var(--k-subtle); font-family: inherit;">Users can customize permitted fields before saving.</textarea>
                     </div>
                     <div>
-                        <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Permitted Fields (Comma separated)</label>
+                        <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Permitted Fields (Comma separated)</label>
                         <input type="text" id="adminTplPermitted" value="title, outcome, target, unit, targetCompletionDate" style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.88rem; outline: none; background: var(--k-subtle);" />
                     </div>
                     <div>
-                        <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Locked Fields (Comma separated)</label>
+                        <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Locked Fields (Comma separated)</label>
                         <input type="text" id="adminTplLocked" value="corporateEntity, departmentCode" style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.88rem; outline: none; background: var(--k-subtle);" />
                     </div>
                     <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
-                        <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; display: block; margin-bottom: 6px;">Initial Publication</label>
+                        <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none; display: block; margin-bottom: 6px;">Initial Publication</label>
                         <div style="display: flex; gap: 20px;">
                             <label style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem; cursor: pointer;">
                                 <input type="radio" name="adminTplStatus" id="adminTplPub" checked />
@@ -1528,19 +1528,19 @@ function openAdminCustomizeTemplateModal(id) {
         <div class="modal-card" style="max-width: 620px; text-align: left; max-height: 85vh; overflow-y: auto;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                 <div>
-                    <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;">Customize Template: ${escapeHtmlTpl(tpl.name)}</h2>
+                    <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0;">Customize Template: ${escapeHtmlTpl(tpl.name)}</h2>
                     <p style="font-size: 0.78rem; color: var(--k-muted); margin: 2px 0 0 0;">Edit permitted fields &amp; instructions. Locked fields are protected.</p>
                 </div>
                 <button class="btn-ghost" onclick="document.getElementById('admin-customize-template-modal').remove()"><i data-lucide="x"></i></button>
             </div>
 
             <div style="margin-bottom: 14px;">
-                <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Instructions to Permitted Users *</label>
+                <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Instructions to Permitted Users *</label>
                 <textarea id="adminCustInstructions" rows="2" style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.85rem; outline: none; background: var(--k-subtle); font-family: inherit;">${escapeHtmlTpl(tpl.instructions || '')}</textarea>
             </div>
 
             <div style="margin-bottom: 14px;">
-                <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Status (Draft / Published)</label>
+                <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Status (Draft / Published)</label>
                 <select id="adminCustStatus" style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.88rem; outline: none; background: var(--k-subtle);">
                     <option value="published" ${tpl.status === 'published' ? 'selected' : ''}>Published (Active)</option>
                     <option value="draft" ${tpl.status === 'draft' ? 'selected' : ''}>Draft</option>
@@ -1548,7 +1548,7 @@ function openAdminCustomizeTemplateModal(id) {
             </div>
 
             <div style="margin-bottom: 1.5rem;">
-                <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; margin-bottom: 8px; display: block;">Permitted Field Values</label>
+                <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none; margin-bottom: 8px; display: block;">Permitted Field Values</label>
                 <div id="adminCustFieldsList">
                     ${(tpl.permittedFields || []).map(f => {
                         const isLocked = !f.isPermittedToEdit || (tpl.lockedFields || []).includes(f.fieldKey);
@@ -1556,7 +1556,7 @@ function openAdminCustomizeTemplateModal(id) {
                             <div style="background: ${isLocked ? 'var(--k-subtle)' : 'var(--k-surface)'}; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;">
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
                                     <span style="font-size: 0.8rem; font-weight: 700; color: var(--k-text);">${escapeHtmlTpl(f.label || f.fieldKey)}</span>
-                                    <span style="font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: ${isLocked ? 'var(--k-danger-soft)' : 'var(--k-success-soft)'}; color: ${isLocked ? 'var(--k-danger-text)' : 'var(--k-success-text)'};">
+                                    <span style="font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: ${isLocked ? 'var(--k-danger-soft)' : 'var(--k-success-soft)'}; color: ${isLocked ? 'var(--k-danger-text)' : 'var(--k-success-text)'};">
                                         ${isLocked ? 'LOCKED' : 'PERMITTED'}
                                     </span>
                                 </div>
@@ -1595,7 +1595,7 @@ async function previewAdminCustomTemplate(id) {
             <div class="modal-card" style="max-width: 680px; text-align: left; max-height: 85vh; overflow-y: auto;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
                     <div>
-                        <h2 style="font-weight: 800; font-size: 1.25rem; margin: 0; color: var(--k-text);">Pre-Save Template Preview</h2>
+                        <h2 style="font-weight: 700; font-size: 1.25rem; margin: 0; color: var(--k-text);">Pre-Save Template Preview</h2>
                         <p style="font-size: 0.78rem; color: var(--k-muted); margin: 2px 0 0 0;">Confirm rendered layout and values before saving</p>
                     </div>
                     <button class="btn-ghost" onclick="document.getElementById('admin-preview-render-modal').remove()"><i data-lucide="x"></i></button>
@@ -1672,7 +1672,7 @@ function openAdminTemplatePermissionsModal(id) {
                         <i data-lucide="shield" style="width: 20px; height: 20px;"></i>
                     </div>
                     <div>
-                        <h2 style="font-weight: 800; font-size: 1.15rem; margin: 0; color: var(--k-text);">Manage Template Permissions</h2>
+                        <h2 style="font-weight: 700; font-size: 1.15rem; margin: 0; color: var(--k-text);">Manage Template Permissions</h2>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin: 2px 0 0 0;">${escapeHtmlTpl(tpl.name)}</p>
                     </div>
                 </div>
@@ -1680,7 +1680,7 @@ function openAdminTemplatePermissionsModal(id) {
             </div>
 
             <div style="margin-bottom: 1.25rem;">
-                <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; display: block; margin-bottom: 8px;">Authorized Roles</label>
+                <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none; display: block; margin-bottom: 8px;">Authorized Roles</label>
                 <div style="display: flex; flex-direction: column; gap: 8px; background: var(--k-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 12px;">
                     <label style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; cursor: pointer;">
                         <input type="checkbox" id="admRoleAdmin" checked disabled />
@@ -1702,7 +1702,7 @@ function openAdminTemplatePermissionsModal(id) {
             </div>
 
             <div style="margin-bottom: 1.5rem;">
-                <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; display: block; margin-bottom: 8px;">Permitted Caller Modules</label>
+                <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none; display: block; margin-bottom: 8px;">Permitted Caller Modules</label>
                 <div style="display: flex; flex-direction: column; gap: 8px; background: var(--k-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 12px;">
                     <label style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; cursor: pointer;">
                         <input type="checkbox" id="admModGoals" ${(tpl.permissions?.permittedModules || []).includes('goals') ? 'checked' : ''} />

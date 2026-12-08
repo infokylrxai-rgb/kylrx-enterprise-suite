@@ -37,10 +37,10 @@
 
         .log-row:hover { border-color: var(--primary-soft); background: var(--k-surface); }
 
-        .time-badge { font-weight: 800; font-size: 0.875rem; color: var(--k-accent-text); }
+        .time-badge { font-weight: 700; font-size: 0.875rem; color: var(--k-accent-text); }
 
         .status-badge {
-            padding: 4px 10px; border-radius: 100px; font-size: 0.7rem; font-weight: 800; text-align: center;
+            padding: 4px 10px; border-radius: 100px; font-size: 0.7rem; font-weight: 700; text-align: center;
         }
 
         .status-present { background: var(--k-success-soft); color: var(--k-success-text); }
@@ -211,7 +211,7 @@
                 <div class="welcome-text">
                     <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
                         <h1>Attendance Command Center</h1>
-                        <div id="firebaseConnectionBadge" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; background: var(--k-success-soft); border: 1.5px solid var(--k-success-border); border-radius: 100px; font-size: 0.7rem; font-weight: 800; color: var(--k-success-text);">
+                        <div id="firebaseConnectionBadge" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; background: var(--k-success-soft); border: 1.5px solid var(--k-success-border); border-radius: 100px; font-size: 0.7rem; font-weight: 700; color: var(--k-success-text);">
                             <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--k-success); display: inline-block; box-shadow: 0 0 6px #10b981;"></span>
                             <span id="firebaseStatusText">Firebase Live</span>
                         </div>
@@ -263,8 +263,8 @@
                         <div class="att-toolbar-info">
                             <h2>
                                 Super Admin Attendance Controls
-                                <span style="font-size: 0.7rem; font-weight: 800; background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); padding: 2px 8px; border-radius: 100px;">COMPLIANT</span>
-                                <span style="font-size: 0.7rem; font-weight: 800; background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); padding: 2px 8px; border-radius: 100px;">Templates.xlsx Certified</span>
+                                <span style="font-size: 0.7rem; font-weight: 700; background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); padding: 2px 8px; border-radius: 100px;">COMPLIANT</span>
+                                <span style="font-size: 0.7rem; font-weight: 700; background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); padding: 2px 8px; border-radius: 100px;">Templates.xlsx Certified</span>
                             </h2>
                             <p>Real-time Team Attendance Console • Manual Overrides &amp; Regularization • Shift &amp; Overtime Recalculation • SheetJS Excel Export</p>
                         </div>
@@ -285,8 +285,8 @@
                 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
                     <div style="background: var(--k-surface); border: 1px solid var(--att-border); border-radius: 14px; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between;">
                         <div>
-                            <p style="font-size: 0.7rem; font-weight: 700; color: var(--att-text-muted); text-transform: uppercase; margin: 0;">Present Today</p>
-                            <h3 id="attKpiPresentCount" style="font-size: 1.5rem; font-weight: 800; color: var(--k-success-text); margin: 2px 0 0 0;">0</h3>
+                            <p style="font-size: 0.7rem; font-weight: 700; color: var(--att-text-muted); text-transform: none; margin: 0;">Present Today</p>
+                            <h3 id="attKpiPresentCount" style="font-size: 1.5rem; font-weight: 700; color: var(--k-success-text); margin: 2px 0 0 0;">0</h3>
                         </div>
                         <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--k-success-soft); display: flex; align-items: center; justify-content: center; color: var(--k-success-text);">
                             <i data-lucide="user-check" style="width: 20px; height: 20px;"></i>
@@ -294,8 +294,8 @@
                     </div>
                     <div style="background: var(--k-surface); border: 1px solid var(--att-border); border-radius: 14px; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between;">
                         <div>
-                            <p style="font-size: 0.7rem; font-weight: 700; color: var(--att-text-muted); text-transform: uppercase; margin: 0;">Late Arrivals</p>
-                            <h3 id="attKpiLateCount" style="font-size: 1.5rem; font-weight: 800; color: var(--k-warning-text); margin: 2px 0 0 0;">0</h3>
+                            <p style="font-size: 0.7rem; font-weight: 700; color: var(--att-text-muted); text-transform: none; margin: 0;">Late Arrivals</p>
+                            <h3 id="attKpiLateCount" style="font-size: 1.5rem; font-weight: 700; color: var(--k-warning-text); margin: 2px 0 0 0;">0</h3>
                         </div>
                         <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--k-warning-soft); display: flex; align-items: center; justify-content: center; color: var(--k-warning-text);">
                             <i data-lucide="clock" style="width: 20px; height: 20px;"></i>
@@ -303,8 +303,8 @@
                     </div>
                     <div style="background: var(--k-surface); border: 1px solid var(--att-border); border-radius: 14px; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between;">
                         <div>
-                            <p style="font-size: 0.7rem; font-weight: 700; color: var(--att-text-muted); text-transform: uppercase; margin: 0;">Absences</p>
-                            <h3 id="attKpiAbsentCount" style="font-size: 1.5rem; font-weight: 800; color: var(--k-danger-text); margin: 2px 0 0 0;">0</h3>
+                            <p style="font-size: 0.7rem; font-weight: 700; color: var(--att-text-muted); text-transform: none; margin: 0;">Absences</p>
+                            <h3 id="attKpiAbsentCount" style="font-size: 1.5rem; font-weight: 700; color: var(--k-danger-text); margin: 2px 0 0 0;">0</h3>
                         </div>
                         <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--k-danger-soft); display: flex; align-items: center; justify-content: center; color: var(--k-danger-text);">
                             <i data-lucide="user-x" style="width: 20px; height: 20px;"></i>
@@ -312,8 +312,8 @@
                     </div>
                     <div style="background: var(--k-surface); border: 1px solid var(--att-border); border-radius: 14px; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between;">
                         <div>
-                            <p style="font-size: 0.7rem; font-weight: 700; color: var(--att-text-muted); text-transform: uppercase; margin: 0;">Regularizations Pending</p>
-                            <h3 id="attKpiRegPendingCount" style="font-size: 1.5rem; font-weight: 800; color: var(--k-accent-text); margin: 2px 0 0 0;">0</h3>
+                            <p style="font-size: 0.7rem; font-weight: 700; color: var(--att-text-muted); text-transform: none; margin: 0;">Regularizations Pending</p>
+                            <h3 id="attKpiRegPendingCount" style="font-size: 1.5rem; font-weight: 700; color: var(--k-accent-text); margin: 2px 0 0 0;">0</h3>
                         </div>
                         <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--k-accent-soft); display: flex; align-items: center; justify-content: center; color: var(--k-accent-text);">
                             <i data-lucide="git-pull-request" style="width: 20px; height: 20px;"></i>
@@ -325,7 +325,7 @@
                 <div class="att-filter-bar">
                     <div class="att-filter-row-top">
                         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                            <span style="font-size: 0.75rem; font-weight: 800; color: var(--att-text-main); text-transform: uppercase; letter-spacing: 0.5px;">Preset Intervals:</span>
+                            <span style="font-size: 0.75rem; font-weight: 700; color: var(--att-text-main); text-transform: none; letter-spacing: normal;">Preset Intervals:</span>
                             <div class="att-preset-group">
                                 <button class="att-preset-btn active" data-preset="today">Today</button>
                                 <button class="att-preset-btn" data-preset="week">This Week</button>
@@ -411,7 +411,7 @@
                         <div class="att-console-title">
                             <i data-lucide="table" style="color: var(--att-primary); width: 18px; height: 18px;"></i>
                             <h3>Organization-Wide Attendance Console</h3>
-                            <span id="attConsoleTotalCount" style="font-size: 0.7rem; font-weight: 800; background: var(--k-accent-soft); color: var(--k-accent-text); padding: 2px 8px; border-radius: 100px;">0 Records</span>
+                            <span id="attConsoleTotalCount" style="font-size: 0.7rem; font-weight: 700; background: var(--k-accent-soft); color: var(--k-accent-text); padding: 2px 8px; border-radius: 100px;">0 Records</span>
                         </div>
                         <div style="display: flex; align-items: center; gap: 8px;">
                             <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--k-success-text); font-weight: 700;">
@@ -458,7 +458,7 @@
                                 <i data-lucide="user-cog" style="width: 20px; height: 20px;"></i>
                             </div>
                             <div>
-                                <h3 style="margin: 0; font-size: 1.125rem; font-weight: 800; color: var(--att-text-main);">Record Attendance / Manual Adjustment</h3>
+                                <h3 style="margin: 0; font-size: 1.125rem; font-weight: 700; color: var(--att-text-main);">Record Attendance / Manual Adjustment</h3>
                                 <p style="margin: 2px 0 0 0; font-size: 0.7rem; color: var(--att-text-muted);">Override punch logs or regularize swipes under attendance rules</p>
                             </div>
                         </div>
@@ -557,10 +557,10 @@
                     <div class="timeline-card">
                         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                             <div style="display: flex; gap: 0.5rem;">
-                                <button class="btn-tab active" id="tabTimeline" style="background: none; border: none; font-size: 1rem; font-weight: 800; color: var(--k-accent-text); border-bottom: 3px solid var(--primary); padding: 0.5rem 1rem; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px;">
+                                <button class="btn-tab active" id="tabTimeline" style="background: none; border: none; font-size: 1rem; font-weight: 700; color: var(--k-accent-text); border-bottom: 3px solid var(--primary); padding: 0.5rem 1rem; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px;">
                                     <i data-lucide="activity" style="width: 16px; height: 16px;"></i>Timeline
                                 </button>
-                                <button class="btn-tab" id="tabSheet" style="background: none; border: none; font-size: 1rem; font-weight: 800; color: var(--text-muted); padding: 0.5rem 1rem; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px;">
+                                <button class="btn-tab" id="tabSheet" style="background: none; border: none; font-size: 1rem; font-weight: 700; color: var(--text-muted); padding: 0.5rem 1rem; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px;">
                                     <i data-lucide="grid" style="width: 16px; height: 16px;"></i>Attendance Sheet
                                 </button>
                             </div>
@@ -602,10 +602,10 @@
                     <div class="ai-glass-card" style="background: var(--k-surface); border: 1px solid var(--border); padding: 1.5rem;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
                             <div>
-                                <h3 style="font-weight: 800; margin: 0; font-size: 1.125rem;">Regularization Queue</h3>
+                                <h3 style="font-weight: 700; margin: 0; font-size: 1.125rem;">Regularization Queue</h3>
                                 <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;">Real-time Firestore stream</p>
                             </div>
-                            <span id="queueBadgeCount" style="padding: 3px 10px; border-radius: 100px; font-size: 0.7rem; font-weight: 800; background: var(--k-accent-soft); color: var(--k-accent-text);">0 Pending</span>
+                            <span id="queueBadgeCount" style="padding: 3px 10px; border-radius: 100px; font-size: 0.7rem; font-weight: 700; background: var(--k-accent-soft); color: var(--k-accent-text);">0 Pending</span>
                         </div>
                         
                         <div id="regularizationQueueContainer" style="display: flex; flex-direction: column; gap: 0.75rem;">
@@ -624,7 +624,7 @@
                     <div class="ai-glass-card" style="background: var(--k-surface); border: 1px solid var(--border); padding: 1.5rem; margin-top: 2rem;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
                             <div>
-                                <h3 style="font-weight: 800; margin: 0; font-size: 1.125rem;">Shift Settings</h3>
+                                <h3 style="font-weight: 700; margin: 0; font-size: 1.125rem;">Shift Settings</h3>
                                 <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;">Workforce schedules</p>
                             </div>
                             <button class="btn btn-outline" id="btnManageShifts" style="padding: 4px 10px; font-size: 0.75rem;">Manage</button>
@@ -641,7 +641,7 @@
     <!-- Dashboard Configuration Sidebar -->
     <div class="config-sidebar" id="configSidebar">
         <div class="settings-header">
-            <h2 style="font-weight: 800; font-size: 1.25rem;">Dashboard Config</h2>
+            <h2 style="font-weight: 700; font-size: 1.25rem;">Dashboard Config</h2>
             <div class="close-settings" onclick="toggleConfig()" style="cursor:pointer;"><i data-lucide="x"></i></div>
         </div>
 
@@ -666,7 +666,7 @@
     <div id="shiftModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center; opacity:0; transition: opacity 0.3s;">
         <div style="background:var(--k-surface); padding: 2rem; border-radius:16px; width: 100%; max-width: min(400px, 90%); box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.5rem;">
-                <h3 style="font-weight:800; font-size: 1.25rem;">Manage Shifts</h3>
+                <h3 style="font-weight:700; font-size: 1.25rem;">Manage Shifts</h3>
                 <button id="btnCloseShiftModal" style="background:none; border:none; cursor:pointer; color:var(--text-muted);"><i data-lucide="x"></i></button>
             </div>
             
@@ -685,7 +685,7 @@
     <div id="filterModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center; opacity:0; transition: opacity 0.3s;">
         <div style="background:var(--k-surface); padding: 2rem; border-radius:16px; width: 100%; max-width: min(400px, 90%); box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.5rem;">
-                <h3 style="font-weight:800; font-size: 1.25rem;">Filter Timeline</h3>
+                <h3 style="font-weight:700; font-size: 1.25rem;">Filter Timeline</h3>
                 <button id="btnCloseFilterModal" style="background:none; border:none; cursor:pointer; color:var(--text-muted);"><i data-lucide="x"></i></button>
             </div>
             
@@ -743,7 +743,7 @@
         <div style="background:var(--k-surface); padding: 2rem; border-radius:20px; width: 100%; max-width: min(740px, 92%); max-height:88vh; display:flex; flex-direction:column; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem; border-bottom:1px solid var(--border); padding-bottom: 1rem;">
                 <div>
-                    <h3 style="font-weight:800; font-size: 1.25rem; margin:0;">Regularization Audit & Requests</h3>
+                    <h3 style="font-weight:700; font-size: 1.25rem; margin:0;">Regularization Audit & Requests</h3>
                     <p style="font-size: 0.75rem; color:var(--text-muted); margin-top:2px;">Live records from Firebase Firestore collection <code style="background:var(--k-subtle); padding:2px 6px; border-radius:4px;">attendance_regularizations</code></p>
                 </div>
                 <button id="btnCloseAllRegModal" style="background:none; border:none; cursor:pointer; color:var(--text-muted); padding:6px; border-radius:8px;"><i data-lucide="x"></i></button>
@@ -770,7 +770,7 @@
         <div style="background:var(--k-surface); padding: 2rem; border-radius:20px; width: 100%; max-width: min(480px, 92%); box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.25rem;">
                 <div>
-                    <h3 style="font-weight:800; font-size: 1.25rem; margin:0;">New Regularization Request</h3>
+                    <h3 style="font-weight:700; font-size: 1.25rem; margin:0;">New Regularization Request</h3>
                     <p style="font-size: 0.75rem; color:var(--text-muted); margin-top:2px;">Submit punch correction directly to backend Firebase</p>
                 </div>
                 <button id="btnCloseRaiseRegModal" style="background:none; border:none; cursor:pointer; color:var(--text-muted);"><i data-lucide="x"></i></button>
@@ -822,7 +822,7 @@
     <!-- Reject Reason Prompt Modal -->
     <div id="rejectModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:10000; justify-content:center; align-items:center; opacity:0; transition: opacity 0.2s;">
         <div style="background:var(--k-surface); padding: 1.5rem; border-radius:16px; width: 100%; max-width: min(400px, 90%); box-shadow:0 20px 25px -5px rgba(0,0,0,0.25);">
-            <h3 style="font-weight:800; font-size: 1.125rem; color:var(--k-danger-text); margin-bottom:8px;">Reject Regularization</h3>
+            <h3 style="font-weight:700; font-size: 1.125rem; color:var(--k-danger-text); margin-bottom:8px;">Reject Regularization</h3>
             <p style="font-size: 0.8rem; color:var(--text-muted); margin-bottom: 1rem;">Specify why this regularization request is being rejected:</p>
             <textarea id="rejectReasonInput" rows="3" placeholder="e.g., Ineligible date / Exceeded monthly regularization quota" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size: 0.875rem; font-family:inherit; resize:none; margin-bottom: 1rem;"></textarea>
             <div style="display:flex; gap:10px; justify-content:flex-end;">
@@ -951,8 +951,8 @@
                     <div>
                         <div style="display:flex; align-items:center; gap:8px;">
                             <h4 style="font-size: 0.875rem; font-weight: 700; margin:0;">${esc(log.userName || log.name || 'Employee')}</h4>
-                            ${log.regularized ? '<span style="font-size: 0.7rem; font-weight:800; background:var(--k-success-soft); color:var(--k-success-text); padding:2px 6px; border-radius:6px; border:1px solid var(--k-success-border);">REGULARIZED</span>' : ''}
-                            ${log.isManualOverride ? '<span style="font-size: 0.7rem; font-weight:800; background:var(--k-accent-soft); color:var(--k-accent-text); padding:2px 6px; border-radius:6px; border:1px solid var(--k-accent-border);">ADJUSTED</span>' : ''}
+                            ${log.regularized ? '<span style="font-size: 0.7rem; font-weight:700; background:var(--k-success-soft); color:var(--k-success-text); padding:2px 6px; border-radius:6px; border:1px solid var(--k-success-border);">REGULARIZED</span>' : ''}
+                            ${log.isManualOverride ? '<span style="font-size: 0.7rem; font-weight:700; background:var(--k-accent-soft); color:var(--k-accent-text); padding:2px 6px; border-radius:6px; border:1px solid var(--k-accent-border);">ADJUSTED</span>' : ''}
                         </div>
                         <p style="font-size: 0.75rem; color: var(--text-muted); margin-top:2px;">${esc(log.department || 'General')} • ${esc(log.type || 'Office')} • ${esc(log.date || '')}</p>
                     </div>
@@ -1000,7 +1000,7 @@
                             <h4 style="font-size: 0.875rem; font-weight: 700; margin:0;">${esc(req.employeeName || 'Employee')}</h4>
                             <p style="font-size: 0.7rem; color: var(--text-muted); margin-top:2px;">${esc(req.date)} • ${esc(req.type)}</p>
                         </div>
-                        <span class="badge" style="background: ${isBreach ? 'var(--k-danger-soft)' : 'var(--bg-soft)'}; color: ${isBreach ? 'var(--k-danger-text)' : 'var(--text-muted)'}; font-size: 0.7rem; font-weight:800; padding:3px 6px; border-radius:6px; border:1px solid ${isBreach ? 'var(--k-danger-border)' : 'var(--border)'};">
+                        <span class="badge" style="background: ${isBreach ? 'var(--k-danger-soft)' : 'var(--bg-soft)'}; color: ${isBreach ? 'var(--k-danger-text)' : 'var(--text-muted)'}; font-size: 0.7rem; font-weight:700; padding:3px 6px; border-radius:6px; border:1px solid ${isBreach ? 'var(--k-danger-border)' : 'var(--border)'};">
                             ${isBreach ? 'SLA BREACH (>48h)' : 'Pending'}
                         </span>
                     </div>
@@ -1094,8 +1094,8 @@
                             </p>
                         </div>
                         <div style="display:flex; align-items:center; gap:6px;">
-                            ${req.isAfterThreshold && req.status === 'Pending' ? '<span style="font-size: 0.7rem; font-weight:800; background:var(--k-danger-soft); color:var(--k-danger-text); border:1px solid var(--k-danger-border); padding:2px 6px; border-radius:6px;">SLA BREACH</span>' : ''}
-                            <span style="font-size: 0.7rem; font-weight:800; background:${statusBg}; color:${statusColor}; padding:3px 8px; border-radius:6px;">${esc(req.status || 'Pending')}</span>
+                            ${req.isAfterThreshold && req.status === 'Pending' ? '<span style="font-size: 0.7rem; font-weight:700; background:var(--k-danger-soft); color:var(--k-danger-text); border:1px solid var(--k-danger-border); padding:2px 6px; border-radius:6px;">SLA BREACH</span>' : ''}
+                            <span style="font-size: 0.7rem; font-weight:700; background:${statusBg}; color:${statusColor}; padding:3px 8px; border-radius:6px;">${esc(req.status || 'Pending')}</span>
                         </div>
                     </div>
                     <div style="font-size: 0.8rem; background:var(--k-surface); padding:8px 12px; border-radius:8px; border:1px solid var(--border); color:var(--text-main);">
@@ -1295,18 +1295,18 @@
                 // 4. Render Table HTML
                 let html = `<table style="width: 100%; border-collapse: collapse; font-family: inherit; font-size: 0.8rem; background: var(--k-surface);">`;
                 html += `<thead style="background: var(--k-subtle); border-bottom: 1.5px solid var(--border);"><tr>`;
-                html += `<th style="padding: 14px 16px; text-align: left; font-weight: 800; color: var(--text-main); position: sticky; left: 0; background: var(--k-subtle); z-index: 10; border-right: 1px solid var(--border);">Employee</th>`;
+                html += `<th style="padding: 14px 16px; text-align: left; font-weight: 700; color: var(--text-main); position: sticky; left: 0; background: var(--k-subtle); z-index: 10; border-right: 1px solid var(--border);">Employee</th>`;
                 
                 if (scale === 'yearly') {
                     dates.forEach(d => {
                         const mName = d.toLocaleDateString('en-US', { month: 'short' });
-                        html += `<th style="padding: 14px; text-align: center; font-weight: 800; color: var(--text-main); min-width: 60px;">${mName}</th>`;
+                        html += `<th style="padding: 14px; text-align: center; font-weight: 700; color: var(--text-main); min-width: 60px;">${mName}</th>`;
                     });
                 } else {
                     dates.forEach(d => {
                         const dStr = d.getDate();
                         const wName = d.toLocaleDateString('en-US', { weekday: 'short' }).substring(0, 2);
-                        html += `<th style="padding: 12px 6px; text-align: center; font-weight: 800; color: var(--text-main); min-width: 44px; border-left: 1px solid var(--k-border);">
+                        html += `<th style="padding: 12px 6px; text-align: center; font-weight: 700; color: var(--text-main); min-width: 44px; border-left: 1px solid var(--k-border);">
                             <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">${wName}</div>
                             <div style="font-size: 0.875rem; margin-top: 2px;">${dStr}</div>
                         </th>`;
@@ -1340,7 +1340,7 @@
                                 else if (displayPct > 0) { pctColor = '#d97706'; pctBg = '#fffbeb'; }
 
                                 html += `<td style="padding: 12px; text-align: center;">
-                                    <span style="display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; color: ${pctColor}; background: ${pctBg};">
+                                    <span style="display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; color: ${pctColor}; background: ${pctBg};">
                                         ${displayPct > 0 ? displayPct + '%' : '-'}
                                     </span>
                                 </td>`;
@@ -1848,7 +1848,7 @@
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: var(--k-text) !important;
                 margin-bottom: 4px;
@@ -1867,9 +1867,9 @@
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -1900,7 +1900,7 @@
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -1914,9 +1914,9 @@
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }

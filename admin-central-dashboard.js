@@ -219,7 +219,7 @@ function renderCriticalAlerts(alerts = []) {
                 <div style="width:34px; height:34px; border-radius:50%; background:var(--k-success-soft); display:flex; align-items:center; justify-content:center; margin-bottom:5px;">
                     <i data-lucide="shield-check" style="color:var(--k-success-text); width:18px; height:18px;"></i>
                 </div>
-                <div style="font-weight:800; font-size:0.8rem; color:var(--k-success-text);">0 Critical Alerts Active</div>
+                <div style="font-weight:700; font-size:0.8rem; color:var(--k-success-text);">0 Critical Alerts Active</div>
                 <div style="font-size:0.7rem; color:var(--k-muted); margin-top:2px;">All attendance, payroll, and SLA gates operating within safe thresholds.</div>
             </div>
         `;
@@ -230,7 +230,7 @@ function renderCriticalAlerts(alerts = []) {
     container.innerHTML = displayAlerts.map(alt => `
         <div class="ticker-item">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-weight:800; color:var(--danger); font-size:0.8rem;">${escapeCell(alt.title)}</span>
+                <span style="font-weight:700; color:var(--danger); font-size:0.8rem;">${escapeCell(alt.title)}</span>
                 <span style="font-size:0.7rem; color:var(--k-muted);">${escapeCell(alt.timestamp)}</span>
             </div>
             <div style="font-size:0.76rem; color:var(--k-text-2); margin-top:2px;">
@@ -256,7 +256,7 @@ function renderPendingApprovals(approvals = []) {
                 <div style="width:34px; height:34px; border-radius:50%; background:var(--k-success-soft); display:flex; align-items:center; justify-content:center; margin-bottom:5px;">
                     <i data-lucide="check-check" style="color:var(--k-success-text); width:18px; height:18px;"></i>
                 </div>
-                <div style="font-weight:800; font-size:0.8rem; color:var(--k-success-text);">0 Approvals Pending</div>
+                <div style="font-weight:700; font-size:0.8rem; color:var(--k-success-text);">0 Approvals Pending</div>
                 <div style="font-size:0.7rem; color:var(--k-muted); margin-top:2px;">All sign-offs completed across departments. Clean operational slate!</div>
             </div>
         `;
@@ -267,8 +267,8 @@ function renderPendingApprovals(approvals = []) {
     container.innerHTML = displayApprovals.map(app => `
         <div class="ticker-item">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-weight:800; font-size:0.78rem;">${escapeCell(app.type)}</span>
-                <span style="background:var(--k-danger-soft); color:var(--k-danger-text); font-size:0.68rem; font-weight:800; padding:1px 5px; border-radius:4px;">${escapeCell(app.slaHoursRemaining)}h SLA</span>
+                <span style="font-weight:700; font-size:0.78rem;">${escapeCell(app.type)}</span>
+                <span style="background:var(--k-danger-soft); color:var(--k-danger-text); font-size:0.68rem; font-weight:700; padding:1px 5px; border-radius:4px;">${escapeCell(app.slaHoursRemaining)}h SLA</span>
             </div>
             <div style="font-size:0.75rem; color:var(--k-muted); margin:2px 0;">${escapeCell(app.requester)} (${escapeCell(app.department)})</div>
             <div style="display:flex; gap:6px; margin-top:4px;">
@@ -315,7 +315,7 @@ function renderPendingActions(actions = []) {
                 <div style="width:34px; height:34px; border-radius:50%; background:var(--k-warning-soft); display:flex; align-items:center; justify-content:center; margin-bottom:5px;">
                     <i data-lucide="sparkles" style="color:var(--k-warning-text); width:18px; height:18px;"></i>
                 </div>
-                <div style="font-weight:800; font-size:0.8rem; color:var(--k-warning-text);">0 Action Items Remaining</div>
+                <div style="font-weight:700; font-size:0.8rem; color:var(--k-warning-text);">0 Action Items Remaining</div>
                 <div style="font-size:0.7rem; color:var(--k-muted); margin-top:2px;">All statutory challans and assignment matrices up to date.</div>
             </div>
         `;
@@ -326,7 +326,7 @@ function renderPendingActions(actions = []) {
     container.innerHTML = displayActions.map(act => `
         <div class="ticker-item">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-weight:800; font-size:0.78rem; color:var(--k-warning-text);">${escapeCell(act.category)}</span>
+                <span style="font-weight:700; font-size:0.78rem; color:var(--k-warning-text);">${escapeCell(act.category)}</span>
                 <span style="font-size:0.68rem; color:var(--k-muted);">${escapeCell(act.dueIn)}</span>
             </div>
             <div style="font-size:0.75rem; color:var(--k-text-2); margin-top:2px;">
@@ -381,7 +381,7 @@ function renderWorkforceWidget(wf) {
                     <div style="width:36px; height:36px; border-radius:50%; background:rgba(99, 102, 241, 0.12); display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
                         <i data-lucide="users" style="color:var(--k-accent-text); width:18px; height:18px;"></i>
                     </div>
-                    <div style="font-weight:800; font-size:0.85rem; color:var(--k-text); margin-bottom:2px;">0 Active Personnel</div>
+                    <div style="font-weight:700; font-size:0.85rem; color:var(--k-text); margin-bottom:2px;">0 Active Personnel</div>
                     <div style="font-size:0.72rem; color:var(--k-muted); max-width:240px; line-height:1.35;">
                         Firebase Firestore employees collection is 0. All 4 business units are cleared.
                     </div>
@@ -445,7 +445,7 @@ function renderAttendanceWidget(att) {
                     <div style="width:36px; height:36px; border-radius:50%; background:rgba(16, 185, 129, 0.12); display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
                         <i data-lucide="check-circle" style="color:var(--k-success-text); width:18px; height:18px;"></i>
                     </div>
-                    <div style="font-weight:800; font-size:0.85rem; color:var(--k-text); margin-bottom:2px;">0 Absentee & Late Marks</div>
+                    <div style="font-weight:700; font-size:0.85rem; color:var(--k-text); margin-bottom:2px;">0 Absentee & Late Marks</div>
                     <div style="font-size:0.72rem; color:var(--k-muted); max-width:260px; line-height:1.35;">
                         Firebase Firestore attendance records are 0. All department shifts operating with 0 infractions.
                     </div>
@@ -508,7 +508,7 @@ function renderPayrollWidget(pay) {
                     <div style="width:36px; height:36px; border-radius:50%; background:rgba(3, 105, 161, 0.12); display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
                         <i data-lucide="credit-card" style="color:var(--k-info-text); width:18px; height:18px;"></i>
                     </div>
-                    <div style="font-weight:800; font-size:0.85rem; color:var(--k-text); margin-bottom:2px;">₹0.0 Lakhs Gross Payroll</div>
+                    <div style="font-weight:700; font-size:0.85rem; color:var(--k-text); margin-bottom:2px;">₹0.0 Lakhs Gross Payroll</div>
                     <div style="font-size:0.72rem; color:var(--k-muted); max-width:260px; line-height:1.35;">
                         Firebase Firestore payroll runs are 0. Pre-disbursement exceptions cleared (0 holds).
                     </div>
@@ -568,7 +568,7 @@ function renderPMSWidget(pms) {
                     <div style="width:36px; height:36px; border-radius:50%; background:rgba(124, 58, 237, 0.12); display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
                         <i data-lucide="award" style="color:var(--k-violet-text); width:18px; height:18px;"></i>
                     </div>
-                    <div style="font-weight:800; font-size:0.85rem; color:var(--k-text); margin-bottom:2px;">0 Appraisals Pending</div>
+                    <div style="font-weight:700; font-size:0.85rem; color:var(--k-text); margin-bottom:2px;">0 Appraisals Pending</div>
                     <div style="font-size:0.72rem; color:var(--k-muted); max-width:260px; line-height:1.35;">
                         Firebase Firestore performance reviews are 0. Goal tracking & ratings bell curve cleared.
                     </div>
@@ -627,7 +627,7 @@ function renderExitWidget(exit) {
                     <div style="width:36px; height:36px; border-radius:50%; background:rgba(239, 68, 68, 0.12); display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
                         <i data-lucide="log-out" style="color:var(--k-danger-text); width:18px; height:18px;"></i>
                     </div>
-                    <div style="font-weight:800; font-size:0.85rem; color:var(--k-text); margin-bottom:2px;">0 Departures Active</div>
+                    <div style="font-weight:700; font-size:0.85rem; color:var(--k-text); margin-bottom:2px;">0 Departures Active</div>
                     <div style="font-size:0.72rem; color:var(--k-muted); max-width:260px; line-height:1.35;">
                         Firebase Firestore exit records are 0. Clearances and F&F disbursements fully completed.
                     </div>
@@ -682,7 +682,7 @@ function renderPolicyWidget(pol) {
                     <div style="width:36px; height:36px; border-radius:50%; background:rgba(16, 185, 129, 0.12); display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
                         <i data-lucide="shield-check" style="color:var(--k-success-text); width:18px; height:18px;"></i>
                     </div>
-                    <div style="font-weight:800; font-size:0.85rem; color:var(--k-text); margin-bottom:2px;">0 Signatures Pending</div>
+                    <div style="font-weight:700; font-size:0.85rem; color:var(--k-text); margin-bottom:2px;">0 Signatures Pending</div>
                     <div style="font-size:0.72rem; color:var(--k-muted); max-width:260px; line-height:1.35;">
                         Firebase Firestore policy acknowledgments are 0. All compliance obligations fulfilled (0 overdue).
                     </div>
@@ -722,7 +722,7 @@ function renderOrgStructureTree(tree) {
                 <div style="width:40px; height:40px; border-radius:50%; background:var(--k-subtle); display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
                     <i data-lucide="network" style="color:var(--k-muted); width:20px; height:20px;"></i>
                 </div>
-                <div style="font-weight:800; font-size:0.88rem; color:var(--k-text); margin-bottom:3px;">0 Personnel in Organization Tree</div>
+                <div style="font-weight:700; font-size:0.88rem; color:var(--k-text); margin-bottom:3px;">0 Personnel in Organization Tree</div>
                 <div style="font-size:0.72rem; color:var(--k-muted); max-width:320px; line-height:1.4;">
                     Enterprise Builder is connected to backend Firebase. 0 active employees found in Firestore. Department hierarchy is cleared.
                 </div>
@@ -737,7 +737,7 @@ function renderOrgStructureTree(tree) {
             <div class="tree-node" style="border-color:var(--k-accent);" onclick="showToast('${c.name} (${c.role}) - ${c.totalTeamSize} Team Members')">
                 <div class="node-avatar" style="background:var(--k-accent-soft); color:var(--k-accent-text);">${c.avatar}</div>
                 <div>
-                    <div style="font-weight:800; font-size:0.82rem;">${c.name}</div>
+                    <div style="font-weight:700; font-size:0.82rem;">${c.name}</div>
                     <div style="font-size:0.72rem; color:var(--k-muted);">${c.role} (${c.totalTeamSize})</div>
                 </div>
             </div>
@@ -759,7 +759,7 @@ function renderOrgStructureTree(tree) {
         <div class="tree-node" onclick="showToast('${tree.name} (${tree.role}) - Enterprise Root Node')">
             <div class="node-avatar">${tree.avatar}</div>
             <div>
-                <div style="font-weight:800; font-size:0.9rem;">${tree.name}</div>
+                <div style="font-weight:700; font-size:0.9rem;">${tree.name}</div>
                 <div style="font-size:0.72rem; color:var(--k-muted);">${tree.role} • ${tree.totalTeamSize} Total Personnel</div>
             </div>
         </div>
@@ -912,7 +912,7 @@ function applyPermissionMasking(allowedWidgets = []) {
             overlay.className = 'permission-locked-overlay';
             overlay.innerHTML = `
                 <i data-lucide="lock" size="24" style="color:var(--k-muted);"></i>
-                <div style="font-weight:800; font-size:0.82rem; color:var(--k-text-2);">Restricted Access</div>
+                <div style="font-weight:700; font-size:0.82rem; color:var(--k-text-2);">Restricted Access</div>
                 <div style="font-size:0.72rem; color:var(--k-muted);">Requires HR Admin or Super Admin privileges</div>
             `;
             el.appendChild(overlay);

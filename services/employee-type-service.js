@@ -823,11 +823,11 @@
             <div style="background: var(--k-surface); border-radius: 20px; width: 100%; max-width: 580px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); overflow: hidden; animation: fadeIn 0.2s ease-out;">
                 <div style="background: var(--k-subtle); padding: 1.25rem 1.75rem; border-bottom: 1px solid var(--k-border); display: flex; align-items: center; justify-content: space-between;">
                     <div style="display: flex; align-items: center; gap: 12px;">
-                        <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center; font-weight: 800;">
+                        <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--k-violet-soft); color: var(--k-violet-text); display: flex; align-items: center; justify-content: center; font-weight: 700;">
                             🏷️
                         </div>
                         <div>
-                            <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--k-text);">${isEdit ? 'Edit Employee Category' : 'Create Employee Category'}</h3>
+                            <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--k-text);">${isEdit ? 'Edit Employee Category' : 'Create Employee Category'}</h3>
                             <p style="margin: 0; font-size: 0.8rem; color: var(--k-muted);">Schema, Tenure Days &amp; BU Gating</p>
                         </div>
                     </div>
@@ -837,18 +837,18 @@
                 <form id="employeeTypeConfigForm" style="padding: 1.75rem;">
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                         <div>
-                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 6px; text-transform: uppercase;">Category Code *</label>
+                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 6px; text-transform: none;">Category Code *</label>
                             <input type="text" id="typeCodeInput" value="${existing ? existing.categoryCode : ''}" placeholder="e.g. CAT_FT_REG" ${isEdit ? 'readonly style="background:var(--k-subtle); cursor:not-allowed;"' : ''} required style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.9rem;">
                         </div>
                         <div>
-                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 6px; text-transform: uppercase;">Category Name *</label>
+                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 6px; text-transform: none;">Category Name *</label>
                             <input type="text" id="typeNameInput" value="${existing ? existing.categoryName : ''}" placeholder="e.g. Full-Time Regular" required style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.9rem;">
                         </div>
                     </div>
 
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                         <div>
-                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 6px; text-transform: uppercase;">Employment Type *</label>
+                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 6px; text-transform: none;">Employment Type *</label>
                             <select id="typeEmploymentSelect" required style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.9rem; background: var(--k-surface);">
                                 <option value="Permanent" ${existing && existing.employmentType === 'Permanent' ? 'selected' : ''}>Permanent</option>
                                 <option value="Contract" ${existing && existing.employmentType === 'Contract' ? 'selected' : ''}>Contract (TVC / Fixed-Term)</option>
@@ -858,7 +858,7 @@
                             </select>
                         </div>
                         <div>
-                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 6px; text-transform: uppercase;">Worker Type *</label>
+                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 6px; text-transform: none;">Worker Type *</label>
                             <select id="typeWorkerSelect" required style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.9rem; background: var(--k-surface);">
                                 <option value="White Collar" ${existing && existing.workerType === 'White Collar' ? 'selected' : ''}>White Collar (Corporate / Tech)</option>
                                 <option value="Blue Collar" ${existing && existing.workerType === 'Blue Collar' ? 'selected' : ''}>Blue Collar (Plant / Operations)</option>
@@ -870,14 +870,14 @@
 
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
                         <div>
-                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 6px; text-transform: uppercase;">Probation Duration</label>
+                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 6px; text-transform: none;">Probation Duration</label>
                             <div style="position: relative;">
                                 <input type="number" id="typeProbationInput" value="${existing ? existing.probationDays : '180'}" min="0" max="365" required style="width: 100%; padding: 10px 14px; padding-right: 48px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.9rem;">
                                 <span style="position: absolute; right: 12px; top: 10px; font-size: 0.8rem; color: var(--k-muted); font-weight: 600;">days</span>
                             </div>
                         </div>
                         <div>
-                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 6px; text-transform: uppercase;">Notice Period</label>
+                            <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 6px; text-transform: none;">Notice Period</label>
                             <div style="position: relative;">
                                 <input type="number" id="typeNoticeInput" value="${existing ? existing.noticePeriodDays : '60'}" min="0" max="180" required style="width: 100%; padding: 10px 14px; padding-right: 48px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.9rem;">
                                 <span style="position: absolute; right: 12px; top: 10px; font-size: 0.8rem; color: var(--k-muted); font-weight: 600;">days</span>
@@ -977,7 +977,7 @@
             <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
                 <div style="padding: 1.25rem 1.5rem; background: var(--k-subtle); border-bottom: 1px solid var(--k-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
                     <div>
-                        <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--k-text);">Employee Types &amp; Categories</h3>
+                        <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--k-text);">Employee Types &amp; Categories</h3>
                         <p style="margin: 4px 0 0; font-size: 0.8rem; color: var(--k-muted);">Configured Categories, Standard Tenure Days &amp; BU Interlocks</p>
                     </div>
                     <button type="button" id="btnAddEmployeeCategory" style="padding: 8px 16px; background: var(--k-accent); color: var(--k-on-accent); border: none; border-radius: 10px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 10px rgba(59,130,246,0.25);">
@@ -988,7 +988,7 @@
                 <div style="overflow-x: auto;">
                     <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem;">
                         <thead>
-                            <tr style="background: var(--k-subtle); color: var(--k-text-2); border-bottom: 1px solid var(--k-border); font-weight: 800; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.05em;">
+                            <tr style="background: var(--k-subtle); color: var(--k-text-2); border-bottom: 1px solid var(--k-border); font-weight: 700; text-transform: none; font-size: 0.72rem; letter-spacing: normal;">
                                 <th style="padding: 12px 16px;">Category Code</th>
                                 <th style="padding: 12px 16px;">Category Name</th>
                                 <th style="padding: 12px 16px;">Employment Type</th>

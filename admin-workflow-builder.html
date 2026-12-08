@@ -116,7 +116,7 @@
         .sidebar .logo-text {
             font-family: 'Outfit', sans-serif;
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: -0.5px;
             color: var(--k-text);
         }
@@ -155,10 +155,10 @@
         .nav-label {
             font-family: 'Outfit', sans-serif;
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
+            text-transform: none;
+            letter-spacing: normal;
             margin: 1rem 0 0.5rem 0.5rem;
         }
 
@@ -332,8 +332,8 @@
             border-radius: 20px;
             font-size: 10.5px;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            text-transform: none;
+            letter-spacing: normal;
             flex-shrink: 0;
         }
         .status-badge.active { background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); }
@@ -508,7 +508,7 @@
             border-radius: 4px;
             font-size: 10px;
             font-weight: 700;
-            text-transform: uppercase;
+            text-transform: none;
         }
         .badge-success { background: var(--k-success-soft); color: var(--k-success-text); }
         .badge-failed { background: var(--k-danger-soft); color: var(--k-danger-text); }
@@ -557,7 +557,7 @@
             padding: 2px 6px;
             border-radius: 4px;
             color: #fff;
-            text-transform: uppercase;
+            text-transform: none;
         }
 
         /* ─── AI REVIEW BANNER ─── */
@@ -677,8 +677,8 @@
             border-radius: 14px;
             font-size: 10.5px;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            text-transform: none;
+            letter-spacing: normal;
             color: #fff;
             box-shadow: 0 1px 4px rgba(0,0,0,0.1);
         }
@@ -779,8 +779,8 @@
         .palette-group-title {
             font-size: 10.5px;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            text-transform: none;
+            letter-spacing: normal;
             color: var(--k-muted);
             margin: 12px 0 8px;
         }
@@ -1064,8 +1064,8 @@
         .canvas-node-type-label {
             font-size: 10px;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
+            text-transform: none;
+            letter-spacing: normal;
             color: var(--k-muted);
         }
         .canvas-node-label {
@@ -1221,8 +1221,8 @@
             font-weight: 600;
             color: var(--k-text-2);
             margin-bottom: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            text-transform: none;
+            letter-spacing: normal;
         }
         .form-control {
             width: 100%;
@@ -1617,8 +1617,8 @@
             font-weight: 600;
             color: var(--k-text-2);
             margin-bottom: 5px;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
+            text-transform: none;
+            letter-spacing: normal;
         }
 
         .qd-sublabel {
@@ -1759,8 +1759,8 @@
             font-size: 12px;
             font-weight: 700;
             color: var(--k-text-2);
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
+            text-transform: none;
+            letter-spacing: normal;
         }
 
         .qd-list-hint {
@@ -1830,8 +1830,8 @@
             font-weight: 700;
             padding: 2px 6px;
             border-radius: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            text-transform: none;
+            letter-spacing: normal;
         }
 
         .qd-badge-text { background: var(--k-violet-soft); color: var(--k-violet-text); }
@@ -2179,7 +2179,7 @@
 
         .ad-header-title {
             font-size: 15px;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-text);
             line-height: 1.2;
         }
@@ -2280,10 +2280,10 @@
 
         .ad-section-title {
             font-size: 11.5px;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-text);
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
+            text-transform: none;
+            letter-spacing: normal;
             margin-bottom: 10px;
             display: flex;
             align-items: center;
@@ -2305,8 +2305,8 @@
             font-weight: 700;
             color: var(--k-text-2);
             margin-bottom: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
+            text-transform: none;
+            letter-spacing: normal;
         }
 
         .ad-input, .ad-select, .ad-textarea {
@@ -3227,7 +3227,7 @@
                         <textarea id="ad-input-template-body" class="ad-textarea" rows="5" placeholder="Enter message with variable placeholders...">Leave request pending review for {{employeeName}} (Department: {{department}}). Please verify attendance records and approve via {{approvalLink}}.</textarea>
                         
                         <div style="margin-top: 8px;">
-                            <span style="font-size: 10.5px; font-weight: 700; color: var(--k-text-2); text-transform: uppercase;">Click to Insert Variable Placeholder:</span>
+                            <span style="font-size: 10.5px; font-weight: 700; color: var(--k-text-2); text-transform: none;">Click to Insert Variable Placeholder:</span>
                             <div class="ad-var-chips">
                                 <span class="ad-chip" onclick="insertVariableIntoTemplate('{{employeeName}}')">{{employeeName}}</span>
                                 <span class="ad-chip" onclick="insertVariableIntoTemplate('{{employeeId}}')">{{employeeId}}</span>
@@ -3366,7 +3366,7 @@
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: var(--k-text) !important;
                 margin-bottom: 4px;
@@ -3385,9 +3385,9 @@
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -3418,7 +3418,7 @@
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -3432,9 +3432,9 @@
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }

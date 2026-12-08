@@ -91,9 +91,9 @@
             -ms-overflow-style: auto;}
 
         .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; text-decoration: none; color: var(--k-accent-text); }
-        .logo-text { font-size: 1.5rem; font-weight: 800; color: var(--text-main); letter-spacing: -1px; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; color: var(--text-main); letter-spacing: -1px; }
 
-        .nav-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin: 1.5rem 0 0.75rem 0.5rem; }
+        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin: 1.5rem 0 0.75rem 0.5rem; }
         .nav-label:not(:first-of-type) { margin-top: 0.75rem; }
         .nav-link {
             display: flex; align-items: center; gap: 12px; padding: 12px 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.875rem; border-radius: 14px; transition: 0.2s; margin-bottom: 4px;
@@ -109,7 +109,7 @@
             align-items: center;
             gap: 12px;
         }
-        .avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--k-on-accent); }
+        .avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--k-on-accent); }
         .profile-info { flex: 1; min-width: 0; }
         .profile-name { font-size: 0.875rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .profile-role { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
@@ -118,7 +118,7 @@
         .main-content { padding: 2rem; overflow-y: auto; }
 
         .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; }
-        h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 4px; }
+        h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -1px; margin-bottom: 4px; }
         .sub-header { color: var(--text-muted); font-size: 1rem; font-weight: 500; }
 
         /* Calendar Widget Layout */
@@ -165,7 +165,7 @@
 
         .current-month-year {
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: -0.5px;
         }
 
@@ -173,11 +173,11 @@
             display: grid;
             grid-template-columns: repeat(7, 1fr);
             text-align: center;
-            font-weight: 800;
+            font-weight: 700;
             font-size: 0.75rem;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            text-transform: none;
+            letter-spacing: normal;
             margin-bottom: 1rem;
         }
 
@@ -226,7 +226,7 @@
 
         .day-holiday-tag {
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             padding: 2px 6px;
             border-radius: 6px;
             white-space: nowrap;
@@ -255,10 +255,10 @@
 
         .holiday-list-panel h3 {
             font-size: 0.75rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            text-transform: none;
+            letter-spacing: normal;
             margin-bottom: 1.5rem;
         }
 
@@ -285,7 +285,7 @@
 
         .holiday-badge {
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             padding: 4px 8px;
             border-radius: 100px;
         }
@@ -313,7 +313,7 @@
         }
         .modal-icon-status.success { background: var(--k-success-soft); color: var(--k-success-text); }
         .modal-icon-status.info { background: var(--k-accent-soft); color: var(--k-accent-text); }
-        .modal-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .modal-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
         .modal-desc { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 2rem; line-height: 1.6; }
         .modal-btn { width: 100%; padding: 14px; border-radius: 14px; border: none; background: var(--primary); color: var(--k-on-accent); font-weight: 700; cursor: pointer; transition: 0.2s; }
         .modal-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
@@ -621,7 +621,7 @@
                     
                     const info = document.createElement('div');
                     info.innerHTML = `
-                        <div style="font-weight: 800; font-size: 0.875rem;">${h.name}</div>
+                        <div style="font-weight: 700; font-size: 0.875rem;">${h.name}</div>
                         <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">${new Date(h.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
                     `;
 

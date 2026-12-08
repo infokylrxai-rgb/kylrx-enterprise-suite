@@ -153,7 +153,7 @@ const customAppsModalHTML = `
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: #0f172a !important;
                 margin-bottom: 4px;
@@ -172,9 +172,9 @@ const customAppsModalHTML = `
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: #64748b !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -205,7 +205,7 @@ const customAppsModalHTML = `
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -219,9 +219,9 @@ const customAppsModalHTML = `
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: #64748b !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }

@@ -76,16 +76,16 @@
                         <i data-lucide="scale" style="width: 22px; height: 22px; color: #ffffff;"></i>
                     </div>
                     <div>
-                        <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">Professional Tax (PT) Statutory Profile</h4>
+                        <h4 style="margin: 0; font-size: 0.98rem; font-weight: 700; letter-spacing: -0.01em; color: #ffffff;">Professional Tax (PT) Statutory Profile</h4>
                         <p style="margin: 2px 0 0 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.85);">• 10-Column Multi-State Matrix &amp; PTRC Return Engine</p>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
-                    <span id="ptStatusHeaderBadge" style="padding: 4px 10px; border-radius: 9999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; background: ${statusBadge.bg}; color: ${statusBadge.color}; border: 1px solid ${statusBadge.border}; display: inline-flex; align-items: center; gap: 4px;">
+                    <span id="ptStatusHeaderBadge" style="padding: 4px 10px; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; text-transform: none; background: ${statusBadge.bg}; color: ${statusBadge.color}; border: 1px solid ${statusBadge.border}; display: inline-flex; align-items: center; gap: 4px;">
                         <i data-lucide="${statusBadge.icon || 'check-circle'}" style="width: 12px; height: 12px;"></i>
                         <span id="ptStatusHeaderText">${statusBadge.label}</span>
                     </span>
-                    <button type="button" id="btnRecalculatePt" class="btn" style="background: var(--k-surface); color: var(--k-success-text); font-size: 0.76rem; font-weight: 800; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.2s ease;">
+                    <button type="button" id="btnRecalculatePt" class="btn" style="background: var(--k-surface); color: var(--k-success-text); font-size: 0.76rem; font-weight: 700; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.2s ease;">
                         <i data-lucide="refresh-cw" id="ptRecalcIcon" style="width: 13px; height: 13px;"></i>
                         <span id="ptRecalcBtnText">Recalculate PT</span>
                     </button>
@@ -96,7 +96,7 @@
             <div style="padding: 1.25rem;">
                 <!-- Live Status & Jurisdiction Matrix -->
                 <div style="margin-bottom: 1.25rem;">
-                    <div style="font-size: 0.72rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                    <div style="font-size: 0.72rem; font-weight: 700; color: var(--k-text-2); text-transform: none; letter-spacing: normal; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
                         <i data-lucide="map-pin" style="width: 14px; height: 14px; color: var(--k-success-text);"></i>
                         State Jurisdiction &amp; Active Statutory Slabs
                     </div>
@@ -104,7 +104,7 @@
                         <!-- State Jurisdiction Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">State</span>
-                            <span id="pillPtState" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.74rem; font-weight: 800; color: var(--k-text); background: var(--k-surface); border: 1px solid var(--k-border); padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillPtState" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.74rem; font-weight: 700; color: var(--k-text); background: var(--k-surface); border: 1px solid var(--k-border); padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 <i data-lucide="map-pin" style="width: 11px; height: 11px; color: var(--k-success-text);"></i>
                                 <span id="textPtState">${escapeHtml(stateName)}</span>
                             </span>
@@ -121,7 +121,7 @@
                         <!-- Assigned Slab Code Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">Assigned Slab</span>
-                            <span id="pillPtSlab" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800; color: var(--k-accent-text); background: var(--k-accent-soft); border: 1px solid var(--k-accent-border); padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillPtSlab" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; color: var(--k-accent-text); background: var(--k-accent-soft); border: 1px solid var(--k-accent-border); padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 <i data-lucide="tag" style="width: 11px; height: 11px;"></i>
                                 <span id="textPtSlab">${escapeHtml(slabCode)}</span>
                             </span>
@@ -130,7 +130,7 @@
                         <!-- Monthly Deduction Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">Monthly Deduction</span>
-                            <span id="pillPtAmount" style="font-size: 0.88rem; font-weight: 800; color: var(--k-success-text); width: fit-content;">
+                            <span id="pillPtAmount" style="font-size: 0.88rem; font-weight: 700; color: var(--k-success-text); width: fit-content;">
                                 ₹<span id="textPtAmount">${monthlyDeduction.toFixed(2)}</span>
                             </span>
                         </div>
@@ -140,28 +140,28 @@
                 <!-- Detailed Attributes Grid (All 10 Attributes Visualized) -->
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; background: var(--k-subtle); padding: 14px; border-radius: 12px; border: 1px solid var(--k-border); margin-bottom: 1.25rem;">
                     <div>
-                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">PT Applicable</div>
+                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: none;">PT Applicable</div>
                         <div id="ptDisplayApplicable" style="font-size: 0.86rem; font-weight: 700; color: ${isPtApplicable ? 'var(--k-success-text)' : 'var(--k-danger-text)'}; margin-top: 2px;">
                             ${isPtApplicable ? 'Yes (Mandatory Statutory Deduction)' : 'No (Statutorily Exempt)'}
                         </div>
                     </div>
 
                     <div>
-                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">Effective Window</div>
+                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: none;">Effective Window</div>
                         <div style="font-size: 0.84rem; font-weight: 600; color: var(--k-text-2); margin-top: 2px;">
                             ${escapeHtml(effectiveFrom)} &nbsp;→&nbsp; <span style="color: ${effectiveTo === 'Active / Ongoing' ? 'var(--k-success-text)' : 'var(--k-danger-text)'}">${escapeHtml(effectiveTo)}</span>
                         </div>
                     </div>
 
                     <div>
-                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">Exemption Status</div>
+                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: none;">Exemption Status</div>
                         <div id="ptDisplayExemption" style="font-size: 0.84rem; font-weight: 600; color: ${exemptReason ? 'var(--k-warning-text)' : 'var(--k-muted)'}; margin-top: 2px;">
                             ${escapeHtml(exemptReason || 'Standard State Taxable Profile')}
                         </div>
                     </div>
 
                     <div>
-                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">Calculation Mode</div>
+                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: none;">Calculation Mode</div>
                         <div id="ptDisplayCalcMode" style="font-size: 0.84rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">
                             ${isOverride ? '<span style="color: var(--k-warning-text);">Administrative Manual Override</span>' : '<span style="color: var(--k-success-text);">Dynamic Multi-State Matrix</span>'}
                         </div>
@@ -171,7 +171,7 @@
                 <!-- Multi-State Slab Rules Callout (PRD §§ 4 & 11) -->
                 <div style="background: var(--k-success-soft); border: 1px dashed var(--k-success-border); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 0.74rem; font-weight: 800; color: var(--k-success-text); display: flex; align-items: center; gap: 6px;">
+                        <span style="font-size: 0.74rem; font-weight: 700; color: var(--k-success-text); display: flex; align-items: center; gap: 6px;">
                             <i data-lucide="info" style="width: 14px; height: 14px; color: var(--k-success-text);"></i>
                             Statutory Multi-State Slab Rules
                         </span>

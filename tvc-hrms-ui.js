@@ -117,7 +117,7 @@ function buildHRMSViewHTML() {
             </div>
         </div>
         <div class="fin-chart-container" style="grid-column:1/3;">
-            <div style="font-size:0.8rem;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;font-weight:600;">
+            <div style="font-size:0.8rem;text-transform:none;color:var(--text-muted);margin-bottom:10px;font-weight:600;">
                 Team Performance Monitor
             </div>
             <div class="workforce-grid" id="hrmsTeamGrid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));overflow-y:auto;max-height:280px;"></div>
@@ -147,13 +147,13 @@ function buildPayrollViewHTML() {
             </div>
         </div>
         <div class="fin-chart-container" style="grid-column:1/3;">
-            <div style="font-size:0.8rem;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;font-weight:600;">
+            <div style="font-size:0.8rem;text-transform:none;color:var(--text-muted);margin-bottom:10px;font-weight:600;">
                 Payroll Breakdown — All Employees
             </div>
             <div style="overflow-y:auto;max-height:320px;" id="payrollTableWrap">
                 <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
                     <thead>
-                        <tr style="background:var(--k-subtle);text-transform:uppercase;font-size:0.7rem;font-weight:700;color:var(--text-muted);letter-spacing:1px;">
+                        <tr style="background:var(--k-subtle);text-transform:none;font-size:0.7rem;font-weight:700;color:var(--text-muted);letter-spacing:normal;">
                             <th style="padding:10px;text-align:left;">Employee</th>
                             <th style="padding:10px;text-align:left;">Dept</th>
                             <th style="padding:10px;text-align:center;">Score</th>
@@ -294,7 +294,7 @@ function renderPayrollTable(sessions) {
         return `
             <tr style="border-bottom:1px solid var(--surface-border,var(--k-border));">
                 <td style="padding:10px;font-weight:600;">${s.userName || 'Unknown'}</td>
-                <td style="padding:10px;color:var(--text-muted);text-transform:uppercase;font-size:0.75rem;font-weight:600;">${s.departmentId || '-'}</td>
+                <td style="padding:10px;color:var(--text-muted);text-transform:none;font-size:0.75rem;font-weight:600;">${s.departmentId || '-'}</td>
                 <td style="padding:10px;text-align:center;"><span style="background:${scoreColor}15;color:${scoreColor};padding:3px 10px;border-radius:12px;font-weight:700;font-size:0.8rem;">${score}</span></td>
                 <td style="padding:10px;text-align:center;font-weight:600;">${s.focusLossCount || 0}</td>
                 <td style="padding:10px;text-align:right;color:var(--k-danger-text);font-weight:600;">${((s.penalty||0)*100).toFixed(1)}%</td>
@@ -324,7 +324,7 @@ function injectStyles() {
         }
         @keyframes hrmsBoxIn { from{transform:scale(0.85);opacity:0} to{transform:scale(1);opacity:1} }
         .hrms-warn-icon { font-size:3rem;margin-bottom:1rem; }
-        .hrms-warn-box h2 { font-size:1.5rem;font-weight:800;margin-bottom:0.75rem; }
+        .hrms-warn-box h2 { font-size:1.5rem;font-weight:700;margin-bottom:0.75rem; }
         .hrms-warn-box p { color:var(--k-muted);font-size:1rem;line-height:1.6;margin-bottom:1rem; }
         .hrms-warn-meta { font-family:'Roboto Mono',monospace;font-size:0.75rem;color:var(--k-muted);margin-bottom:1.5rem;background:var(--k-subtle);padding:8px 16px;border-radius:8px; }
         #hrmsWarnDismiss {

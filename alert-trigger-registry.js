@@ -377,7 +377,7 @@
                     <div>
                         <!-- Top Metadata Row -->
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 0.75rem;">
-                            <span style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; background: ${severityBg}; color: ${severityColor}; letter-spacing: 0.4px;">
+                            <span style="font-size: 0.72rem; font-weight: 700; text-transform: none; padding: 3px 10px; border-radius: 20px; background: ${severityBg}; color: ${severityColor}; letter-spacing: normal;">
                                 ${trigger.category}
                             </span>
                             <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); background: var(--k-subtle); border: 1px solid var(--k-border); padding: 2px 8px; border-radius: 6px;">
@@ -387,7 +387,7 @@
 
                         <!-- Technical Event Key Badge -->
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 0.5rem; background: var(--k-subtle); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--k-border);">
-                            <span style="font-family: 'Consolas', monospace; font-size: 0.8rem; font-weight: 800; color: var(--k-accent-text); letter-spacing: 0.3px;">
+                            <span style="font-family: 'Consolas', monospace; font-size: 0.8rem; font-weight: 700; color: var(--k-accent-text); letter-spacing: normal;">
                                 <i data-lucide="tag" style="width: 12px; height: 12px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i>
                                 ${trigger.eventKey}
                             </span>
@@ -397,7 +397,7 @@
                         </div>
 
                         <!-- Display Name -->
-                        <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--k-text); margin: 0.35rem 0 0.5rem 0; line-height: 1.35;">
+                        <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--k-text); margin: 0.35rem 0 0.5rem 0; line-height: 1.35;">
                             ${trigger.displayName}
                         </h3>
 
@@ -409,14 +409,14 @@
                         <!-- Threshold & Condition Pill -->
                         <div style="background: var(--k-subtle); border: 1px dashed var(--k-border); border-radius: 8px; padding: 8px 12px; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;">
                             <span style="color: var(--k-text-2); font-weight: 600;">Condition Threshold:</span>
-                            <span style="font-family: monospace; font-weight: 800; color: var(--k-text);">
+                            <span style="font-family: monospace; font-weight: 700; color: var(--k-text);">
                                 ${trigger.metric} <span style="color: var(--k-danger-text);">${trigger.comparator}</span> ${trigger.thresholdValue}
                             </span>
                         </div>
 
                         <!-- Parameters Preview -->
                         <div style="margin-bottom: 1rem;">
-                            <div style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.3px;">
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none; margin-bottom: 6px; letter-spacing: normal;">
                                 Expected Payload Parameters
                             </div>
                             <div style="display: flex; flex-wrap: wrap; gap: 4px;">
@@ -461,18 +461,18 @@
                 <div style="display: flex; flex-direction: column; gap: 1.5rem;">
                     <!-- Overview Banner -->
                     <div style="background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 1.5rem; border-radius: 14px;">
-                        <div style="display: inline-block; font-size: 0.72rem; font-weight: 800; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; letter-spacing: 0.5px;">
+                        <div style="display: inline-block; font-size: 0.72rem; font-weight: 700; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; letter-spacing: normal;">
                             ${trigger.eventKey}
                         </div>
-                        <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0 0 6px 0;">${trigger.displayName}</h3>
+                        <h3 style="font-size: 1.25rem; font-weight: 700; margin: 0 0 6px 0;">${trigger.displayName}</h3>
                         <p style="font-size: 0.85rem; opacity: 0.9; margin: 0; line-height: 1.4;">${trigger.description}</p>
                     </div>
 
                     <!-- Step 1: Event Dispatch & Integration -->
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 12px; padding: 1.25rem;">
                         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                            <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--k-accent-soft); color: var(--k-accent-text); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem;">1</span>
-                            <h4 style="margin: 0; font-size: 0.95rem; font-weight: 800; color: var(--k-text);">How This Trigger Event Is Emitted</h4>
+                            <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--k-accent-soft); color: var(--k-accent-text); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem;">1</span>
+                            <h4 style="margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--k-text);">How This Trigger Event Is Emitted</h4>
                         </div>
                         <p style="font-size: 0.82rem; color: var(--k-muted); line-height: 1.5; margin: 0 0 10px 0;">
                             Emitted via the Kylrx Automation EventBus during automated cron calculations or realtime user mutations. When firing, dispatch an event with key <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; font-weight: bold; color: var(--k-accent-text);">${trigger.eventKey}</code>.
@@ -489,8 +489,8 @@ await eventBus.emit('${trigger.eventKey}', {<br/>
                     <!-- Step 2: Evaluation Rules & Thresholds -->
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 12px; padding: 1.25rem;">
                         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                            <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--k-accent-soft); color: var(--k-accent-text); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem;">2</span>
-                            <h4 style="margin: 0; font-size: 0.95rem; font-weight: 800; color: var(--k-text);">Condition & Threshold Evaluation</h4>
+                            <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--k-accent-soft); color: var(--k-accent-text); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem;">2</span>
+                            <h4 style="margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--k-text);">Condition & Threshold Evaluation</h4>
                         </div>
                         <p style="font-size: 0.82rem; color: var(--k-muted); line-height: 1.5; margin: 0 0 8px 0;">
                             The common evaluation engine monitors <strong>${trigger.metric}</strong>. If the extracted payload value satisfies <code style="font-weight: bold; color: var(--k-danger-text);">${trigger.comparator} ${trigger.thresholdValue}</code> over the window (<em>${trigger.timeWindow}</em>), the alert executes.
@@ -500,8 +500,8 @@ await eventBus.emit('${trigger.eventKey}', {<br/>
                     <!-- Step 3: Notification & Action Routing -->
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 12px; padding: 1.25rem;">
                         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                            <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--k-accent-soft); color: var(--k-accent-text); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem;">3</span>
-                            <h4 style="margin: 0; font-size: 0.95rem; font-weight: 800; color: var(--k-text);">Channels, Webhooks & Automated Escalation</h4>
+                            <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--k-accent-soft); color: var(--k-accent-text); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem;">3</span>
+                            <h4 style="margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--k-text);">Channels, Webhooks & Automated Escalation</h4>
                         </div>
                         <ul style="font-size: 0.82rem; color: var(--k-text-2); padding-left: 20px; margin: 0; line-height: 1.6;">
                             <li><strong>Recipients:</strong> ${trigger.routing.primaryRecipients.join(', ')}</li>
@@ -593,7 +593,7 @@ await eventBus.emit('${trigger.eventKey}', {<br/>
                         <strong style="color: var(--k-text);">${trigger.displayName}</strong>
                         <div style="font-size: 0.78rem; color: var(--k-muted); margin-top: 2px;">${trigger.description}</div>
                     </div>
-                    <div style="font-family: monospace; font-size: 0.78rem; font-weight: 800; background: var(--k-violet-soft); color: var(--k-info-text); padding: 4px 10px; border-radius: 6px;">
+                    <div style="font-family: monospace; font-size: 0.78rem; font-weight: 700; background: var(--k-violet-soft); color: var(--k-info-text); padding: 4px 10px; border-radius: 6px;">
                         Rule: ${trigger.metric} ${trigger.comparator} ${trigger.thresholdValue}
                     </div>
                 </div>
@@ -816,8 +816,8 @@ await eventBus.emit('${trigger.eventKey}', {<br/>
         let html = `
             <div style="background: ${verdictBg}; color: ${verdictColor}; border: 1.5px solid ${verdictBorder}; padding: 12px 16px; border-radius: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
                 <div>
-                    <span style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">SIMULATION VERDICT:</span>
-                    <h4 style="margin: 2px 0 0 0; font-size: 1.05rem; font-weight: 800;">
+                    <span style="font-size: 0.72rem; font-weight: 700; text-transform: none; letter-spacing: normal;">SIMULATION VERDICT:</span>
+                    <h4 style="margin: 2px 0 0 0; font-size: 1.05rem; font-weight: 700;">
                         ${isTriggered ? '🚨 ALERT RULE TRIGGERED (Condition Met)' : '🛡️ ALERT SUPPRESSED (Threshold Not Met)'}
                     </h4>
                 </div>
@@ -839,7 +839,7 @@ await eventBus.emit('${trigger.eventKey}', {<br/>
             html += `
                 <div style="margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 6px;">
                     <div style="display: flex; justify-content: space-between; color: var(--k-muted); font-size: 0.72rem;">
-                        <span style="font-weight: 800; color: ${statusColor};">${step.stage}</span>
+                        <span style="font-weight: 700; color: ${statusColor};">${step.stage}</span>
                         <span>[${step.status}]</span>
                     </div>
                     <div style="margin-top: 2px; color: var(--k-muted);">${step.details}</div>

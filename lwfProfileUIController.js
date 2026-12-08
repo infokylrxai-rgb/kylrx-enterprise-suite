@@ -98,16 +98,16 @@
                         <i data-lucide="shield-check" style="width: 22px; height: 22px; color: #ffffff;"></i>
                     </div>
                     <div>
-                        <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">Labour Welfare Fund (LWF) Statutory Profile</h4>
+                        <h4 style="margin: 0; font-size: 0.98rem; font-weight: 700; letter-spacing: -0.01em; color: #ffffff;">Labour Welfare Fund (LWF) Statutory Profile</h4>
                         <p style="margin: 2px 0 0 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.85);">• 10-Attribute State Frequency Deduction &amp; Remittance Engine</p>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
-                    <span id="lwfStatusHeaderBadge" style="padding: 4px 10px; border-radius: 9999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; background: ${statusBadge.bg}; color: ${statusBadge.color}; border: 1px solid ${statusBadge.border}; display: inline-flex; align-items: center; gap: 4px;">
+                    <span id="lwfStatusHeaderBadge" style="padding: 4px 10px; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; text-transform: none; background: ${statusBadge.bg}; color: ${statusBadge.color}; border: 1px solid ${statusBadge.border}; display: inline-flex; align-items: center; gap: 4px;">
                         <i data-lucide="${statusBadge.icon || 'shield-check'}" style="width: 12px; height: 12px;"></i>
                         <span id="lwfStatusHeaderText">${statusBadge.label}</span>
                     </span>
-                    <button type="button" id="btnEvaluateLwf" class="btn" style="background: var(--k-surface); color: var(--k-accent-text); font-size: 0.76rem; font-weight: 800; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.2s ease;">
+                    <button type="button" id="btnEvaluateLwf" class="btn" style="background: var(--k-surface); color: var(--k-accent-text); font-size: 0.76rem; font-weight: 700; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.2s ease;">
                         <i data-lucide="calculator" id="lwfCalcIcon" style="width: 13px; height: 13px;"></i>
                         <span id="lwfCalcBtnText">Evaluate Deduction</span>
                     </button>
@@ -118,7 +118,7 @@
             <div style="padding: 1.25rem;">
                 <!-- Live Status & Jurisdiction Matrix (4 Summary Pills) -->
                 <div style="margin-bottom: 1.25rem;">
-                    <div style="font-size: 0.72rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                    <div style="font-size: 0.72rem; font-weight: 700; color: var(--k-text-2); text-transform: none; letter-spacing: normal; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
                         <i data-lucide="landmark" style="width: 14px; height: 14px; color: var(--k-accent-text);"></i>
                         State Jurisdiction &amp; Scheduled Remittance Matrix
                     </div>
@@ -126,7 +126,7 @@
                         <!-- State Jurisdiction Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">State</span>
-                            <span id="pillLwfState" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.74rem; font-weight: 800; color: var(--k-text); background: var(--k-surface); border: 1px solid var(--k-border); padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillLwfState" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.74rem; font-weight: 700; color: var(--k-text); background: var(--k-surface); border: 1px solid var(--k-border); padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 <i data-lucide="map-pin" style="width: 11px; height: 11px; color: var(--k-accent-text);"></i>
                                 <span id="textLwfState">${escapeHtml(stateName)}</span>
                             </span>
@@ -135,7 +135,7 @@
                         <!-- Frequency Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">Frequency</span>
-                            <span id="pillLwfFrequency" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.74rem; font-weight: 800; color: var(--k-accent-text); background: var(--k-accent-soft); border: 1px solid var(--k-accent-border); padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillLwfFrequency" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.74rem; font-weight: 700; color: var(--k-accent-text); background: var(--k-accent-soft); border: 1px solid var(--k-accent-border); padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 <i data-lucide="calendar" style="width: 11px; height: 11px;"></i>
                                 <span id="textLwfFrequency">${escapeHtml(frequency)}</span>
                             </span>
@@ -152,7 +152,7 @@
                         <!-- Upcoming Deduction Month Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">Next Deduction</span>
-                            <span id="pillLwfNextDeduction" style="font-size: 0.78rem; font-weight: 800; color: var(--k-success-text); background: var(--k-success-soft); border: 1px solid var(--k-success-border); padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillLwfNextDeduction" style="font-size: 0.78rem; font-weight: 700; color: var(--k-success-text); background: var(--k-success-soft); border: 1px solid var(--k-success-border); padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 <i data-lucide="clock" style="width: 11px; height: 11px; display: inline-block; vertical-align: middle; margin-right: 2px;"></i>
                                 <span id="textLwfNextDeduction">${escapeHtml(nextDeduction)}</span>
                             </span>
@@ -163,12 +163,12 @@
                 <!-- Interactive Statutory Edit & Auto-Fill Form -->
                 <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 14px; padding: 1.1rem; margin-bottom: 1.25rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--k-border); padding-bottom: 8px;">
-                        <span style="font-size: 0.76rem; font-weight: 800; color: var(--k-text); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 6px;">
+                        <span style="font-size: 0.76rem; font-weight: 700; color: var(--k-text); text-transform: none; letter-spacing: normal; display: flex; align-items: center; gap: 6px;">
                             <i data-lucide="edit-3" style="width: 14px; height: 14px; color: var(--k-accent-text);"></i>
                             Statutory Master Parameters (All 10 Attributes)
                         </span>
                         <!-- Inline Toggle for LWF Applicable -->
-                        <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.76rem; font-weight: 800; color: var(--k-text);">
+                        <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.76rem; font-weight: 700; color: var(--k-text);">
                             <span>LWF Applicable:</span>
                             <input type="checkbox" id="inputLwfApplicable" ${isLwfApplicable ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: #2563eb; cursor: pointer;">
                             <span id="textLwfApplicableBadge" style="font-size: 0.7rem; padding: 1px 8px; border-radius: 9999px; ${isLwfApplicable ? 'background: var(--k-success-soft); color: var(--k-success-text);' : 'background: var(--k-danger-soft); color: var(--k-danger-text);'}">
@@ -244,7 +244,7 @@
                         <span style="font-size: 0.74rem; color: var(--k-muted);">
                             Total Remittance: <strong id="displayTotalRemittance" style="color: var(--k-text);">₹${totalContrib.toFixed(2)}</strong> (EE: ₹<span id="displayEe">${eeContrib.toFixed(2)}</span> + ER: ₹<span id="displayEr">${erContrib.toFixed(2)}</span>)
                         </span>
-                        <button type="button" id="btnSaveLwfDetails" class="btn btn-primary" style="background: var(--k-accent); color: var(--k-on-accent); font-size: 0.76rem; font-weight: 800; padding: 6px 16px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                        <button type="button" id="btnSaveLwfDetails" class="btn btn-primary" style="background: var(--k-accent); color: var(--k-on-accent); font-size: 0.76rem; font-weight: 700; padding: 6px 16px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
                             <i data-lucide="save" id="lwfSaveIcon" style="width: 14px; height: 14px;"></i>
                             <span id="lwfSaveBtnText">Save LWF Profile</span>
                         </button>
@@ -254,7 +254,7 @@
                 <!-- Statutory Reference Schedule Callout (PRD §§ 4 & 11) -->
                 <div style="background: var(--k-accent-soft); border: 1px dashed var(--k-accent-border); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 0.74rem; font-weight: 800; color: var(--k-accent-text); display: flex; align-items: center; gap: 6px;">
+                        <span style="font-size: 0.74rem; font-weight: 700; color: var(--k-accent-text); display: flex; align-items: center; gap: 6px;">
                             <i data-lucide="info" style="width: 14px; height: 14px; color: var(--k-accent-text);"></i>
                             State-Specific LWF Deduction Rules
                         </span>

@@ -657,7 +657,7 @@ function renderActionableList(container) {
                 <div style="width:52px; height:52px; border-radius:50%; background:var(--k-success-soft); display:flex; align-items:center; justify-content:center; margin-bottom:12px;">
                     <i data-lucide="shield-check" style="width:28px; height:28px; color:var(--k-success-text);"></i>
                 </div>
-                <h3 style="margin:0 0 6px 0; font-weight:800; font-size:1.15rem; color:var(--k-text);">
+                <h3 style="margin:0 0 6px 0; font-weight:700; font-size:1.15rem; color:var(--k-text);">
                     ${isZeroed ? '0 Action Items & Operational Tasks Pending' : 'No Action Items Found'}
                 </h3>
                 <p style="margin:0; color:var(--k-muted); font-size:0.85rem; max-width:520px; line-height:1.5;">
@@ -767,7 +767,7 @@ function renderInformationList(container) {
                 <div style="width:52px; height:52px; border-radius:50%; background:var(--k-success-soft); display:flex; align-items:center; justify-content:center; margin-bottom:12px;">
                     <i data-lucide="bell-off" style="width:28px; height:28px; color:var(--k-success-text);"></i>
                 </div>
-                <h3 style="margin:0 0 6px 0; font-weight:800; font-size:1.15rem; color:var(--k-text);">
+                <h3 style="margin:0 0 6px 0; font-weight:700; font-size:1.15rem; color:var(--k-text);">
                     ${isZeroed ? '0 Information Notices & Broadcasts' : 'No Notices Found'}
                 </h3>
                 <p style="margin:0; color:var(--k-muted); font-size:0.85rem; max-width:520px; line-height:1.5;">
@@ -796,7 +796,7 @@ function renderInformationList(container) {
                         ${notice.severity === 'critical' ? `<span class="badge badge-critical">CRITICAL</span>` : ''}
                         ${!notice.isRead ? `<span class="badge" style="background:var(--k-violet-soft); color:var(--k-accent-text);">NEW</span>` : ''}
                     </div>
-                    <h4 style="margin: 4px 0 2px 0; font-size: 0.95rem; font-weight: 800; color: var(--text-main);">${escapeHtml(notice.title)}</h4>
+                    <h4 style="margin: 4px 0 2px 0; font-size: 0.95rem; font-weight: 700; color: var(--text-main);">${escapeHtml(notice.title)}</h4>
                     <p style="margin: 0; font-size: 0.82rem; color: var(--text-muted); line-height: 1.4;">${escapeHtml(notice.description)}</p>
                     <div class="info-meta-row">
                         <span><i data-lucide="clock" style="width:12px;height:12px;vertical-align:middle;"></i> ${formatRelativeTime(notice.createdAt)}</span>

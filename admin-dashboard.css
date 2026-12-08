@@ -138,7 +138,7 @@ svg.lucide, i[data-lucide] {
 
 .logo-text {
     font-size: 1.25rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.5px;
     color: var(--text-main);
 }
@@ -149,10 +149,10 @@ svg.lucide, i[data-lucide] {
 
 .nav-label {
     font-size: 0.7rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--k-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
+    text-transform: none;
+    letter-spacing: normal;
     margin: 1.25rem 0 0.5rem 0.5rem;
 }
 
@@ -230,7 +230,7 @@ svg.lucide, i[data-lucide] {
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04);
 }
 .dept-name { 
-    font-weight: 800; 
+    font-weight: 700; 
     font-size: 1.25rem; 
     margin-bottom: 6px; 
     letter-spacing: -0.5px; 
@@ -241,10 +241,10 @@ svg.lucide, i[data-lucide] {
 }
 .dept-code { 
     font-size: 0.75rem; 
-    font-weight: 800; 
+    font-weight: 700; 
     color: var(--text-muted); 
-    text-transform: uppercase; 
-    letter-spacing: 1.5px; 
+    text-transform: none; 
+    letter-spacing: normal; 
     opacity: 0.7; 
 }
 
@@ -265,7 +265,7 @@ svg.lucide, i[data-lucide] {
 
 .welcome-text h1 {
     font-size: 2.25rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -1px;
 }
 
@@ -340,7 +340,7 @@ svg.lucide, i[data-lucide] {
     background: var(--danger, var(--k-danger));
     color: var(--k-on-danger);
     font-size: 0.7rem;
-    font-weight: 800;
+    font-weight: 700;
     width: 16px;
     height: 16px;
     border-radius: 50%;
@@ -383,7 +383,7 @@ svg.lucide, i[data-lucide] {
 
 .notif-title {
     font-size: 0.875rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--text-main);
 }
 
@@ -495,10 +495,10 @@ svg.lucide, i[data-lucide] {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--k-on-accent);
     font-size: 0.8rem;
-    letter-spacing: 0.5px;
+    letter-spacing: normal;
     flex-shrink: 0;
 }
 

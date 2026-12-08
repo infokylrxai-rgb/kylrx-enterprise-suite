@@ -31,7 +31,7 @@ async function sendManagerCredentials() {
                 </p>
 
                 <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin: 20px 0;">
-                    <h3 style="margin-top: 0; color: #0f172a; font-size: 15px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Account & Credentials Summary</h3>
+                    <h3 style="margin-top: 0; color: #0f172a; font-size: 15px; text-transform: none; letter-spacing: normal; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Account & Credentials Summary</h3>
                     <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
                         <tr>
                             <td style="padding: 6px 0; color: #64748b; width: 40%;"><strong>Application URL:</strong></td>

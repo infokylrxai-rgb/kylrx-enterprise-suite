@@ -670,7 +670,7 @@
             <div style="background: var(--k-surface); border-radius: 16px; border: 1px solid var(--border, var(--k-border)); padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                     <div>
-                        <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0; display: flex; align-items: center; gap: 8px;">
                             <i data-lucide="calculator" style="color: var(--k-accent-text); width: 22px; height: 22px;"></i>
                             Cost Center Management Console
                         </h3>
@@ -688,19 +688,19 @@
                 <!-- KPI Quick Summary -->
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
                     <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 1rem;">
-                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: uppercase;">Total Cost Centers</span>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--k-text); margin-top: 4px;">${costCenters.length}</div>
+                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Total Cost Centers</span>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--k-text); margin-top: 4px;">${costCenters.length}</div>
                     </div>
                     <div style="background: var(--k-success-soft); border: 1px solid var(--k-success-border); border-radius: 12px; padding: 1rem;">
-                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--k-success-text); text-transform: uppercase;">Active Units</span>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--k-success-text); margin-top: 4px;">${activeCount}</div>
+                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--k-success-text); text-transform: none;">Active Units</span>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--k-success-text); margin-top: 4px;">${activeCount}</div>
                     </div>
                     <div style="background: var(--k-danger-soft); border: 1px solid var(--k-danger-border); border-radius: 12px; padding: 1rem;">
-                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--k-danger-text); text-transform: uppercase;">Inactive Units</span>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--k-danger-text); margin-top: 4px;">${inactiveCount}</div>
+                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--k-danger-text); text-transform: none;">Inactive Units</span>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--k-danger-text); margin-top: 4px;">${inactiveCount}</div>
                     </div>
                     <div style="background: var(--k-accent-soft); border: 1px solid var(--k-accent-border); border-radius: 12px; padding: 1rem;">
-                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--k-accent-text); text-transform: uppercase;">Firestore Collection</span>
+                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--k-accent-text); text-transform: none;">Firestore Collection</span>
                         <div style="font-size: 0.82rem; font-family: monospace; font-weight: 700; color: var(--k-accent-text); margin-top: 6px;">cost_centers</div>
                     </div>
                 </div>
@@ -792,7 +792,7 @@
         modal.innerHTML = `
             <div style="background: var(--k-surface); width: 100%; max-width: 520px; border-radius: 20px; padding: 2rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04); position: relative;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--k-border); padding-bottom: 1rem;">
-                    <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0; display: flex; align-items: center; gap: 8px;">
                         <i data-lucide="${isEdit ? 'edit' : 'plus-circle'}" style="color: var(--k-accent-text); width: 20px; height: 20px;"></i>
                         ${isEdit ? 'Edit Cost Center' : 'New Cost Center'}
                     </h3>
@@ -806,7 +806,7 @@
                         </label>
                         <input type="text" id="modalCcCode" name="Cost_Center_Code" value="${current ? current.costCenterCode : ''}" 
                                placeholder="e.g. CC_ENG_DEV or CC-ENG-101" required ${isEdit ? 'readonly style="background: var(--k-subtle); cursor: not-allowed;"' : ''}
-                               style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 8px; font-family: monospace; font-weight: 700; text-transform: uppercase;">
+                               style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 8px; font-family: monospace; font-weight: 700; text-transform: none;">
                         <span style="font-size: 0.75rem; color: var(--k-muted);">Unique primary key &amp; Firestore document ID</span>
                     </div>
 

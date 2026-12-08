@@ -108,7 +108,7 @@
             background: var(--primary);
             color: var(--k-on-accent);
             border-radius: 10px;
-            font-weight: 800;
+            font-weight: 700;
             font-size: 0.875rem;
             margin-right: 12px;
         }
@@ -189,8 +189,8 @@
         .preview-table th {
             background: var(--k-subtle);
             font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            text-transform: none;
+            letter-spacing: normal;
             color: var(--text-muted);
         }
     </style>
@@ -206,7 +206,7 @@
     <div class="header-box">
         <div>
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
-                <h1 style="font-size: 1.5rem; font-weight: 800;">Enterprise Organization Setup</h1>
+                <h1 style="font-size: 1.5rem; font-weight: 700;">Enterprise Organization Setup</h1>
                 <span class="badge-pending" id="statusBadge"><i data-lucide="shield-alert" style="width: 14px;"></i> Setup Required (orgConfigured: false)</span>
             </div>
             <p style="color: var(--text-muted); font-size: 0.875rem;">
@@ -217,7 +217,7 @@
 
     <!-- Step 1: Direct In-App Download -->
     <div class="card">
-        <h2 style="font-size: 1.125rem; font-weight: 800; display: flex; align-items: center;">
+        <h2 style="font-size: 1.125rem; font-weight: 700; display: flex; align-items: center;">
             <span class="step-num">1</span>
             Download Official 27-Sheet Organization Template
         </h2>
@@ -231,7 +231,7 @@
                     <i data-lucide="file-spreadsheet" style="width: 24px; height: 24px;"></i>
                 </div>
                 <div>
-                    <h3 style="font-size: 1rem; font-weight: 800; color: var(--k-success-text);">Templates.xlsx (27 Sheets Master)</h3>
+                    <h3 style="font-size: 1rem; font-weight: 700; color: var(--k-success-text);">Templates.xlsx (27 Sheets Master)</h3>
                     <p style="font-size: 0.75rem; color: var(--k-success-text); margin-top: 2px;">
                         <i data-lucide="check-circle" style="width: 12px; display: inline-block;"></i> Direct in-app asset download. <strong>NOT distributed via email.</strong>
                     </p>
@@ -245,7 +245,7 @@
 
     <!-- Step 2: Upload & Parse Multi-Sheet Templates.xlsx -->
     <div class="card">
-        <h2 style="font-size: 1.125rem; font-weight: 800; display: flex; align-items: center;">
+        <h2 style="font-size: 1.125rem; font-weight: 700; display: flex; align-items: center;">
             <span class="step-num">2</span>
             Upload & Ingest Master Structure
         </h2>
@@ -283,14 +283,14 @@
         <div class="drop-zone" id="uploadZone">
             <input type="file" id="fileUpload" accept=".xlsx,.xls,.csv" hidden>
             <i data-lucide="upload-cloud" style="width: 48px; height: 48px; color: var(--k-accent-text); margin: 0 auto 12px;"></i>
-            <h3 style="font-size: 1.125rem; font-weight: 800;">Drop Templates.xlsx Here or Browse</h3>
+            <h3 style="font-size: 1.125rem; font-weight: 700;">Drop Templates.xlsx Here or Browse</h3>
             <p style="color: var(--text-muted); font-size: 0.875rem; margin-top: 6px;">Supports full 27-sheet Templates.xlsx or individual CSV manifests.</p>
         </div>
 
         <!-- Ingestion Results & Validation Preview -->
         <div id="parseResults" style="display: none; margin-top: 2rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 1rem;">
-                <h3 style="font-size: 1rem; font-weight: 800; color: var(--success); display: flex; align-items: center; gap: 8px;">
+                <h3 style="font-size: 1rem; font-weight: 700; color: var(--success); display: flex; align-items: center; gap: 8px;">
                     <i data-lucide="check-circle-2"></i> File Parsed Successfully
                 </h3>
                 <span id="sheetCountBadge" style="font-size: 0.75rem; background: var(--primary-light); color: var(--k-accent-text); font-weight: 700; padding: 4px 10px; border-radius: 8px;"></span>
@@ -379,7 +379,7 @@
         let html = `
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
                 <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 1rem;">
-                    <h4 style="font-size: 0.875rem; font-weight: 800; margin-bottom: 6px;">Organization Entity</h4>
+                    <h4 style="font-size: 0.875rem; font-weight: 700; margin-bottom: 6px;">Organization Entity</h4>
                     <p style="font-size: 0.8rem;"><strong>Legal Name:</strong> ${result.organization?.legalName || 'N/A'}</p>
                     <p style="font-size: 0.8rem;"><strong>PAN:</strong> ${result.organization?.pan || 'N/A'}</p>
                     <p style="font-size: 0.8rem;"><strong>TAN:</strong> ${result.organization?.tan || 'N/A'}</p>
@@ -389,7 +389,7 @@
                 </div>
 
                 <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 1rem;">
-                    <h4 style="font-size: 0.875rem; font-weight: 800; margin-bottom: 6px;">Structure Counts</h4>
+                    <h4 style="font-size: 0.875rem; font-weight: 700; margin-bottom: 6px;">Structure Counts</h4>
                     <p style="font-size: 0.8rem;"><strong>Business Units:</strong> ${result.businessUnits.length} units</p>
                     <p style="font-size: 0.8rem;"><strong>Cost Centres:</strong> ${result.costCentres.length} centres</p>
                     <p style="font-size: 0.8rem;"><strong>Departments:</strong> ${result.departments.length} departments</p>

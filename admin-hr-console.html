@@ -75,8 +75,8 @@
 
         .stage-badge {
             font-size: 0.7rem;
-            font-weight: 800;
-            text-transform: uppercase;
+            font-weight: 700;
+            text-transform: none;
             padding: 4px 10px;
             border-radius: 100px;
         }
@@ -202,18 +202,18 @@
 
             <div class="stat-grid">
                 <div class="ai-glass-card">
-                    <div class="card-header"><h2 style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;">Turnover Rate</h2></div>
-                    <div style="font-size: 2.25rem; font-weight: 800; color: var(--k-success-text);" id="turnoverRate">–</div>
+                    <div class="card-header"><h2 style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin-bottom: 1rem;">Turnover Rate</h2></div>
+                    <div style="font-size: 2.25rem; font-weight: 700; color: var(--k-success-text);" id="turnoverRate">–</div>
                     <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 5px;" id="turnoverSub">Last 12 months</div>
                 </div>
                 <div class="ai-glass-card" data-integration="recruitment">
-                    <div class="card-header"><h2 style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;">Active Candidates</h2></div>
-                    <div style="font-size: 2.25rem; font-weight: 800; color: var(--text-main);" id="openPositionsCount">–</div>
+                    <div class="card-header"><h2 style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin-bottom: 1rem;">Active Candidates</h2></div>
+                    <div style="font-size: 2.25rem; font-weight: 700; color: var(--text-main);" id="openPositionsCount">–</div>
                     <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-top: 5px;" id="openPositionsSub">Loading…</div>
                 </div>
                 <div class="ai-glass-card">
-                    <div class="card-header"><h2 style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;">Talent AI Score</h2></div>
-                    <div style="font-size: 2.25rem; font-weight: 800; color: var(--k-violet-text);" id="talentScore">–</div>
+                    <div class="card-header"><h2 style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin-bottom: 1rem;">Talent AI Score</h2></div>
+                    <div style="font-size: 2.25rem; font-weight: 700; color: var(--k-violet-text);" id="talentScore">–</div>
                     <div style="font-size: 0.8rem; color: var(--k-violet-text); font-weight: 600; margin-top: 5px; line-height: 1.45;" id="talentReasons">Loading…</div>
                 </div>
             </div>
@@ -221,7 +221,7 @@
             <!-- shown while the recruitment add-on is off -->
             <div data-integration-off="recruitment" hidden class="ai-glass-card" style="margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
                 <div>
-                    <h3 style="font-weight: 800; font-size: 1rem; margin: 0 0 4px;">Recruitment is an optional integration</h3>
+                    <h3 style="font-weight: 700; font-size: 1rem; margin: 0 0 4px;">Recruitment is an optional integration</h3>
                     <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">The AI Recruitment Copilot and candidate pipeline appear here once your organization turns the add-on on.</p>
                 </div>
                 <a href="admin-settings.html#integrations" class="btn btn-outline" style="text-decoration: none;">Settings &rarr; Integrations</a>
@@ -233,7 +233,7 @@
                     <div class="ai-glass-card">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                             <div>
-                                <h3 style="font-weight: 800;">Kylrx AI - Recruitment Copilot</h3>
+                                <h3 style="font-weight: 700;">Kylrx AI - Recruitment Copilot</h3>
                                 <p style="font-size: 0.8rem; color: var(--text-muted);">Candidates ranked by AI priority, with the next step for each</p>
                             </div>
                             
@@ -242,7 +242,7 @@
                                     <option value="all">All Departments</option>
                                 </select>
                                 <div id="recruitmentConnectionStatus" style="display: flex; align-items: center; gap: 6px;">
-                                    <span style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Syncing...</span>
+                                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Syncing...</span>
                                 </div>
                             </div>
                         </div>
@@ -259,18 +259,18 @@
                 <!-- Pipeline Chart -->
                 <div class="doc-right">
                     <div class="ai-glass-card" data-integration="recruitment">
-                        <h3 style="font-weight: 800; margin-bottom: 1.5rem;">Pipeline Stages Breakdown</h3>
+                        <h3 style="font-weight: 700; margin-bottom: 1.5rem;">Pipeline Stages Breakdown</h3>
                         <div style="position: relative; height: 260px; width: 100%;">
                             <canvas id="stageChart"></canvas>
                         </div>
                     </div>
 
                     <div class="ai-glass-card" data-integration="recruitment" style="background: var(--k-violet-soft); border: 1px solid var(--k-border); padding: 1.25rem; margin-top: 2rem;">
-                        <h3 style="font-weight: 800; font-size: 1rem; color: var(--k-violet-text); display: flex; align-items: center; gap: 6px; margin-bottom: 0.75rem;"><i data-lucide="sparkles" style="width: 16px; height: 16px;"></i> AI Pipeline Insights</h3>
+                        <h3 style="font-weight: 700; font-size: 1rem; color: var(--k-violet-text); display: flex; align-items: center; gap: 6px; margin-bottom: 0.75rem;"><i data-lucide="sparkles" style="width: 16px; height: 16px;"></i> AI Pipeline Insights</h3>
                         <div id="pipelineInsights" style="font-size: 0.8rem; color: var(--k-violet-text); line-height: 1.5;">Loading…</div>
                     </div>
                     <div class="ai-glass-card" style="margin-top: 2rem;">
-                        <h3 style="font-weight: 800; font-size: 1rem; display: flex; align-items: center; gap: 6px; margin-bottom: 0.25rem;"><i data-lucide="shield-alert" style="width: 16px; height: 16px; color: var(--k-danger-text);"></i> AI Retention Engine</h3>
+                        <h3 style="font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: 6px; margin-bottom: 0.25rem;"><i data-lucide="shield-alert" style="width: 16px; height: 16px; color: var(--k-danger-text);"></i> AI Retention Engine</h3>
                         <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem;">Employees with flight-risk signals from exits, EOD scores, manager coverage, sign-ins and tenure.</p>
                         <div id="retentionRisks" style="display: flex; flex-direction: column; gap: 8px;">Loading…</div>
                     </div>
@@ -305,7 +305,7 @@
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: var(--k-text) !important;
                 margin-bottom: 4px;
@@ -324,9 +324,9 @@
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -357,7 +357,7 @@
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -371,9 +371,9 @@
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }
@@ -481,7 +481,7 @@
                 const json = await res.json().catch(() => ({}));
                 if (!res.ok || json.success === false) throw new Error(json.message || json.error || `HTTP ${res.status}`);
                 consoleData = withConsoleDefaults(json.data);
-                status.innerHTML = `<span style="font-size: 0.7rem; font-weight: 800; color: var(--success); text-transform: uppercase; display: flex; align-items: center; gap: 6px;"><span style="width: 6px; height: 6px; background: var(--success); border-radius: 50%; display: inline-block;"></span>Firebase · ${new Date().toLocaleTimeString()}</span>`;
+                status.innerHTML = `<span style="font-size: 0.7rem; font-weight: 700; color: var(--success); text-transform: none; display: flex; align-items: center; gap: 6px;"><span style="width: 6px; height: 6px; background: var(--success); border-radius: 50%; display: inline-block;"></span>Firebase · ${new Date().toLocaleTimeString()}</span>`;
                 renderMetrics();
                 renderDeptFilter();
                 renderCandidates();
@@ -489,7 +489,7 @@
                 renderRetention();
                 updateChart();
             } catch (err) {
-                status.innerHTML = `<span style="font-size: 0.7rem; font-weight: 800; color: var(--danger);">NOT CONNECTED</span>`;
+                status.innerHTML = `<span style="font-size: 0.7rem; font-weight: 700; color: var(--danger);">NOT CONNECTED</span>`;
                 const msg = `Could not load HR data: ${esc(err.message)}`;
                 const body = document.getElementById('recruitmentCopilotBody');
                 if (body) body.innerHTML = `<div style="text-align:center;padding: 2rem;color:var(--k-danger-text);">${msg}</div>`;
@@ -555,11 +555,11 @@
                         <div class="candidate-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
                                 <div style="display: flex; gap: 14px; align-items: center;">
-                                    <div style="width: 40px; height: 40px; background: ${bg}; color: ${color}; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.875rem;">${esc(String(c.name).charAt(0).toUpperCase())}</div>
+                                    <div style="width: 40px; height: 40px; background: ${bg}; color: ${color}; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem;">${esc(String(c.name).charAt(0).toUpperCase())}</div>
                                     <div>
                                         <div style="font-weight: 700; font-size: 0.875rem; color: var(--text-main);">${esc(c.name)}</div>
                                         <div style="font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-top: 2px;">
-                                            <span style="font-weight: 700; color: var(--k-accent-text); text-transform: uppercase;">${esc(c.department || 'General')}</span><span>•</span><span>${esc(c.role || 'Role not set')}</span>${c.source ? `<span>•</span><span>${esc(c.source)}</span>` : ''}
+                                            <span style="font-weight: 700; color: var(--k-accent-text); text-transform: none;">${esc(c.department || 'General')}</span><span>•</span><span>${esc(c.role || 'Role not set')}</span>${c.source ? `<span>•</span><span>${esc(c.source)}</span>` : ''}
                                         </div>
                                     </div>
                                 </div>

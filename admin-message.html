@@ -465,7 +465,7 @@
             padding: 2px 7px;
             border-radius: 10px;
             font-weight: 700;
-            text-transform: uppercase;
+            text-transform: none;
             display: inline-block;
         }
         .badge.manager { background: var(--k-danger-soft); color: var(--k-danger-text); }
@@ -502,7 +502,7 @@
             background: var(--k-danger);
             color: var(--k-on-danger);
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             min-width: 16px;
             height: 16px;
             border-radius: 50%;
@@ -658,19 +658,19 @@
                     </button>
 
                     <!-- Super Admin Badge Pill -->
-                    <div style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; background: var(--k-accent-soft); border: 1.5px solid var(--k-accent-border); color: var(--k-accent-text); font-weight: 800; font-size: 0.7rem; letter-spacing: 0.5px;">
+                    <div style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; background: var(--k-accent-soft); border: 1.5px solid var(--k-accent-border); color: var(--k-accent-text); font-weight: 700; font-size: 0.7rem; letter-spacing: normal;">
                         <i data-lucide="shield-check" style="width: 14px; height: 14px; color: var(--k-accent-text);"></i>
                         <span>SUPER ADMIN</span>
                     </div>
 
                     <!-- Avatar -->
-                    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary-light); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.875rem; cursor: pointer;">NB</div>
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary-light); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem; cursor: pointer;">NB</div>
                 </div>
             </header>
 
             <!-- Page Title -->
             <div style="margin-bottom: 1.5rem;">
-                <h1 style="font-size: 1.875rem; font-weight: 800; letter-spacing: -0.5px; color: var(--k-text); margin-bottom: 4px;">Admin Communications & Messaging</h1>
+                <h1 style="font-size: 1.875rem; font-weight: 700; letter-spacing: -0.5px; color: var(--k-text); margin-bottom: 4px;">Admin Communications & Messaging</h1>
                 <p style="color: var(--text-muted); font-size: 0.875rem; font-weight: 500;">Secure, omni-channel messaging with leadership, employees, and departmental units</p>
             </div>
 
@@ -783,24 +783,24 @@
             <div style="background: var(--k-surface); border-radius: 20px; padding: 2rem; width: 90%; max-width: 480px; box-shadow: var(--shadow); border: 1px solid var(--border);">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                     <div>
-                        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;">Custom App Registry</h2>
+                        <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0;">Custom App Registry</h2>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin: 0;">Map external tools in real time to the sidebar</p>
                     </div>
                     <button style="background: none; border: none; cursor: pointer; color: var(--k-muted);" onclick="document.getElementById('customAppsModal').style.display='none'"><i data-lucide="x"></i></button>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem;">
                     <div class="form-group">
-                        <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">App Name</label>
+                        <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">App Name</label>
                         <input type="text" id="appNameInput" class="input-box" placeholder="e.g. AWS Console" style="margin-top: 4px;">
                     </div>
                     <div class="form-group">
-                        <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">External URL</label>
+                        <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">External URL</label>
                         <input type="text" id="appUrlInput" class="input-box" placeholder="e.g. console.aws.amazon.com" style="margin-top: 4px;">
                     </div>
                     <button class="send-btn" style="width: 100%; border-radius: 10px;" onclick="window.addCustomApp()">Map Tool Link</button>
                 </div>
                 <div style="border-top: 1px solid var(--k-border); padding-top: 1rem;">
-                    <h3 style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; margin-bottom: 8px;">Active Mappings</h3>
+                    <h3 style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none; margin-bottom: 8px;">Active Mappings</h3>
                     <div id="registryAppsList" style="display: flex; flex-direction: column; gap: 6px; max-height: 160px; overflow-y: auto;"></div>
                 </div>
             </div>
@@ -810,13 +810,13 @@
         <aside class="config-sidebar" id="configSidebar">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
                 <div>
-                    <h2 style="font-weight: 800; font-size: 1.25rem;">Chat Settings</h2>
+                    <h2 style="font-weight: 700; font-size: 1.25rem;">Chat Settings</h2>
                     <p style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600;">PERSONALIZATION</p>
                 </div>
                 <button style="background:transparent; border:none; cursor:pointer;" onclick="window.toggleConfig(false)"><i data-lucide="x"></i></button>
             </div>
             <div style="margin-bottom: 2rem;">
-                <h3 style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--k-accent-text); margin-bottom: 1rem; font-weight: 800;">Visual Theme</h3>
+                <h3 style="font-size: 0.75rem; text-transform: none; letter-spacing: normal; color: var(--k-accent-text); margin-bottom: 1rem; font-weight: 700;">Visual Theme</h3>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                     <div class="btn-theme active" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); text-align: center; cursor: pointer; font-weight: 700; font-size: 0.8rem;" onclick="setTheme('light', this)">Modern Light</div>
                     <div class="btn-theme" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); text-align: center; cursor: pointer; font-weight: 700; font-size: 0.8rem;" onclick="setTheme('glass', this)">Enterprise Glass</div>
@@ -1232,7 +1232,7 @@
             const senderLabel = isSent ? 'Super Admin' : (msg.senderName || 'Personnel');
             const labelColor = isSent ? 'var(--k-info-text)' : 'var(--k-success-text)';
 
-            let html = `<div style="font-size: 0.7rem; font-weight:800; color:${labelColor}; margin-bottom:4px; text-transform:uppercase; display:flex; justify-content:space-between; gap:12px;"><span>${escapeHtml(senderLabel)}</span><span style="font-weight:500; opacity:0.75;">${escapeHtml(timeStr)}</span></div>`;
+            let html = `<div style="font-size: 0.7rem; font-weight:700; color:${labelColor}; margin-bottom:4px; text-transform:none; display:flex; justify-content:space-between; gap:12px;"><span>${escapeHtml(senderLabel)}</span><span style="font-weight:500; opacity:0.75;">${escapeHtml(timeStr)}</span></div>`;
             html += `<div class="msg-body-text">${formatEscapedMessageText(msg.text)}</div>`;
 
             if (msg.attachments && msg.attachments.length > 0) {

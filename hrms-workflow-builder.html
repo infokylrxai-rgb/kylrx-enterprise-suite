@@ -178,11 +178,11 @@
 
         .status-badge {
             font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
+            font-weight: 700;
+            text-transform: none;
             padding: 4px 10px;
             border-radius: 20px;
-            letter-spacing: 0.05em;
+            letter-spacing: normal;
         }
         .status-badge.active {
             background: var(--k-success-soft);
@@ -330,9 +330,9 @@
 
         .palette-section-title {
             font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: normal;
             color: var(--k-muted);
             margin: 12px 0 6px;
         }
@@ -445,8 +445,8 @@
             padding: 2px 6px;
             border-radius: 4px;
             font-size: 9.5px;
-            font-weight: 800;
-            text-transform: uppercase;
+            font-weight: 700;
+            text-transform: none;
         }
         .item-badge.success { background: var(--k-success-soft); color: var(--k-success-text); }
         .item-badge.info { background: var(--k-violet-soft); color: var(--k-violet-text); }
@@ -534,9 +534,9 @@
         }
         .canvas-node-type-label {
             font-size: 9.5px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: normal;
             color: var(--k-muted);
         }
         .canvas-node-label {
@@ -634,7 +634,7 @@
         }
         .inspector-title {
             font-size: 13px;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-text);
             display: flex;
             align-items: center;
@@ -1001,7 +1001,7 @@
     <div class="ai-modal-overlay" id="ai-creator-modal">
         <div class="ai-modal-window">
             <div class="ai-modal-header">
-                <div style="font-size: 16px; font-weight: 800; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
+                <div style="font-size: 16px; font-weight: 700; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
                     <i class="fas fa-wand-magic-sparkles" style="color: var(--k-violet-text);"></i> HRMS AI Workflow Creator
                 </div>
                 <button onclick="closeAiModal()" style="background: none; border: none; font-size: 16px; color: var(--k-muted); cursor: pointer;"><i class="fas fa-times"></i></button>
@@ -1030,7 +1030,7 @@
     <div class="ai-modal-overlay" id="test-simulation-modal">
         <div class="ai-modal-window" style="max-width: 520px;">
             <div class="ai-modal-header">
-                <div style="font-size: 15px; font-weight: 800; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
+                <div style="font-size: 15px; font-weight: 700; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
                     <i class="fas fa-vial" style="color: var(--accent-gold);"></i> Test Simulation Mode (Dry Run)
                 </div>
                 <button onclick="closeTestModeModal()" style="background: none; border: none; font-size: 16px; color: var(--k-muted); cursor: pointer;"><i class="fas fa-times"></i></button>

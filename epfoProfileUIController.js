@@ -85,16 +85,16 @@
                         <i data-lucide="shield-check" style="width: 22px; height: 22px; color: #ffffff;"></i>
                     </div>
                     <div>
-                        <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">EPFO &amp; Statutory KYC Master Profile</h4>
+                        <h4 style="margin: 0; font-size: 0.98rem; font-weight: 700; letter-spacing: -0.01em; color: #ffffff;">EPFO &amp; Statutory KYC Master Profile</h4>
                         <p style="margin: 2px 0 0 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.85);">• 19-Column Schema &amp; Cashfree Payouts Gate</p>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
-                    <span id="epfoOverallKycBadge" style="padding: 4px 10px; border-radius: 9999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; background: ${kycBadge.bg}; color: ${kycBadge.color}; border: 1px solid ${kycBadge.border}; display: inline-flex; align-items: center; gap: 4px;">
+                    <span id="epfoOverallKycBadge" style="padding: 4px 10px; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; text-transform: none; background: ${kycBadge.bg}; color: ${kycBadge.color}; border: 1px solid ${kycBadge.border}; display: inline-flex; align-items: center; gap: 4px;">
                         <i data-lucide="${kycBadge.icon || 'check-circle'}" style="width: 12px; height: 12px;"></i>
                         <span id="epfoOverallKycText">KYC: ${kycBadge.label}</span>
                     </span>
-                    <button type="button" id="btnVerifyDecentroEpfo" class="btn" style="background: var(--k-surface); color: var(--k-violet-text); font-size: 0.76rem; font-weight: 800; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.2s ease;">
+                    <button type="button" id="btnVerifyDecentroEpfo" class="btn" style="background: var(--k-surface); color: var(--k-violet-text); font-size: 0.76rem; font-weight: 700; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.2s ease;">
                         <i data-lucide="refresh-cw" id="epfoVerifyIcon" style="width: 13px; height: 13px;"></i>
                         <span id="epfoVerifyBtnText">Verify via Decentro/EPFO</span>
                     </button>
@@ -105,7 +105,7 @@
             <div style="padding: 1.25rem;">
                 <!-- Live Verification Pills Matrix (PRD Section 13) -->
                 <div style="margin-bottom: 1.25rem;">
-                    <div style="font-size: 0.72rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                    <div style="font-size: 0.72rem; font-weight: 700; color: var(--k-text-2); text-transform: none; letter-spacing: normal; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
                         <i data-lucide="badge-check" style="width: 14px; height: 14px; color: var(--k-violet-text);"></i>
                         Live Seeded KYC Verification Badges
                     </div>
@@ -113,7 +113,7 @@
                         <!-- Aadhaar KYC Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">Aadhaar KYC</span>
-                            <span id="pillAadhaarKyc" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800; color: ${aadhaarBadge.color}; background: ${aadhaarBadge.bg}; border: 1px solid ${aadhaarBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillAadhaarKyc" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; color: ${aadhaarBadge.color}; background: ${aadhaarBadge.bg}; border: 1px solid ${aadhaarBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 <i data-lucide="${aadhaarBadge.icon || 'check-circle'}" style="width: 11px; height: 11px;"></i>
                                 <span id="textAadhaarKyc">${aadhaarBadge.label}</span>
                             </span>
@@ -122,7 +122,7 @@
                         <!-- PAN KYC Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">PAN KYC</span>
-                            <span id="pillPanKyc" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800; color: ${panBadge.color}; background: ${panBadge.bg}; border: 1px solid ${panBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillPanKyc" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; color: ${panBadge.color}; background: ${panBadge.bg}; border: 1px solid ${panBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 <i data-lucide="${panBadge.icon || 'check-circle'}" style="width: 11px; height: 11px;"></i>
                                 <span id="textPanKyc">${panBadge.label}</span>
                             </span>
@@ -131,7 +131,7 @@
                         <!-- Bank KYC Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">Bank KYC</span>
-                            <span id="pillBankKyc" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800; color: ${bankBadge.color}; background: ${bankBadge.bg}; border: 1px solid ${bankBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillBankKyc" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; color: ${bankBadge.color}; background: ${bankBadge.bg}; border: 1px solid ${bankBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 <i data-lucide="${bankBadge.icon || 'check-circle'}" style="width: 11px; height: 11px;"></i>
                                 <span id="textBankKyc">${bankBadge.label}</span>
                             </span>
@@ -140,7 +140,7 @@
                         <!-- UAN Status Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">UAN Status</span>
-                            <span id="pillUanStatus" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800; color: ${uanBadge.color}; background: ${uanBadge.bg}; border: 1px solid ${uanBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillUanStatus" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; color: ${uanBadge.color}; background: ${uanBadge.bg}; border: 1px solid ${uanBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 <span id="textUanStatus">${uanBadge.label}</span>
                             </span>
                         </div>
@@ -148,7 +148,7 @@
                         <!-- Verification Status Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">EPFO Verification</span>
-                            <span id="pillUanVerification" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800; color: ${verifyBadge.color}; background: ${verifyBadge.bg}; border: 1px solid ${verifyBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillUanVerification" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; color: ${verifyBadge.color}; background: ${verifyBadge.bg}; border: 1px solid ${verifyBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 <i data-lucide="${verifyBadge.icon || 'shield-check'}" style="width: 11px; height: 11px;"></i>
                                 <span id="textUanVerification">${verifyBadge.label}</span>
                             </span>
@@ -159,7 +159,7 @@
                 <!-- Current vs. Previous Lineage (PRD Section 13) -->
                 <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem; margin-bottom: 1.25rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                        <span style="font-size: 0.74rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">
+                        <span style="font-size: 0.74rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">
                             <i data-lucide="git-commit" style="width: 13px; height: 13px; display: inline-block; vertical-align: text-bottom; margin-right: 4px;"></i>
                             UAN &amp; Member ID Historical Lineage
                         </span>
@@ -170,12 +170,12 @@
                         <!-- Current Establishment PF Profile -->
                         <div style="background: var(--k-surface); border: 1px solid var(--k-violet-border); border-radius: 10px; padding: 10px 12px;">
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                                <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-violet-text); text-transform: uppercase;">Current Active Profile</span>
+                                <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-violet-text); text-transform: none;">Current Active Profile</span>
                                 <span style="font-size: 0.65rem; background: var(--k-violet-soft); color: var(--k-violet-text); padding: 1px 6px; border-radius: 4px; font-weight: 700;">Active</span>
                             </div>
                             <div style="font-size: 0.78rem; color: var(--k-text); margin-bottom: 3px;">
                                 <span style="color: var(--k-muted);">UAN:</span>
-                                <code id="epfoDisplayCurrentUan" style="font-weight: 800; color: var(--k-text); font-size: 0.82rem; margin-left: 4px;">${escapeHtml(currentUan)}</code>
+                                <code id="epfoDisplayCurrentUan" style="font-weight: 700; color: var(--k-text); font-size: 0.82rem; margin-left: 4px;">${escapeHtml(currentUan)}</code>
                             </div>
                             <div style="font-size: 0.78rem; color: var(--k-text);">
                                 <span style="color: var(--k-muted);">Member ID:</span>
@@ -186,7 +186,7 @@
                         <!-- Previous Historical Profile -->
                         <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 10px; padding: 10px 12px;">
                             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                                <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Previous Account Lineage</span>
+                                <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Previous Account Lineage</span>
                                 <span style="font-size: 0.65rem; background: var(--k-subtle); color: var(--k-muted); padding: 1px 6px; border-radius: 4px; font-weight: 700;">Historical</span>
                             </div>
                             <div style="font-size: 0.78rem; color: var(--k-text); margin-bottom: 3px;">

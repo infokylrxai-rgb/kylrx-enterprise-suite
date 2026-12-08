@@ -168,7 +168,7 @@
                         </div>
                         <div style="min-width: 0; flex: 1;">
                             <div style="display: flex; align-items: center; gap: 6px;">
-                                <span style="font-size: 0.72rem; font-weight: 700; color: ${meta.color}; background: ${meta.bg}; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">${escapeHtml(meta.label)}</span>
+                                <span style="font-size: 0.72rem; font-weight: 700; color: ${meta.color}; background: ${meta.bg}; padding: 2px 6px; border-radius: 4px; text-transform: none;">${escapeHtml(meta.label)}</span>
                                 <span style="font-size: 0.85rem; font-weight: 600; color: var(--k-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(doc.fileName)}</span>
                             </div>
                             <div style="font-size: 0.72rem; color: var(--k-muted); margin-top: 2px;">
@@ -956,7 +956,7 @@
                             </td>
                             <td style="padding: 8px 12px; text-align: right; font-family: monospace; font-weight: 600; color: #0891b2;">${escapeHtml(pctStr)}</td>
                             <td style="padding: 8px 12px; text-align: right; font-family: monospace; font-weight: 600;">${escapeHtml(amtStr)}</td>
-                            <td style="padding: 8px 12px; text-align: right; font-family: monospace; font-weight: 800; color: var(--k-text);">
+                            <td style="padding: 8px 12px; text-align: right; font-family: monospace; font-weight: 700; color: var(--k-text);">
                                 ₹${Number(computed).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </td>
                         </tr>

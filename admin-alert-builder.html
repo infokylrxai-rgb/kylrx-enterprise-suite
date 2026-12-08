@@ -86,7 +86,7 @@
         .sidebar .logo-text {
             font-family: 'Outfit', sans-serif;
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: -0.5px;
             color: var(--k-text);
         }
@@ -135,10 +135,10 @@
 
         .nav-label {
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
+            text-transform: none;
+            letter-spacing: normal;
             margin: 1.25rem 0 0.5rem 0.5rem;
         }
 
@@ -239,7 +239,7 @@
 
         .hub-title-block h1 {
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
             margin: 0;
             display: flex;
             align-items: center;
@@ -335,7 +335,7 @@
 
         .stat-number {
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
             line-height: 1.1;
         }
 
@@ -363,7 +363,7 @@
 
         .section-title {
             font-size: 1rem;
-            font-weight: 800;
+            font-weight: 700;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -418,11 +418,11 @@
             align-items: center;
             gap: 5px;
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             padding: 3px 8px;
             border-radius: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            text-transform: none;
+            letter-spacing: normal;
         }
 
         .badge-attendance { background: var(--k-danger-soft); color: var(--k-danger-text); }
@@ -434,7 +434,7 @@
 
         .card-title {
             font-size: 1rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-main);
             margin: 0.25rem 0 0.5rem 0;
             line-height: 1.35;
@@ -467,7 +467,7 @@
 
         .condition-op {
             color: var(--danger);
-            font-weight: 800;
+            font-weight: 700;
             padding: 0 4px;
         }
 
@@ -625,8 +625,8 @@
             font-size: 0.8rem;
             font-weight: 700;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
+            text-transform: none;
+            letter-spacing: normal;
         }
 
         .control-input, .control-select {
@@ -718,7 +718,7 @@
 
         .modal-title {
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -792,7 +792,7 @@
         .view-tab-btn.active {
             background: var(--k-surface);
             color: var(--k-accent-text);
-            font-weight: 800;
+            font-weight: 700;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
 
@@ -1030,7 +1030,7 @@
                     <div class="sim-header">
                         <div style="display:flex; align-items:center; gap:8px;">
                             <i data-lucide="terminal" style="color: var(--k-accent-text);"></i>
-                            <span style="font-weight: 800; font-size: 1rem;">Live Automation Engine Test & Audit Runner</span>
+                            <span style="font-weight: 700; font-size: 1rem;">Live Automation Engine Test & Audit Runner</span>
                         </div>
                         <span style="font-size: 0.8rem; background: var(--k-violet-soft); color: var(--primary-dark); padding: 3px 8px; border-radius: 6px; font-weight: 700;">
                             EventBus Connected
@@ -1164,7 +1164,7 @@
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <span style="font-size: 1.25rem;">🔥</span>
                     <div>
-                        <h3 style="margin: 0; font-size: 1.125rem; font-weight: 800; color: #ffffff;">Firebase Backend Connection</h3>
+                        <h3 style="margin: 0; font-size: 1.125rem; font-weight: 700; color: #ffffff;">Firebase Backend Connection</h3>
                         <p style="margin: 2px 0 0 0; font-size: 0.75rem; opacity: 0.9; color: #dcfce7;">Direct connection to Google Cloud Firestore & Firebase Admin SDK</p>
                     </div>
                 </div>
@@ -1175,16 +1175,16 @@
                 <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 10px; padding: 1rem; margin-bottom: 1.25rem;">
                     <div style="display: grid; grid-template-columns: 140px 1fr; row-gap: 8px; font-size: 0.8rem;">
                         <span style="color: var(--k-muted); font-weight: 700;">Project ID:</span>
-                        <span style="font-weight: 800; color: var(--k-text); font-family: monospace;" id="fbModalProject" data-firebase-project>—</span>
+                        <span style="font-weight: 700; color: var(--k-text); font-family: monospace;" id="fbModalProject" data-firebase-project>—</span>
 
                         <span style="color: var(--k-muted); font-weight: 700;">Backend Status:</span>
-                        <span style="color: var(--k-success-text); font-weight: 800; display: flex; align-items: center; gap: 6px;" id="fbModalStatus">
+                        <span style="color: var(--k-success-text); font-weight: 700; display: flex; align-items: center; gap: 6px;" id="fbModalStatus">
                             <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--k-success); display: inline-block;"></span>
                             Active &amp; Initialized
                         </span>
 
                         <span style="color: var(--k-muted); font-weight: 700;">Client Firestore:</span>
-                        <span style="font-weight: 800; color: var(--k-text);" id="fbModalClient">Firebase JS SDK v12.12.1 (Online)</span>
+                        <span style="font-weight: 700; color: var(--k-text);" id="fbModalClient">Firebase JS SDK v12.12.1 (Online)</span>
 
                         <span style="color: var(--k-muted); font-weight: 700;">Admin Service:</span>
                         <span style="font-size: 0.75rem; color: var(--k-text-2); word-break: break-all;" id="fbModalEmail">the server's service account</span>
@@ -1224,7 +1224,7 @@
                     <i data-lucide="book-open" style="width: 20px; height: 20px;"></i>
                 </div>
                 <div>
-                    <h3 style="margin: 0; font-size: 1.125rem; font-weight: 800; color: var(--k-text);">Administrator Setup Guide</h3>
+                    <h3 style="margin: 0; font-size: 1.125rem; font-weight: 700; color: var(--k-text);">Administrator Setup Guide</h3>
                     <p style="margin: 2px 0 0 0; font-size: 0.75rem; color: var(--k-muted);">Event triggering, condition thresholds, and notification routing pipeline</p>
                 </div>
             </div>
@@ -1246,8 +1246,8 @@
                     </div>
                     <div>
                         <div style="display: flex; align-items: center; gap: 8px;">
-                            <h3 style="margin: 0; font-size: 1.125rem; font-weight: 800; color: #ffffff;">Safe AI Simulation Testing Sandbox</h3>
-                            <span style="font-size: 0.7rem; font-weight: 800; background: var(--k-success); color: var(--k-on-success); padding: 2px 8px; border-radius: 12px; letter-spacing: 0.3px;">
+                            <h3 style="margin: 0; font-size: 1.125rem; font-weight: 700; color: #ffffff;">Safe AI Simulation Testing Sandbox</h3>
+                            <span style="font-size: 0.7rem; font-weight: 700; background: var(--k-success); color: var(--k-on-success); padding: 2px 8px; border-radius: 12px; letter-spacing: normal;">
                                 🔒 100% DRY-RUN GUARANTEE
                             </span>
                         </div>
@@ -1262,7 +1262,7 @@
                 <!-- Left: Controls & Payload Editor -->
                 <div style="display: flex; flex-direction: column; gap: 1rem;">
                     <div>
-                        <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.3px; display: block; margin-bottom: 6px;">Select Technical Trigger Event</label>
+                        <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-text-2); text-transform: none; letter-spacing: normal; display: block; margin-bottom: 6px;">Select Technical Trigger Event</label>
                         <select id="simModalTriggerSelect" onchange="window.KylrxAlertRegistry.onSimTriggerChanged()" style="width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--k-border); font-family: monospace; font-size: 0.875rem; font-weight: 700; background: var(--k-surface); color: var(--k-accent-text);">
                             <!-- Populated dynamically -->
                         </select>
@@ -1274,7 +1274,7 @@
                     <!-- Payload Presets & Editor -->
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                            <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.3px;">Mock Event Payload (JSON)</label>
+                            <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-text-2); text-transform: none; letter-spacing: normal;">Mock Event Payload (JSON)</label>
                             <div style="display: flex; gap: 6px;">
                                 <button type="button" onclick="window.KylrxAlertRegistry.loadSimPreset('breach')" style="font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border); cursor: pointer;">
                                     Preset: Threshold Breach
@@ -1288,7 +1288,7 @@
                     </div>
 
                     <!-- Action Button -->
-                    <button type="button" id="btnRunSim" onclick="window.KylrxAlertRegistry.executeSimulation()" style="width: 100%; padding: 12px; font-weight: 800; font-size: 0.875rem; background: var(--k-accent); color: var(--k-on-accent); border: none; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
+                    <button type="button" id="btnRunSim" onclick="window.KylrxAlertRegistry.executeSimulation()" style="width: 100%; padding: 12px; font-weight: 700; font-size: 0.875rem; background: var(--k-accent); color: var(--k-on-accent); border: none; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
                         <i data-lucide="play" style="width: 16px; height: 16px;"></i> Run Sandboxed Simulation
                     </button>
                 </div>
@@ -1296,7 +1296,7 @@
                 <!-- Right: Interactive Console Trace -->
                 <div style="display: flex; flex-direction: column;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.3px;">Stage-By-Stage Diagnostic Trace</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-text-2); text-transform: none; letter-spacing: normal;">Stage-By-Stage Diagnostic Trace</span>
                         <button type="button" onclick="window.KylrxAlertRegistry.clearSimulationTraceTerminal()" style="background: none; border: none; font-size: 0.7rem; color: var(--k-muted); cursor: pointer; text-decoration: underline;">Clear</button>
                     </div>
                     <div id="simTraceTerminal" style="flex: 1; min-height: 380px; max-height: 480px; background: #0f172a; border-radius: 12px; padding: 1.25rem; overflow-y: auto; border: 1px solid #1e293b;">
@@ -1352,7 +1352,7 @@
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: var(--k-text) !important;
                 margin-bottom: 4px;
@@ -1371,9 +1371,9 @@
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -1404,7 +1404,7 @@
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -1418,9 +1418,9 @@
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }

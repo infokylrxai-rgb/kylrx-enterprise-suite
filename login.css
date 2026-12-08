@@ -60,7 +60,7 @@ body {
   display: flex; align-items: center; gap: 0.75rem; text-decoration: none; margin-bottom: 2rem;
 }
 .brand-logo img { height: 40px; border-radius: 8px; object-fit: contain; }
-.brand-logo span { font-size: 1.5rem; font-weight: 800; color: var(--text-main); }
+.brand-logo span { font-size: 1.5rem; font-weight: 700; color: var(--text-main); }
 .brand-logo span span { color: var(--k-accent-text); }
 
 .tagline-badge {
@@ -71,12 +71,12 @@ body {
   border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: normal;
   margin-bottom: 1.5rem;
 }
 
 .hero-title {
-  font-size: 2.25rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; color: var(--text-main);
+  font-size: 2.25rem; font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem; color: var(--text-main);
 }
 .hero-title span { color: var(--k-accent-text); }
 .hero-subtitle {
@@ -180,7 +180,7 @@ input {
 .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
 
 .divider {
-  display: flex; align-items: center; margin: 1.5rem 0; color: var(--k-muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+  display: flex; align-items: center; margin: 1.5rem 0; color: var(--k-muted); font-size: 0.75rem; font-weight: 600; text-transform: none; letter-spacing: normal;
 }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 .divider span { padding: 0 1rem; }

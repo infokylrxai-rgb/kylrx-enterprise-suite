@@ -64,7 +64,7 @@ export function buildPayslipHtml(employee, period) {
     return `<div style="font-family:Arial,sans-serif;width:700px;padding:24px;background:var(--k-surface);color:var(--k-text);">
         <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--k-accent);padding-bottom:12px;margin-bottom:16px;">
             <div>
-                <div style="font-size:1.1rem;font-weight:800;">Kylrx AI Enterprise</div>
+                <div style="font-size:1.1rem;font-weight:700;">Kylrx AI Enterprise</div>
                 <div style="font-size:0.8rem;color:var(--k-muted);">Pay Slip for ${label}</div>
             </div>
             <div style="text-align:right;font-size:0.8rem;color:var(--k-muted);">
@@ -99,8 +99,8 @@ export function buildPayslipHtml(employee, period) {
                 <td style="padding:8px 12px;border:1px solid var(--k-border);"><strong>&#8377;${e.deductions.toLocaleString("en-IN")}</strong></td>
             </tr>
             <tr style="background:var(--k-accent-soft);">
-                <td colspan="3" style="padding:8px 12px;border:1px solid var(--k-border);font-weight:800;color:var(--k-accent-text);"><strong>Net Pay (Take Home)</strong></td>
-                <td style="padding:8px 12px;border:1px solid var(--k-border);font-weight:800;color:var(--k-accent-text);"><strong>&#8377;${e.net.toLocaleString("en-IN")}</strong></td>
+                <td colspan="3" style="padding:8px 12px;border:1px solid var(--k-border);font-weight:700;color:var(--k-accent-text);"><strong>Net Pay (Take Home)</strong></td>
+                <td style="padding:8px 12px;border:1px solid var(--k-border);font-weight:700;color:var(--k-accent-text);"><strong>&#8377;${e.net.toLocaleString("en-IN")}</strong></td>
             </tr>
         </table>
         <p style="font-size:0.7rem;color:var(--k-muted);margin-top:12px;">Computer-generated pay slip. Kylrx AI Confidential.</p>

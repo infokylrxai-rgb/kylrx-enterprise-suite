@@ -178,7 +178,7 @@
             background: var(--k-danger);
             color: var(--k-on-danger);
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             min-width: 16px;
             height: 16px;
             border-radius: 50%;
@@ -310,9 +310,9 @@
             padding: 2px 8px;
             border-radius: 12px;
             font-size: 0.7rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: normal;
         }
         .tag-critical { background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border); }
         .tag-high { background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border); }
@@ -379,10 +379,10 @@
         }
         .form-label {
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            text-transform: none;
+            letter-spacing: normal;
         }
         .form-input, .form-select, .form-textarea {
             width: 100%;
@@ -577,20 +577,20 @@
                     </button>
 
                     <!-- Super Admin Badge Pill -->
-                    <div style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; background: var(--k-accent-soft); border: 1.5px solid var(--k-accent-border); color: var(--k-accent-text); font-weight: 800; font-size: 0.7rem; letter-spacing: 0.5px;">
+                    <div style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; background: var(--k-accent-soft); border: 1.5px solid var(--k-accent-border); color: var(--k-accent-text); font-weight: 700; font-size: 0.7rem; letter-spacing: normal;">
                         <i data-lucide="shield-check" style="width: 14px; height: 14px; color: var(--k-accent-text);"></i>
                         <span>SUPER ADMIN</span>
                     </div>
 
                     <!-- Avatar -->
-                    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary-light); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.875rem; cursor: pointer;">NB</div>
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary-light); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem; cursor: pointer;">NB</div>
                 </div>
             </header>
 
             <!-- Page Title Section -->
             <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
                 <div>
-                    <h1 style="font-size: 1.875rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 4px; color: var(--k-text);">Administrative Alerts & Broadcasts</h1>
+                    <h1 style="font-size: 1.875rem; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 4px; color: var(--k-text);">Administrative Alerts & Broadcasts</h1>
                     <p style="color: var(--text-muted); font-size: 0.875rem; font-weight: 500;">Monitor live system audits, employee actions, and dispatch announcements enterprise-wide</p>
                 </div>
             </div>
@@ -645,7 +645,7 @@
                             <i data-lucide="megaphone" style="width: 20px; height: 20px;"></i>
                         </div>
                         <div>
-                            <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--k-text);">Broadcast Alert</h2>
+                            <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--k-text);">Broadcast Alert</h2>
                             <p style="font-size: 0.75rem; color: var(--k-muted); margin: 0;">Publish instantaneous alerts to staff or leadership</p>
                         </div>
                     </div>
@@ -709,7 +709,7 @@
             <div class="modal-card">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                     <div>
-                        <h2 style="font-weight: 800; font-size: 1.25rem; color: var(--k-text); margin: 0;">Custom App Registry</h2>
+                        <h2 style="font-weight: 700; font-size: 1.25rem; color: var(--k-text); margin: 0;">Custom App Registry</h2>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin: 0;">Custom-map external tools in real time to the sidebar</p>
                     </div>
                     <button style="background: none; border: none; cursor: pointer; color: var(--k-muted);" onclick="document.getElementById('customAppsModal').style.display='none'"><i data-lucide="x"></i></button>
@@ -728,7 +728,7 @@
                 </div>
 
                 <div style="border-top: 1px solid var(--k-border); padding-top: 1.25rem;">
-                    <h3 style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; margin-bottom: 10px;">Mapped Connections</h3>
+                    <h3 style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none; margin-bottom: 10px;">Mapped Connections</h3>
                     <div id="registryAppsList" style="display: flex; flex-direction: column; gap: 8px; max-height: 180px; overflow-y: auto;"></div>
                 </div>
             </div>
@@ -738,13 +738,13 @@
         <aside class="config-sidebar" id="configSidebar">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
                 <div>
-                    <h2 style="font-weight: 800; font-size: 1.25rem;">Personalize</h2>
+                    <h2 style="font-weight: 700; font-size: 1.25rem;">Personalize</h2>
                     <p style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600;">INTERFACE CONTROL</p>
                 </div>
                 <button style="background:transparent; border:none; cursor:pointer;" onclick="window.toggleConfig(false)"><i data-lucide="x"></i></button>
             </div>
             <div style="margin-bottom: 2rem;">
-                <h3 style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--k-accent-text); margin-bottom: 1rem; font-weight: 800;">Visual Theme</h3>
+                <h3 style="font-size: 0.75rem; text-transform: none; letter-spacing: normal; color: var(--k-accent-text); margin-bottom: 1rem; font-weight: 700;">Visual Theme</h3>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                     <div class="btn-theme active" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); text-align: center; cursor: pointer; font-weight: 700; font-size: 0.8rem;" onclick="setTheme('light', this)">Modern Light</div>
                     <div class="btn-theme" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); text-align: center; cursor: pointer; font-weight: 700; font-size: 0.8rem;" onclick="setTheme('glass', this)">Enterprise Glass</div>

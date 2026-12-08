@@ -19,7 +19,7 @@
                     <div style="display:flex;align-items:center;gap:10px;">
                         <i data-lucide="sparkles" style="color:var(--k-violet-text);width:20px;height:20px;"></i>
                         <div>
-                            <div style="font-weight:800;font-size:1.05rem;color:var(--k-text);">AI Workflow Builder</div>
+                            <div style="font-weight:700;font-size:1.05rem;color:var(--k-text);">AI Workflow Builder</div>
                             <div id="aiBuildSource" style="font-size:0.75rem;color:var(--k-muted);">Describe the automation in plain English</div>
                         </div>
                     </div>
@@ -93,7 +93,7 @@
             generated = await postJson('generate', { prompt });
             status.textContent = sourceLabel(generated.source);
             document.getElementById('aiBuildPreview').innerHTML = `
-                <div style="font-weight:800;color:var(--k-text);margin-bottom:4px;">${escapeHtml(generated.name)}</div>
+                <div style="font-weight:700;color:var(--k-text);margin-bottom:4px;">${escapeHtml(generated.name)}</div>
                 ${generated.explanation ? `<div style="font-size:0.82rem;color:var(--k-text-2);margin-bottom:10px;">${escapeHtml(generated.explanation)}</div>` : ''}
                 <ol style="margin:0;padding-left:20px;font-size:0.85rem;color:var(--k-text-2);line-height:1.7;">
                     ${generated.steps.map(s => `<li><strong>${escapeHtml((ELEMENT_SPECS[s.type] || {}).label || s.type)}:</strong> ${escapeHtml(s.title)}</li>`).join('')}

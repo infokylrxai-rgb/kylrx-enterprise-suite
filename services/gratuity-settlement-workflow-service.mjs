@@ -100,9 +100,9 @@ export function renderEmployeeGratuityStatement(
     .content { padding: 32px; }
     .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
     .meta-box { background: #f1f5f9; padding: 14px 16px; border-radius: 8px; font-size: 13px; }
-    .meta-box span { color: #64748b; display: block; font-size: 11px; text-transform: uppercase; font-weight: 600; margin-bottom: 2px; }
+    .meta-box span { color: #64748b; display: block; font-size: 11px; text-transform: none; font-weight: 600; margin-bottom: 2px; }
     .meta-box strong { color: #0f172a; font-size: 14px; }
-    .section-title { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; margin: 24px 0 12px 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+    .section-title { font-size: 14px; font-weight: 700; text-transform: none; letter-spacing: normal; color: #475569; margin: 24px 0 12px 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
     .table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px; }
     .table th { background: #f8fafc; color: #475569; font-weight: 600; text-align: left; padding: 10px 12px; border-bottom: 2px solid #cbd5e1; }
     .summary-card { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 20px; margin-top: 24px; }
@@ -242,7 +242,7 @@ export function renderFormINotice(
     body { font-family: 'Times New Roman', Times, serif; color: #000; line-height: 1.6; margin: 0; padding: 40px; }
     .form-container { max-width: 800px; margin: 0 auto; }
     .title-block { text-align: center; margin-bottom: 24px; }
-    .title-block h2 { margin: 0; font-size: 18px; text-transform: uppercase; font-weight: bold; }
+    .title-block h2 { margin: 0; font-size: 18px; text-transform: none; font-weight: bold; }
     .title-block h3 { margin: 4px 0 0 0; font-size: 14px; font-weight: normal; }
     .title-block p { margin: 4px 0 0 0; font-size: 13px; font-style: italic; }
     .recipient { margin-bottom: 20px; }

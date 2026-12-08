@@ -152,7 +152,7 @@ function renderInactivityList(list) {
                     <i data-lucide="${suspended ? 'clock' : 'alert-triangle'}"></i> ${esc(fmtWait(p.hoursSinceInvite))} waiting
                 </span>
             </div>
-            <h4 style="font-weight: 800; margin-bottom: 4px;">${esc(p.name)}</h4>
+            <h4 style="font-weight: 700; margin-bottom: 4px;">${esc(p.name)}</h4>
             <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">${esc(p.email || 'No email')} • ${esc(p.department || 'No department')}</p>
             <div style="background: var(--k-subtle); padding: 10px; border-radius: 12px; font-size: 0.75rem; line-height: 1.6;">
                 <p><strong>Status:</strong> <span style="color: ${suspended ? 'var(--danger)' : 'var(--warning)'}; font-weight: 700;">${esc(p.status)}</span>${p.inviteDelivered ? '' : ' · <span style="color:var(--k-danger-text);font-weight:700;">invite not delivered</span>'}</p>
@@ -251,7 +251,7 @@ async function openNudge(id) {
     modal.innerHTML = `
         <div style="background:var(--k-surface); border-radius:20px; width:560px; max-width:100%; padding:22px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <h3 style="margin:0; font-size:1.05rem; font-weight:800; color:var(--k-text);">✨ AI reminder for ${esc(p.name)}</h3>
+                <h3 style="margin:0; font-size:1.05rem; font-weight:700; color:var(--k-text);">✨ AI reminder for ${esc(p.name)}</h3>
                 <button id="nudgeClose" style="background:var(--k-subtle); border:none; border-radius:8px; width:30px; height:30px; cursor:pointer;">✕</button>
             </div>
             <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px; font-size:0.8rem;">

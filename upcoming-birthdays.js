@@ -698,7 +698,7 @@ class UpcomingBirthdaysController {
                         <div class="bday-modal-body">
                             <div id="wishRecipientInfo"></div>
 
-                            <label style="font-size:0.75rem; font-weight:800; color:var(--k-text-2); text-transform:uppercase; letter-spacing:0.04em; display:block; margin-bottom:6px;">
+                            <label style="font-size:0.75rem; font-weight:700; color:var(--k-text-2); text-transform:none; letter-spacing:normal; display:block; margin-bottom:6px;">
                                 Quick Greetings:
                             </label>
                             <div class="bday-quick-picks">
@@ -713,7 +713,7 @@ class UpcomingBirthdaysController {
                                 </button>
                             </div>
 
-                            <label style="font-size:0.75rem; font-weight:800; color:var(--k-text-2); text-transform:uppercase; letter-spacing:0.04em; display:block; margin-bottom:6px;">
+                            <label style="font-size:0.75rem; font-weight:700; color:var(--k-text-2); text-transform:none; letter-spacing:normal; display:block; margin-bottom:6px;">
                                 Custom Message:
                             </label>
                             <textarea class="bday-wish-textarea" id="bdayWishCustomText" placeholder="Write your personalized birthday greeting..."></textarea>
@@ -790,7 +790,7 @@ class UpcomingBirthdaysController {
                 <div class="bday-recipient-card">
                     ${this.renderAvatar(emp)}
                     <div>
-                        <div style="font-size:0.95rem; font-weight:800; color:var(--k-text);">${name}</div>
+                        <div style="font-size:0.95rem; font-weight:700; color:var(--k-text);">${name}</div>
                         <div style="font-size:0.75rem; color:var(--k-muted);">${role} • ${dept}</div>
                     </div>
                 </div>
@@ -1025,7 +1025,7 @@ class UpcomingBirthdaysController {
             if (parsed.birthMonth !== currentMonth) {
                 currentMonth = parsed.birthMonth;
                 html += `
-                    <div style="position:sticky; top:0; background:var(--k-subtle); padding:6px 12px; border-radius:8px; font-weight:800; font-size:0.85rem; color:var(--k-violet-text); border:1px solid var(--k-border); margin-top:6px;">
+                    <div style="position:sticky; top:0; background:var(--k-subtle); padding:6px 12px; border-radius:8px; font-weight:700; font-size:0.85rem; color:var(--k-violet-text); border:1px solid var(--k-border); margin-top:6px;">
                         ${MONTH_NAMES[currentMonth]}
                     </div>
                 `;
@@ -1045,7 +1045,7 @@ class UpcomingBirthdaysController {
                         </div>
                     </div>
                     <div style="text-align:right;">
-                        <div style="font-weight:800; font-size:0.82rem; color:var(--k-danger-text);">${countdown.formattedDate}</div>
+                        <div style="font-weight:700; font-size:0.82rem; color:var(--k-danger-text);">${countdown.formattedDate}</div>
                         <div style="font-size:0.72rem; color:var(--k-muted); font-weight:600;">${countdown.countdownText}</div>
                     </div>
                 </div>

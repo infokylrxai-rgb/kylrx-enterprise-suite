@@ -383,7 +383,7 @@
     body { font-family: 'Georgia', serif; color: var(--k-text); line-height: 1.6; margin: 0; padding: 40px; background: var(--k-subtle); }
     .form-container { max-width: 780px; margin: 0 auto; background: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
     .title-block { text-align: center; margin-bottom: 24px; border-bottom: 2px solid #0f172a; padding-bottom: 16px; }
-    .title-block h2 { margin: 0; font-size: 20px; text-transform: uppercase; font-weight: 800; color: var(--k-text); }
+    .title-block h2 { margin: 0; font-size: 20px; text-transform: none; font-weight: 700; color: var(--k-text); }
     .title-block h3 { margin: 4px 0 0 0; font-size: 13px; font-weight: 600; color: var(--k-text-2); }
     .title-block p { margin: 4px 0 0 0; font-size: 12px; font-style: italic; color: var(--k-muted); }
     .recipient { margin-bottom: 24px; font-size: 14px; }
@@ -447,7 +447,7 @@
       </li>
       <li>
         <span class="item-label">8. Amount of gratuity claimed / payable:</span>
-        <span class="item-val" style="color: var(--k-success-text); font-weight: 800; font-size: 15px;">₹${Number(claimAmount).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
+        <span class="item-val" style="color: var(--k-success-text); font-weight: 700; font-size: 15px;">₹${Number(claimAmount).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
       </li>
     </ul>
 

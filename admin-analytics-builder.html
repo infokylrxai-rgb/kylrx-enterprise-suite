@@ -84,7 +84,7 @@
         .sidebar .logo-text {
             font-family: 'Outfit', sans-serif;
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: -0.5px;
             color: var(--k-text);
         }
@@ -114,10 +114,10 @@
 
         .nav-label {
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
+            text-transform: none;
+            letter-spacing: normal;
             margin: 1.25rem 0 0.5rem 0.5rem;
         }
 
@@ -218,7 +218,7 @@
 
         .hub-title-block h1 {
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
             margin: 0;
             display: flex;
             align-items: center;
@@ -338,7 +338,7 @@
             align-items: center;
             justify-content: center;
             font-size: 0.75rem;
-            font-weight: 800;
+            font-weight: 700;
             background: var(--k-subtle);
             color: var(--k-muted);
         }
@@ -383,9 +383,9 @@
 
         .section-label {
             font-size: 0.8rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: normal;
             color: var(--text-muted);
             margin-bottom: 0.5rem;
             display: flex;
@@ -426,7 +426,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            font-weight: 800;
+            font-weight: 700;
             font-size: 0.875rem;
             color: var(--text-main);
         }
@@ -556,7 +556,7 @@
 
         .preview-title {
             font-size: 1.125rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-main);
             margin: 0;
             display: flex;
@@ -587,7 +587,7 @@
 
         .kpi-box-val {
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-main);
         }
 
@@ -595,7 +595,7 @@
             font-size: 0.7rem;
             font-weight: 700;
             color: var(--text-muted);
-            text-transform: uppercase;
+            text-transform: none;
         }
 
         .chart-container-box {
@@ -1090,7 +1090,7 @@
             <div class="dashboards-view-container" id="savedView">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <div>
-                        <h2 style="font-size: 1.25rem; font-weight:800; margin:0;">Enterprise Custom Dashboards</h2>
+                        <h2 style="font-size: 1.25rem; font-weight:700; margin:0;">Enterprise Custom Dashboards</h2>
                         <p style="font-size: 0.8rem; color:var(--text-muted); margin:4px 0 0 0;">Pre-built and HR Admin saved multi-widget executive operational boards.</p>
                     </div>
                     <button class="btn-hub btn-hub-primary" onclick="switchView('builder')">
@@ -1109,7 +1109,7 @@
     <div class="modal-backdrop" id="saveDashboardModal">
         <div class="modal-box">
             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--border-card); padding-bottom: 0.75rem;">
-                <div style="font-size: 1.125rem; font-weight:800; display:flex; align-items:center; gap:8px;">
+                <div style="font-size: 1.125rem; font-weight:700; display:flex; align-items:center; gap:8px;">
                     <i data-lucide="bookmark" style="color:var(--k-accent-text);"></i>
                     Save Custom Dashboard
                 </div>
@@ -1158,7 +1158,7 @@
                         <i data-lucide="database" size="20"></i>
                     </div>
                     <div>
-                        <h3 style="margin: 0; font-size: 1.125rem; font-weight: 800; color: #ffffff;">Firebase Backend Connection</h3>
+                        <h3 style="margin: 0; font-size: 1.125rem; font-weight: 700; color: #ffffff;">Firebase Backend Connection</h3>
                         <p style="margin: 2px 0 0 0; font-size: 0.75rem; opacity: 0.9; color: #dcfce7;">Direct connection to Google Cloud Firestore & Firebase Admin SDK</p>
                     </div>
                 </div>
@@ -1169,16 +1169,16 @@
                 <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 10px; padding: 1rem; margin-bottom: 1.25rem;">
                     <div style="display: grid; grid-template-columns: 140px 1fr; row-gap: 8px; font-size: 0.8rem;">
                         <span style="color: var(--k-muted); font-weight: 700;">Project ID:</span>
-                        <span style="font-weight: 800; color: var(--k-text); font-family: monospace;" id="fbModalProject" data-firebase-project>—</span>
+                        <span style="font-weight: 700; color: var(--k-text); font-family: monospace;" id="fbModalProject" data-firebase-project>—</span>
 
                         <span style="color: var(--k-muted); font-weight: 700;">Backend Status:</span>
-                        <span style="color: var(--k-success-text); font-weight: 800; display: flex; align-items: center; gap: 6px;" id="fbModalStatus">
+                        <span style="color: var(--k-success-text); font-weight: 700; display: flex; align-items: center; gap: 6px;" id="fbModalStatus">
                             <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--k-success); display: inline-block;"></span>
                             Active &amp; Initialized
                         </span>
 
                         <span style="color: var(--k-muted); font-weight: 700;">Client Firestore:</span>
-                        <span style="font-weight: 800; color: var(--k-text);" id="fbModalClient">Firebase JS SDK v12.12.1 (Online)</span>
+                        <span style="font-weight: 700; color: var(--k-text);" id="fbModalClient">Firebase JS SDK v12.12.1 (Online)</span>
 
                         <span style="color: var(--k-muted); font-weight: 700;">Admin Service:</span>
                         <span style="font-size: 0.75rem; color: var(--k-text-2); word-break: break-all;" id="fbModalEmail">the server's service account</span>
@@ -1244,7 +1244,7 @@
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: var(--k-text) !important;
                 margin-bottom: 4px;
@@ -1263,9 +1263,9 @@
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -1296,7 +1296,7 @@
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -1310,9 +1310,9 @@
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }

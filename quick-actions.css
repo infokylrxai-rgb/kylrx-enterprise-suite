@@ -50,7 +50,7 @@
 
 .quick-actions-title {
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--qa-text-main);
     letter-spacing: -0.3px;
     margin: 0;
@@ -61,13 +61,13 @@
 
 .quick-actions-badge {
     font-size: 0.7rem;
-    font-weight: 800;
+    font-weight: 700;
     padding: 3px 8px;
     border-radius: 100px;
     background: var(--qa-primary-light);
     color: var(--k-accent-text);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    text-transform: none;
+    letter-spacing: normal;
 }
 
 .quick-actions-role-pill {
@@ -278,7 +278,7 @@
 
 .qa-drawer-title-group h2 {
     font-size: 1.25rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--qa-text-main);
     margin: 0 0 4px 0;
     letter-spacing: -0.3px;
@@ -615,7 +615,7 @@
 
 .qa-modal-title-text h3 {
     font-size: 1.125rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--qa-text-main);
     margin: 0 0 2px 0;
     letter-spacing: -0.3px;
@@ -686,15 +686,15 @@
 
 .qa-stat-label {
     font-size: 0.7rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: normal;
     color: var(--qa-text-muted);
 }
 
 .qa-stat-value {
     font-size: 1.25rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--qa-text-main);
     line-height: 1.2;
 }
@@ -721,8 +721,8 @@
 
 .qa-clock-time {
     font-size: 1.875rem;
-    font-weight: 800;
-    letter-spacing: 1px;
+    font-weight: 700;
+    letter-spacing: normal;
     font-family: 'Outfit', monospace, sans-serif;
     color: #38bdf8;
     line-height: 1;
@@ -742,7 +742,7 @@
     padding: 6px 12px;
     border-radius: 20px;
     font-size: 0.75rem;
-    font-weight: 800;
+    font-weight: 700;
     background: rgba(16, 185, 129, 0.15);
     color: #34d399;
     border: 1px solid rgba(16, 185, 129, 0.3);
@@ -930,7 +930,7 @@
 
 .qa-tvc-panel-title {
     font-size: 0.875rem;
-    font-weight: 800;
+    font-weight: 700;
     color: #f8fafc;
     display: flex;
     align-items: center;
@@ -939,7 +939,7 @@
 
 .qa-tvc-live-tag {
     font-size: 0.7rem;
-    font-weight: 800;
+    font-weight: 700;
     background: rgba(16, 185, 129, 0.2);
     color: #34d399;
     padding: 2px 6px;
@@ -973,13 +973,13 @@
 .qa-tvc-metric-lbl {
     font-size: 0.7rem;
     color: var(--k-muted);
-    text-transform: uppercase;
+    text-transform: none;
     font-weight: 700;
 }
 
 .qa-tvc-metric-val {
     font-size: 0.8rem;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .qa-tvc-view-btn {
@@ -1090,7 +1090,7 @@
 .qa-table-title {
     padding: 1rem 1.25rem 0.5rem 1.25rem;
     font-size: 0.8rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--qa-text-main);
     display: flex;
     align-items: center;
@@ -1109,9 +1109,9 @@
     background: var(--k-subtle);
     color: var(--qa-text-muted);
     font-size: 0.7rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: normal;
     border-bottom: 1px solid var(--qa-border);
 }
 
@@ -1186,9 +1186,9 @@
 
 .qa-form-label {
     font-size: 0.7rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: normal;
     color: var(--qa-text-muted);
 }
 

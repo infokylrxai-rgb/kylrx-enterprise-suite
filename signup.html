@@ -94,13 +94,13 @@
       font-weight: 700;
       color: var(--k-muted);
       margin-top: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      text-transform: none;
+      letter-spacing: normal;
     }
 
     .step-item.active .step-label {
       color: var(--k-accent-text);
-      font-weight: 800;
+      font-weight: 700;
     }
 
     .step-item.completed .step-label {
@@ -131,7 +131,7 @@
 
     .section-headline h3 {
       font-size: 1.125rem;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-main);
       margin: 0;
     }
@@ -687,7 +687,7 @@
                 <label for="pan">17. PAN *</label>
                 <div class="input-wrapper">
                   <i data-lucide="credit-card" class="icon-left"></i>
-                  <input type="text" id="pan" name="PAN" placeholder="e.g. AAACK1234F" maxlength="10" style="text-transform: uppercase; font-family: monospace;" required>
+                  <input type="text" id="pan" name="PAN" placeholder="e.g. AAACK1234F" maxlength="10" style="text-transform: none; font-family: monospace;" required>
                 </div>
                 <span class="field-hint">10-character Permanent Account Number</span>
               </div>
@@ -696,7 +696,7 @@
                 <label for="tan">18. TAN *</label>
                 <div class="input-wrapper">
                   <i data-lucide="hash" class="icon-left"></i>
-                  <input type="text" id="tan" name="TAN" placeholder="e.g. BLRK12345D" maxlength="10" style="text-transform: uppercase; font-family: monospace;" required>
+                  <input type="text" id="tan" name="TAN" placeholder="e.g. BLRK12345D" maxlength="10" style="text-transform: none; font-family: monospace;" required>
                 </div>
                 <span class="field-hint">10-character Tax Deduction Account Number</span>
               </div>
@@ -707,7 +707,7 @@
                 <label for="cin">19. CIN or LLPIN</label>
                 <div class="input-wrapper">
                   <i data-lucide="file-text" class="icon-left"></i>
-                  <input type="text" id="cin" name="CIN_or_LLPIN" placeholder="e.g. U72200KA2026PTC123456" maxlength="21" style="text-transform: uppercase; font-family: monospace;">
+                  <input type="text" id="cin" name="CIN_or_LLPIN" placeholder="e.g. U72200KA2026PTC123456" maxlength="21" style="text-transform: none; font-family: monospace;">
                 </div>
                 <span class="field-hint">21-character Corporate Identification No</span>
               </div>
@@ -716,7 +716,7 @@
                 <label for="gstin">20. GSTIN *</label>
                 <div class="input-wrapper">
                   <i data-lucide="receipt" class="icon-left"></i>
-                  <input type="text" id="gstin" name="GSTIN" placeholder="e.g. 29AAACK1234F1Z5" maxlength="15" style="text-transform: uppercase; font-family: monospace;" required>
+                  <input type="text" id="gstin" name="GSTIN" placeholder="e.g. 29AAACK1234F1Z5" maxlength="15" style="text-transform: none; font-family: monospace;" required>
                 </div>
                 <span class="field-hint">15-character Goods & Services Tax ID</span>
               </div>
@@ -763,7 +763,7 @@
   <div id="termsModal" style="position:fixed; inset:0; background:rgba(15,23,42,0.4); backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; z-index:9999; padding: 1.5rem;">
     <div style="background:var(--k-surface); padding: 2rem; border-radius:24px; width:100%; max-width:600px; max-height:85vh; overflow-y:auto; border:1px solid var(--k-accent-border); box-shadow:0 20px 25px -5px rgba(0,0,0,0.1); position:relative; text-align:left;">
       <button onclick="closeModal('termsModal')" style="position:absolute; top:1.5rem; right:1.5rem; background:transparent; border:none; font-size: 1.25rem; cursor:pointer; color:var(--k-muted);"><i data-lucide="x"></i></button>
-      <h2 style="font-size: 1.875rem; font-weight:800; margin-bottom: 0.5rem; color:var(--k-text);">Terms of Service</h2>
+      <h2 style="font-size: 1.875rem; font-weight:700; margin-bottom: 0.5rem; color:var(--k-text);">Terms of Service</h2>
       <p style="font-size: 0.875rem; color:var(--k-muted); margin-bottom: 1.5rem;">Effective Date: May 27, 2026</p>
       <div style="font-size: 1rem; color:var(--k-text-2); line-height:1.7; display:flex; flex-direction:column; gap:1.25rem;">
         <p>Welcome to Kylrx AI. By subscribing to our SaaS platform, your organization agrees to be bound by these Terms of Service.</p>
@@ -788,7 +788,7 @@
   <div id="privacyModal" style="position:fixed; inset:0; background:rgba(15,23,42,0.4); backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; z-index:9999; padding: 1.5rem;">
     <div style="background:var(--k-surface); padding: 2rem; border-radius:24px; width:100%; max-width:600px; max-height:85vh; overflow-y:auto; border:1px solid var(--k-accent-border); box-shadow:0 20px 25px -5px rgba(0,0,0,0.1); position:relative; text-align:left;">
       <button onclick="closeModal('privacyModal')" style="position:absolute; top:1.5rem; right:1.5rem; background:transparent; border:none; font-size: 1.25rem; cursor:pointer; color:var(--k-muted);"><i data-lucide="x"></i></button>
-      <h2 style="font-size: 1.875rem; font-weight:800; margin-bottom: 0.5rem; color:var(--k-text);">Privacy Policy</h2>
+      <h2 style="font-size: 1.875rem; font-weight:700; margin-bottom: 0.5rem; color:var(--k-text);">Privacy Policy</h2>
       <p style="font-size: 0.875rem; color:var(--k-muted); margin-bottom: 1.5rem;">Last Updated: May 27, 2026</p>
       <div style="font-size: 1rem; color:var(--k-text-2); line-height:1.7; display:flex; flex-direction:column; gap:1.25rem;">
         <p>At Kylrx AI, we prioritize the confidentiality and safety of your organizational and statutory tax data.</p>

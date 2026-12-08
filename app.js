@@ -1255,11 +1255,11 @@ document.addEventListener('click', (e) => {
         
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; text-align:left; background:var(--bg); padding:1.5rem; border-radius:12px; border:1px solid var(--k-border);">
           <div>
-            <div style="font-size:0.75rem; color:var(--text-2); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.3rem;">Employee ID</div>
+            <div style="font-size:0.75rem; color:var(--text-2); text-transform:none; letter-spacing:normal; margin-bottom:0.3rem;">Employee ID</div>
             <div style="font-weight:700; color:var(--text);">${id}</div>
           </div>
           <div>
-            <div style="font-size:0.75rem; color:var(--text-2); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.3rem;">Status</div>
+            <div style="font-size:0.75rem; color:var(--text-2); text-transform:none; letter-spacing:normal; margin-bottom:0.3rem;">Status</div>
             <div style="color:var(--k-success-text); font-weight:700;"><i class="fa-solid fa-circle" style="font-size:8px; vertical-align:middle; margin-right:5px;"></i> Active</div>
           </div>
         </div>

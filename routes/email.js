@@ -80,7 +80,7 @@ router.post('/trigger-bulk-reminders', authorize(ADMIN_HR_ROLES), async (req, re
                 const subject = 'ACTION REQUIRED: Pending Onboarding Document Submission';
                 const html = `
                     <div style="font-family: 'Outfit', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff;">
-                        <h2 style="color: #6366f1; font-weight: 800;">Pending Document Reminder</h2>
+                        <h2 style="color: #6366f1; font-weight: 700;">Pending Document Reminder</h2>
                         <p>Dear <strong>${candidateName}</strong>,</p>
                         <p>We are writing to remind you that your onboarding documents are still pending verification in the HRFlow portal.</p>
                         <blockquote style="background-color: #f8fafc; border-left: 4px solid #6366f1; padding: 12px; margin: 16px 0; font-style: italic;">
@@ -148,7 +148,7 @@ router.post('/test', authorize('Super Admin'), async (req, res) => {
                 <div style="text-align: center; margin-bottom: 28px;">
                     <div style="width: 60px; height: 60px; border-radius: 16px; background: linear-gradient(135deg, #3b82f6, #6366f1); display: inline-flex; align-items: center; justify-content: center; font-size: 28px;">✅</div>
                 </div>
-                <h2 style="text-align: center; color: #1e40af; font-size: 1.5rem; font-weight: 800; margin-bottom: 8px;">Email Config is Working!</h2>
+                <h2 style="text-align: center; color: #1e40af; font-size: 1.5rem; font-weight: 700; margin-bottom: 8px;">Email Config is Working!</h2>
                 <p style="text-align: center; color: #64748b; margin-bottom: 28px;">This test email confirms that your organization's email configuration is set up correctly. All system emails (onboarding, payroll, leave approvals) will now be delivered from your domain.</p>
                 <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
                     <div style="font-size: 0.85rem; color: #166534; font-weight: 600;">✉️ Sent from: <strong>${fromEmail}</strong></div>

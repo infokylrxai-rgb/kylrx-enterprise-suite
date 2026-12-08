@@ -673,7 +673,7 @@
                                 <i data-lucide="credit-card" style="width: 22px; height: 22px;"></i>
                             </div>
                             <div>
-                                <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0;">Employee Finance &amp; Statutory Console</h2>
+                                <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--k-text); margin: 0;">Employee Finance &amp; Statutory Console</h2>
                                 <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
                                     Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: var(--k-success-text); font-weight: 700;">organizations/{orgId}/employee_finance/{employeeId}</code>
                                 </p>
@@ -690,19 +690,19 @@
                 <!-- Decentro Gateway & Specification Banner -->
                 <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Decentro Gateway</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Decentro Gateway</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">Fabric Staging API</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Bank Account Masking</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Bank Account Masking</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-success-text); margin-top: 2px;">Auto-Masked (••••XXXX)</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Penny Drop Verification</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Penny Drop Verification</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-accent-text); margin-top: 2px;">Name Match &amp; IFSC Gate</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Statutory Profiles</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Statutory Profiles</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-violet-text); margin-top: 2px;">UAN, ESIC, NPS, Gratuity</p>
                     </div>
                 </div>
@@ -712,14 +712,14 @@
                     <table class="preview-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.82rem;">
                         <thead style="background: var(--k-subtle); position: sticky; top: 0; z-index: 2;">
                             <tr style="border-bottom: 1px solid var(--border);">
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2);">Employee</th>
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2);">Bank &amp; Branch</th>
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2);">Account Number</th>
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2);">IFSC</th>
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2);">Type</th>
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2);">Decentro Status</th>
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2);">Statutory Identifiers</th>
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2); text-align: center;">Actions</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2);">Employee</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2);">Bank &amp; Branch</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2);">Account Number</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2);">IFSC</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2);">Type</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2);">Decentro Status</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2);">Statutory Identifiers</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2); text-align: center;">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -729,7 +729,7 @@
                                 return `
                                     <tr style="border-bottom: 1px solid var(--k-border);">
                                         <td style="padding: 12px 14px;">
-                                            <div style="font-weight: 800; color: var(--k-text);">${item.employeeId}</div>
+                                            <div style="font-weight: 700; color: var(--k-text);">${item.employeeId}</div>
                                             <div style="font-size: 0.72rem; color: var(--k-muted);">${b.accountHolderName || 'N/A'}</div>
                                         </td>
                                         <td style="padding: 12px 14px;">

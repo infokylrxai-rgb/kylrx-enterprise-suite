@@ -479,7 +479,7 @@ class AdminAttendanceControllerClass {
                         </span>
                     </td>
                     <td>
-                        <span style="font-weight: 800; color: ${rec.isLate ? 'var(--k-warning-text)' : 'var(--k-success-text)'};">
+                        <span style="font-weight: 700; color: ${rec.isLate ? 'var(--k-warning-text)' : 'var(--k-success-text)'};">
                             ${esc(rec.punchIn || '--:--')}
                         </span>
                     </td>
@@ -489,7 +489,7 @@ class AdminAttendanceControllerClass {
                         </span>
                     </td>
                     <td>
-                        <span style="font-weight: 800; color: var(--k-accent-text);">
+                        <span style="font-weight: 700; color: var(--k-accent-text);">
                             ${esc(rec.totalHoursWorked || 0)} hrs
                         </span>
                     </td>

@@ -87,7 +87,7 @@ a { text-decoration: none; color: inherit; }
 
 .logo-text {
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.4px;
   color: var(--text-main);
 }
@@ -150,7 +150,7 @@ a { text-decoration: none; color: inherit; }
 
 .header h1 {
   font-size: 1.875rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.5px;
   color: var(--text-main);
 }
@@ -184,8 +184,8 @@ label.widget-info {
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  text-transform: none;
+  letter-spacing: normal;
   margin-bottom: 8px;
   margin-top: 1.25rem;
 }

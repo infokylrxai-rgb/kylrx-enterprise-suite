@@ -2427,13 +2427,13 @@ function renderParsedBuPreview(fileName, sheetName, records, errors = []) {
     if (parsedBuTableBody) {
         parsedBuTableBody.innerHTML = records.map((bu, idx) => {
             const activeBadge = bu.isActive
-                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 800; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-success-border);">Yes (Active)</span>`
-                : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 800; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-danger-border);">No (Inactive)</span>`;
+                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-success-border);">Yes (Active)</span>`
+                : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-danger-border);">No (Inactive)</span>`;
 
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: var(--k-accent-text);">${escapeHtml(bu.Business_Unit_Code)}</td>
+                    <td style="font-family: monospace; font-weight: 700; color: var(--k-accent-text);">${escapeHtml(bu.Business_Unit_Code)}</td>
                     <td style="font-weight: 600; color: var(--k-text);">${escapeHtml(bu.Business_Unit_Name)}</td>
                     <td>
                         <span style="font-family: monospace; font-weight: 700; font-size: 0.78rem; background: var(--k-subtle); padding: 2px 6px; border-radius: 4px;">
@@ -2665,8 +2665,8 @@ function renderParsedCcPreview(fileName, sheetName, records, errors = []) {
     if (parsedCcTableBody) {
         parsedCcTableBody.innerHTML = records.map((cc, idx) => {
             const activeBadge = cc.isActive
-                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 800; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-success-border);">Yes (Active)</span>`
-                : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 800; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-danger-border);">No (Inactive)</span>`;
+                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-success-border);">Yes (Active)</span>`
+                : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-danger-border);">No (Inactive)</span>`;
 
             return `
                 <tr>
@@ -2959,8 +2959,8 @@ function renderParsedSubDeptPreview(fileName, sheetName, records, errors = []) {
     if (parsedSubDeptTableBody) {
         parsedSubDeptTableBody.innerHTML = records.map((sub, idx) => {
             const activeBadge = sub.isActive
-                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 800; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-success-border);">Yes (Active)</span>`
-                : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 800; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-danger-border);">No (Inactive)</span>`;
+                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-success-border);">Yes (Active)</span>`
+                : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-danger-border);">No (Inactive)</span>`;
 
             const inheritedTag = (sub.sameAsDeptHead || sub.inheritedFromDeptHead)
                 ? `<span style="background: var(--k-violet-soft); color: var(--k-violet-text); padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; margin-left: 4px;">Inherited</span>`
@@ -3250,8 +3250,8 @@ function renderParsedShiftPreview(fileName, sheetName, records, errors = []) {
     if (parsedShiftTableBody) {
         parsedShiftTableBody.innerHTML = records.map((s, idx) => {
             const activeBadge = s.isActive
-                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 800; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-success-border);">Yes</span>`
-                : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 800; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-danger-border);">No</span>`;
+                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-success-border);">Yes</span>`
+                : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-danger-border);">No</span>`;
 
             const nightBadge = (s.isNightShift === true || s.nightShift === true || s['Night_Shift'] === 'Yes')
                 ? `<span style="background: #312e81; color: #e0e7ff; padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700;">Night</span>`
@@ -3517,8 +3517,8 @@ function renderParsedPolicyPreview(fileName, sheetName, records, errors = []) {
     if (parsedPolicyTableBody) {
         parsedPolicyTableBody.innerHTML = records.map((p, idx) => {
             const activeBadge = p.isActive
-                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 800; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-success-border);">Yes</span>`
-                : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 800; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-danger-border);">No</span>`;
+                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-success-border);">Yes</span>`
+                : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-danger-border);">No</span>`;
 
             const geoBadge = p.geoFenceRequired
                 ? `<span style="background: var(--k-accent-soft); color: var(--k-accent-text); padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; margin-right: 2px;">Geo</span>`
@@ -3691,13 +3691,13 @@ function renderParsedEmployeeTypePreview(fileName, sheetName, records, errors = 
     if (parsedEmployeeTypeTableBody) {
         parsedEmployeeTypeTableBody.innerHTML = records.map((t, idx) => {
             const activeBadge = t.isActive
-                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 800; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-success-border);">Yes</span>`
-                : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 800; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-danger-border);">No</span>`;
+                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-success-border);">Yes</span>`
+                : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; border: 1px solid var(--k-danger-border);">No</span>`;
 
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: var(--k-violet-text);">${escapeHtml(t.categoryCode)}</td>
+                    <td style="font-family: monospace; font-weight: 700; color: var(--k-violet-text);">${escapeHtml(t.categoryCode)}</td>
                     <td style="font-weight: 700; color: var(--k-text);">${escapeHtml(t.categoryName)}</td>
                     <td>
                         <span style="font-size: 0.75rem; font-weight: 700; background: var(--k-violet-soft); color: var(--k-violet-text); padding: 2px 8px; border-radius: 6px;">
@@ -3846,7 +3846,7 @@ function renderParsedEmployeeFinancePreview(fileName, sheetName, records, errors
         parsedEmployeeFinanceTableBody.innerHTML = records.map((r, idx) => {
             const isPrimary = r.Is_Primary === 'Yes' || r.isPrimary === true;
             const isPrimaryBadge = isPrimary
-                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 800; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-success-border);">Primary</span>`
+                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-success-border);">Primary</span>`
                 : `<span style="color: var(--k-muted); background: var(--k-subtle); font-weight: 600; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem;">Secondary</span>`;
 
             const uanPill = (r.UAN === 'Yes' || r.uanApplicable)
@@ -3869,7 +3869,7 @@ function renderParsedEmployeeFinancePreview(fileName, sheetName, records, errors
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: var(--k-info-text);">${escapeHtml(r.Employee_ID || r.employeeId)}</td>
+                    <td style="font-family: monospace; font-weight: 700; color: var(--k-info-text);">${escapeHtml(r.Employee_ID || r.employeeId)}</td>
                     <td>
                         <strong style="color: var(--k-text);">${escapeHtml(r.Account_Holder_Name || r.accountHolderName)}</strong>
                     </td>
@@ -4018,12 +4018,12 @@ function renderParsedEpfoMasterPreview(fileName, sheetName, records, errors = []
 
             const kycStatus = r['KYC Status'] || r.kyc?.overallStatus || 'PENDING';
             const kycPill = kycStatus === 'VERIFIED'
-                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 800; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-success-border);">Verified</span>`
+                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-success-border);">Verified</span>`
                 : `<span style="color: var(--k-warning-text); background: var(--k-warning-soft); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-warning-border);">${escapeHtml(kycStatus)}</span>`;
 
             const uanVerify = r['UAN Verification Status'] || r.verification?.status || 'PENDING';
             const verifyPill = uanVerify === 'SUCCESS'
-                ? `<span style="color: var(--k-accent-text); background: var(--k-accent-soft); font-weight: 800; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">SUCCESS</span>`
+                ? `<span style="color: var(--k-accent-text); background: var(--k-accent-soft); font-weight: 700; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">SUCCESS</span>`
                 : `<span style="color: var(--k-muted); background: var(--k-subtle); font-weight: 600; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">${escapeHtml(uanVerify)}</span>`;
 
             const epsBadge = (r['EPS Applicable'] === 'Yes' || r.isEpsApplicable)
@@ -4036,7 +4036,7 @@ function renderParsedEpfoMasterPreview(fileName, sheetName, records, errors = []
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: var(--k-violet-text);">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
+                    <td style="font-family: monospace; font-weight: 700; color: var(--k-violet-text);">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
                     <td style="font-family: monospace; font-weight: 700; color: var(--k-text);">${escapeHtml(uan)}</td>
                     <td>
                         <code style="font-size: 0.75rem; color: var(--k-text-2);">${escapeHtml(memberId)}</code>
@@ -4136,7 +4136,7 @@ async function renderOnboardingEpfoMasterTable() {
                         <i data-lucide="shield-check" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div>
-                        <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0;">EPFO / PF Statutory Master Console</h2>
+                        <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--k-text); margin: 0;">EPFO / PF Statutory Master Console</h2>
                         <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
                             Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: var(--k-violet-text); font-weight: 700;">organizations/{orgId}/employee_pf_details/{employeeId}</code>
                         </p>
@@ -4259,11 +4259,11 @@ function renderParsedEsicMasterPreview(fileName, sheetName, records, errors = []
             const verified = r['Insurance Number Verified'] === 'Yes' || r.isInsuranceNumberVerified === true;
 
             const ipPill = ipStatus === 'ACTIVE'
-                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 800; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-success-border);">Active</span>`
+                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-success-border);">Active</span>`
                 : `<span style="color: var(--k-text-2); background: var(--k-subtle); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-border);">${escapeHtml(ipStatus)}</span>`;
 
             const aadhaarPill = aadhaar === 'VERIFIED'
-                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 800; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem;">Verified</span>`
+                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem;">Verified</span>`
                 : `<span style="color: var(--k-danger-text); background: var(--k-danger-soft); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem;">${escapeHtml(aadhaar)}</span>`;
 
             const familyPill = (family === 'VERIFIED' || family === 'SUBMITTED')
@@ -4271,13 +4271,13 @@ function renderParsedEsicMasterPreview(fileName, sheetName, records, errors = []
                 : `<span style="color: var(--k-warning-text); background: var(--k-warning-soft); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem;">${escapeHtml(family)}</span>`;
 
             const verifyPill = verified
-                ? `<span style="color: var(--k-info-text); background: var(--k-info-soft); font-weight: 800; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">VERIFIED</span>`
+                ? `<span style="color: var(--k-info-text); background: var(--k-info-soft); font-weight: 700; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">VERIFIED</span>`
                 : `<span style="color: var(--k-muted); background: var(--k-subtle); font-weight: 600; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">UNVERIFIED</span>`;
 
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: var(--k-info-text);">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
+                    <td style="font-family: monospace; font-weight: 700; color: var(--k-info-text);">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
                     <td style="font-family: monospace; font-weight: 700; color: var(--k-text);">${escapeHtml(ipNumber)}</td>
                     <td><code style="font-size: 0.75rem; color: var(--k-text-2);">${escapeHtml(employerCode)}</code></td>
                     <td style="font-size: 0.75rem; color: var(--k-text-2);">${escapeHtml(doj)}</td>
@@ -4375,7 +4375,7 @@ async function renderOnboardingEsicMasterTable() {
                         <i data-lucide="cross" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div>
-                        <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0;">ESIC &amp; Medical Insurance Statutory Console</h2>
+                        <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--k-text); margin: 0;">ESIC &amp; Medical Insurance Statutory Console</h2>
                         <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
                             Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: var(--k-info-text); font-weight: 700;">organizations/{orgId}/employee_esic_details/{employeeId}</code>
                         </p>
@@ -4429,7 +4429,7 @@ async function renderOnboardingEsicMasterTable() {
                                     </span>
                                 </td>
                                 <td>
-                                    <span style="font-size: 0.7rem; font-weight: 800; color: ${r.isInsuranceNumberVerified ? 'var(--k-success-text)' : 'var(--k-warning-text)'};">
+                                    <span style="font-size: 0.7rem; font-weight: 700; color: ${r.isInsuranceNumberVerified ? 'var(--k-success-text)' : 'var(--k-warning-text)'};">
                                         ${r.isInsuranceNumberVerified ? 'Verified' : 'Pending'}
                                     </span>
                                 </td>
@@ -4511,17 +4511,17 @@ function renderParsedPtMasterPreview(fileName, sheetName, records, errors = []) 
             const isActive = r['Active'] === 'Yes' || r.isActive === true;
 
             const activePill = isActive
-                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 800; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-success-border);">Active</span>`
+                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-success-border);">Active</span>`
                 : `<span style="color: var(--k-text-2); background: var(--k-subtle); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-border);">Inactive</span>`;
 
             const ptAppPill = isPt
-                ? `<span style="color: var(--k-info-text); background: var(--k-info-soft); font-weight: 800; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">Yes</span>`
+                ? `<span style="color: var(--k-info-text); background: var(--k-info-soft); font-weight: 700; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">Yes</span>`
                 : `<span style="color: var(--k-muted); background: var(--k-subtle); font-weight: 600; padding: 2px 6px; border-radius: 6px; font-size: 0.7rem;">No</span>`;
 
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: var(--k-violet-text);">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
+                    <td style="font-family: monospace; font-weight: 700; color: var(--k-violet-text);">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
                     <td style="font-weight: 700; color: var(--k-text);">${escapeHtml(stateName)}</td>
                     <td><code style="font-size: 0.75rem; color: var(--k-text-2);">${escapeHtml(regNo)}</code></td>
                     <td style="font-size: 0.72rem; color: var(--k-muted); font-family: monospace;">${escapeHtml(slab)}</td>
@@ -4620,7 +4620,7 @@ async function renderOnboardingPtMasterTable() {
                         <i data-lucide="scale" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div>
-                        <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0;">Professional Tax (PT) Statutory Master Console</h2>
+                        <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--k-text); margin: 0;">Professional Tax (PT) Statutory Master Console</h2>
                         <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
                             Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: var(--k-violet-text); font-weight: 700;">organizations/{orgId}/employee_pt_details/{employeeId}</code>
                         </p>
@@ -4664,7 +4664,7 @@ async function renderOnboardingPtMasterTable() {
                                     </span>
                                 </td>
                                 <td>
-                                    <span style="font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: ${r.isActive !== false ? 'var(--k-success-soft)' : 'var(--k-subtle)'}; color: ${r.isActive !== false ? 'var(--k-success-text)' : 'var(--k-muted)'};">
+                                    <span style="font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: ${r.isActive !== false ? 'var(--k-success-soft)' : 'var(--k-subtle)'}; color: ${r.isActive !== false ? 'var(--k-success-text)' : 'var(--k-muted)'};">
                                         ${r.isActive !== false ? 'Active' : 'Inactive'}
                                     </span>
                                 </td>
@@ -4748,7 +4748,7 @@ function renderParsedLwfMasterPreview(fileName, sheetName, records, errors = [])
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: var(--k-accent-text);">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
+                    <td style="font-family: monospace; font-weight: 700; color: var(--k-accent-text);">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
                     <td style="font-weight: 700; color: var(--k-text);">${escapeHtml(stateName)}</td>
                     <td><code style="font-size: 0.75rem; color: var(--k-text-2);">${escapeHtml(regNo)}</code></td>
                     <td style="font-weight: 700; font-family: monospace; color: var(--k-success-text);">₹${ee}</td>
@@ -4846,7 +4846,7 @@ async function renderOnboardingLwfMasterTable() {
                         <i data-lucide="shield-check" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div>
-                        <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0;">Labour Welfare Fund (LWF) Statutory Master Console</h2>
+                        <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--k-text); margin: 0;">Labour Welfare Fund (LWF) Statutory Master Console</h2>
                         <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
                             Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: var(--k-accent-text); font-weight: 700;">organizations/{orgId}/employee_lwf_details/{employeeId}</code>
                         </p>
@@ -4885,10 +4885,10 @@ async function renderOnboardingLwfMasterTable() {
                                 <td style="font-size: 0.74rem; font-weight: 700; color: var(--k-accent-text);">${escapeHtml(r.frequency || 'Annual')}</td>
                                 <td style="font-family: monospace; font-weight: 700; color: var(--k-success-text);">₹${Number(r.employeeContribution || 0).toFixed(2)}</td>
                                 <td style="font-family: monospace; font-weight: 700; color: var(--k-accent-text);">₹${Number(r.employerContribution || 0).toFixed(2)}</td>
-                                <td style="font-family: monospace; font-weight: 800; color: var(--k-text);">₹${(Number(r.employeeContribution || 0) + Number(r.employerContribution || 0)).toFixed(2)}</td>
+                                <td style="font-family: monospace; font-weight: 700; color: var(--k-text);">₹${(Number(r.employeeContribution || 0) + Number(r.employerContribution || 0)).toFixed(2)}</td>
                                 <td style="font-size: 0.74rem; color: var(--k-success-text); font-weight: 700;">${escapeHtml(r.deductionSchedule?.nextDeduction || '—')}</td>
                                 <td>
-                                    <span style="font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: ${r.isLwfApplicable !== false ? 'var(--k-success-soft)' : 'var(--k-subtle)'}; color: ${r.isLwfApplicable !== false ? 'var(--k-success-text)' : 'var(--k-muted)'};">
+                                    <span style="font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: ${r.isLwfApplicable !== false ? 'var(--k-success-soft)' : 'var(--k-subtle)'}; color: ${r.isLwfApplicable !== false ? 'var(--k-success-text)' : 'var(--k-muted)'};">
                                         ${r.isLwfApplicable !== false ? 'Active' : 'Exempt'}
                                     </span>
                                 </td>
@@ -4981,7 +4981,7 @@ function renderParsedNpsMasterPreview(fileName, sheetName, records, errors = [])
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: var(--k-accent-text);">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
+                    <td style="font-family: monospace; font-weight: 700; color: var(--k-accent-text);">${escapeHtml(r['Employee ID'] || r.employeeId)}</td>
                     <td><code style="font-size: 0.75rem; color: var(--k-success-text); font-weight: 700;">${escapeHtml(pran)}</code></td>
                     <td style="font-size: 0.75rem; font-weight: 700; color: ${status === 'ACTIVE' ? 'var(--k-success-text)' : 'var(--k-muted)'};">${escapeHtml(status)}</td>
                     <td style="font-size: 0.75rem; color: var(--k-text); font-weight: 600;">${escapeHtml(cra)}</td>
@@ -5084,7 +5084,7 @@ async function renderOnboardingNpsMasterTable() {
                         <i data-lucide="piggy-bank" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div>
-                        <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0;">National Pension System (NPS) Statutory Master Console</h2>
+                        <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--k-text); margin: 0;">National Pension System (NPS) Statutory Master Console</h2>
                         <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
                             Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: var(--k-success-text); font-weight: 700;">organizations/{orgId}/employee_nps_details/{employeeId}</code>
                         </p>
@@ -5134,15 +5134,15 @@ async function renderOnboardingNpsMasterTable() {
                                     </td>
                                     <td style="font-family: monospace; font-weight: 700; color: var(--k-success-text);">${escapeHtml(ee)}</td>
                                     <td style="font-family: monospace; font-weight: 700; color: var(--k-accent-text);">${escapeHtml(er)}</td>
-                                    <td style="font-family: monospace; font-weight: 800; color: var(--k-text);">₹${ytd}</td>
+                                    <td style="font-family: monospace; font-weight: 700; color: var(--k-text);">₹${ytd}</td>
                                     <td style="font-size: 0.74rem; color: var(--k-text-2);">${escapeHtml(r.nomineeStatus || 'SUBMITTED')}</td>
                                     <td>
-                                        <span style="font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: ${kyc === 'VERIFIED' ? 'var(--k-success-soft)' : 'var(--k-warning-soft)'}; color: ${kyc === 'VERIFIED' ? 'var(--k-success-text)' : 'var(--k-warning-text)'};">
+                                        <span style="font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: ${kyc === 'VERIFIED' ? 'var(--k-success-soft)' : 'var(--k-warning-soft)'}; color: ${kyc === 'VERIFIED' ? 'var(--k-success-text)' : 'var(--k-warning-text)'};">
                                             ${escapeHtml(kyc)}
                                         </span>
                                     </td>
                                     <td>
-                                        <span style="font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: ${r.isNpsApplicable !== false ? 'var(--k-success-soft)' : 'var(--k-subtle)'}; color: ${r.isNpsApplicable !== false ? 'var(--k-success-text)' : 'var(--k-muted)'};">
+                                        <span style="font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: ${r.isNpsApplicable !== false ? 'var(--k-success-soft)' : 'var(--k-subtle)'}; color: ${r.isNpsApplicable !== false ? 'var(--k-success-text)' : 'var(--k-muted)'};">
                                             ${r.isNpsApplicable !== false ? (r.npsAccountStatus || 'Active') : 'Exempt'}
                                         </span>
                                     </td>
@@ -5253,18 +5253,18 @@ function renderParsedGratuityMasterPreview(fileName, sheetName, records, errors 
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: var(--k-accent-text);">${escapeHtml(empId)}</td>
+                    <td style="font-family: monospace; font-weight: 700; color: var(--k-accent-text);">${escapeHtml(empId)}</td>
                     <td style="font-family: monospace; font-size: 0.76rem;">${escapeHtml(doj)}</td>
                     <td style="font-family: monospace; font-size: 0.76rem; color: ${doe !== '—' ? 'var(--k-warning-text)' : 'var(--k-muted)'};">${escapeHtml(doe)}</td>
                     <td style="font-weight: 600;">${tenure} yrs</td>
                     <td style="font-weight: 700; color: var(--k-text);">${completed}</td>
                     <td>
-                        <span style="font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: ${eligBg}; color: ${eligColor};">
+                        <span style="font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: ${eligBg}; color: ${eligColor};">
                             ${escapeHtml(eligStatus)}
                         </span>
                     </td>
                     <td style="font-weight: 700; font-family: monospace; color: var(--k-text);">₹${Number(eligibleSal).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
-                    <td style="font-weight: 800; font-family: monospace; color: var(--k-success-text);">₹${Number(accrued).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+                    <td style="font-weight: 700; font-family: monospace; color: var(--k-success-text);">₹${Number(accrued).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
                     <td style="font-size: 0.74rem; color: var(--k-text-2);">${escapeHtml(formula)}</td>
                     <td style="font-size: 0.72rem; font-weight: 600;">${escapeHtml(nominee)}</td>
                     <td>
@@ -5366,7 +5366,7 @@ async function renderOnboardingGratuityMasterTable() {
                         <i data-lucide="award" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div>
-                        <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0;">Payment of Gratuity Act, 1972 Statutory Master Console</h2>
+                        <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--k-text); margin: 0;">Payment of Gratuity Act, 1972 Statutory Master Console</h2>
                         <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
                             Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: var(--k-violet-text); font-weight: 700;">organizations/{orgId}/employee_gratuity_details/{employeeId}</code>
                         </p>
@@ -5427,20 +5427,20 @@ async function renderOnboardingGratuityMasterTable() {
                                         <span style="color: ${r.dateOfExit ? 'var(--k-warning-text)' : 'var(--k-muted)'};">DOE: ${escapeHtml(r.dateOfExit || 'Active')}</span>
                                     </td>
                                     <td style="font-weight: 600;">${r.continuousServiceYears !== undefined ? r.continuousServiceYears : 0} Years</td>
-                                    <td style="font-weight: 800; color: var(--k-text);">${r.completedYearsForGratuity || r.completedYears || 0}</td>
+                                    <td style="font-weight: 700; color: var(--k-text);">${r.completedYearsForGratuity || r.completedYears || 0}</td>
                                     <td style="font-family: monospace; font-weight: 700;">₹${Number(wages).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
-                                    <td style="font-family: monospace; font-weight: 800; color: var(--k-success-text);">₹${Number(accrued).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+                                    <td style="font-family: monospace; font-weight: 700; color: var(--k-success-text);">₹${Number(accrued).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
                                     <td style="font-size: 0.74rem; color: var(--k-text-2);">${escapeHtml(r.calculationBasis || '15/26 Formula')}</td>
                                     <td style="font-size: 0.74rem; font-weight: 600; color: ${r.nomineeStatus === 'VERIFIED' ? 'var(--k-success-text)' : 'var(--k-warning-text)'};">
                                         ${escapeHtml(r.nomineeStatus || 'VERIFIED')}
                                     </td>
                                     <td>
-                                        <span style="font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: ${eligBg}; color: ${eligColor};">
+                                        <span style="font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: ${eligBg}; color: ${eligColor};">
                                             ${escapeHtml(elig)}
                                         </span>
                                     </td>
                                     <td>
-                                        <span style="font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: ${payBg}; color: ${payColor};">
+                                        <span style="font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: ${payBg}; color: ${payColor};">
                                             ${escapeHtml(pStatus)}
                                         </span>
                                     </td>
@@ -5553,7 +5553,7 @@ function renderParsedSalaryStructurePreview(fileName, sheetName, records, firest
         parsedSalaryStructureTableBody.innerHTML = records.map((r, idx) => {
             const isActive = r.Active === true || r.Active === 'Yes' || r.Active === 'true';
             const statusBadge = isActive
-                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 800; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-success-border);">Active</span>`
+                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-success-border);">Active</span>`
                 : `<span style="color: var(--k-muted); background: var(--k-subtle); font-weight: 600; padding: 2px 6px; border-radius: 9999px; font-size: 0.7rem;">Inactive</span>`;
 
             const amtDisplay = (r.Amount !== null && r.Amount !== undefined && r.Amount !== '') 
@@ -5570,7 +5570,7 @@ function renderParsedSalaryStructurePreview(fileName, sheetName, records, firest
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: var(--k-info-text);">${escapeHtml(r.Employee_ID || r.employeeId)}</td>
+                    <td style="font-family: monospace; font-weight: 700; color: var(--k-info-text);">${escapeHtml(r.Employee_ID || r.employeeId)}</td>
                     <td style="font-size: 0.78rem; font-weight: 600; color: var(--k-text-2);">${escapeHtml(r.Effective_From || r.effectiveFrom)}</td>
                     <td>
                         <strong style="color: var(--k-text); font-family: monospace; font-size: 0.78rem;">${escapeHtml(r.Salary_Structure_Code || r.salaryStructureCode)}</strong>
@@ -5587,7 +5587,7 @@ function renderParsedSalaryStructurePreview(fileName, sheetName, records, firest
                             ${escapeHtml(r.Calculation_Basis || r.calculationBasis)}
                         </span>
                     </td>
-                    <td style="text-align: right; font-family: monospace; font-weight: 800; color: var(--k-success-text);">${escapeHtml(compVal)}</td>
+                    <td style="text-align: right; font-family: monospace; font-weight: 700; color: var(--k-success-text);">${escapeHtml(compVal)}</td>
                     <td style="text-align: center;">${statusBadge}</td>
                 </tr>
             `;
@@ -5818,7 +5818,7 @@ function renderParsedAttributesPreview(fileName, sheetName, data) {
                     <td style="font-weight: 700; color: var(--text-muted);">${index + 1}</td>
                     <td>
                         <strong style="color: var(--k-text);">${attr.key}</strong>
-                        ${attr.required ? '<span style="color: var(--danger); font-weight: 800;">*</span>' : ''}
+                        ${attr.required ? '<span style="color: var(--danger); font-weight: 700;">*</span>' : ''}
                     </td>
                     <td>${displayVal}</td>
                     <td>${statusPill}</td>
@@ -6114,7 +6114,7 @@ function renderParsedHolidayCalendarPreview(fileName, sheetName, records, firest
                         <strong style="color: var(--k-text); font-family: monospace; font-size: 0.78rem;">${escapeHtml(r.Holiday_Calendar_Code || r.calendarCode)}</strong>
                     </td>
                     <td>
-                        <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; background: var(--k-subtle); color: var(--k-text-2);">
+                        <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; background: var(--k-subtle); color: var(--k-text-2);">
                             ${escapeHtml(r.Location_Code || r.locationCode)}
                         </span>
                     </td>
@@ -6130,17 +6130,17 @@ function renderParsedHolidayCalendarPreview(fileName, sheetName, records, firest
                         </span>
                     </td>
                     <td style="text-align: center;">
-                        <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; background: ${isOpt ? 'var(--k-warning-soft); color: var(--k-warning-text);' : '#f1f5f9; color: var(--k-muted);'}">
+                        <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; background: ${isOpt ? 'var(--k-warning-soft); color: var(--k-warning-text);' : '#f1f5f9; color: var(--k-muted);'}">
                             ${isOpt ? 'FLOATING' : 'MANDATORY'}
                         </span>
                     </td>
                     <td style="text-align: center;">
-                        <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; background: ${isPaid ? 'var(--k-success-soft); color: var(--k-success-text);' : '#fee2e2; color: var(--k-danger-text);'}">
+                        <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; background: ${isPaid ? 'var(--k-success-soft); color: var(--k-success-text);' : '#fee2e2; color: var(--k-danger-text);'}">
                             ${isPaid ? 'PAID' : 'UNPAID'}
                         </span>
                     </td>
                     <td style="text-align: center;">
-                        <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; background: ${isAct ? 'var(--k-success-soft); color: var(--k-success-text);' : '#f1f5f9; color: var(--k-muted);'}">
+                        <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; background: ${isAct ? 'var(--k-success-soft); color: var(--k-success-text);' : '#f1f5f9; color: var(--k-muted);'}">
                             ${isAct ? 'ACTIVE' : 'INACTIVE'}
                         </span>
                     </td>
@@ -6266,10 +6266,10 @@ function renderParsedStatutoryCompliancePreview(fileName, sheetName, records, fi
             return `
                 <tr style="border-bottom: 1px solid var(--border);">
                     <td style="color: var(--text-muted); font-size: 0.75rem;">${idx + 1}</td>
-                    <td style="font-family: monospace; font-weight: 800; color: var(--k-accent-text);">${r.Compliance_Code}</td>
+                    <td style="font-family: monospace; font-weight: 700; color: var(--k-accent-text);">${r.Compliance_Code}</td>
                     <td style="font-weight: 700; color: var(--k-text);">${r.Compliance_Name}</td>
                     <td style="text-align: center;">
-                        <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; background: ${r.Applicable ? 'var(--k-success-soft)' : 'var(--k-subtle)'}; color: ${r.Applicable ? 'var(--k-success-text)' : 'var(--k-muted)'};">
+                        <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; background: ${r.Applicable ? 'var(--k-success-soft)' : 'var(--k-subtle)'}; color: ${r.Applicable ? 'var(--k-success-text)' : 'var(--k-muted)'};">
                             ${r.Applicable ? 'YES' : 'NO'}
                         </span>
                     </td>
@@ -6279,7 +6279,7 @@ function renderParsedStatutoryCompliancePreview(fileName, sheetName, records, fi
                     <td style="font-weight: 700; color: var(--k-text-2);">${typeof r.Wage_Ceiling_or_Rule === 'number' ? `₹${r.Wage_Ceiling_or_Rule.toLocaleString('en-IN')}` : r.Wage_Ceiling_or_Rule}</td>
                     <td style="font-weight: 700; color: var(--k-accent-text);">${eeRate}</td>
                     <td style="font-weight: 700; color: var(--k-success-text);">${erRate}</td>
-                    <td style="text-align: center; font-weight: 800; color: var(--k-text);">${r.Due_Date_Day}th</td>
+                    <td style="text-align: center; font-weight: 700; color: var(--k-text);">${r.Due_Date_Day}th</td>
                 </tr>
             `;
         }).join('');
@@ -6466,11 +6466,11 @@ function renderParsedRolePermissionPreview(fileName, sheetName, records, firesto
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${i + 1}</td>
-                    <td style="font-weight: 800; font-family: monospace; color: ${isRole ? 'var(--k-accent-text)' : '#be185d'};">
+                    <td style="font-weight: 700; font-family: monospace; color: ${isRole ? 'var(--k-accent-text)' : '#be185d'};">
                         ${r.Role_Code_or_Employee_Code}
                     </td>
                     <td>
-                        <span style="font-size: 0.7rem; padding: 2px 6px; border-radius: 6px; font-weight: 800; ${isRole ? 'background: var(--k-info-soft); color: var(--k-accent-text);' : 'background: var(--k-danger-soft); color: #9d174d;'}">
+                        <span style="font-size: 0.7rem; padding: 2px 6px; border-radius: 6px; font-weight: 700; ${isRole ? 'background: var(--k-info-soft); color: var(--k-accent-text);' : 'background: var(--k-danger-soft); color: #9d174d;'}">
                             ${isRole ? 'BASE_ROLE' : 'OVERRIDE'}
                         </span>
                     </td>
@@ -6489,7 +6489,7 @@ function renderParsedRolePermissionPreview(fileName, sheetName, records, firesto
                     <td style="text-align: center;"><span style="font-size: 0.65rem; padding: 2px 4px; border-radius: 4px; ${badgeHelper(r.Reports_Module)}">${r.Reports_Module}</span></td>
                     <td style="text-align: center;"><span style="font-size: 0.65rem; padding: 2px 4px; border-radius: 4px; ${badgeHelper(r.Organization_Setup)}">${r.Organization_Setup}</span></td>
                     <td style="text-align: center;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: ${r.Active === 'Yes' ? 'var(--k-success-text)' : 'var(--k-danger-text)'};">${r.Active}</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: ${r.Active === 'Yes' ? 'var(--k-success-text)' : 'var(--k-danger-text)'};">${r.Active}</span>
                     </td>
                 </tr>
             `;
@@ -6700,7 +6700,7 @@ function renderParsedWorkflowRulesPreview(fileName, sheetName, records, workflow
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${i + 1}</td>
-                    <td style="font-weight: 800; font-family: monospace; color: var(--k-info-text);">
+                    <td style="font-weight: 700; font-family: monospace; color: var(--k-info-text);">
                         ${r.Workflow_Code}
                     </td>
                     <td>
@@ -6709,7 +6709,7 @@ function renderParsedWorkflowRulesPreview(fileName, sheetName, records, workflow
                         </span>
                     </td>
                     <td style="font-weight: 600;">${r.Transaction_Type}</td>
-                    <td style="text-align: center; font-weight: 800; color: var(--k-text);">${r.Step_No}</td>
+                    <td style="text-align: center; font-weight: 700; color: var(--k-text);">${r.Step_No}</td>
                     <td>
                         <span style="font-size: 0.72rem; padding: 2px 6px; border-radius: 6px; background: var(--k-info-soft); color: var(--k-info-text); font-weight: 700;">
                             ${r.Approver_Type}
@@ -6718,10 +6718,10 @@ function renderParsedWorkflowRulesPreview(fileName, sheetName, records, workflow
                     <td>${targetLabel}</td>
                     <td style="text-align: center; font-weight: 700;">${r.SLA_Hours}h</td>
                     <td style="text-align: center;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: ${r.Mandatory === 'Yes' ? 'var(--k-danger-text)' : 'var(--k-muted)'};">${r.Mandatory}</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: ${r.Mandatory === 'Yes' ? 'var(--k-danger-text)' : 'var(--k-muted)'};">${r.Mandatory}</span>
                     </td>
                     <td style="text-align: center;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: ${r.Active === 'Yes' ? 'var(--k-success-text)' : 'var(--k-danger-text)'};">${r.Active}</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: ${r.Active === 'Yes' ? 'var(--k-success-text)' : 'var(--k-danger-text)'};">${r.Active}</span>
                     </td>
                 </tr>
             `;
@@ -6956,7 +6956,7 @@ function renderParsedPayrollComponentPreview(fileName, sheetName, records, fires
             return `
                 <tr>
                     <td style="font-weight: 700; color: var(--text-muted);">${i + 1}</td>
-                    <td style="font-weight: 800; font-family: monospace; color: var(--k-accent-text);">${r.Component_Code}</td>
+                    <td style="font-weight: 700; font-family: monospace; color: var(--k-accent-text);">${r.Component_Code}</td>
                     <td style="font-weight: 600;">${r.Component_Name}</td>
                     <td>
                         <span style="font-size: 0.72rem; padding: 2px 8px; border-radius: 6px; font-weight: 700; ${typeBadge}">
@@ -6965,13 +6965,13 @@ function renderParsedPayrollComponentPreview(fileName, sheetName, records, fires
                     </td>
                     <td style="font-size: 0.8rem; color: var(--k-text-2);">${r.Calculation_Method}</td>
                     <td style="font-size: 0.8rem; font-weight: 700;">${valDisplay}</td>
-                    <td style="text-align: center; font-size: 0.75rem; font-weight: 800; color: ${r.Taxable === 'Yes' ? 'var(--k-success-text)' : 'var(--k-muted)'};">${r.Taxable}</td>
-                    <td style="text-align: center; font-size: 0.75rem; font-weight: 800; color: ${r.PF_Applicable === 'Yes' ? 'var(--k-accent-text)' : 'var(--k-muted)'};">${r.PF_Applicable}</td>
-                    <td style="text-align: center; font-size: 0.75rem; font-weight: 800; color: ${r.ESI_Applicable === 'Yes' ? 'var(--k-accent-text)' : 'var(--k-muted)'};">${r.ESI_Applicable}</td>
-                    <td style="text-align: center; font-size: 0.75rem; font-weight: 800; color: ${r.PT_Applicable === 'Yes' ? 'var(--k-accent-text)' : 'var(--k-muted)'};">${r.PT_Applicable}</td>
-                    <td style="text-align: center; font-size: 0.75rem; font-weight: 800; color: ${r.TDS_Applicable === 'Yes' ? 'var(--k-accent-text)' : 'var(--k-muted)'};">${r.TDS_Applicable}</td>
-                    <td style="text-align: center; font-size: 0.75rem; font-weight: 800; color: ${r.Prorate_On_LOP === 'Yes' ? 'var(--k-accent-text)' : 'var(--k-muted)'};">${r.Prorate_On_LOP}</td>
-                    <td style="text-align: center; font-size: 0.75rem; font-weight: 800; color: ${r.Active === 'Yes' ? 'var(--k-success-text)' : 'var(--k-danger-text)'};">${r.Active}</td>
+                    <td style="text-align: center; font-size: 0.75rem; font-weight: 700; color: ${r.Taxable === 'Yes' ? 'var(--k-success-text)' : 'var(--k-muted)'};">${r.Taxable}</td>
+                    <td style="text-align: center; font-size: 0.75rem; font-weight: 700; color: ${r.PF_Applicable === 'Yes' ? 'var(--k-accent-text)' : 'var(--k-muted)'};">${r.PF_Applicable}</td>
+                    <td style="text-align: center; font-size: 0.75rem; font-weight: 700; color: ${r.ESI_Applicable === 'Yes' ? 'var(--k-accent-text)' : 'var(--k-muted)'};">${r.ESI_Applicable}</td>
+                    <td style="text-align: center; font-size: 0.75rem; font-weight: 700; color: ${r.PT_Applicable === 'Yes' ? 'var(--k-accent-text)' : 'var(--k-muted)'};">${r.PT_Applicable}</td>
+                    <td style="text-align: center; font-size: 0.75rem; font-weight: 700; color: ${r.TDS_Applicable === 'Yes' ? 'var(--k-accent-text)' : 'var(--k-muted)'};">${r.TDS_Applicable}</td>
+                    <td style="text-align: center; font-size: 0.75rem; font-weight: 700; color: ${r.Prorate_On_LOP === 'Yes' ? 'var(--k-accent-text)' : 'var(--k-muted)'};">${r.Prorate_On_LOP}</td>
+                    <td style="text-align: center; font-size: 0.75rem; font-weight: 700; color: ${r.Active === 'Yes' ? 'var(--k-success-text)' : 'var(--k-danger-text)'};">${r.Active}</td>
                 </tr>
             `;
         }).join('');

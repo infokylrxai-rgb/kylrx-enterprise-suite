@@ -38,27 +38,27 @@
         .grid { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
 
         .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
-        .card-title { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 1.5rem; letter-spacing: 0.5px; }
+        .card-title { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none; margin-bottom: 1.5rem; letter-spacing: normal; }
 
         .leave-balance { display: grid; grid-template-columns: 1fr; gap: 1rem; }
         .balance-item { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; background: var(--bg); border-radius: 14px; border: 1px solid var(--border); text-align: center; }
-        .balance-label { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
-        .balance-val { font-size: 2.25rem; font-weight: 800; color: var(--k-accent-text); letter-spacing: -1px; line-height: 1; }
+        .balance-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none; margin-bottom: 8px; letter-spacing: normal; }
+        .balance-val { font-size: 2.25rem; font-weight: 700; color: var(--k-accent-text); letter-spacing: -1px; line-height: 1; }
 
         .form-group { margin-bottom: 1.5rem; }
-        .form-group label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; }
+        .form-group label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none; margin-bottom: 8px; }
         .form-group input, .form-group select, .form-group textarea {
             width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 1rem; color: var(--text); font-family: inherit; outline: none; font-weight: 500;
         }
         .form-group input:focus { border-color: var(--primary); background: var(--k-surface); }
 
-        .btn { width: 100%; padding: 14px; border-radius: 14px; background: var(--primary); color: var(--k-on-accent); font-weight: 800; border: none; cursor: pointer; transition: 0.3s; font-size: 1rem; }
+        .btn { width: 100%; padding: 14px; border-radius: 14px; background: var(--primary); color: var(--k-on-accent); font-weight: 700; border: none; cursor: pointer; transition: 0.3s; font-size: 1rem; }
         .btn:hover { transform: translateY(-2px); background: var(--k-accent); box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3); }
 
         table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-        th { text-align: left; color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; padding: 1rem; letter-spacing: 0.5px; }
+        th { text-align: left; color: var(--text-muted); font-size: 0.7rem; text-transform: none; padding: 1rem; letter-spacing: normal; }
         td { padding: 1rem; border-top: 1px solid var(--border); font-size: 0.875rem; font-weight: 500; }
-        .status-pill { padding: 4px 12px; border-radius: 100px; font-size: 0.7rem; font-weight: 800; }
+        .status-pill { padding: 4px 12px; border-radius: 100px; font-size: 0.7rem; font-weight: 700; }
         .status-approved { background: var(--k-success-soft); color: var(--k-success-text); }
         .status-pending { background: var(--k-warning-soft); color: var(--k-warning-text); }
         .status-rejected { background: var(--k-danger-soft); color: var(--k-danger-text); }
@@ -87,7 +87,7 @@
         .modal-icon-status.success { background: var(--k-success-soft); color: var(--k-success-text); }
         .modal-icon-status.info { background: var(--k-accent-soft); color: var(--k-accent-text); }
         
-        .modal-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .modal-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
         .modal-desc { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 2rem; line-height: 1.6; }
         .modal-btn { width: 100%; padding: 14px; border-radius: 14px; border: none; background: var(--primary); color: var(--k-on-accent); font-weight: 700; cursor: pointer; transition: 0.2s; }
         .modal-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
@@ -101,12 +101,12 @@
         .sidebar::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.1); border-radius: 10px; }
         .sidebar:hover::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.2); }
         .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; text-decoration: none; color: var(--k-accent-text); }
-        .logo-text { font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -1px; }
-        .nav-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin: 1.5rem 0 0.75rem 0.5rem; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -1px; }
+        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin: 1.5rem 0 0.75rem 0.5rem; }
         .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.875rem; border-radius: 14px; transition: 0.2s; margin-bottom: 4px; }
         .nav-link:hover, .nav-link.active { background: var(--k-accent-soft); color: var(--k-accent-text); }
         .profile-mini { margin-top: auto; background: var(--k-accent-soft); padding: 1rem; border-radius: 16px; display: flex; align-items: center; gap: 12px; }
-        .avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--k-on-accent); }
+        .avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--k-on-accent); }
         .profile-info { flex: 1; min-width: 0; }
         .profile-name { font-size: 0.875rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
         .profile-role { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
@@ -175,20 +175,20 @@
             <div class="container">
         <header class="header">
             <div>
-                <h1 style="font-size: 2.25rem; font-weight: 800; letter-spacing: -1px;">Leave & Time Off</h1>
+                <h1 style="font-size: 2.25rem; font-weight: 700; letter-spacing: -1px;">Leave & Time Off</h1>
             </div>
             <div style="text-align: right; display: flex; gap: 8px; justify-content: flex-end; align-items: center;">
                 <div id="backendStatusPill" style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: 0.3s;">
                     <span id="backendStatusDot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--k-success); display: inline-block; box-shadow: 0 0 8px #10b981;"></span>
                     <span id="backendStatusText">Firebase Backend Online</span>
                 </div>
-                <button class="btn btn-outline" style="width: auto; padding: 6px 14px; font-size: 0.75rem; border-radius: 100px; display: flex; align-items: center; gap: 6px; font-weight: 800; border: 1px solid var(--border); background: var(--k-surface); cursor: pointer; color: var(--text-muted);" onclick="const id=new URLSearchParams(window.location.search).get('id'); window.location.href=id ? 'employee-calendar.html?id='+id : 'employee-calendar.html';">
+                <button class="btn btn-outline" style="width: auto; padding: 6px 14px; font-size: 0.75rem; border-radius: 100px; display: flex; align-items: center; gap: 6px; font-weight: 700; border: 1px solid var(--border); background: var(--k-surface); cursor: pointer; color: var(--text-muted);" onclick="const id=new URLSearchParams(window.location.search).get('id'); window.location.href=id ? 'employee-calendar.html?id='+id : 'employee-calendar.html';">
                     <i data-lucide="calendar" size="14"></i> Holiday Calendar
                 </button>
-                <button class="btn btn-primary" id="btnOpenOptionalHolidayDrawer" type="button" style="width: auto; padding: 6px 14px; font-size: 0.75rem; border-radius: 100px; display: flex; align-items: center; gap: 6px; font-weight: 800; background: var(--k-accent); color: var(--k-on-accent); border: none; cursor: pointer;">
+                <button class="btn btn-primary" id="btnOpenOptionalHolidayDrawer" type="button" style="width: auto; padding: 6px 14px; font-size: 0.75rem; border-radius: 100px; display: flex; align-items: center; gap: 6px; font-weight: 700; background: var(--k-accent); color: var(--k-on-accent); border: none; cursor: pointer;">
                     <i data-lucide="sparkles" size="14"></i> Floating Holidays (<span id="optQuotaBadge">2/2</span>)
                 </button>
-                <div style="font-size: 0.8rem; font-weight: 800; color: var(--success); background: var(--k-success-soft); padding: 6px 12px; border-radius: 100px;">ANNUAL QUOTA: 24 DAYS</div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--success); background: var(--k-success-soft); padding: 6px 12px; border-radius: 100px;">ANNUAL QUOTA: 24 DAYS</div>
             </div>
         </header>
 
@@ -281,7 +281,7 @@
                         <i data-lucide="sparkles" size="20"></i>
                     </div>
                     <div>
-                        <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--text);">Floating Holiday Drawer</h3>
+                        <h3 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--text);">Floating Holiday Drawer</h3>
                         <p style="font-size: 0.75rem; color: var(--text-muted); margin: 2px 0 0 0;">Select and claim against your annual optional holiday quota</p>
                     </div>
                 </div>
@@ -290,7 +290,7 @@
             
             <div style="background: var(--k-danger-soft); border: 1px solid var(--k-danger-border); border-radius: 14px; padding: 10px 14px; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 0.8rem; font-weight: 700; color: #9d174d;">Annual Floating Quota</span>
-                <span style="font-size: 0.875rem; font-weight: 800; color: var(--k-danger-text);" id="optDrawerQuotaText">2 / 2 Days Available</span>
+                <span style="font-size: 0.875rem; font-weight: 700; color: var(--k-danger-text);" id="optDrawerQuotaText">2 / 2 Days Available</span>
             </div>
 
             <div id="optionalHolidayListContainer" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem;">
@@ -528,12 +528,12 @@
                 container.innerHTML = holidays.map(h => `
                     <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: ${h.isClaimed ? 'var(--k-success-soft)' : 'var(--bg)'};">
                         <div>
-                            <div style="font-weight: 800; font-size: 0.875rem; color: var(--text);">${h.holidayName}</div>
+                            <div style="font-weight: 700; font-size: 0.875rem; color: var(--text);">${h.holidayName}</div>
                             <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600;">${h.holidayDate} • ${h.holidayType || 'Restricted'}</div>
                         </div>
                         <div>
                             ${h.isClaimed ? `
-                                <span style="display: inline-block; padding: 4px 10px; border-radius: 100px; font-size: 0.7rem; font-weight: 800; background: var(--k-success-soft); color: var(--k-success-text);">
+                                <span style="display: inline-block; padding: 4px 10px; border-radius: 100px; font-size: 0.7rem; font-weight: 700; background: var(--k-success-soft); color: var(--k-success-text);">
                                     CLAIMED
                                 </span>
                             ` : `

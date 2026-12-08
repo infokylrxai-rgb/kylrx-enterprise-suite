@@ -802,7 +802,7 @@
                     <span style="font-size: 0.85rem; font-weight: 700; color: var(--k-text-2);">
                         Configured Units: <strong>${rules.length}</strong>
                     </span>
-                    <span style="font-size: 0.72rem; background: var(--k-success-soft); color: var(--k-success-text); font-weight: 800; padding: 2px 8px; border-radius: 9999px;">
+                    <span style="font-size: 0.72rem; background: var(--k-success-soft); color: var(--k-success-text); font-weight: 700; padding: 2px 8px; border-radius: 9999px;">
                         ${rules.filter(r => r.isActive).length} Active
                     </span>
                 </div>
@@ -895,7 +895,7 @@
                     </div>
 
                     <div style="margin-top: 14px;">
-                        <div style="font-size: 0.74rem; font-weight: 700; color: var(--k-muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px;">
+                        <div style="font-size: 0.74rem; font-weight: 700; color: var(--k-muted); text-transform: none; letter-spacing: normal; margin-bottom: 8px;">
                             Employee types this unit may hire
                         </div>
                         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
@@ -932,7 +932,7 @@
             <div class="modal" style="background: var(--k-surface); border-radius: 24px; padding: 2rem; max-width: 580px; width: 92%; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); border: 1px solid var(--k-border); position: relative;">
                 <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--k-border); padding-bottom: 1rem; margin-bottom: 1.25rem;">
                     <div>
-                        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;" id="buModalTitle">Add Business Unit</h2>
+                        <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0;" id="buModalTitle">Add Business Unit</h2>
                         <p style="font-size: 0.8rem; color: var(--k-muted); margin: 3px 0 0;">Ingest and store business unit</p>
                     </div>
                     <button type="button" onclick="window.KylrxBuRules.closeBuModal()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--k-muted);">
@@ -948,18 +948,18 @@
 
                     <!-- Field 1: Business_Unit_Code -->
                     <div style="margin-bottom: 1rem;">
-                        <label style="display: block; font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; margin-bottom: 4px;">
+                        <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none; margin-bottom: 4px;">
                             1. Business Unit Code (Business_Unit_Code) *
                         </label>
                         <input type="text" id="buModalCode" required placeholder="e.g. BU_CORP_01 or BU-TECH" 
-                            style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--k-border); font-family: monospace; font-size: 0.9rem; font-weight: 700; text-transform: uppercase; outline: none; box-sizing: border-box;"
+                            style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--k-border); font-family: monospace; font-size: 0.9rem; font-weight: 700; text-transform: none; outline: none; box-sizing: border-box;"
                         />
                         <span style="font-size: 0.7rem; color: var(--k-muted); margin-top: 2px; display: block;">Primary document key under organizations/{orgId}/business_units</span>
                     </div>
 
                     <!-- Field 2: Business_Unit_Name -->
                     <div style="margin-bottom: 1rem;">
-                        <label style="display: block; font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; margin-bottom: 4px;">
+                        <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none; margin-bottom: 4px;">
                             2. Business Unit Name (Business_Unit_Name) *
                         </label>
                         <input type="text" id="buModalName" required placeholder="e.g. Corporate Operations" 
@@ -969,7 +969,7 @@
 
                     <!-- Field 3: Head_Employee_ID with Dynamic Head Selection -->
                     <div style="margin-bottom: 1rem;">
-                        <label style="display: block; font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; margin-bottom: 4px;">
+                        <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none; margin-bottom: 4px;">
                             3. BU Head (Head_Employee_ID)
                         </label>
                         <select id="buModalHeadSelect" 
@@ -982,7 +982,7 @@
 
                     <!-- Field 4: Active Status -->
                     <div style="margin-bottom: 1.25rem;">
-                        <label style="display: block; font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; margin-bottom: 4px;">
+                        <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none; margin-bottom: 4px;">
                             4. Active Status (Active: Yes / No) *
                         </label>
                         <select id="buModalActive" 
@@ -995,7 +995,7 @@
 
                     <!-- PRD §10: Permitted Employee Types -->
                     <div style="margin-bottom: 1.5rem; background: var(--k-subtle); padding: 12px 16px; border-radius: 14px; border: 1px solid var(--k-border);">
-                        <label style="display: block; font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; margin-bottom: 8px;">
+                        <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none; margin-bottom: 8px;">
                             Permitted Employee Types
                         </label>
                         <div id="buModalTypesContainer" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>

@@ -132,18 +132,18 @@
                     </div>
                     <div>
                         <div style="display: flex; align-items: center; gap: 8px;">
-                            <h4 style="margin: 0; font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">Gratuity &amp; Long-Term Benefits</h4>
+                            <h4 style="margin: 0; font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; color: #ffffff;">Gratuity &amp; Long-Term Benefits</h4>
                             <span style="font-size: 0.65rem; background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px; font-family: monospace; font-weight: 700;">18 Attributes Validated</span>
                         </div>
                         <p style="margin: 2px 0 0 0; font-size: 0.73rem; color: #ffffff;">Payment of Gratuity Act, 1972 • Section 10(10) Statutory Vesting &amp; Decentro Fabric Settlement</p>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
-                    <span id="gratuityEligibilityHeaderBadge" style="padding: 4px 12px; border-radius: 9999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; background: ${eligBadge.bg}; color: ${eligBadge.color}; border: 1px solid ${eligBadge.border}; display: inline-flex; align-items: center; gap: 5px;">
+                    <span id="gratuityEligibilityHeaderBadge" style="padding: 4px 12px; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; text-transform: none; background: ${eligBadge.bg}; color: ${eligBadge.color}; border: 1px solid ${eligBadge.border}; display: inline-flex; align-items: center; gap: 5px;">
                         <i data-lucide="${eligBadge.icon || 'check-circle'}" style="width: 12px; height: 12px;"></i>
                         <span>${eligBadge.label}</span>
                     </span>
-                    <button type="button" id="btnRecalculateGratuity" class="btn" style="background: var(--k-surface); color: #3730a3; font-size: 0.76rem; font-weight: 800; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.2s ease;">
+                    <button type="button" id="btnRecalculateGratuity" class="btn" style="background: var(--k-surface); color: #3730a3; font-size: 0.76rem; font-weight: 700; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.2s ease;">
                         <i data-lucide="refresh-cw" style="width: 12px; height: 12px;"></i>
                         <span>Recalculate</span>
                     </button>
@@ -154,22 +154,22 @@
             <div style="padding: 1.25rem;">
                 <!-- 1. Service Tenure & Statutory Eligibility Matrix (4 Highlights) -->
                 <div style="margin-bottom: 1.25rem;">
-                    <div style="font-size: 0.72rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                    <div style="font-size: 0.72rem; font-weight: 700; color: var(--k-text-2); text-transform: none; letter-spacing: normal; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
                         <i data-lucide="hourglass" style="width: 14px; height: 14px; color: #4f46e5;"></i>
                         Service Tenure &amp; Qualifying Statutory Vesting Matrix
                     </div>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
                         <!-- Continuous Service -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 10px 12px;">
-                            <div style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">Continuous Service</div>
-                            <div style="font-size: 1.05rem; font-weight: 800; color: #1e1b4b; margin-top: 2px;" id="gratuityContinuousYearsDisplay">${continuousYears} Years</div>
+                            <div style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700; text-transform: none;">Continuous Service</div>
+                            <div style="font-size: 1.05rem; font-weight: 700; color: #1e1b4b; margin-top: 2px;" id="gratuityContinuousYearsDisplay">${continuousYears} Years</div>
                             <div style="font-size: 0.65rem; color: var(--k-muted); margin-top: 2px;">DOJ: ${escapeHtml(doj)} ${doe ? `• DOE: ${escapeHtml(doe)}` : '• Active'}</div>
                         </div>
 
                         <!-- Completed Qualifying Years -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 10px 12px;">
-                            <div style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">Completed Years (Gratuity)</div>
-                            <div style="font-size: 1.05rem; font-weight: 800; color: #4338ca; margin-top: 2px;" id="gratuityCompletedYearsDisplay">${completedYears} Years</div>
+                            <div style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700; text-transform: none;">Completed Years (Gratuity)</div>
+                            <div style="font-size: 1.05rem; font-weight: 700; color: #4338ca; margin-top: 2px;" id="gratuityCompletedYearsDisplay">${completedYears} Years</div>
                             <div style="font-size: 0.65rem; color: var(--k-success-text); margin-top: 2px; font-weight: 600;">
                                 <i data-lucide="check" style="width: 10px; height: 10px; display: inline;"></i> &gt;6 Mo Round-Up Rule Applied
                             </div>
@@ -177,16 +177,16 @@
 
                         <!-- Calculation Basis -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 10px 12px;">
-                            <div style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">Statutory Formula</div>
-                            <div style="font-size: 0.95rem; font-weight: 800; color: var(--k-text); margin-top: 3px;" id="gratuityFormulaDisplay">${escapeHtml(calculationBasis)}</div>
+                            <div style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700; text-transform: none;">Statutory Formula</div>
+                            <div style="font-size: 0.95rem; font-weight: 700; color: var(--k-text); margin-top: 3px;" id="gratuityFormulaDisplay">${escapeHtml(calculationBasis)}</div>
                             <div style="font-size: 0.65rem; color: var(--k-muted); margin-top: 2px;">(15 &times; Wages &times; Yrs) / 26</div>
                         </div>
 
                         <!-- Form F Nominee Status -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 10px 12px;">
-                            <div style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">Nominee Details (Form F)</div>
+                            <div style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700; text-transform: none;">Nominee Details (Form F)</div>
                             <div style="margin-top: 4px;">
-                                <span style="padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; background: ${nomBadge.bg}; color: ${nomBadge.color}; border: 1px solid ${nomBadge.border}; display: inline-flex; align-items: center; gap: 4px;">
+                                <span style="padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; background: ${nomBadge.bg}; color: ${nomBadge.color}; border: 1px solid ${nomBadge.border}; display: inline-flex; align-items: center; gap: 4px;">
                                     <i data-lucide="${nomBadge.icon || 'shield-check'}" style="width: 11px; height: 11px;"></i>
                                     <span>${nomBadge.label}</span>
                                 </span>
@@ -198,7 +198,7 @@
 
                 <!-- 2. Financial Wages & Accrued Gratuity Valuation -->
                 <div style="margin-bottom: 1.25rem;">
-                    <div style="font-size: 0.72rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                    <div style="font-size: 0.72rem; font-weight: 700; color: var(--k-text-2); text-transform: none; letter-spacing: normal; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
                         <i data-lucide="calculator" style="width: 14px; height: 14px; color: #4f46e5;"></i>
                         Last Drawn Wages &amp; Gratuity Liability Breakdown
                     </div>
@@ -206,10 +206,10 @@
                         <!-- Wages Box -->
                         <div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 1px solid var(--k-success-border); border-radius: 12px; padding: 12px;">
                             <div style="display: flex; justify-content: space-between; align-items: center;">
-                                <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">Eligible Wages (Basic + DA)</span>
+                                <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-success-text); text-transform: none;">Eligible Wages (Basic + DA)</span>
                                 <span style="font-size: 0.65rem; color: var(--k-success-text); font-weight: 700;">Monthly</span>
                             </div>
-                            <div style="font-size: 1.35rem; font-weight: 800; color: #14532d; margin-top: 4px;" id="gratuityWagesDisplay">${formatCurrency(eligibleSalary)}</div>
+                            <div style="font-size: 1.35rem; font-weight: 700; color: #14532d; margin-top: 4px;" id="gratuityWagesDisplay">${formatCurrency(eligibleSalary)}</div>
                             <div style="font-size: 0.68rem; color: var(--k-success-text); margin-top: 4px; display: flex; justify-content: space-between;">
                                 <span>Basic: <strong>${formatCurrency(basic)}</strong></span>
                                 <span>DA: <strong>${formatCurrency(da)}</strong></span>
@@ -219,10 +219,10 @@
                         <!-- Accrued Gratuity Box -->
                         <div style="background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border: 1px solid #c7d2fe; border-radius: 12px; padding: 12px;">
                             <div style="display: flex; justify-content: space-between; align-items: center;">
-                                <span style="font-size: 0.7rem; font-weight: 800; color: #3730a3; text-transform: uppercase;">Accrued Gratuity Liability</span>
+                                <span style="font-size: 0.7rem; font-weight: 700; color: #3730a3; text-transform: none;">Accrued Gratuity Liability</span>
                                 <span style="font-size: 0.65rem; color: #4338ca; font-weight: 700;">Statutory</span>
                             </div>
-                            <div style="font-size: 1.35rem; font-weight: 800; color: #1e1b4b; margin-top: 4px;" id="gratuityAccruedDisplay">${formatCurrency(finalAccrued)}</div>
+                            <div style="font-size: 1.35rem; font-weight: 700; color: #1e1b4b; margin-top: 4px;" id="gratuityAccruedDisplay">${formatCurrency(finalAccrued)}</div>
                             <div style="font-size: 0.68rem; color: #3730a3; margin-top: 4px; display: flex; justify-content: space-between;">
                                 <span>Monthly Accrual: <strong>${formatCurrency(monthlyAccrual)}</strong></span>
                                 <span style="font-weight: 700; color: var(--k-success-text);">100% Tax-Exempt</span>
@@ -232,10 +232,10 @@
                         <!-- Tax Relief Box (Section 10(10)) -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 12px;">
                             <div style="display: flex; justify-content: space-between; align-items: center;">
-                                <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Section 10(10) Tax Exemption</span>
+                                <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Section 10(10) Tax Exemption</span>
                                 <span style="font-size: 0.65rem; color: var(--k-muted); font-weight: 700;">Cap: ₹20,00,000</span>
                             </div>
-                            <div style="font-size: 1.15rem; font-weight: 800; color: var(--k-text); margin-top: 4px;" id="gratuityTaxExemptDisplay">${formatCurrency(taxExempt)}</div>
+                            <div style="font-size: 1.15rem; font-weight: 700; color: var(--k-text); margin-top: 4px;" id="gratuityTaxExemptDisplay">${formatCurrency(taxExempt)}</div>
                             <div style="font-size: 0.68rem; color: ${taxable > 0 ? 'var(--k-danger-text)' : 'var(--k-text-2)'}; margin-top: 4px;">
                                 ${taxable > 0 ? `Taxable Excess: <strong>${formatCurrency(taxable)}</strong>` : 'Nil Taxable Excess (Under ₹20L Limit)'}
                             </div>
@@ -251,7 +251,7 @@
                                 <i data-lucide="landmark" style="width: 18px; height: 18px;"></i>
                             </div>
                             <div>
-                                <div style="font-size: 0.72rem; font-weight: 800; color: var(--k-text); text-transform: uppercase;">
+                                <div style="font-size: 0.72rem; font-weight: 700; color: var(--k-text); text-transform: none;">
                                     Full &amp; Final (F&amp;F) Settlement Gateway • Decentro Fabric
                                 </div>
                                 <div style="font-size: 0.7rem; color: var(--k-muted); margin-top: 1px;">
@@ -260,7 +260,7 @@
                             </div>
                         </div>
                         <div style="display: flex; align-items: center; gap: 8px;">
-                            <span id="gratuityPaymentStatusBadge" style="padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; background: ${payBadge.bg}; color: ${payBadge.color}; border: 1px solid ${payBadge.border}; display: inline-flex; align-items: center; gap: 4px;">
+                            <span id="gratuityPaymentStatusBadge" style="padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; background: ${payBadge.bg}; color: ${payBadge.color}; border: 1px solid ${payBadge.border}; display: inline-flex; align-items: center; gap: 4px;">
                                 <i data-lucide="${payBadge.icon || 'clock'}" style="width: 12px; height: 12px;"></i>
                                 <span id="gratuityPaymentStatusText">${payBadge.label}</span>
                             </span>
@@ -290,7 +290,7 @@
                             <span>View Form I (Claim Notice)</span>
                         </button>
 
-                        <button type="button" id="btnInitiateGratuitySettlement" class="btn" style="background: ${isDisbursed ? 'var(--k-success)' : '#4338ca'}; color: var(--k-on-success); border: none; font-size: 0.78rem; font-weight: 800; padding: 8px 18px; border-radius: 8px; cursor: ${isDisbursed ? 'default' : 'pointer'}; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(67, 56, 202, 0.25);" ${isDisbursed ? 'disabled' : ''}>
+                        <button type="button" id="btnInitiateGratuitySettlement" class="btn" style="background: ${isDisbursed ? 'var(--k-success)' : '#4338ca'}; color: var(--k-on-success); border: none; font-size: 0.78rem; font-weight: 700; padding: 8px 18px; border-radius: 8px; cursor: ${isDisbursed ? 'default' : 'pointer'}; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(67, 56, 202, 0.25);" ${isDisbursed ? 'disabled' : ''}>
                             <i data-lucide="${isDisbursed ? 'check-check' : 'send'}" id="gratuitySettleIcon" style="width: 14px; height: 14px;"></i>
                             <span id="gratuitySettleBtnText">${isDisbursed ? 'Settlement Disbursed' : 'Initiate Gratuity Settlement (Decentro)'}</span>
                         </button>
@@ -305,7 +305,7 @@
                 <div style="background: #0f172a; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; color: white;">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <i data-lucide="file-check" style="width: 18px; height: 18px; color: #818cf8;"></i>
-                        <span style="font-weight: 800; font-size: 0.95rem;">Form I: Application for Gratuity by Employee</span>
+                        <span style="font-weight: 700; font-size: 0.95rem;">Form I: Application for Gratuity by Employee</span>
                     </div>
                     <div style="display: flex; gap: 8px;">
                         <button type="button" id="btnPrintFormINotice" style="background: #334155; color: white; border: none; padding: 5px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">

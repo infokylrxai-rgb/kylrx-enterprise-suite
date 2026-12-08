@@ -67,9 +67,9 @@
 
         .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; text-decoration: none; color: var(--text-main); }
         .logo-icon { width: 40px; height: 40px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--k-on-accent); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
-        .logo-text { font-size: 1.5rem; font-weight: 800; letter-spacing: -1px; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; letter-spacing: -1px; }
 
-        .nav-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.15em; margin: 2rem 0 1rem 0.5rem; opacity: 0.8; }
+        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin: 2rem 0 1rem 0.5rem; opacity: 0.8; }
         .nav-link {
             display: flex; align-items: center; gap: 12px; padding: 12px 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.875rem; border-radius: 14px; transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1); margin-bottom: 4px;
         }
@@ -87,7 +87,7 @@
         }
 
         .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; }
-        h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -1.5px; color: var(--k-text); margin-bottom: 8px; }
+        h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -1.5px; color: var(--k-text); margin-bottom: 8px; }
 
         /* BPM Workflow Card */
         .bpm-container {
@@ -127,8 +127,8 @@
         }
         .m-box.target { border-color: var(--primary-soft); background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); }
 
-        .m-box h4 { font-size: 1.25rem; font-weight: 800; margin-bottom: 4px; color: var(--k-text); }
-        .m-box p { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .m-box h4 { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; color: var(--k-text); }
+        .m-box p { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: none; letter-spacing: normal; }
 
         .bpm-rail {
             display: flex;
@@ -161,7 +161,7 @@
             margin: 0 auto 1rem;
             display: flex; align-items: center; justify-content: center;
             transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            font-weight: 800;
+            font-weight: 700;
             box-shadow: var(--shadow-sm);
         }
 
@@ -171,7 +171,7 @@
         .bpm-node.rejected .bpm-circle { background: var(--danger); border-color: var(--danger); color: var(--k-on-danger); box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3); }
         .bpm-circle i, .bpm-circle svg { display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; }
 
-        .node-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px; }
+        .node-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin-bottom: 6px; }
         .bpm-node.active .node-label { color: var(--k-accent-text); }
         .node-actor { font-size: 0.875rem; font-weight: 700; color: var(--k-text); }
 
@@ -190,7 +190,7 @@
             overflow: hidden;
         }
 
-        .request-table th { text-align: left; padding: 1.5rem 1rem; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; border-bottom: 1px solid var(--border); background: var(--k-surface); letter-spacing: 0.5px; }
+        .request-table th { text-align: left; padding: 1.5rem 1rem; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none; border-bottom: 1px solid var(--border); background: var(--k-surface); letter-spacing: normal; }
         .request-table td { padding: 1.5rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.875rem; font-weight: 600; color: var(--k-text-2); }
         .request-table tr:last-child td { border-bottom: none; }
 
@@ -328,12 +328,12 @@
             <div class="bpm-container" id="activeRequest" style="display: none;">
                 <div class="workflow-header">
                     <div>
-                        <h2 id="reqTitle" style="font-size: 1.5rem; font-weight: 800;">Request #MGR-2201: Jonathan Smith</h2>
+                        <h2 id="reqTitle" style="font-size: 1.5rem; font-weight: 700;">Request #MGR-2201: Jonathan Smith</h2>
                         <p style="font-size: 0.875rem; color: var(--text-muted);">Initiated by Admin • May 10, 2026</p>
                     </div>
                     <div style="text-align: right;">
-                        <div style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); margin-bottom: 4px;">PRIORITY</div>
-                        <span style="background: rgba(239, 68, 68, 0.1); color: var(--k-danger-text); padding: 4px 12px; border-radius: 100px; font-size: 0.7rem; font-weight: 800;">CRITICAL</span>
+                        <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">PRIORITY</div>
+                        <span style="background: rgba(239, 68, 68, 0.1); color: var(--k-danger-text); padding: 4px 12px; border-radius: 100px; font-size: 0.7rem; font-weight: 700;">CRITICAL</span>
                     </div>
                 </div>
 
@@ -345,7 +345,7 @@
                     </div>
                     <div style="text-align: center; color: var(--k-accent-text);">
                         <i data-lucide="arrow-right-circle" size="32"></i>
-                        <p style="font-size: 0.7rem; font-weight: 800; margin-top: 8px;">TRANSFER</p>
+                        <p style="font-size: 0.7rem; font-weight: 700; margin-top: 8px;">TRANSFER</p>
                     </div>
                     <div class="m-box target">
                         <p style="color: var(--k-accent-text);">Upcoming Reporting</p>
@@ -357,15 +357,15 @@
                 <div class="transfer-path" style="margin-top: -2rem; margin-bottom: 2rem; border-top: 1px dashed var(--border); padding-top: 2rem;">
                     <div class="m-box" style="background: var(--k-subtle);">
                         <p>Old Department</p>
-                        <h4 id="oldDept" style="font-size: 1.125rem; font-weight: 800; margin-top: 6px;">Marketing</h4>
+                        <h4 id="oldDept" style="font-size: 1.125rem; font-weight: 700; margin-top: 6px;">Marketing</h4>
                     </div>
                     <div style="text-align: center; color: var(--k-accent-text);">
                         <i data-lucide="chevrons-right" size="28"></i>
-                        <p style="font-size: 0.7rem; font-weight: 800; margin-top: 4px;">REASSIGN</p>
+                        <p style="font-size: 0.7rem; font-weight: 700; margin-top: 4px;">REASSIGN</p>
                     </div>
                     <div class="m-box target" style="background: var(--k-accent-soft); border-color: var(--primary-soft);">
                         <p style="color: var(--k-accent-text);">New Department</p>
-                        <h4 id="newDept" style="font-size: 1.125rem; font-weight: 800; margin-top: 6px;">Sales</h4>
+                        <h4 id="newDept" style="font-size: 1.125rem; font-weight: 700; margin-top: 6px;">Sales</h4>
                     </div>
                 </div>
 
@@ -376,7 +376,7 @@
             </div>
 
             <div class="table-card">
-                <h3 style="font-size: 1.125rem; font-weight: 800; margin-bottom: 1.5rem;">Governance Queue</h3>
+                <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 1.5rem;">Governance Queue</h3>
                 <table class="request-table">
                     <thead>
                         <tr>
@@ -400,7 +400,7 @@
         <div class="modal-card">
             <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 2rem;">
                 <div>
-                    <h2 style="font-weight: 800; font-size: 1.5rem;">Initiate Hierarchy Change</h2>
+                    <h2 style="font-weight: 700; font-size: 1.5rem;">Initiate Hierarchy Change</h2>
                     <p style="font-size: 0.875rem; color: var(--text-muted);">Execute an organizational reporting transfer</p>
                 </div>
                 <button class="action-icon" onclick="toggleChangeModal(false)"><i data-lucide="x"></i></button>
@@ -420,7 +420,7 @@
                     <label class="nav-label">EMPLOYEE NAME</label>
                     <input type="text" id="targetEmpName" class="input-box" placeholder="Employee Name (Auto-populated)" style="width: 100%; margin-top: 8px; background: var(--k-subtle);" readonly>
                     <div id="currentEmpDetails" style="display: none; background: var(--k-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 8px;">
-                        <p style="font-size: 0.7rem; color: var(--text-muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">Current Placement</p>
+                        <p style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: none; letter-spacing: normal;">Current Placement</p>
                         <div style="font-size: 0.8rem; margin-top: 6px; color: var(--k-text);">
                             <strong>Dept:</strong> <span id="lblCurrentDept">-</span>
                         </div>
@@ -662,7 +662,7 @@
                             <div><strong>Mgr:</strong> ${data.currentManagerName} → ${data.newManagerName}</div>
                             <div style="color: var(--text-muted);"><strong>Dept:</strong> ${data.currentDepartment || 'General'} → ${data.newDepartment || 'General'}</div>
                         </td>
-                        <td><span style="background: var(--primary-light); color: var(--k-accent-text); padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;">${data.currentStage}</span></td>
+                        <td><span style="background: var(--primary-light); color: var(--k-accent-text); padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 700;">${data.currentStage}</span></td>
                         <td style="color: var(--text-muted);">Recent</td>
                         <td><button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.75rem;" onclick="viewRequest('${d.id}')">Review BPM</button></td>
                     </tr>
@@ -780,7 +780,7 @@
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: var(--k-text) !important;
                 margin-bottom: 4px;
@@ -799,9 +799,9 @@
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -832,7 +832,7 @@
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -846,9 +846,9 @@
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }

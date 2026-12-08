@@ -99,7 +99,7 @@
 
         .logo-text {
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: -0.5px;
             color: var(--text-main, var(--k-text));
         }
@@ -143,10 +143,10 @@
 
         .nav-label {
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
+            text-transform: none;
+            letter-spacing: normal;
             margin: 1.25rem 0 0.5rem 0.5rem;
         }
 
@@ -228,7 +228,7 @@
         }
 
         .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; }
-        .header h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -1.5px; margin-bottom: 8px; color: var(--k-text); }
+        .header h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -1.5px; margin-bottom: 8px; color: var(--k-text); }
         .header p { color: var(--text-muted); font-size: 1rem; }
 
         /* Finance Widgets */
@@ -267,8 +267,8 @@
             opacity: 0.8;
         }
 
-        .f-card h3 { font-size: 1.875rem; font-weight: 800; color: var(--k-text); letter-spacing: -0.5px; }
-        .f-card .f-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; }
+        .f-card h3 { font-size: 1.875rem; font-weight: 700; color: var(--k-text); letter-spacing: -0.5px; }
+        .f-card .f-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: none; letter-spacing: normal; }
         
         .f-icon-box {
             width: 44px; height: 44px;
@@ -331,10 +331,10 @@
         }
 
         table { width: 100%; border-collapse: collapse; }
-        th { text-align: left; padding: 1.5rem 1.25rem; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; border-bottom: 1px solid var(--border); background: var(--k-surface); font-weight: 800; letter-spacing: 0.5px; }
+        th { text-align: left; padding: 1.5rem 1.25rem; color: var(--text-muted); font-size: 0.75rem; text-transform: none; border-bottom: 1px solid var(--border); background: var(--k-surface); font-weight: 700; letter-spacing: normal; }
         td { padding: 1.5rem 1.25rem; border-bottom: 1px solid var(--border); font-size: 0.875rem; color: var(--k-text-2); font-weight: 500; }
         
-        .val-pill { padding: 6px 14px; border-radius: 100px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .val-pill { padding: 6px 14px; border-radius: 100px; font-size: 0.7rem; font-weight: 700; text-transform: none; letter-spacing: normal; }
         .pill-success { background: var(--k-success-soft); color: var(--k-success-text); }
         .pill-error { background: var(--k-danger-soft); color: var(--k-danger-text); }
 
@@ -379,7 +379,7 @@
 
         .verification-title {
             font-size: 1.5rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-text);
             letter-spacing: -0.5px;
             display: flex;
@@ -392,8 +392,8 @@
             border-radius: 100px;
             font-weight: 700;
             font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            text-transform: none;
+            letter-spacing: normal;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -467,10 +467,10 @@
 
         .schema-req {
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             padding: 2px 8px;
             border-radius: 4px;
-            text-transform: uppercase;
+            text-transform: none;
         }
 
         .req-badge { background: var(--k-danger-soft); color: var(--k-danger-text); }
@@ -641,8 +641,8 @@
 
         .guide-col-idx {
             font-size: 0.7rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
+            font-weight: 700;
+            letter-spacing: normal;
             color: var(--k-accent-text);
             background: var(--k-accent-soft);
             padding: 3px 8px;
@@ -651,9 +651,9 @@
 
         .guide-badge-req {
             font-size: 0.7rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: normal;
+            text-transform: none;
             color: var(--k-danger-text);
             background: var(--k-danger-soft);
             padding: 3px 8px;
@@ -663,8 +663,8 @@
         .guide-badge-opt {
             font-size: 0.7rem;
             font-weight: 700;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
+            letter-spacing: normal;
+            text-transform: none;
             color: var(--k-muted);
             background: var(--k-subtle);
             padding: 3px 8px;
@@ -673,7 +673,7 @@
 
         .guide-col-name {
             font-size: 1rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-text);
             margin: 2px 0 0;
         }
@@ -726,15 +726,15 @@
             text-align: left;
             border-right: 1px solid rgba(255, 255, 255, 0.2);
             font-size: 0.8rem;
-            letter-spacing: 0.2px;
+            letter-spacing: normal;
         }
 
         .mock-excel-table th .col-letter {
             display: block;
             font-size: 0.7rem;
             opacity: 0.75;
-            font-weight: 800;
-            text-transform: uppercase;
+            font-weight: 700;
+            text-transform: none;
         }
 
         .mock-excel-table td {
@@ -872,7 +872,7 @@
             </div>
             <header class="header">
                 <div>
-                    <h1 style="font-size: 2.25rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 6px; color: var(--k-text);">Finance Command Center</h1>
+                    <h1 style="font-size: 2.25rem; font-weight: 700; letter-spacing: -1px; margin-bottom: 6px; color: var(--k-text);">Finance Command Center</h1>
                     <p style="color: var(--text-muted); font-size: 1rem;">Secure payroll onboarding, salary component provisioning, and schema validation.</p>
                 </div>
                 <div style="display: flex; gap: 12px; align-items: center;">
@@ -915,7 +915,7 @@
             <div class="upload-zone" id="dropZone">
                 <input type="file" id="fileInput" hidden accept=".xlsx, .xls, .csv">
                 <div class="icon-box-large"><i data-lucide="file-up" size="40"></i></div>
-                <h2 style="font-size: 1.875rem; font-weight: 800; margin-bottom: 12px;">Drop Finance Manifest</h2>
+                <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 12px;">Drop Finance Manifest</h2>
                 <p style="color: var(--text-muted); font-size: 1rem; font-weight: 500;">Select or drag Excel/CSV files with salary components.</p>
             </div>
 
@@ -928,8 +928,8 @@
                         </div>
                         <div>
                             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                                <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;">Expected Excel Sheet Column Sequence</h3>
-                                <span style="background: var(--k-accent-soft); color: var(--k-accent-text); font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 100px; border: 1px solid var(--k-accent-border);">
+                                <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0;">Expected Excel Sheet Column Sequence</h3>
+                                <span style="background: var(--k-accent-soft); color: var(--k-accent-text); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 100px; border: 1px solid var(--k-accent-border);">
                                     12 Columns · 3 Required · 9 Optional
                                 </span>
                             </div>
@@ -1146,7 +1146,7 @@
                 <!-- Realistic Mock Excel Sheet Representation -->
                 <div style="margin-top: 1.5rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-                        <h4 style="font-size: 0.875rem; font-weight: 800; color: var(--k-text); margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <h4 style="font-size: 0.875rem; font-weight: 700; color: var(--k-text); margin: 0; display: flex; align-items: center; gap: 8px;">
                             <i data-lucide="table" style="width: 16px; height: 16px; color: #107c41;"></i>
                             <span>Simulated Excel Spreadsheet Layout (Row 1 Header + Sample Data)</span>
                         </h4>
@@ -1252,7 +1252,7 @@
                         <i data-lucide="info"></i>
                     </div>
                     <div>
-                        <h4 id="anomalyAlertTitle" style="font-weight: 800; font-size: 1rem; color: var(--k-text);">Validation Warnings</h4>
+                        <h4 id="anomalyAlertTitle" style="font-weight: 700; font-size: 1rem; color: var(--k-text);">Validation Warnings</h4>
                         <p id="anomalyAlertDesc" style="font-size: 0.875rem; color: var(--text-muted); margin-top: 4px; line-height: 1.4;"></p>
                     </div>
                 </div>
@@ -1270,7 +1270,7 @@
 
             <div class="table-container" id="resultsTable">
                 <div style="padding: 1.5rem; border-bottom: 1px solid var(--border);">
-                    <h2 style="font-size: 1.125rem; font-weight: 800;">Payroll Validation Stream</h2>
+                    <h2 style="font-size: 1.125rem; font-weight: 700;">Payroll Validation Stream</h2>
                 </div>
                 <table>
                     <thead>
@@ -1317,7 +1317,7 @@
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: var(--k-text) !important;
                 margin-bottom: 4px;
@@ -1336,9 +1336,9 @@
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -1369,7 +1369,7 @@
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -1383,9 +1383,9 @@
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }

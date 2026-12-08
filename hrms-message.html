@@ -155,9 +155,9 @@
         }
         .config-sidebar.active { right: 0; }
         .config-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
-        .config-header h2 { font-weight: 800; font-size: 1.25rem; }
+        .config-header h2 { font-weight: 700; font-size: 1.25rem; }
         .config-section { margin-bottom: 2rem; }
-        .config-section h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--k-accent-text); margin-bottom: 1.25rem; font-weight: 800; }
+        .config-section h3 { font-size: 0.75rem; text-transform: none; letter-spacing: normal; color: var(--k-accent-text); margin-bottom: 1.25rem; font-weight: 700; }
         .config-option { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding: 0.75rem; background: var(--k-subtle); border-radius: 12px; border: 1px solid var(--border); }
         .config-option span { font-size: 0.875rem; font-weight: 600; }
 
@@ -278,7 +278,7 @@
         <main class="main-content">
             <header class="header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; width: 100%;">
                 <div style="flex: 1;">
-                    <h1 style="font-size: 2.25rem; font-weight: 800; letter-spacing: -1px;">Admin Communications</h1>
+                    <h1 style="font-size: 2.25rem; font-weight: 700; letter-spacing: -1px;">Admin Communications</h1>
                     <p style="color: var(--text-muted); font-weight: 500;">Secure messaging with managers and personnel</p>
                 </div>
                 <div style="display: flex; align-items: center; gap: 0.75rem; background: var(--k-surface); padding: 6px; border-radius: 14px; border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
@@ -699,7 +699,7 @@
                     const senderLabel = isSent ? 'Admin' : (msg.senderName || 'Employee');
                     const labelColor = isSent ? '#475569' : 'var(--primary)';
 
-                    let htmlContent = `<div style="font-size: 0.7rem;font-weight:800;color:${labelColor};margin-bottom:4px;text-transform:uppercase;display:flex;justify-content:space-between;"><span>${esc(senderLabel)}</span><span style="font-weight:400;opacity:0.8">${esc(ts)}</span></div>`;
+                    let htmlContent = `<div style="font-size: 0.7rem;font-weight:700;color:${labelColor};margin-bottom:4px;text-transform:none;display:flex;justify-content:space-between;"><span>${esc(senderLabel)}</span><span style="font-weight:400;opacity:0.8">${esc(ts)}</span></div>`;
                     htmlContent += formatMsgText(msg.text);
 
                     if (msg.attachments && msg.attachments.length > 0) {

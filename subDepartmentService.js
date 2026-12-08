@@ -1085,25 +1085,25 @@
                             <div style="width: 36px; height: 36px; border-radius: 10px; background: var(--k-accent-soft); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center;">
                                 <i data-lucide="layers" style="width: 20px; height: 20px;"></i>
                             </div>
-                            <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;" id="subDeptModalTitle">New Sub-Department</h2>
+                            <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0;" id="subDeptModalTitle">New Sub-Department</h2>
                         </div>
                         <button type="button" id="btnCloseSubDeptModal" style="background: none; border: none; font-size: 1.5rem; color: var(--k-muted); cursor: pointer; padding: 4px;">&times;</button>
                     </div>
 
                     <form id="subDeptForm">
                         <div style="margin-bottom: 1.25rem;">
-                            <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">1. Sub-Department Code * (Primary Key)</label>
+                            <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">1. Sub-Department Code * (Primary Key)</label>
                             <input type="text" id="inputSubDeptCode" placeholder="e.g. SUB_QA_AUTO" style="width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.9rem; margin-top: 6px; box-sizing: border-box;" required>
                             <span style="font-size: 0.72rem; color: var(--k-muted); margin-top: 4px; display: block;">Immutable unique identifier (e.g. SUB_QA_AUTO, ENG-FRONTEND)</span>
                         </div>
 
                         <div style="margin-bottom: 1.25rem;">
-                            <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">2. Sub-Department Name * (Display Title)</label>
+                            <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">2. Sub-Department Name * (Display Title)</label>
                             <input type="text" id="inputSubDeptName" placeholder="e.g. QA & Automation" style="width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.9rem; margin-top: 6px; box-sizing: border-box;" required>
                         </div>
 
                         <div style="margin-bottom: 1.25rem;">
-                            <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">3. Linked Cost Center * (Cost_Center_Code Foreign Key)</label>
+                            <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">3. Linked Cost Center * (Cost_Center_Code Foreign Key)</label>
                             <select id="selectSubDeptCostCenter" style="width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.9rem; margin-top: 6px; box-sizing: border-box;" required>
                                 <!-- Populated dynamically -->
                             </select>
@@ -1117,11 +1117,11 @@
                                     <input type="checkbox" id="checkSameAsDeptHead" style="width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer;" checked>
                                     Same as Department Head (Inherit)
                                 </label>
-                                <span style="background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 6px;">Automatic Fallback</span>
+                                <span style="background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;">Automatic Fallback</span>
                             </div>
                             
                             <div id="resolvedDeptHeadDisplay" style="margin-top: 10px; background: var(--k-surface); border: 1px dashed var(--k-border); border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; gap: 8px;">
-                                <span style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--k-success-soft); color: var(--k-success-text); font-size: 0.75rem; font-weight: 800;">✓</span>
+                                <span style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--k-success-soft); color: var(--k-success-text); font-size: 0.75rem; font-weight: 700;">✓</span>
                                 <div style="font-size: 0.8rem; color: var(--k-text-2);">
                                     Inherited Head: <strong id="resolvedHeadNameText"></strong>
                                     <span style="font-family: monospace; background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; margin-left: 4px;" id="resolvedHeadIdText"></span>
@@ -1132,7 +1132,7 @@
 
                         <!-- Distinct Sub-Department Head Selection -->
                         <div style="margin-bottom: 1.25rem;" id="subDeptHeadSection">
-                            <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">4. Sub-Department Head Lead (Employee ID)</label>
+                            <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">4. Sub-Department Head Lead (Employee ID)</label>
                             <select id="selectSubDeptHead" style="width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.9rem; margin-top: 6px; box-sizing: border-box;" disabled>
                                 <!-- Populated dynamically -->
                             </select>
@@ -1326,7 +1326,7 @@
                                 <i data-lucide="layers" style="width: 22px; height: 22px;"></i>
                             </div>
                             <div>
-                                <h2 style="font-size: 1.3rem; font-weight: 800; color: var(--k-text); margin: 0;">Sub-Departments Management Console</h2>
+                                <h2 style="font-size: 1.3rem; font-weight: 700; color: var(--k-text); margin: 0;">Sub-Departments Management Console</h2>
                                 <p style="font-size: 0.8rem; color: var(--k-muted); margin: 2px 0 0 0;">
                                     Strict 5-attribute schema with "Same as Department Head" fallback inheritance
                                 </p>
@@ -1343,23 +1343,23 @@
                 <!-- Attributes Summary Cards -->
                 <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;">
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">1. Code Attribute</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">1. Code Attribute</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">Sub-Department_Code (PK)</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">2. Display Title</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">2. Display Title</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">Sub-Department_Name</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">3. Head Lead ID</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">3. Head Lead ID</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">Sub-Department_Head_Employee_ID</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">4. Foreign Key</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">4. Foreign Key</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-accent-text); margin-top: 2px;">Cost_Center_Code (FK)</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">5. Operational Status</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">5. Operational Status</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-success-text); margin-top: 2px;">Active (${activeCount}/${totalCount})</p>
                     </div>
                 </div>
@@ -1369,20 +1369,20 @@
                     <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem;">
                         <thead>
                             <tr style="background: var(--k-subtle); border-bottom: 1.5px solid var(--k-border);">
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">#</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Sub-Department Code</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Sub-Department Name</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Head Lead</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Linked Cost Center</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2); text-align: center;">Status</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2); text-align: right;">Actions</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">#</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Sub-Department Code</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Sub-Department Name</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Head Lead</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Linked Cost Center</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2); text-align: center;">Status</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2); text-align: right;">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             ${subDepts.map((sub, idx) => {
                                 const statusBadge = sub.isActive
-                                    ? '<span style="background: var(--k-success-soft); color: var(--k-success-text); padding: 4px 10px; border-radius: 100px; font-size: 0.75rem; font-weight: 800;">Active (Yes)</span>'
-                                    : '<span style="background: var(--k-danger-soft); color: var(--k-danger-text); padding: 4px 10px; border-radius: 100px; font-size: 0.75rem; font-weight: 800;">Inactive (No)</span>';
+                                    ? '<span style="background: var(--k-success-soft); color: var(--k-success-text); padding: 4px 10px; border-radius: 100px; font-size: 0.75rem; font-weight: 700;">Active (Yes)</span>'
+                                    : '<span style="background: var(--k-danger-soft); color: var(--k-danger-text); padding: 4px 10px; border-radius: 100px; font-size: 0.75rem; font-weight: 700;">Inactive (No)</span>';
 
                                 const isInherited = sub.sameAsDeptHead === true || sub.inheritedFromDeptHead === true;
                                 const headTag = isInherited
@@ -1392,7 +1392,7 @@
                                 return `
                                     <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s;" onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background='white'">
                                         <td style="padding: 12px 16px; color: var(--k-muted); font-weight: 600;">${idx + 1}</td>
-                                        <td style="padding: 12px 16px; font-weight: 800; color: var(--k-text); font-family: monospace;">${sub.subDepartmentCode}</td>
+                                        <td style="padding: 12px 16px; font-weight: 700; color: var(--k-text); font-family: monospace;">${sub.subDepartmentCode}</td>
                                         <td style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">${sub.subDepartmentName}</td>
                                         <td style="padding: 12px 16px;">
                                             <div style="font-weight: 700; color: var(--k-text); display: flex; align-items: center;">

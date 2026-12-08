@@ -31,14 +31,14 @@
         .page-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
         .back-btn { display: flex; align-items: center; gap: 8px; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.875rem; transition: 0.2s; }
         .back-btn:hover { color: var(--text); }
-        .page-title { font-size: 1.875rem; font-weight: 800; letter-spacing: -0.5px; margin-top: 0.75rem; }
+        .page-title { font-size: 1.875rem; font-weight: 700; letter-spacing: -0.5px; margin-top: 0.75rem; }
         .page-subtitle { color: var(--text-muted); font-size: 0.875rem; margin-top: 4px; }
 
         /* Summary */
         .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
         .summary-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.04); }
-        .summary-value { font-size: 1.875rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 4px; }
-        .summary-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .summary-value { font-size: 1.875rem; font-weight: 700; letter-spacing: -1px; margin-bottom: 4px; }
+        .summary-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; }
 
         /* Asset Cards */
         .asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
@@ -59,13 +59,13 @@
         .asset-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
         .asset-icon i { width: 24px; height: 24px; }
 
-        .asset-status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 100px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .asset-status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 100px; font-size: 0.7rem; font-weight: 700; text-transform: none; letter-spacing: normal; }
         .status-allocated { background: var(--k-success-soft); color: var(--k-success-text); }
         .status-repair    { background: var(--k-warning-soft); color: var(--k-warning-text); }
         .status-missing   { background: var(--k-danger-soft); color: var(--k-danger-text); }
         .status-pending   { background: var(--primary-light); color: var(--k-accent-text); }
 
-        .asset-name { font-size: 1.125rem; font-weight: 800; margin-bottom: 4px; }
+        .asset-name { font-size: 1.125rem; font-weight: 700; margin-bottom: 4px; }
         .asset-id   { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; font-family: monospace; margin-bottom: 1.25rem; }
 
         .asset-meta { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.5rem; }
@@ -116,7 +116,7 @@
         .modal-overlay.active { display: flex; }
         .modal { background: var(--k-surface); border-radius: 28px; overflow: hidden; width: 90%; max-width: 460px; box-shadow: 0 20px 40px rgba(0,0,0,0.12); border: 1px solid var(--border); transform: scale(0.95); transition: 0.3s cubic-bezier(0.34,1.56,0.64,1); }
         .modal-overlay.active .modal { transform: scale(1); }
-        .modal h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .modal h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
         .modal p { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.5rem; }
         .modal select, .modal textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-family: inherit; font-size: 0.875rem; font-weight: 600; color: var(--text); outline: none; transition: 0.2s; margin-bottom: 1rem; }
         .modal select:focus, .modal textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
@@ -168,10 +168,10 @@
             border: 1px solid var(--border);
             box-shadow: 0 8px 12px -3px rgba(0, 0, 0, 0.03);
         }
-        .dept-name { font-weight: 800; font-size: 1rem; margin-bottom: 2px; letter-spacing: -0.4px; color: var(--text-main, var(--k-text)); word-wrap: break-word; overflow-wrap: break-word; hyphens: auto; }
-        .dept-code { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.2px; opacity: 0.7; }
+        .dept-name { font-weight: 700; font-size: 1rem; margin-bottom: 2px; letter-spacing: -0.4px; color: var(--text-main, var(--k-text)); word-wrap: break-word; overflow-wrap: break-word; hyphens: auto; }
+        .dept-code { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; opacity: 0.7; }
 
-        .nav-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em; margin: 0.5rem 0 0.25rem 0.5rem; opacity: 0.6; }
+        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin: 0.5rem 0 0.25rem 0.5rem; opacity: 0.6; }
         .nav-link {
             display: flex; align-items: center; gap: 8px; padding: 5px 0.75rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.8rem; border-radius: 10px; transition: 0.2s; margin-bottom: 1px; white-space: nowrap;
         }
@@ -207,7 +207,7 @@
             gap: 8px;
             border: 1px solid var(--border);
         }
-        .avatar { width: 30px; height: 30px; border-radius: 8px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; color: var(--k-on-accent); flex-shrink: 0; }
+        .avatar { width: 30px; height: 30px; border-radius: 8px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: var(--k-on-accent); flex-shrink: 0; }
         .profile-info { flex: 1; min-width: 0; }
         .profile-name { font-size: 0.8rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-main, var(--k-text)); }
         /* Dual Tab Navigation */
@@ -486,7 +486,7 @@
             <button id="tabBtnGoals" onclick="switchAssetsTab('goals')" class="assets-main-tab">
                 <i data-lucide="target" style="width: 18px; height: 18px;"></i>
                 <span>Manager Goal Management</span>
-                <span id="tabGoalsCountBadge" style="background: var(--k-accent-soft); color: var(--k-accent-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; font-weight: 800;">3</span>
+                <span id="tabGoalsCountBadge" style="background: var(--k-accent-soft); color: var(--k-accent-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; font-weight: 700;">3</span>
             </button>
         </div>
 
@@ -527,8 +527,8 @@
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                     <div>
                         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
-                            <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin: 0;">Manager Goals & Objectives</h2>
-                            <span style="background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; text-transform: uppercase;">Manager Workspace</span>
+                            <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin: 0;">Manager Goals & Objectives</h2>
+                            <span style="background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: none;">Manager Workspace</span>
                         </div>
                         <p style="font-size: 0.875rem; color: var(--text-muted); margin: 0;">Create and manage strategic department goals with outcome definitions, quantitative/milestone measurement, scheduling, active progress tracking, lifecycle controls, and complete audit history.</p>
                     </div>
@@ -552,8 +552,8 @@
                             <i data-lucide="target" style="width: 22px; height: 22px;"></i>
                         </div>
                         <div>
-                            <div id="statGoalsTotal" style="font-size: 1.5rem; font-weight: 800; color: var(--k-text);">--</div>
-                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: uppercase;">Total Goals</div>
+                            <div id="statGoalsTotal" style="font-size: 1.5rem; font-weight: 700; color: var(--k-text);">--</div>
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Total Goals</div>
                         </div>
                     </div>
                     <div class="goal-stat-card">
@@ -561,8 +561,8 @@
                             <i data-lucide="play-circle" style="width: 22px; height: 22px;"></i>
                         </div>
                         <div>
-                            <div id="statGoalsActive" style="font-size: 1.5rem; font-weight: 800; color: var(--k-success-text);">--</div>
-                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: uppercase;">Active / In Progress</div>
+                            <div id="statGoalsActive" style="font-size: 1.5rem; font-weight: 700; color: var(--k-success-text);">--</div>
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Active / In Progress</div>
                         </div>
                     </div>
                     <div class="goal-stat-card">
@@ -570,8 +570,8 @@
                             <i data-lucide="pause-circle" style="width: 22px; height: 22px;"></i>
                         </div>
                         <div>
-                            <div id="statGoalsPaused" style="font-size: 1.5rem; font-weight: 800; color: var(--k-warning-text);">--</div>
-                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: uppercase;">Paused</div>
+                            <div id="statGoalsPaused" style="font-size: 1.5rem; font-weight: 700; color: var(--k-warning-text);">--</div>
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Paused</div>
                         </div>
                     </div>
                     <div class="goal-stat-card">
@@ -579,8 +579,8 @@
                             <i data-lucide="check-circle" style="width: 22px; height: 22px;"></i>
                         </div>
                         <div>
-                            <div id="statGoalsCompleted" style="font-size: 1.5rem; font-weight: 800; color: var(--k-success-text);">--</div>
-                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: uppercase;">Completed</div>
+                            <div id="statGoalsCompleted" style="font-size: 1.5rem; font-weight: 700; color: var(--k-success-text);">--</div>
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Completed</div>
                         </div>
                     </div>
                     <div class="goal-stat-card">
@@ -588,8 +588,8 @@
                             <i data-lucide="trending-up" style="width: 22px; height: 22px;"></i>
                         </div>
                         <div>
-                            <div id="statGoalsAvgProgress" style="font-size: 1.5rem; font-weight: 800; color: var(--k-violet-text);">--%</div>
-                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: uppercase;">Avg Progress</div>
+                            <div id="statGoalsAvgProgress" style="font-size: 1.5rem; font-weight: 700; color: var(--k-violet-text);">--%</div>
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Avg Progress</div>
                         </div>
                     </div>
                 </div>
@@ -666,7 +666,7 @@
                         <i data-lucide="target" style="width: 22px; height: 22px;"></i>
                     </div>
                     <div>
-                        <h2 id="goalModalTitle" style="font-weight: 800; font-size: 1.25rem; margin: 0; color: var(--k-text);">Create Strategic Manager Goal</h2>
+                        <h2 id="goalModalTitle" style="font-weight: 700; font-size: 1.25rem; margin: 0; color: var(--k-text);">Create Strategic Manager Goal</h2>
                         <p style="font-size: 0.8rem; color: var(--k-muted); margin-top: 2px;">Define outcome, measurement criteria, schedule, and milestones</p>
                     </div>
                 </div>
@@ -679,11 +679,11 @@
                     <!-- Title & Category -->
                     <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px;">
                         <div>
-                            <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Goal Title *</label>
+                            <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Goal Title *</label>
                             <input type="text" id="goalFormTitle" placeholder="e.g. Zero-Trust Architecture & Threat Hardening" required style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); outline: none; margin-top: 4px; font-family: inherit; font-size: 0.875rem; background: var(--k-subtle);">
                         </div>
                         <div>
-                            <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Strategic Category *</label>
+                            <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Strategic Category *</label>
                             <select id="goalFormCategory" required style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); outline: none; margin-top: 4px; font-family: inherit; font-size: 0.875rem; background: var(--k-subtle);">
                                 <option value="Cybersecurity & Compliance">Cybersecurity & Compliance</option>
                                 <option value="Operational Excellence">Operational Excellence</option>
@@ -695,19 +695,19 @@
 
                     <!-- Desired Outcome Statement (PRD 1.1) -->
                     <div>
-                        <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Desired Outcome Statement *</label>
+                        <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Desired Outcome Statement *</label>
                         <textarea id="goalFormOutcome" rows="2" placeholder="Describe the concrete, high-impact business or technical outcome achieved upon completion..." required style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); outline: none; margin-top: 4px; font-family: inherit; font-size: 0.875rem; background: var(--k-subtle); resize: vertical;"></textarea>
                     </div>
 
                     <!-- Operational Description / Scope -->
                     <div>
-                        <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Operational Description / Scope</label>
+                        <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Operational Description / Scope</label>
                         <textarea id="goalFormDesc" rows="2" placeholder="Specify tactical scope, team dependencies, or technical requirements..." style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); outline: none; margin-top: 4px; font-family: inherit; font-size: 0.875rem; background: var(--k-subtle); resize: vertical;"></textarea>
                     </div>
 
                     <!-- Measurement Method, Target & Unit (PRD 1.1 Measure) -->
                     <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px;">
-                        <h4 style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; margin-bottom: 10px;">Measurement Method & Targets</h4>
+                        <h4 style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none; margin-bottom: 10px;">Measurement Method & Targets</h4>
                         <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px;">
                             <div>
                                 <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted);">Method</label>
@@ -737,7 +737,7 @@
                     <!-- Milestones Checklist Builder (PRD 1.1 Measure) -->
                     <div style="background: var(--k-surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                            <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Key Milestones</label>
+                            <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Key Milestones</label>
                             <button type="button" onclick="addMilestoneInputRow()" style="background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); border-radius: 8px; padding: 3px 10px; font-size: 0.7rem; font-weight: 700; cursor: pointer;">
                                 + Add Milestone
                             </button>
@@ -748,11 +748,11 @@
                     <!-- Schedule (PRD 1.1 Schedule) -->
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                         <div>
-                            <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Start Date *</label>
+                            <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Start Date *</label>
                             <input type="date" id="goalFormStartDate" required style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); outline: none; margin-top: 4px; font-family: inherit; font-size: 0.875rem; background: var(--k-subtle);">
                         </div>
                         <div>
-                            <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Target Completion Date *</label>
+                            <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Target Completion Date *</label>
                             <input type="date" id="goalFormTargetDate" required style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); outline: none; margin-top: 4px; font-family: inherit; font-size: 0.875rem; background: var(--k-subtle);">
                         </div>
                     </div>
@@ -777,7 +777,7 @@
                         <i data-lucide="trending-up" style="width: 20px; height: 20px;"></i>
                     </div>
                     <div>
-                        <h2 style="font-weight: 800; font-size: 1.125rem; margin: 0; color: var(--k-text);">Progress Check-in</h2>
+                        <h2 style="font-weight: 700; font-size: 1.125rem; margin: 0; color: var(--k-text);">Progress Check-in</h2>
                         <p id="progressGoalTitle" style="font-size: 0.75rem; color: var(--k-muted); margin: 2px 0 0; font-weight: 600;">Goal</p>
                     </div>
                 </div>
@@ -786,19 +786,19 @@
 
             <div style="margin-bottom: 1.5rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                    <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Update Completion Percentage</label>
-                    <span id="progressValueDisplay" style="font-size: 1.25rem; font-weight: 800; color: var(--k-accent-text);">50%</span>
+                    <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Update Completion Percentage</label>
+                    <span id="progressValueDisplay" style="font-size: 1.25rem; font-weight: 700; color: var(--k-accent-text);">50%</span>
                 </div>
                 <input type="range" id="progressSlider" min="0" max="100" value="50" oninput="handleProgressSliderInput(this.value)" style="width: 100%; accent-color: #2563eb; cursor: pointer; height: 8px;">
             </div>
 
             <div style="margin-bottom: 1.25rem;">
-                <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Current Metric Value (<span id="progressMetricUnitLabel">%</span>)</label>
+                <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Current Metric Value (<span id="progressMetricUnitLabel">%</span>)</label>
                 <input type="number" step="any" id="progressCurrentMetric" placeholder="e.g. 85" style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); outline: none; margin-top: 4px; font-size: 0.875rem; background: var(--k-subtle);">
             </div>
 
             <div style="margin-bottom: 1.5rem;">
-                <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Check-in / Status Log Note</label>
+                <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Check-in / Status Log Note</label>
                 <textarea id="progressCheckInNote" rows="2" placeholder="e.g. Sprint 2 deliverables completed; regional posture verified..." style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); outline: none; margin-top: 4px; font-size: 0.875rem; background: var(--k-subtle); font-family: inherit;"></textarea>
             </div>
 
@@ -820,7 +820,7 @@
                         <i data-lucide="history" style="width: 20px; height: 20px;"></i>
                     </div>
                     <div>
-                        <h2 id="goalHistoryTitle" style="font-weight: 800; font-size: 1.125rem; margin: 0; color: var(--k-text);">Audit History Trail</h2>
+                        <h2 id="goalHistoryTitle" style="font-weight: 700; font-size: 1.125rem; margin: 0; color: var(--k-text);">Audit History Trail</h2>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin-top: 2px;">Immutable record of goal creation and subsequent changes</p>
                     </div>
                 </div>
@@ -840,7 +840,7 @@
         <div class="custom-alert-card" style="max-width: 650px; text-align: left; max-height: 85vh; overflow-y: auto;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                 <div>
-                    <h2 style="font-weight: 800; font-size: 1.25rem; margin: 0; color: var(--k-text);">Choose an Existing Template</h2>
+                    <h2 style="font-weight: 700; font-size: 1.25rem; margin: 0; color: var(--k-text);">Choose an Existing Template</h2>
                     <p style="font-size: 0.8rem; color: var(--k-muted); margin-top: 2px;">Select a standardized template structure to instantiate your goal</p>
                 </div>
                 <button class="btn-ghost" onclick="closeTemplatePickerModal()"><i data-lucide="x"></i></button>
