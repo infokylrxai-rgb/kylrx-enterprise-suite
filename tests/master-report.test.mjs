@@ -46,6 +46,26 @@ test('status: an open exit is Resigned, a finalised or inactive one is Exited', 
     assert.equal(bilal.job.resignationDate, '2026-12-01');
 });
 
+test('Aadhaar: full for admins and HR, last 4 for others, last 4 when only that is on record', () => {
+    const identity = { u1: { aadhaarNumber: '234567890123' } };
+    const full = buildMasterReport({ users, finance, identity, today: '2026-12-07' }).rows[0];
+    assert.equal(full.finance.aadhaar, '2345 6789 0123');
+    const masked = buildMasterReport({ users, finance, identity, today: '2026-12-07', maskIdentifiers: true }).rows[0];
+    assert.equal(masked.finance.aadhaar, '•••• •••• 0123');
+    const legacy = buildMasterReport({ users: [{ ...users[0], aadhaarLast4: '4321' }], today: '2026-12-07' }).rows[0];
+    assert.equal(legacy.finance.aadhaar, '•••• •••• 4321');
+});
+
+test('the full Aadhaar number lives only in the HR/admin-only collection, never on the employee record', () => {
+    const app = fs.readFileSync(new URL('../admin-app.js', import.meta.url), 'utf8');
+    assert.match(app, /'employee_identity'/);
+    assert.match(app, /delete data\.aadhaarNumber;/);
+    const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
+    assert.match(rules, /match \/employee_identity\/\{empId\} \{\s*allow read, write: if \(isSuperAdmin\(\) \|\| isHrRole\(\)\) && isSameTenant\(orgId\);/);
+    assert.match(rules, /'employee_identity'\s*\]/);
+    assert.match(fs.readFileSync(new URL('../routes/reports.js', import.meta.url), 'utf8'), /collection\('employee_identity'\)/);
+});
+
 test('masked for anyone who is not admin or HR (e.g. an auditor)', () => {
     const { rows } = buildMasterReport({ users, finance, today: '2026-12-07', maskIdentifiers: true });
     assert.equal(rows[0].finance.account, '•••• 7890');

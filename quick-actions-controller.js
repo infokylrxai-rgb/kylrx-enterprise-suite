@@ -1209,7 +1209,8 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
         const mgrName = (m) => (m ? (m.name || m.fullName || m.id) : null);
         const mgrRole = (m) => (m && m.designation) || "";
         const status = String(emp.status || emp.employmentStatus || "Active");
-        const aadhaar = emp.aadhaarLast ? "•••• •••• " + String(emp.aadhaarLast).slice(-4) : "";
+        const aadhaarTail = emp.aadhaarLast4 || emp.Aadhaar_Last_4 || (emp.statutory && emp.statutory.aadhaarLast4) || emp.aadhaarLast;
+        const aadhaar = aadhaarTail ? "•••• •••• " + String(aadhaarTail).slice(-4) : ""; // the full number is HR/admin-only (Master Report, employee form)
 
         container.innerHTML = `
             <div style="background: var(--k-surface); border-radius: 16px; border: 1px solid var(--qa-border); padding: 1.5rem; display: flex; align-items: center; gap: 1.25rem;">

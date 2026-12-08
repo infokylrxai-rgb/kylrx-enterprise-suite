@@ -190,6 +190,12 @@ service cloud.firestore {
         allow write: if canAccessAdmin() && isSameTenant(orgId);
       }
 
+      // Full Aadhaar numbers: HR and admins only. Employee and user records are readable by the
+      // whole organization, so the 12-digit number is kept here and only the last 4 go there.
+      match /employee_identity/{empId} {
+        allow read, write: if (isSuperAdmin() || isHrRole()) && isSameTenant(orgId);
+      }
+
       // Statutory Compliance Rules (PRD §§ 1, 4, 11, & 13)
       match /statutory_rules/{complianceCode} {
         allow read: if signedIn() && isSameTenant(orgId);
@@ -281,7 +287,7 @@ service cloud.firestore {
           'counters', 'audit_logs', 'employees', 'statutory_rules', 'roles',
           'user_permission_overrides', 'user_permissions', 'workflows', 'payroll_components',
           'workflow_instances', 'approval_tasks', 'employee_pt_details',
-          'employee_esic_details', 'employee_pf_details'
+          'employee_esic_details', 'employee_pf_details', 'employee_identity'
         ];
       }
 

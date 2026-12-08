@@ -17,7 +17,7 @@ const COLUMNS = {
     ],
     finance: [
         ['bankName', 'Bank'], ['account', 'Account'], ['ifsc', 'IFSC'], ['bankStatus', 'Bank verification'],
-        ['pan', 'PAN'], ['uan', 'UAN'], ['esic', 'ESIC'], ['salaryStructure', 'Salary structure'], ['annualCtc', 'Annual CTC']
+        ['pan', 'PAN'], ['aadhaar', 'Aadhaar'], ['uan', 'UAN'], ['esic', 'ESIC'], ['salaryStructure', 'Salary structure'], ['annualCtc', 'Annual CTC']
     ]
 };
 const GROUP_LABEL = { master: 'Master details', job: 'Job details', finance: 'Finance details' };

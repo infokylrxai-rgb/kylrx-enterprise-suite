@@ -59,6 +59,7 @@ async function seed() {
     await set('organizations/orgA/approval_tasks/t1', { assignedApproverId: 'mgr_a', initiatorId: 'emp_a', status: 'PENDING' });
     await set('organizations/orgA/approval_tasks/t_mgr', { assignedApproverId: 'mgr_a', initiatorId: 'mgr_a', status: 'PENDING' });
     await set('organizations/orgA/business_units/bu1', { name: 'BU' });
+    await set('organizations/orgA/employee_identity/emp_a', { orgId: 'orgA', employeeId: 'emp_a', aadhaarNumber: '234567890123' });
     await set('payroll_profiles/pp1', { orgId: 'orgA', employeeId: 'emp_a', ctc: 100 });
     await set('organizations/orgA/config/admin_custom_apps', { customApps: [{ name: 'Datadog', url: 'https://app.datadoghq.com/' }] });
     await set('notifications/n1',        { orgId: 'orgA', title: 'Policy update', message: 'Read it', target: 'all', readBy: [], clearedBy: [] });
@@ -420,6 +421,25 @@ describe('demo organization isolation', () => {
     await env.withSecurityRulesDisabled(c => setDoc(doc(c.firestore(), 'organizations/org_demo/business_units/d1'), { orgId: 'org_demo' }));
     await no(getDoc(doc(ctx.saA(), 'organizations/org_demo/business_units/d1')));
   });
+});
+
+// Full Aadhaar numbers: HR and admins only, never the rest of the organization
+describe('employee_identity (full Aadhaar)', () => {
+  const path = 'organizations/orgA/employee_identity/emp_a';
+  it('super admin reads and writes it', async () => {
+    await ok(getDoc(doc(ctx.saA(), path)));
+    await ok(setDoc(doc(ctx.saA(), 'organizations/orgA/employee_identity/emp_x'), { orgId: 'orgA', aadhaarNumber: '345678901234' }));
+  });
+  it('HR reads and writes it', async () => {
+    await ok(getDoc(doc(ctx.hr(), path)));
+    await ok(setDoc(doc(ctx.hr(), path), { aadhaarNumber: '234567890124' }, { merge: true }));
+  });
+  it('a manager cannot read it', () => no(getDoc(doc(ctx.mgr(), path))));
+  it('the employee cannot read or change it', async () => {
+    await no(getDoc(doc(ctx.emp(), path)));
+    await no(setDoc(doc(ctx.emp(), path), { aadhaarNumber: '999999999999' }, { merge: true }));
+  });
+  it('another organization cannot read it', () => no(getDoc(doc(ctx.saB(), path))));
 });
 
 // Gaps found by this suite that need a product decision before changing; flip to no() once fixed
