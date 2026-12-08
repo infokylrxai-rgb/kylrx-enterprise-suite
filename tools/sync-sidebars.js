@@ -43,6 +43,7 @@ const ADMIN = [
   ['Workspace', 'admin-document-templates.html', 'Templates', 'file-text'],
   ['Workspace', 'admin-message.html', 'Messages', 'mail'],
   ['Workspace', 'admin-notifications.html', 'Notifications', 'bell'],
+  ['Workspace', 'admin-privacy.html', 'Privacy (DPDP)', 'shield'],
 
   ['Build', 'admin-workflow-builder.html', 'Workflows', 'workflow'],
   ['Build', 'admin-automation-builder.html', 'Automations', 'git-merge'],
@@ -80,6 +81,7 @@ const HR = [
   ['Insights', 'hrms-dashboard.html#pms', 'Performance', 'trending-up'],
 
   ['Workspace', 'hrms-workflow-builder.html', 'Workflows', 'workflow'],
+  ['Workspace', 'admin-privacy.html', 'Privacy (DPDP)', 'shield'],
   ['Workspace', 'hrms-settings.html', 'Settings', 'settings'],
 ];
 

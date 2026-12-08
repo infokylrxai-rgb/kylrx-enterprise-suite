@@ -26,6 +26,7 @@ const MANAGER = [
   ['Me', ['My Assets', 'Assets'], 'Assets', 'monitor'],
   ['Me', ['Policies'], 'Policies', 'book-open'],
   ['Me', ['Security'], 'Security', 'shield-check'],
+  ['Me', ['Privacy'], 'Privacy', 'shield'],
 ];
 const EMPLOYEE = [
   ['', ['Dashboard', 'Home'], 'Home', 'home'],
@@ -38,6 +39,7 @@ const EMPLOYEE = [
   ['Me', ['My Documents', 'Documents'], 'Documents', 'file-text'],
   ['Me', ['My Assets', 'Assets'], 'Assets', 'monitor'],
   ['Me', ['Policies'], 'Policies', 'book-open'],
+  ['Me', ['Privacy'], 'Privacy', 'shield'],
   ['Me', ['Apps'], 'Apps', 'grid'],
 ];
 const ORDER = { manager: ['', 'My team', 'Insights', 'Me'], employee: ['', 'Time & Pay', 'Me'] };

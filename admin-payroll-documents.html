@@ -221,6 +221,7 @@
                 <div class="nav-item"><a href="admin-document-templates.html" class="nav-link"><i data-lucide="file-text"></i><span>Templates</span></a></div>
                 <div class="nav-item"><a href="admin-message.html" class="nav-link"><i data-lucide="mail"></i><span>Messages</span></a></div>
                 <div class="nav-item"><a href="admin-notifications.html" class="nav-link"><i data-lucide="bell"></i><span>Notifications</span></a></div>
+                <div class="nav-item"><a href="admin-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy (DPDP)</span></a></div>
 
                 <div class="nav-label">Build</div>
                 <div class="nav-item"><a href="admin-workflow-builder.html" class="nav-link"><i data-lucide="workflow"></i><span>Workflows</span></a></div>
@@ -1313,6 +1314,9 @@
             btn.disabled = true;
             try {
                 const d = await complianceApi(`/filing-pack?period=${encodeURIComponent(period)}`);
+                // per-employee pay lines: recorded in the audit log before the file is handed over
+                const { logExport } = await import('./data-export-log.js');
+                await logExport('Statutory filing pack CSV', { filter: String(d.period || period), rowCount: (d.employeeLines || []).length });
                 const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
                 const lines = [
                     ['Statutory filing pack', monthLabel(d.period)].map(cell).join(','),

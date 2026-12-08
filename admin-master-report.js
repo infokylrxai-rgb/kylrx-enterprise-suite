@@ -72,8 +72,19 @@ async function load() {
     }
 }
 
-function exportCsv() {
+async function exportCsv() {
     const groups = ['master', 'job', 'finance'].filter(g => state.sections.has(g));
+    // The download is recorded first (who, when, which columns, how many people); if it cannot be recorded it does not happen
+    try {
+        const res = await fetch(`${window.API_BASE || window.location.origin}/api/privacy/export-log`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ what: 'Master Report CSV', filter: state.status, columns: groups, rowCount: visibleRows().length })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    } catch (e) {
+        $('mrNote').textContent = `Download not started: it could not be recorded in the audit log (${e.message}). Try again.`;
+        return;
+    }
     const header = ['Status', ...groups.flatMap(g => COLUMNS[g].map(([, label]) => label))];
     // long digit strings (account, UAN, ESIC, phone) stay text in Excel, which would otherwise
     // show 5.01E+13 and drop digits past the 15th

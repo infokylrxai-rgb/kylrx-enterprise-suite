@@ -172,7 +172,8 @@ async function finishSignIn(userCredential, email) {
     } else {
       // Profile stored under another id (for example an employee record created by HR): find it by the signed-in email
       try {
-        const q = query(collection(db, "users"), where("email", "in", [cleanEmail, email]));
+        // Matched on the email in the sign-in token: the rules let a user read only their own profile this way
+        const q = query(collection(db, "users"), where("email", "==", (auth.currentUser && auth.currentUser.email) || cleanEmail));
         const querySnap = await getDocs(q);
         if (!querySnap.empty) {
           userData = querySnap.docs[0].data();

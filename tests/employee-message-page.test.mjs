@@ -60,7 +60,12 @@ function boot({ users = [], profile = { name: 'Eve Employee', department: 'Sales
   window.renderLucideIcons = () => {};
   // defined by a classic script in the page
   window.escapeHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  window.fetch = async (url, opts) => { rec.fetches.push([String(url), opts && opts.method]); return { ok: false, json: async () => ({}) }; };
+  // colleagues come from the people directory (name and role only), not from Firestore user records
+  window.fetch = async (url, opts) => {
+    rec.fetches.push([String(url), opts && opts.method]);
+    if (String(url).startsWith('/api/directory')) return { ok: true, json: async () => ({ success: true, people: users }) };
+    return { ok: false, json: async () => ({}) };
+  };
   window.eval(`(function () { const { ${Object.keys(stubs).join(', ')} } = window.__stubs; ${body} })();`);
   return { window, document: window.document, rec };
 }
@@ -83,9 +88,8 @@ describe('employee-message.html', () => {
     assert.match(text, /Quinn Teammate/);
     assert.ok(!/Eve Employee/.test(text), 'the user is not their own contact');
     for (const demo of ['John Doe', 'Savitha', 'jame', 'Marry']) assert.ok(!text.includes(demo), demo);
-    const users = rec.queries.filter(q => q.col === 'users');
-    assert.equal(users.length, 1);
-    assert.ok(users[0].constraints.some(c => c && c.mine), 'the colleagues query has no organization filter');
+    assert.equal(rec.queries.filter(q => q.col === 'users').length, 0, 'colleague records are not read from Firestore');
+    assert.ok(rec.fetches.some(([u]) => u === '/api/directory'), 'colleagues come from the org-scoped directory');
   });
 
   it('with an empty organization only HR support is listed', async () => {

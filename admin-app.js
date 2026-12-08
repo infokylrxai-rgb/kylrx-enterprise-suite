@@ -4,9 +4,22 @@ import { collection, getDocs, setDoc, doc, getDoc, runTransaction, serverTimesta
 import { allocateAtomicEmployeeIds } from "./services/atomic-counter-service.js";
 import { fillEmployeeFormOptions } from "./employee-form-options.js";
 
-/* Aadhaar is always masked: the form takes the 12-digit number to check it, and only the last
- * 4 digits are saved. The full number is never stored anywhere. */
+/* Aadhaar: admin and HR see and download the full number. It is saved through the server into a
+ * store no browser can read (organizations/{org}/employee_identity); the employee record keeps
+ * only the last 4, so everyone else sees it masked. */
 function isValidAadhaar(d) { return /^[2-9]\d{11}$/.test(d); }
+async function saveAadhaar(employeeId, digits) {
+    const res = await fetch(`${(typeof window !== 'undefined' && window.API_BASE) || window.location.origin}/api/identity/aadhaar/${encodeURIComponent(employeeId)}`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aadhaarNumber: digits })
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok || !body.success) throw new Error(`The record was saved, but the Aadhaar number was not: ${body.error || 'HTTP ' + res.status}. Open the record and save it again.`);
+}
+async function loadAadhaar(employeeId) {
+    const res = await fetch(`${(typeof window !== 'undefined' && window.API_BASE) || window.location.origin}/api/identity/aadhaar/${encodeURIComponent(employeeId)}`);
+    const body = await res.json().catch(() => ({}));
+    return res.ok && body.success ? String(body.aadhaarNumber || '') : '';
+}
 
 function escapeHtml(str) {
     if (!str && str !== 0) return '';
@@ -2356,7 +2369,7 @@ function setupEventListeners() {
             }
         }
 
-        // Aadhaar: check the full 12 digits, keep only the last 4 (it is always shown masked)
+        // Aadhaar: check the full 12 digits; the record keeps the last 4, the full number goes to the server store
         const aadhaarDigits = String(data.aadhaarNumber || '').replace(/\D/g, '');
         if (aadhaarDigits && !isValidAadhaar(aadhaarDigits)) {
             showError('Aadhaar number: it has 12 digits and does not start with 0 or 1. Please check it.');
@@ -2492,6 +2505,7 @@ function setupEventListeners() {
                 // "Update Successful"; it now reaches the catch below and is shown.
                 await setDoc(doc(db, "employees", editId), updatedEmployee, { merge: true });
                 await setDoc(doc(db, "users", editId), updatedEmployee, { merge: true });
+                if (aadhaarDigits) await saveAadhaar(editId, aadhaarDigits);
 
                 try {
                     const controller = new AbortController();
@@ -2661,6 +2675,7 @@ function setupEventListeners() {
                 // A failure here used to be logged and then reported as "Saved to Dashboard".
                 await setDoc(doc(db, "employees", employeeId), createdEmployee, { merge: true });
                 await setDoc(doc(db, "users", employeeId), createdEmployee, { merge: true });
+                if (aadhaarDigits) await saveAadhaar(employeeId, aadhaarDigits);
 
                 /*
                  * Bank and statutory details are saved only when they were entered. This used
@@ -2991,10 +3006,18 @@ window.openEditModal = async (id) => {
             form.aadhaarLast4.value = emp.aadhaarLast4 || emp['Aadhaar_Last_4'] || emp.statutory?.aadhaarLast4 || '';
         }
         if (form.aadhaarNumber) {
-            // only the last 4 are on record: show them masked; typing a new number replaces them
+            // admin/HR see the full number, fetched from the server store
             form.aadhaarNumber.value = '';
             form.aadhaarNumber.placeholder = form.aadhaarLast4 && form.aadhaarLast4.value
-                ? '•••• •••• ' + form.aadhaarLast4.value + '  (type to replace)' : 'e.g. 2345 6789 0123';
+                ? '•••• •••• ' + form.aadhaarLast4.value + '  (loading…)' : 'e.g. 2345 6789 0123';
+            const aadhaarField = form.aadhaarNumber;
+            const empKey = emp.id || emp.uid || emp.employeeId;
+            if (empKey && form.aadhaarLast4 && form.aadhaarLast4.value) {
+                loadAadhaar(empKey).then((n) => {
+                    if (n && !aadhaarField.value) aadhaarField.value = n.replace(/(\d{4})(\d{4})(\d{4})/, '$1 $2 $3');
+                    else if (!n) aadhaarField.placeholder = '•••• •••• ' + form.aadhaarLast4.value + '  (full number not on file: type it)';
+                }).catch(() => {});
+            }
         }
 
         if (window.updateRolesForDept) window.updateRolesForDept();

@@ -537,6 +537,7 @@
                 <div class="nav-item"><a href="employee-docs.html" class="nav-link" onclick="event.preventDefault(); navigateTo('employee-docs.html');"><i data-lucide="file-text"></i><span>Documents</span></a></div>
                 <div class="nav-item"><a href="employee-assets.html" class="nav-link" onclick="event.preventDefault(); navigateTo('employee-assets.html');"><i data-lucide="monitor"></i><span>Assets</span></a></div>
                 <div class="nav-item"><a href="employee-policy.html" class="nav-link" onclick="event.preventDefault(); navigateTo('employee-policy.html');"><i data-lucide="book-open"></i><span>Policies</span></a></div>
+                <div class="nav-item"><a href="employee-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy</span></a></div>
                 <div class="nav-item">
                     <div class="nav-link" style="cursor: pointer; justify-content: space-between;" onclick="toggleAppsMenu()">
                         <div style="display: flex; align-items: center; gap: 12px;">
@@ -1245,15 +1246,16 @@
             
             try {
                 await tenantReady;
-                const q = query(collection(db, 'users'), whereMyOrg(), where('department', '==', dept));
-                const snap = await getDocs(q);
-                
-                if (snap.empty) {
+                // Teammates come from the people directory: name and role only, not their records
+                const dirRes = await fetch('/api/directory?department=' + encodeURIComponent(dept));
+                const dir = dirRes.ok ? await dirRes.json() : { people: [] };
+                const members = (dir.people || []).map(p => ({ ...p, uid: p.id }));
+
+                if (!members.length) {
                     teamListEl.innerHTML = '<div style="text-align: center; color: var(--text-muted); font-size: 0.8rem;">No teammates found in your department.</div>';
                     return;
                 }
 
-                const members = snap.docs.map(doc => doc.data());
                 const colors = ['#ef4444', '#ec4899', '#10b981', '#f59e0b', '#8b5cf6', '#be185d'];
                 
                 teamListEl.innerHTML = members.map((m, index) => {
@@ -1690,8 +1692,8 @@
 
                 // Detect Mentions
                 if (msg.includes('@')) {
-                    const snap = await getDocs(query(collection(db, 'users'), whereMyOrg()));
-                    const allUsers = snap.docs.map(d => ({id: d.id, ...d.data()}));
+                    const dirRes = await fetch('/api/directory');
+                    const allUsers = dirRes.ok ? ((await dirRes.json()).people || []) : [];
                     const mentionedUsers = allUsers.filter(u => u.name && msg.includes(`@${u.name}`));
                     for (const mu of mentionedUsers) {
                         if (mu.id !== activeChatPartnerId && mu.id !== uid) {
@@ -1742,9 +1744,11 @@
                 let managerName = 'My Manager';
                 if (currentUser && currentUser.managerId) {
                     try {
-                        const mSnap = await getDoc(doc(db, 'users', currentUser.managerId));
-                        if (mSnap.exists()) managerName = mSnap.data().name || managerName;
-                    } catch (err) { console.error('[employee-dashboard] const mSnap = await getDoc(doc(db, users, curr failed:', err); }
+                        const dirRes = await fetch('/api/directory');
+                        const people = dirRes.ok ? ((await dirRes.json()).people || []) : [];
+                        const mgr = people.find(p => p.id === currentUser.managerId);
+                        if (mgr) managerName = mgr.name || managerName;
+                    } catch (err) { console.error('[employee-dashboard] manager name lookup failed:', err); }
                 } else if (currentUser && currentUser.managerName) {
                     managerName = currentUser.managerName;
                 }

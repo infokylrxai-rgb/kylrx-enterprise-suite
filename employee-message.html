@@ -550,6 +550,7 @@
                 <div class="nav-item"><a href="#" class="nav-link" onclick="navigateTo('employee-docs.html')"><i data-lucide="file-text"></i><span>Documents</span></a></div>
                 <div class="nav-item"><a href="#" class="nav-link" onclick="window.location.href='employee-assets.html?id='+(new URLSearchParams(window.location.search).get('id')||window.__kylrxUid||'')"><i data-lucide="monitor"></i><span>Assets</span></a></div>
                 <div class="nav-item"><a href="#" class="nav-link" onclick="navigateTo('employee-policy.html')"><i data-lucide="book-open"></i><span>Policies</span></a></div>
+                <div class="nav-item"><a href="employee-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy</span></a></div>
                 <div class="nav-item">
                     <div class="nav-link" style="cursor: pointer; justify-content: space-between;" onclick="toggleAppsMenu()">
                         <div style="display: flex; align-items: center; gap: 12px;">
@@ -1057,11 +1058,12 @@
             renderPeers([hrSupport]);
 
             try {
-                const snap = await getDocs(query(collection(db, 'users'), whereMyOrg(), limit(50)));
+                // Colleagues come from the people directory (name, role, department only - not their records)
+                const dirRes = await fetch('/api/directory');
+                const dir = dirRes.ok ? await dirRes.json() : { people: [] };
                 const livePeers = [hrSupport];
-                snap.docs.forEach(d => {
-                    const data = d.data();
-                    const uid = d.id;
+                (dir.people || []).slice(0, 50).forEach(data => {
+                    const uid = data.id;
                     if (uid === currentUser?.uid) return;
                     const name = data.name || data.displayName || data.email;
                     if (!name) return;
