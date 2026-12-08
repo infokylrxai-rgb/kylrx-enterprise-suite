@@ -121,7 +121,8 @@ describe('the auditor role in the Firestore rules', () => {
     const stragglers = (rules.match(/allow read:[^;]*(canAccessAdmin|canAccessStaff)\(\)/g) || []);
     assert.equal(stragglers.length, 0, 'every staff/admin read rule should now use canView()');
     // +1 (2026-11-29): bank_transfers read; +1 (2026-12-02): bank_verifications read - an auditor may view both
-    assert.equal((rules.match(/allow read:[^;]*canView()/g) || []).length, 17);
+    // +1 (2026-12-08): payroll_profiles got its own rule (DPDP); an auditor may view it
+    assert.equal((rules.match(/allow read:[^;]*canView()/g) || []).length, 18);
   });
 });
 

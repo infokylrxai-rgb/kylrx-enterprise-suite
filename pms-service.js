@@ -200,14 +200,14 @@ export async function rolloutPMSCycle(cycleId) {
                         html: `
                             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;">
                                 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
-                                    <div style="width: 44px; height: 44px; border-radius: 12px; background: #2563eb; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px;">K</div>
+                                    <div style="width: 44px; height: 44px; border-radius: 12px; background: #2563eb; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px;">K</div>
                                     <div>
-                                        <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #0f172a;">Kylrx.ai PMS Engine</h2>
+                                        <h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #0f172a;">Kylrx.ai PMS Engine</h2>
                                         <p style="margin: 0; font-size: 13px; color: #64748b;">Enterprise Performance Management System</p>
                                     </div>
                                 </div>
                                 <div style="padding: 24px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 24px;">
-                                    <span style="display: inline-block; padding: 4px 10px; background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">Active Cycle</span>
+                                    <span style="display: inline-block; padding: 4px 10px; background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: none; letter-spacing: normal; margin-bottom: 12px;">Active Cycle</span>
                                     <h3 style="margin: 0 0 8px 0; font-size: 18px; color: #0f172a; font-weight: 700;">${cycleData.cycleName}</h3>
                                     <p style="margin: 0 0 16px 0; font-size: 14px; color: #475569;">
                                         Hello <strong>${empName}</strong>, a new performance review cycle has been officially rolled out.

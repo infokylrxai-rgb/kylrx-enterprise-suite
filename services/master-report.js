@@ -50,7 +50,7 @@ function annualCtc(s) {
  * users / employees: arrays of { id, ...data }. finance: { employeeId -> doc }. salaries: array of
  * salary_structures docs. exits: array of employee_exits docs. bank: { uid -> bank_verifications doc }.
  */
-function buildMasterReport({ users = [], employees = [], finance = {}, salaries = [], exits = [], bank = {}, today, maskIdentifiers = false } = {}) {
+function buildMasterReport({ users = [], employees = [], finance = {}, salaries = [], exits = [], bank = {}, identity = {}, today, maskIdentifiers = false } = {}) {
     const day = today || new Date().toISOString().slice(0, 10);
     const empById = new Map(employees.map(e => [e.id, e]));
     const empByNumber = new Map(employees.filter(e => e.employeeId).map(e => [str(e.employeeId), e]));
@@ -81,7 +81,8 @@ function buildMasterReport({ users = [], employees = [], finance = {}, salaries 
         const banking = fin.banking || {};
         const statutory = fin.statutory || {};
         const bv = bank[id] || {};
-        const aadhaarLast4 = first(p.aadhaarLast4, p.Aadhaar_Last_4, p.statutory && p.statutory.aadhaarLast4);
+        const aadhaarFull = maskIdentifiers ? '' : str(identity[id] || identity[number]);
+        const aadhaarLast4 = first(p.aadhaarLast4, p.Aadhaar_Last_4, p.statutory && p.statutory.aadhaarLast4, aadhaarFull.slice(-4));
         const exit = exitBy.get(id) || exitBy.get(number);
         const salary = latestSalary(salaryBy.get(number) || salaryBy.get(id), day);
         const status = employmentStatus(p, exit);
@@ -119,8 +120,9 @@ function buildMasterReport({ users = [], employees = [], finance = {}, salaries 
                 ifsc: first(banking.ifsc, bv.ifsc, bv.ifscCode),
                 bankStatus: first(bv.status, banking.verificationStatus),
                 pan: maskIdentifiers ? maskPan(p.pan || p.panNumber) : str(p.pan || p.panNumber),
-                // Aadhaar is always masked, for every role; only the last 4 digits are stored
-                aadhaar: aadhaarLast4 ? `•••• •••• ${String(aadhaarLast4).slice(-4)}` : '',
+                // Aadhaar: full for admin/HR (from the server-only identity store), last 4 for anyone else
+                aadhaar: aadhaarFull ? aadhaarFull.replace(/(\d{4})(\d{4})(\d{4})/, '$1 $2 $3')
+                    : (aadhaarLast4 ? `•••• •••• ${String(aadhaarLast4).slice(-4)}` : ''),
                 uan: first(statutory.uanNumber, p.uan, p.uanNumber),
                 esic: first(statutory.esicNumber, p.esicNumber),
                 salaryStructure: salary ? first(salary.structureName, salary.salaryStructureName, salary.templateName, `Effective ${toIso(salary.effectiveFrom)}`) : '',

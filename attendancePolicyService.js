@@ -834,7 +834,7 @@
                             <div style="width: 36px; height: 36px; border-radius: 10px; background: var(--k-accent-soft); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center;">
                                 <i data-lucide="shield-alert" style="width: 20px; height: 20px;"></i>
                             </div>
-                            <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;" id="policyModalTitle">New Attendance Policy</h2>
+                            <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0;" id="policyModalTitle">New Attendance Policy</h2>
                         </div>
                         <button type="button" id="btnClosePolicyModal" style="background: none; border: none; font-size: 1.5rem; color: var(--k-muted); cursor: pointer; padding: 4px;">&times;</button>
                     </div>
@@ -842,11 +842,11 @@
                     <form id="attendancePolicyForm">
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
                             <div>
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">1. Policy Code * (PK)</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">1. Policy Code * (PK)</label>
                                 <input type="text" id="inputPolicyCode" placeholder="e.g. POL_STD_CORP" style="width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--k-border); font-family: monospace; font-size: 0.9rem; margin-top: 6px; box-sizing: border-box;" required>
                             </div>
                             <div>
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">2. Policy Name * (Display Title)</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">2. Policy Name * (Display Title)</label>
                                 <input type="text" id="inputPolicyName" placeholder="e.g. Standard Corporate Policy" style="width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.9rem; margin-top: 6px; box-sizing: border-box;" required>
                             </div>
                         </div>
@@ -854,17 +854,17 @@
                         <!-- Numeric Limits: Late, Early, Cutoff -->
                         <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
                             <div>
-                                <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">3. Late After (Mins)</label>
+                                <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">3. Late After (Mins)</label>
                                 <input type="number" id="inputLateAfterMinutes" value="15" min="0" max="120" style="width: 100%; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.85rem; margin-top: 4px; box-sizing: border-box;" required>
                                 <span style="font-size: 0.68rem; color: var(--k-muted);">Grace before LATE</span>
                             </div>
                             <div>
-                                <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">4. Early Leave (Mins)</label>
+                                <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">4. Early Leave (Mins)</label>
                                 <input type="number" id="inputEarlyLeavingGraceMinute" value="10" min="0" max="120" style="width: 100%; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.85rem; margin-top: 4px; box-sizing: border-box;" required>
                                 <span style="font-size: 0.68rem; color: var(--k-muted);">Grace before shift end</span>
                             </div>
                             <div>
-                                <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">5. Absent Cutoff (Hours)</label>
+                                <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">5. Absent Cutoff (Hours)</label>
                                 <input type="number" id="inputAbsentAfterHours" value="4" min="1" max="12" style="width: 100%; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.85rem; margin-top: 4px; box-sizing: border-box;" required>
                                 <span style="font-size: 0.68rem; color: var(--k-muted);">Auto-mark ABSENT</span>
                             </div>
@@ -873,12 +873,12 @@
                         <!-- Regularization & Overtime Thresholds -->
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
                             <div>
-                                <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">7. Regularization Window (Days)</label>
+                                <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">7. Regularization Window (Days)</label>
                                 <input type="number" id="inputRegularizationWindowDays" value="7" min="1" max="90" style="width: 100%; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.85rem; margin-top: 4px; box-sizing: border-box;" required>
                                 <span style="font-size: 0.68rem; color: var(--k-muted);">Max days allowed to file claim</span>
                             </div>
                             <div>
-                                <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">9. OT Minimum (Minutes)</label>
+                                <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">9. OT Minimum (Minutes)</label>
                                 <input type="number" id="inputOtMinimumMinutes" value="60" min="0" max="300" style="width: 100%; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.85rem; margin-top: 4px; box-sizing: border-box;" required>
                                 <span style="font-size: 0.68rem; color: var(--k-muted);">Minimum minutes to trigger OT</span>
                             </div>
@@ -1054,7 +1054,7 @@
                                 <i data-lucide="shield-alert" style="width: 22px; height: 22px;"></i>
                             </div>
                             <div>
-                                <h2 style="font-size: 1.3rem; font-weight: 800; color: var(--k-text); margin: 0;">Attendance Rules &amp; Policies Console</h2>
+                                <h2 style="font-size: 1.3rem; font-weight: 700; color: var(--k-text); margin: 0;">Attendance Rules &amp; Policies Console</h2>
                                 <p style="font-size: 0.8rem; color: var(--k-muted); margin: 2px 0 0 0;">
                                     Strict 13-attribute schema with Geofence, IP Restriction, and Regularization Governance
                                 </p>
@@ -1071,19 +1071,19 @@
                 <!-- Attributes Summary Cards -->
                 <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">1. Policy Primary Key</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">1. Policy Primary Key</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">Attendance_Policy_Code</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">2. Grace Limits</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">2. Grace Limits</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">Late / Early / Cutoff</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">3. Governance &amp; Security</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">3. Governance &amp; Security</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-accent-text); margin-top: 2px;">GeoFence &bull; IP &bull; Regularization</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">4. Operational Status</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">4. Operational Status</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-success-text); margin-top: 2px;">Active (${activeCount}/${totalCount})</p>
                     </div>
                 </div>
@@ -1093,23 +1093,23 @@
                     <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem;">
                         <thead>
                             <tr style="background: var(--k-subtle); border-bottom: 1.5px solid var(--k-border);">
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">#</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Policy Code</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Policy Name</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Late / Early Grace</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Absent Cutoff</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Regularization</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Overtime</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2); text-align: center;">Security Flags</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2); text-align: center;">Status</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2); text-align: right;">Actions</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">#</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Policy Code</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Policy Name</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Late / Early Grace</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Absent Cutoff</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Regularization</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Overtime</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2); text-align: center;">Security Flags</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2); text-align: center;">Status</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2); text-align: right;">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             ${policies.map((p, idx) => {
                                 const statusBadge = p.isActive
-                                    ? '<span style="background: var(--k-success-soft); color: var(--k-success-text); padding: 4px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 800;">Active</span>'
-                                    : '<span style="background: var(--k-danger-soft); color: var(--k-danger-text); padding: 4px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 800;">Inactive</span>';
+                                    ? '<span style="background: var(--k-success-soft); color: var(--k-success-text); padding: 4px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 700;">Active</span>'
+                                    : '<span style="background: var(--k-danger-soft); color: var(--k-danger-text); padding: 4px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 700;">Inactive</span>';
 
                                 const geoBadge = p.geoFenceRequired
                                     ? '<span style="background: var(--k-accent-soft); color: var(--k-accent-text); padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700;">Geo</span>'
@@ -1124,7 +1124,7 @@
                                 return `
                                     <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s;" onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background='white'">
                                         <td style="padding: 12px 16px; color: var(--k-muted); font-weight: 600;">${idx + 1}</td>
-                                        <td style="padding: 12px 16px; font-weight: 800; color: var(--k-text); font-family: monospace;">${p.attendancePolicyCode}</td>
+                                        <td style="padding: 12px 16px; font-weight: 700; color: var(--k-text); font-family: monospace;">${p.attendancePolicyCode}</td>
                                         <td style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">${p.policyName}</td>
                                         <td style="padding: 12px 16px; font-size: 0.8rem; color: var(--k-muted);">
                                             Late: +${p.lateAfterMinutes}m | Early: -${p.earlyLeavingGraceMinute}m

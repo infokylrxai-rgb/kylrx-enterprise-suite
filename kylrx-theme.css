@@ -346,7 +346,7 @@ hr { border-color: var(--k-border); }
 [data-portal] aside, [data-portal] .sidebar { border-top: 3px solid var(--k-portal); }
 .kylrx-portal-tag {
   margin: 10px 14px 4px; padding: 3px 10px; border-radius: 999px; width: fit-content;
-  font-size: 0.68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: normal; text-transform: none;
   color: var(--k-text); background: var(--k-subtle); border: 1px solid var(--k-portal);
 }
 
@@ -363,7 +363,7 @@ main:focus, #kylrxMain:focus { outline: none; }
 /* ── Tables ──────────────────────────────────────────────────────────────────────
  * One look for data tables: muted, small header; quiet row separators; a subtle hover. */
 table { border-collapse: collapse; }
-th { color: var(--k-muted); font-weight: 700; font-size: 0.75rem; letter-spacing: .02em; text-align: left; }
+th { color: var(--k-muted); font-weight: 700; font-size: 0.75rem; letter-spacing: normal; text-align: left; }
 th, td { border-bottom: 1px solid var(--k-border); }
 tbody tr:hover > td { background: var(--k-subtle); }
 caption { caption-side: top; text-align: left; color: var(--k-muted); font-size: .8rem; padding-bottom: 6px; }
@@ -1141,3 +1141,11 @@ img, video, canvas, svg { max-width: 100%; }
   --k-accent-text: #93C5FD; --k-success-text: #4ADE80; --k-danger-text: #FCA5A5;
   --k-warning-text: #FCD34D; --k-info-text: #A9CDF8; --k-violet-text: #C4B5FD;
 }
+
+/* ── Calm type ──────────────────────────────────────────────────────────────────
+ * Text reads as written: no forced capitals, no wide tracking, bold tops out at 700.
+ * (tools/calm-type.js applied the same to inline and page styles; these cover the
+ * equivalent Tailwind utility classes.) */
+.font-extrabold, .font-black { font-weight: 700 !important; }
+.uppercase { text-transform: none !important; }
+.tracking-wide, .tracking-wider, .tracking-widest { letter-spacing: normal !important; }

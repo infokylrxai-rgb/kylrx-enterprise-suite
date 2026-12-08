@@ -87,8 +87,8 @@ input, select, textarea { font-family: inherit; outline: none; }
 .ui-table { width: 100%; border-collapse: collapse; text-align: left; }
 .ui-table th {
   background: var(--primary-light); padding: 1rem;
-  font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
-  color: var(--text-muted); letter-spacing: 0.05em;
+  font-size: 0.75rem; font-weight: 700; text-transform: none;
+  color: var(--text-muted); letter-spacing: normal;
 }
 .ui-table td { padding: 1rem; border-bottom: 1px solid var(--border); font-size: 0.875rem; color: var(--text-main); }
 .ui-table tr:last-child td { border-bottom: none; }
@@ -189,12 +189,12 @@ input, select, textarea { font-family: inherit; outline: none; }
   display: flex; align-items: center; justify-content: center;
   color: var(--k-on-accent); font-size: 1.125rem;
 }
-.logo-text { font-size: 1.25rem; font-weight: 800; color: var(--text-main); letter-spacing: -.5px; }
+.logo-text { font-size: 1.25rem; font-weight: 700; color: var(--text-main); letter-spacing: -.5px; }
 
 .sidebar-nav { flex: 1; padding: 1.25rem 0.75rem; overflow-y: auto; }
 .nav-label {
-  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 1px; color: var(--text-muted); margin: 1.5rem 1rem 0.5rem;
+  font-size: 0.7rem; font-weight: 700; text-transform: none;
+  letter-spacing: normal; color: var(--text-muted); margin: 1.5rem 1rem 0.5rem;
 }
 .nav-item {
   display: flex; align-items: center; gap: 0.85rem;
@@ -373,7 +373,7 @@ input, select, textarea { font-family: inherit; outline: none; }
 @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 
 .page-header { margin-bottom: 1.5rem; }
-.page-header h1 { font-size: 1.5rem; font-weight: 800; color: var(--text); margin-bottom: 0.25rem; }
+.page-header h1 { font-size: 1.5rem; font-weight: 700; color: var(--text); margin-bottom: 0.25rem; }
 .page-header p { color: var(--text-2); font-size: 0.875rem; }
 
 /* ===== CARDS ===== */
@@ -416,7 +416,7 @@ input, select, textarea { font-family: inherit; outline: none; }
 .stat-card.green .stat-icon { background: var(--k-success-soft); color: var(--k-success-text); }
 .stat-card.orange .stat-icon { background: var(--k-warning-soft); color: var(--k-warning-text); }
 .stat-card.purple .stat-icon { background: var(--k-violet-soft); color: var(--k-violet-text); }
-.stat-value { font-size: 1.5rem; font-weight: 800; }
+.stat-value { font-size: 1.5rem; font-weight: 700; }
 .stat-label { font-size: 0.8rem; color: var(--text-2); margin: 0.25rem 0; }
 .stat-change { font-size: 0.8rem; font-weight: 500; }
 .stat-change.up { color: var(--green); }
@@ -478,8 +478,8 @@ input, select, textarea { font-family: inherit; outline: none; }
 .hr-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 .hr-table th {
   text-align: left; padding: 0.75rem 1rem;
-  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: .5px; color: var(--text-2);
+  font-size: 0.8rem; font-weight: 700; text-transform: none;
+  letter-spacing: normal; color: var(--text-2);
   background: var(--bg); border-bottom: 1px solid var(--border);
 }
 .hr-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
@@ -531,7 +531,7 @@ input, select, textarea { font-family: inherit; outline: none; }
   align-items: center; gap: .35rem; text-align: center;
 }
 .summ-card i { font-size: 1.5rem; }
-.summ-card span { font-size: 1.5rem; font-weight: 800; }
+.summ-card span { font-size: 1.5rem; font-weight: 700; }
 .summ-card label { font-size: 0.8rem; color: var(--text-2); }
 .summ-card.green i { color: var(--green); }
 .summ-card.red i { color: var(--red); }
@@ -735,7 +735,7 @@ input:checked + .slider:before { transform: translateX(16px); }
   display: flex; justify-content: space-between; align-items: center; 
 }
 .profile-header { background: var(--primary-light); }
-.notif-header h3 { font-size: 1rem; font-weight: 800; }
+.notif-header h3 { font-size: 1rem; font-weight: 700; }
 .mark-read { background: none; border: none; color: var(--k-accent-text); font-size: 0.75rem; font-weight: 600; cursor: pointer; }
 
 .notif-list { max-height: 400px; overflow-y: auto; }

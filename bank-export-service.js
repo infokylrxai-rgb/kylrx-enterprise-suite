@@ -9,6 +9,7 @@
  *  - UI disbursement preview table data masking: displays only terminal 4 digits (e.g., ••••••••1234).
  *  - In-memory plain account storage vault: raw unmasked numbers are kept strictly in memory during compilation.
  */
+import { logExport } from './data-export-log.js';
 
 // In-Memory Vault for Raw Account Numbers (never exposed to UI DOM / inspectable HTML attributes)
 const memoryAccountVault = new Map();
@@ -283,8 +284,15 @@ export async function exportBankTransferFile(employees, periodLabel, options = {
         operator
     });
 
-    // Trigger browser file download if DOM is present
+    // Trigger browser file download if DOM is present; the bank file holds full account numbers,
+    // so it is recorded in the audit log first and not handed over if that fails
     if (typeof document !== 'undefined') {
+        try {
+            await logExport('Bank transfer file', { filter: String(periodLabel || ''), columns: [format], rowCount: exportRows.length });
+        } catch (e) {
+            if (typeof alert === 'function') alert(`Download not started: ${e.message}. Try again.`);
+            return { exported: false, error: e.message };
+        }
         const blob = new Blob([compiled.fileContent], { type: compiled.mimeType });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);

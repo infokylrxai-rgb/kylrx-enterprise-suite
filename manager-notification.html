@@ -127,9 +127,9 @@
         }
         .config-sidebar.active { right: 0; }
         .config-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
-        .config-header h2 { font-weight: 800; font-size: 1.25rem; }
+        .config-header h2 { font-weight: 700; font-size: 1.25rem; }
         .config-section { margin-bottom: 2rem; }
-        .config-section h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--k-accent-text); margin-bottom: 1.25rem; font-weight: 800; }
+        .config-section h3 { font-size: 0.75rem; text-transform: none; letter-spacing: normal; color: var(--k-accent-text); margin-bottom: 1.25rem; font-weight: 700; }
         .config-option { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding: 0.75rem; background: var(--k-subtle); border-radius: 12px; border: 1px solid var(--border); }
         .config-option span { font-size: 0.875rem; font-weight: 600; }
 
@@ -150,7 +150,7 @@
 
         .sidebar-footer { margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--border); }
         .profile-mini { margin-top: auto; background: var(--primary-light, var(--k-accent-soft)); padding: 0.75rem 1rem; border-radius: 16px; display: flex; align-items: center; gap: 12px; border: 1px solid var(--border, var(--k-border)); }
-        .avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--primary, var(--k-accent)); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--k-on-accent); flex-shrink: 0; }
+        .avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--primary, var(--k-accent)); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--k-on-accent); flex-shrink: 0; }
         .profile-info { flex: 1; min-width: 0; }
         .profile-name { font-size: 0.875rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-main, var(--k-text)); }
         .profile-role { font-size: 0.7rem; color: var(--text-muted, var(--k-muted)); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -206,6 +206,7 @@
                 <div class="nav-item"><a href="manager-assets.html" class="nav-link " id="navAssetsLink"><i data-lucide="monitor"></i><span>Assets</span></a></div>
                 <div class="nav-item"><a href="manager-policy.html" class="nav-link " id="navPolicyLink"><i data-lucide="book-open"></i><span>Policies</span></a></div>
                 <div class="nav-item"><a href="manager-security.html" class="nav-link " id="navSecurityLink"><i data-lucide="shield-check"></i><span>Security</span></a></div>
+                <div class="nav-item"><a href="employee-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy</span></a></div>
 
                 <div class="nav-label" style="display: flex; justify-content: space-between; align-items: center;">
                     <span>Custom Apps</span>
@@ -249,7 +250,7 @@
         <main class="main-content">
             <header class="header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; width: 100%;">
                 <div style="flex: 1;">
-                    <h1 style="font-size: 2.25rem; font-weight: 800; letter-spacing: -1px;">Manager Notifications</h1>
+                    <h1 style="font-size: 2.25rem; font-weight: 700; letter-spacing: -1px;">Manager Notifications</h1>
                     <p style="color: var(--text-muted); font-weight: 500;">Manage and view all system alerts for this unit</p>
                 </div>
                 <div style="display: flex; align-items: center; gap: 0.75rem; background: var(--k-surface); padding: 6px; border-radius: 14px; border: 1px solid var(--border); box-shadow: var(--shadow-sm);">

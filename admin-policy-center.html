@@ -47,8 +47,8 @@
         .progress-fill { height: 100%; background: var(--primary); }
 
         .assignment-badge {
-            padding: 4px 10px; border-radius: 100px; font-size: 0.7rem; font-weight: 800;
-            background: var(--bg-soft); color: var(--text-muted); text-transform: uppercase;
+            padding: 4px 10px; border-radius: 100px; font-size: 0.7rem; font-weight: 700;
+            background: var(--bg-soft); color: var(--text-muted); text-transform: none;
         }
 
         .type-icon {
@@ -148,6 +148,7 @@
                 <div class="nav-item"><a href="admin-document-templates.html" class="nav-link"><i data-lucide="file-text"></i><span>Templates</span></a></div>
                 <div class="nav-item"><a href="admin-message.html" class="nav-link"><i data-lucide="mail"></i><span>Messages</span></a></div>
                 <div class="nav-item"><a href="admin-notifications.html" class="nav-link"><i data-lucide="bell"></i><span>Notifications</span></a></div>
+                <div class="nav-item"><a href="admin-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy (DPDP)</span></a></div>
 
                 <div class="nav-label">Build</div>
                 <div class="nav-item"><a href="admin-workflow-builder.html" class="nav-link"><i data-lucide="workflow"></i><span>Workflows</span></a></div>
@@ -198,11 +199,6 @@
                 <div class="welcome-text">
                     <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
                         <h1>Enterprise Policy Center</h1>
-                        <!-- Firebase Backend Status Badge -->
-                        <div class="firebase-status-badge" id="firebaseLiveBadge" onclick="toggleFirebaseDetailsModal()" style="cursor: pointer; display: flex; align-items: center; gap: 7px; background: var(--k-success-soft); border: 1.5px solid var(--k-success-border); border-radius: 20px; padding: 5px 12px; font-size: 0.8rem; font-weight: 700; color: var(--k-success-text); transition: all 0.2s;" title="Click to inspect live Firebase connection">
-                            <span class="pulse-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--k-success); display: inline-block; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);"></span>
-                            <span id="firebaseStatusText">Firebase: Connected</span>
-                        </div>
                     </div>
                     <p>Govern organizational compliance, roll out mandatory agreements, and track digital acknowledgements in real time.</p>
                 </div>
@@ -216,7 +212,7 @@
                 <div class="policy-left">
                     <div class="policy-card">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                            <h3 style="font-weight: 800;">Active Rollouts</h3>
+                            <h3 style="font-weight: 700;">Active Rollouts</h3>
                             <div class="btn-group">
                                 <button class="btn btn-outline policy-filter-btn" data-filter="all" style="font-size: 0.75rem;">All Types</button>
                                 <button class="btn btn-outline policy-filter-btn" data-filter="in_progress" style="font-size: 0.75rem;">In Progress</button>
@@ -229,19 +225,19 @@
                     </div>
 
                     <div class="card" style="padding: 2rem; border-radius: 24px; background: var(--k-surface); border: 1px solid var(--border);">
-                        <h3 style="font-weight: 800; margin-bottom: 1.5rem;">Policy Assignment Engine</h3>
+                        <h3 style="font-weight: 700; margin-bottom: 1.5rem;">Policy Assignment Engine</h3>
                         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
                             <div class="assignment-card active" id="btnAutoAssign" style="padding: 1.25rem; background: var(--k-accent-soft); border-radius: 16px; cursor: pointer; border: 2px solid var(--primary-soft); transition: 0.2s;">
                                 <p class="nav-label" style="margin:0">Newly Joined</p>
-                                <h4 style="font-weight: 800; color: var(--k-accent-text); margin-top: 4px;">Auto-Assign</h4>
+                                <h4 style="font-weight: 700; color: var(--k-accent-text); margin-top: 4px;">Auto-Assign</h4>
                             </div>
                             <div class="assignment-card" id="btnSelective" style="padding: 1.25rem; background: var(--k-subtle); border-radius: 16px; cursor: pointer; border: 2px solid transparent; transition: 0.2s;">
                                 <p class="nav-label" style="margin:0">Dept Wise</p>
-                                <h4 style="font-weight: 800; color: var(--text-muted); margin-top: 4px;">Selective</h4>
+                                <h4 style="font-weight: 700; color: var(--text-muted); margin-top: 4px;">Selective</h4>
                             </div>
                             <div class="assignment-card" id="btnCustomPlans" style="padding: 1.25rem; background: var(--k-subtle); border-radius: 16px; cursor: pointer; border: 2px solid transparent; transition: 0.2s;">
                                 <p class="nav-label" style="margin:0">Legal Entities</p>
-                                <h4 style="font-weight: 800; color: var(--text-muted); margin-top: 4px;">Custom Plans</h4>
+                                <h4 style="font-weight: 700; color: var(--text-muted); margin-top: 4px;">Custom Plans</h4>
                             </div>
                         </div>
                     </div>
@@ -249,7 +245,7 @@
 
                 <div class="doc-right">
                     <div class="ai-glass-card" style="background: var(--k-surface); border: 1px solid var(--border); padding: 1.5rem;">
-                        <h3 style="font-weight: 800; margin-bottom: 1.5rem;">Acknowledgement Audit</h3>
+                        <h3 style="font-weight: 700; margin-bottom: 1.5rem;">Acknowledgement Audit</h3>
                         <div class="audit-list">
                             <p style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.8rem;">Awaiting organizational activity...</p>
                         </div>
@@ -257,15 +253,15 @@
                     </div>
 
                     <div class="ai-glass-card" style="background: var(--k-surface); border: 1px solid var(--border); padding: 1.5rem; margin-top: 2rem;">
-                        <h3 style="font-weight: 800; margin-bottom: 1.5rem;">Compliance Pulse</h3>
+                        <h3 style="font-weight: 700; margin-bottom: 1.5rem;">Compliance Pulse</h3>
                         <div style="display: flex; flex-direction: column; gap: 1rem;">
                             <div style="display: flex; justify-content: space-between; align-items: center;">
                                 <span style="font-size: 0.875rem; font-weight: 600;">Overall Compliance</span>
-                                <span style="font-size: 1.25rem; font-weight: 800; background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 4px rgba(59, 130, 246, 0.15));" id="complianceRate">--%</span>
+                                <span style="font-size: 1.25rem; font-weight: 700; background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 4px rgba(59, 130, 246, 0.15));" id="complianceRate">--%</span>
                             </div>
                             <div style="display: flex; justify-content: space-between; align-items: center;">
                                 <span style="font-size: 0.875rem; font-weight: 600;">Overdue (SLA)</span>
-                                <span style="font-size: 0.875rem; font-weight: 800; color: var(--k-danger-text);" id="overdueCount">12 Emp</span>
+                                <span style="font-size: 0.875rem; font-weight: 700; color: var(--k-danger-text);" id="overdueCount">12 Emp</span>
                             </div>
                         </div>
                         <div style="margin-top: 1.5rem; padding: 1rem; background: var(--k-danger-soft); border-radius: 12px; border: 1px solid var(--k-danger-border); display: flex; gap: 10px; align-items: start;">
@@ -284,7 +280,7 @@
             <div style="background: var(--k-danger-soft); color: var(--k-danger-text); width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto; font-size: 1.5rem;">
                 <i data-lucide="alert-triangle" style="width: 28px; height: 28px; color: var(--k-danger-text);"></i>
             </div>
-            <h3 style="font-weight: 800; font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--k-text);">Retire Policy?</h3>
+            <h3 style="font-weight: 700; font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--k-text);">Retire Policy?</h3>
             <p id="policyDeleteMsg" style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 2rem;">Are you sure you want to permanently delete this policy? All signature records and active requirements will be revoked.</p>
             
             <div style="display: flex; gap: 12px;">
@@ -305,7 +301,7 @@
         <div class="modal-card" style="max-width: 800px; width: 90%;">
             <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 2rem;">
                 <div>
-                    <h2 style="font-weight: 800; font-size: 1.5rem;">Audit Intelligence Hub</h2>
+                    <h2 style="font-weight: 700; font-size: 1.5rem;">Audit Intelligence Hub</h2>
                     <p style="font-size: 0.875rem; color: var(--text-muted);">Comprehensive organizational compliance logs</p>
                 </div>
                 <button class="action-icon" onclick="toggleAuditModal(false)"><i data-lucide="x"></i></button>
@@ -333,7 +329,7 @@
         <div class="modal-card" style="max-width: 600px;">
             <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 2rem;">
                 <div>
-                    <h2 style="font-weight: 800; font-size: 1.5rem;">Policy Version History</h2>
+                    <h2 style="font-weight: 700; font-size: 1.5rem;">Policy Version History</h2>
                     <p style="font-size: 0.875rem; color: var(--text-muted);">Audit organizational mandate iterations</p>
                 </div>
                 <button class="action-icon" onclick="toggleVersionModal(false)"><i data-lucide="x"></i></button>
@@ -353,7 +349,7 @@
         <div class="modal-card">
             <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 2rem;">
                 <div>
-                    <h2 style="font-weight: 800; font-size: 1.5rem;">Compliance Builder</h2>
+                    <h2 style="font-weight: 700; font-size: 1.5rem;">Compliance Builder</h2>
                     <p style="font-size: 0.875rem; color: var(--text-muted);">Create entity-specific governance plans</p>
                 </div>
                 <button class="action-icon" onclick="toggleCustomModal(false)"><i data-lucide="x"></i></button>
@@ -391,7 +387,7 @@
         <div class="modal-card">
             <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 2rem;">
                 <div>
-                    <h2 style="font-weight: 800; font-size: 1.5rem;">Selective Routing</h2>
+                    <h2 style="font-weight: 700; font-size: 1.5rem;">Selective Routing</h2>
                     <p style="font-size: 0.875rem; color: var(--text-muted);">Target specific business units</p>
                 </div>
                 <button class="action-icon" onclick="toggleDeptModal(false)"><i data-lucide="x"></i></button>
@@ -417,7 +413,7 @@
         <div class="modal-card">
             <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 2rem;">
                 <div>
-                    <h2 style="font-weight: 800; font-size: 1.5rem;">Deployment Wizard</h2>
+                    <h2 style="font-weight: 700; font-size: 1.5rem;">Deployment Wizard</h2>
                     <p style="font-size: 0.875rem; color: var(--text-muted);">Configure organizational policy rollout</p>
                 </div>
                 <button class="action-icon" onclick="toggleModal(false)"><i data-lucide="x"></i></button>
@@ -565,7 +561,7 @@
                     return `
                         <div style="padding: 1.25rem; background: var(--k-subtle); border: 1px solid var(--border); border-radius: 16px; display: flex; justify-content: space-between; align-items: center;">
                             <div>
-                                <h4 style="font-weight: 800; font-size: 0.875rem;">${data.title}</h4>
+                                <h4 style="font-weight: 700; font-size: 0.875rem;">${data.title}</h4>
                                 <p style="font-size: 0.75rem; color: var(--text-muted);">v${data.version || '1.0'} • ${data.category || 'General'}</p>
                             </div>
                             <div style="text-align: right;">
@@ -885,7 +881,7 @@
                         <p style="font-size: 0.7rem; color: var(--text-muted);">v${escapeText(policy.version || '1.0')} • ${escapeText(policy.category || 'General')}</p>
                     </div>
                     <div class="rollout-stat" style="min-width: 110px;">
-                        <p style="font-size: 0.7rem; font-weight: 800; color: ${color};">${pct}% ${pct === 100 ? 'Final' : 'Signed'}</p>
+                        <p style="font-size: 0.7rem; font-weight: 700; color: ${color};">${pct}% ${pct === 100 ? 'Final' : 'Signed'}</p>
                         <div class="progress-bar"><div class="progress-fill" style="width: ${pct}%; background: ${color};"></div></div>
                     </div>
                     <span class="assignment-badge">${escapeText(policy.scope || 'Global')}</span>
@@ -1076,7 +1072,7 @@
                         <i data-lucide="shield-check" size="20"></i>
                     </div>
                     <div>
-                        <h3 style="margin: 0; font-size: 1.125rem; font-weight: 800; color: #ffffff;">Firebase Backend Connection</h3>
+                        <h3 style="margin: 0; font-size: 1.125rem; font-weight: 700; color: #ffffff;">Firebase Backend Connection</h3>
                         <p style="margin: 2px 0 0 0; font-size: 0.75rem; opacity: 0.9; color: #dcfce7;">Live Google Cloud Firestore & Firebase Admin SDK</p>
                     </div>
                 </div>
@@ -1087,16 +1083,16 @@
                 <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 10px; padding: 1rem; margin-bottom: 1.25rem;">
                     <div style="display: grid; grid-template-columns: 140px 1fr; row-gap: 8px; font-size: 0.8rem;">
                         <span style="color: var(--k-muted); font-weight: 700;">Project ID:</span>
-                        <span style="font-weight: 800; color: var(--k-text); font-family: monospace;" id="fbModalProject" data-firebase-project>—</span>
+                        <span style="font-weight: 700; color: var(--k-text); font-family: monospace;" id="fbModalProject" data-firebase-project>—</span>
 
                         <span style="color: var(--k-muted); font-weight: 700;">Backend Status:</span>
-                        <span style="color: var(--k-success-text); font-weight: 800; display: flex; align-items: center; gap: 6px;" id="fbModalStatus">
+                        <span style="color: var(--k-success-text); font-weight: 700; display: flex; align-items: center; gap: 6px;" id="fbModalStatus">
                             <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--k-success); display: inline-block;"></span>
                             Active &amp; Operational
                         </span>
 
                         <span style="color: var(--k-muted); font-weight: 700;">Client Firestore:</span>
-                        <span style="font-weight: 800; color: var(--k-text);" id="fbModalClient">Firebase JS SDK v12.12.1 (Online)</span>
+                        <span style="font-weight: 700; color: var(--k-text);" id="fbModalClient">Firebase JS SDK v12.12.1 (Online)</span>
 
                         <span style="color: var(--k-muted); font-weight: 700;">Admin Service:</span>
                         <span style="font-size: 0.75rem; color: var(--k-text-2); word-break: break-all;" id="fbModalEmail">the server's service account</span>
@@ -1153,7 +1149,7 @@
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: var(--k-text) !important;
                 margin-bottom: 4px;
@@ -1172,9 +1168,9 @@
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -1205,7 +1201,7 @@
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -1219,9 +1215,9 @@
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }

@@ -39,7 +39,7 @@ ul { list-style: none; }
   display: flex; align-items: center; justify-content: center;
   color: var(--k-on-accent); font-size: 1.1rem;
 }
-.logo-text { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
+.logo-text { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.5px; }
 
 .nav-links { display: flex; align-items: center; gap: 2rem; position: absolute; left: 50%; transform: translateX(-50%); }
 .nav-link { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); transition: color 0.3s; }
@@ -60,7 +60,7 @@ ul { list-style: none; }
   color: var(--k-accent-text); border-radius: 20px; font-size: 0.8rem; font-weight: 700;
   margin-bottom: 1.5rem;
 }
-.hero-text h1 { font-size: 3.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 1rem; letter-spacing: -1.5px; }
+.hero-text h1 { font-size: 3.8rem; font-weight: 700; line-height: 1.1; margin-bottom: 1rem; letter-spacing: -1.5px; }
 .status-indicator {
   display: flex;
   align-items: center;
@@ -91,8 +91,8 @@ ul { list-style: none; }
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  text-transform: none;
+  letter-spacing: normal;
 }
 @keyframes pulse-green {
   0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
@@ -117,7 +117,7 @@ ul { list-style: none; }
 
 .hero-stats { display: flex; gap: 3rem; }
 .h-stat { display: flex; flex-direction: column; }
-.h-stat b { font-size: 1.5rem; font-weight: 800; color: var(--k-accent-text); }
+.h-stat b { font-size: 1.5rem; font-weight: 700; color: var(--k-accent-text); }
 .h-stat span { font-size: 0.85rem; color: var(--text-muted); }
 
 /* Hero Image / Dashboard Preview */
@@ -170,7 +170,7 @@ ul { list-style: none; }
 /* ===== FEATURES ===== */
 .features { padding: 8rem 0; background: var(--bg-soft); }
 .section-header { text-align: center; max-width: 700px; margin: 0 auto 5rem; }
-.section-header h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; letter-spacing: -1px; }
+.section-header h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: -1px; }
 .section-header p { color: var(--text-muted); font-size: 1.1rem; }
 
 .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }

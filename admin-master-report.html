@@ -65,9 +65,9 @@
 
         .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; text-decoration: none; color: var(--text-main); }
         .logo-icon { width: 40px; height: 40px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--k-on-accent); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
-        .logo-text { font-size: 1.5rem; font-weight: 800; letter-spacing: -1px; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; letter-spacing: -1px; }
 
-        .nav-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.15em; margin: 2rem 0 1rem 0.5rem; opacity: 0.8; }
+        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin: 2rem 0 1rem 0.5rem; opacity: 0.8; }
         .nav-link {
             display: flex; align-items: center; gap: 12px; padding: 12px 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.875rem; border-radius: 14px; transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1); margin-bottom: 4px;
         }
@@ -84,7 +84,7 @@
         }
 
         .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; }
-        h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -1.5px; color: var(--k-text); margin-bottom: 8px; }
+        h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -1.5px; color: var(--k-text); margin-bottom: 8px; }
 
         .approval-card {
             background: var(--k-surface);
@@ -111,10 +111,10 @@
         }
 
         .emp-meta { display: flex; align-items: center; gap: 16px; }
-        .emp-avatar { width: 52px; height: 52px; border-radius: 16px; background: var(--primary); color: var(--k-on-accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.25rem; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2); }
+        .emp-avatar { width: 52px; height: 52px; border-radius: 16px; background: var(--primary); color: var(--k-on-accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.25rem; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2); }
         
         .card-body { padding: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-        .data-point label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+        .data-point label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none; margin-bottom: 8px; letter-spacing: normal; }
         .data-point p { font-weight: 700; font-size: 1rem; color: var(--k-text); }
 
         .card-footer {
@@ -130,12 +130,12 @@
             padding: 6px 14px;
             border-radius: 100px;
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            text-transform: none;
+            letter-spacing: normal;
         }
 
         .btn {
@@ -229,6 +229,7 @@
                 <div class="nav-item"><a href="admin-document-templates.html" class="nav-link"><i data-lucide="file-text"></i><span>Templates</span></a></div>
                 <div class="nav-item"><a href="admin-message.html" class="nav-link"><i data-lucide="mail"></i><span>Messages</span></a></div>
                 <div class="nav-item"><a href="admin-notifications.html" class="nav-link"><i data-lucide="bell"></i><span>Notifications</span></a></div>
+                <div class="nav-item"><a href="admin-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy (DPDP)</span></a></div>
 
                 <div class="nav-label">Build</div>
                 <div class="nav-item"><a href="admin-workflow-builder.html" class="nav-link"><i data-lucide="workflow"></i><span>Workflows</span></a></div>
@@ -326,7 +327,7 @@
         .mr-table { border-collapse: collapse; width: 100%; font-size: 0.8rem; }
         .mr-table th, .mr-table td { padding: 9px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--k-border); color: var(--k-text); }
         .mr-table thead th { position: sticky; background: var(--k-elevated); color: var(--k-text-2); font-weight: 700; z-index: 1; }
-        .mr-table thead tr:first-child th { top: 0; font-size: 0.7rem; text-transform: uppercase; letter-spacing: .04em; }
+        .mr-table thead tr:first-child th { top: 0; font-size: 0.7rem; text-transform: none; letter-spacing: normal; }
         .mr-table thead tr:nth-child(2) th { top: 33px; }
         .mr-table th.grp-master, .mr-table th.grp-job, .mr-table th.grp-finance { text-align: center; }
         .mr-table th.grp-master { color: var(--k-accent-text); }

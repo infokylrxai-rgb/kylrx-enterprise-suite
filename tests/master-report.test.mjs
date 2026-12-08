@@ -46,24 +46,37 @@ test('status: an open exit is Resigned, a finalised or inactive one is Exited', 
     assert.equal(bilal.job.resignationDate, '2026-12-01');
 });
 
-test('Aadhaar is masked for every role, admins and HR included', () => {
-    const withLast4 = [{ ...users[0], aadhaarLast4: '4321' }];
-    for (const maskIdentifiers of [false, true]) {
-        const row = buildMasterReport({ users: withLast4, today: '2026-12-07', maskIdentifiers }).rows[0];
-        assert.equal(row.finance.aadhaar, '•••• •••• 4321');
-    }
+test('Aadhaar: full number for admin/HR, last 4 for everyone else', () => {
+    const withLast4 = [{ ...users[0], aadhaarLast4: '0123' }];
+    const identity = { u1: '234567890123' };
+    const full = buildMasterReport({ users: withLast4, identity, today: '2026-12-07', maskIdentifiers: false }).rows[0];
+    assert.equal(full.finance.aadhaar, '2345 6789 0123');
+    const masked = buildMasterReport({ users: withLast4, identity, today: '2026-12-07', maskIdentifiers: true }).rows[0];
+    assert.equal(masked.finance.aadhaar, '•••• •••• 0123');
+    assert.ok(!JSON.stringify(masked).includes('234567890123'));
+    assert.equal(buildMasterReport({ users: withLast4, today: '2026-12-07' }).rows[0].finance.aadhaar, '•••• •••• 0123', 'no full number on file: last 4');
     assert.equal(buildMasterReport({ users, today: '2026-12-07' }).rows[0].finance.aadhaar, '');
 });
 
-test('the full Aadhaar number is never stored: the form keeps the last 4, the old store is locked', () => {
+test('the full Aadhaar number lives only in the server-only store, written and read by admin/HR through the server', async () => {
     const app = fs.readFileSync(new URL('../admin-app.js', import.meta.url), 'utf8');
-    assert.ok(!app.includes("'employee_identity'"), 'the form must not write the full number anywhere');
-    assert.match(app, /delete data\.aadhaarNumber;/);
-    assert.match(app, /data\.aadhaarLast4 = aadhaarDigits\.slice\(-4\)/);
+    assert.ok(!app.includes("'employee_identity'"), 'the browser never touches the store directly');
+    assert.ok(app.includes('delete data.aadhaarNumber;'), 'the employee record does not get the full number');
+    assert.ok(app.includes('data.aadhaarLast4 = aadhaarDigits.slice(-4)'));
+    assert.ok(app.includes('if (aadhaarDigits) await saveAadhaar(editId, aadhaarDigits);'));
+    assert.ok(app.includes('if (aadhaarDigits) await saveAadhaar(employeeId, aadhaarDigits);'));
     const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
     assert.match(rules, /match \/employee_identity\/\{empId\} \{\s*allow read, write: if false;/);
-    assert.match(rules, /'employee_identity'\s*\]/, 'kept out of the org-wide catch-all');
-    assert.ok(!fs.readFileSync(new URL('../routes/reports.js', import.meta.url), 'utf8').includes('employee_identity'));
+    assert.match(rules, /function isExplicitSubCollection\(name\) \{\s*return name in \[[^\]]*'employee_identity'[^\]]*\]/, 'kept out of the org-wide catch-all');
+    const route = fs.readFileSync(new URL('../routes/identity.js', import.meta.url), 'utf8');
+    assert.ok(route.includes('if (seesFullIdentifiers(req.user)) return next();'));
+    assert.ok(route.includes("recordAudit(req, 'AADHAAR_VIEWED'"));
+    assert.ok(route.includes("recordAudit(req, 'AADHAAR_SAVED'"));
+    assert.match(fs.readFileSync(new URL('../routes/reports.js', import.meta.url), 'utf8'), /if \(seesFullIdentifiers\(req\.user\)\) \{\s*const idSnap = await orgRef\.collection\('employee_identity'\)/);
+    assert.ok(fs.readFileSync(new URL('../server.js', import.meta.url), 'utf8').includes('app.use("/api/identity", identityRoutes)'));
+    const { isValidAadhaar } = require('../routes/identity.js');
+    assert.ok(isValidAadhaar('234567890123'));
+    assert.ok(!isValidAadhaar('134567890123') && !isValidAadhaar('2345678901'));
 });
 
 test('masked for anyone who is not admin or HR (e.g. an auditor)', () => {

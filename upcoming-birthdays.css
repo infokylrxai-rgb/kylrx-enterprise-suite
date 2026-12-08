@@ -57,7 +57,7 @@
 
 .birthday-title-text h2 {
     font-size: 1.25rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--text-main, var(--k-text));
     letter-spacing: -0.3px;
     display: flex;
@@ -217,14 +217,14 @@
     font-size: 0.7rem;
     font-weight: 700;
     color: var(--text-muted, var(--k-muted));
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    text-transform: none;
+    letter-spacing: normal;
     margin-bottom: 2px;
 }
 
 .bday-sum-val {
     font-size: 1.125rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--text-main, var(--k-text));
     line-height: 1.2;
     white-space: nowrap;
@@ -297,7 +297,7 @@
     align-items: center;
     gap: 8px;
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--text-main, var(--k-text));
 }
 
@@ -309,7 +309,7 @@
     padding: 4px 10px;
     border-radius: 20px;
     font-size: 0.75rem;
-    font-weight: 800;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -379,10 +379,10 @@
     background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
     color: var(--k-on-warning);
     font-size: 0.7rem;
-    font-weight: 800;
+    font-weight: 700;
     padding: 3px 10px;
     border-radius: 12px;
-    letter-spacing: 0.04em;
+    letter-spacing: normal;
     box-shadow: 0 2px 6px rgba(239, 68, 68, 0.35);
     display: flex;
     align-items: center;
@@ -404,7 +404,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
+    font-weight: 700;
     font-size: 1rem;
     flex-shrink: 0;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
@@ -418,7 +418,7 @@
 
 .bday-member-name {
     font-size: 0.875rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--text-main, var(--k-text));
     white-space: nowrap;
     overflow: hidden;
@@ -473,7 +473,7 @@
 
 .bday-countdown-tag {
     font-size: 0.75rem;
-    font-weight: 800;
+    font-weight: 700;
     padding: 4px 10px;
     border-radius: 20px;
     display: inline-flex;
@@ -512,7 +512,7 @@
     padding: 8px 12px;
     border-radius: 10px;
     font-size: 0.8rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--k-on-warning);
     background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%);
     border: none;
@@ -615,7 +615,7 @@
 
 .bday-modal-title h3 {
     font-size: 1.125rem;
-    font-weight: 800;
+    font-weight: 700;
     color: #831843;
     margin: 0;
 }

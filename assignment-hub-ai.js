@@ -46,7 +46,7 @@
                     <div style="display:flex;align-items:center;gap:10px;">
                         <i data-lucide="sparkles" style="color:var(--k-violet-text);width:20px;height:20px;"></i>
                         <div>
-                            <div style="font-weight:800;font-size:1.05rem;color:var(--k-text);">Ask AI: What If?</div>
+                            <div style="font-weight:700;font-size:1.05rem;color:var(--k-text);">Ask AI: What If?</div>
                             <div style="font-size:0.75rem;color:var(--k-muted);">Starts from the current inputs on the page</div>
                         </div>
                     </div>
@@ -115,9 +115,9 @@
                 : '<li>No input matched your question. Mention a value shown in the dropdowns (e.g. Contractor, Mumbai, L5).</li>';
             const modified = Object.entries(json.impact.categories || {}).filter(([, c]) => c.status === 'MODIFIED').map(([k]) => k);
             out.innerHTML = `
-                <div style="font-weight:800;color:var(--k-text);margin-bottom:6px;">Interpreted change</div>
+                <div style="font-weight:700;color:var(--k-text);margin-bottom:6px;">Interpreted change</div>
                 <ul style="margin:0 0 12px;padding-left:20px;font-size:0.85rem;color:var(--k-text-2);line-height:1.7;">${changes}</ul>
-                <div style="font-weight:800;color:var(--k-text);margin-bottom:6px;">Impact</div>
+                <div style="font-weight:700;color:var(--k-text);margin-bottom:6px;">Impact</div>
                 <div style="font-size:0.85rem;color:var(--k-text-2);line-height:1.6;margin-bottom:8px;">${esc(json.summary)}</div>
                 <div style="font-size:0.78rem;color:var(--k-muted);">Rule: ${esc(json.impact.matchedRuleBefore)} &rarr; ${esc(json.impact.matchedRuleAfter)} &middot; ${modified.length} area(s) change${modified.length ? ': ' + esc(modified.join(', ')) : ''}</div>`;
             document.getElementById('assignmentAiApplyBtn').style.display = json.changedAttributes.length ? 'inline-flex' : 'none';

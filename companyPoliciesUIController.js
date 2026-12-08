@@ -77,7 +77,7 @@
                 <!-- Header Actions Bar -->
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                     <div>
-                        <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0; display: flex; align-items: center; gap: 10px;">
+                        <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--k-text); margin: 0; display: flex; align-items: center; gap: 10px;">
                             <span>⚖️ Company Policies & Digital Compliance</span>
                             <span style="font-size: 0.72rem; font-weight: 700; background: var(--k-info-soft); color: var(--k-info-text); padding: 2px 8px; border-radius: 6px;"></span>
                         </h2>
@@ -96,9 +96,9 @@
                 <!-- Compliance Tracker Pulse Cards -->
                 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 6px;">
-                        <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Overall Compliance</span>
+                        <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Overall Compliance</span>
                         <div style="display: flex; align-items: baseline; gap: 8px;">
-                            <span style="font-size: 1.75rem; font-weight: 900; color: ${pulse.compliancePercentage >= 80 ? 'var(--k-success-text)' : pulse.compliancePercentage >= 50 ? 'var(--k-warning-text)' : 'var(--k-danger-text)'};">${pulse.compliancePercentage}%</span>
+                            <span style="font-size: 1.75rem; font-weight: 700; color: ${pulse.compliancePercentage >= 80 ? 'var(--k-success-text)' : pulse.compliancePercentage >= 50 ? 'var(--k-warning-text)' : 'var(--k-danger-text)'};">${pulse.compliancePercentage}%</span>
                             <span style="font-size: 0.75rem; color: var(--k-muted);">signed off</span>
                         </div>
                         <div style="background: var(--k-subtle); height: 6px; border-radius: 10px; overflow: hidden; margin-top: 4px;">
@@ -107,27 +107,27 @@
                     </div>
 
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 6px;">
-                        <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">Compliant Sign-offs</span>
+                        <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-success-text); text-transform: none;">Compliant Sign-offs</span>
                         <div style="display: flex; align-items: baseline; gap: 8px;">
-                            <span style="font-size: 1.75rem; font-weight: 900; color: var(--k-success-text);">${pulse.totalCompliant}</span>
+                            <span style="font-size: 1.75rem; font-weight: 700; color: var(--k-success-text);">${pulse.totalCompliant}</span>
                             <span style="font-size: 0.75rem; color: var(--k-muted);">/ ${pulse.totalRequiredAssignments} assignments</span>
                         </div>
                         <span style="font-size: 0.72rem; color: var(--k-success-text);">Verified digital audit trail</span>
                     </div>
 
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 6px;">
-                        <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-warning-text); text-transform: uppercase;">Pending Signatures</span>
+                        <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-warning-text); text-transform: none;">Pending Signatures</span>
                         <div style="display: flex; align-items: baseline; gap: 8px;">
-                            <span style="font-size: 1.75rem; font-weight: 900; color: var(--k-warning-text);">${pulse.totalPending}</span>
+                            <span style="font-size: 1.75rem; font-weight: 700; color: var(--k-warning-text);">${pulse.totalPending}</span>
                             <span style="font-size: 0.75rem; color: var(--k-muted);">within SLA window</span>
                         </div>
                         <span style="font-size: 0.72rem; color: var(--k-warning-text);">Turnaround SLA active</span>
                     </div>
 
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 6px;">
-                        <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-danger-text); text-transform: uppercase;">Overdue Violations</span>
+                        <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-danger-text); text-transform: none;">Overdue Violations</span>
                         <div style="display: flex; align-items: baseline; gap: 8px;">
-                            <span style="font-size: 1.75rem; font-weight: 900; color: var(--k-danger-text);">${pulse.totalOverdue}</span>
+                            <span style="font-size: 1.75rem; font-weight: 700; color: var(--k-danger-text);">${pulse.totalOverdue}</span>
                             <span style="font-size: 0.75rem; color: var(--k-muted);">past due date</span>
                         </div>
                         <span style="font-size: 0.72rem; color: var(--k-danger-text);">Escalated to HR Monitor</span>
@@ -162,7 +162,7 @@
                 <div class="kpm-modal" style="max-width: 640px; height: auto; max-height: 90vh;">
                     <div class="kpm-header">
                         <div>
-                            <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;" id="polEditorModalTitle">Configure Policy</h2>
+                            <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0;" id="polEditorModalTitle">Configure Policy</h2>
                             <p style="font-size: 0.78rem; color: var(--k-muted); margin: 2px 0 0 0;">Policy Architecture</p>
                         </div>
                         <button class="kpm-close-btn" onclick="window.KylrxCompanyPoliciesUIController.closePolicyEditorModal()">✕</button>
@@ -170,23 +170,23 @@
                     <form id="polEditorForm" onsubmit="window.KylrxCompanyPoliciesUIController.handleSavePolicy(event)" style="padding: 1.75rem; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto;">
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                             <div>
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Policy Code (PK)*</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Policy Code (PK)*</label>
                                 <input type="text" id="polEditCode" required placeholder="e.g. POL_POSH_01" style="width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--k-border); font-size: 0.85rem; margin-top: 4px;">
                             </div>
                             <div>
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Version*</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Version*</label>
                                 <input type="text" id="polEditVersion" required placeholder="e.g. 1.0" value="1.0" style="width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--k-border); font-size: 0.85rem; margin-top: 4px;">
                             </div>
                         </div>
 
                         <div>
-                            <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Policy Title / Display Name*</label>
+                            <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Policy Title / Display Name*</label>
                             <input type="text" id="polEditName" required placeholder="e.g. Prevention of Sexual Harassment (POSH) Policy" style="width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--k-border); font-size: 0.85rem; margin-top: 4px;">
                         </div>
 
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                             <div>
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Policy Type*</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Policy Type*</label>
                                 <select id="polEditType" required style="width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--k-border); font-size: 0.85rem; margin-top: 4px; background: var(--k-surface);">
                                     <option value="Statutory">Statutory</option>
                                     <option value="Operational">Operational</option>
@@ -196,14 +196,14 @@
                                 </select>
                             </div>
                             <div>
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Effective From*</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Effective From*</label>
                                 <input type="date" id="polEditEffective" required value="2026-01-01" style="width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--k-border); font-size: 0.85rem; margin-top: 4px;">
                             </div>
                         </div>
 
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                             <div>
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Target Category</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Target Category</label>
                                 <select id="polEditCategory" style="width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--k-border); font-size: 0.85rem; margin-top: 4px; background: var(--k-surface);">
                                     <option value="ALL">ALL (Entire Workforce)</option>
                                     <option value="CAT_FT_REG">CAT_FT_REG (Full-Time Regular)</option>
@@ -213,7 +213,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Target Location</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Target Location</label>
                                 <select id="polEditLocation" style="width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--k-border); font-size: 0.85rem; margin-top: 4px; background: var(--k-surface);">
                                     <option value="ALL">ALL (All Branches / Hubs)</option>
                                     <option value="LOC-BLR">LOC-BLR (Bangalore Tech Park)</option>
@@ -224,7 +224,7 @@
 
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                             <div>
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Acknowledgement Turnaround (Days)</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Acknowledgement Turnaround (Days)</label>
                                 <input type="number" id="polEditDueDays" min="1" max="90" value="14" style="width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--k-border); font-size: 0.85rem; margin-top: 4px;">
                             </div>
                             <div style="display: flex; flex-direction: column; justify-content: center; gap: 8px; margin-top: 14px;">
@@ -241,7 +241,7 @@
 
                         <!-- Direct PDF Upload to Firebase Storage -->
                         <div>
-                            <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Upload PDF Asset to Firebase Storage</label>
+                            <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Upload PDF Asset to Firebase Storage</label>
                             <div style="display: flex; gap: 10px; align-items: center; margin-top: 4px;">
                                 <input type="file" id="polEditPdfFile" accept="application/pdf" style="font-size: 0.8rem; flex: 1;">
                                 <input type="text" id="polEditDocUrl" placeholder="or paste Storage URL" style="flex: 1; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--k-border); font-size: 0.8rem;">
@@ -289,7 +289,7 @@
         return `
             <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.83rem;">
                 <thead>
-                    <tr style="background: var(--k-subtle); border-bottom: 1px solid var(--k-border); color: var(--k-text-2); font-size: 0.72rem; text-transform: uppercase; font-weight: 800; letter-spacing: 0.05em;">
+                    <tr style="background: var(--k-subtle); border-bottom: 1px solid var(--k-border); color: var(--k-text-2); font-size: 0.72rem; text-transform: none; font-weight: 700; letter-spacing: normal;">
                         <th style="padding: 12px 16px;">Policy Code & Title</th>
                         <th style="padding: 12px 16px;">Type & Ver</th>
                         <th style="padding: 12px 16px;">Target Scope</th>
@@ -310,11 +310,11 @@
                         return `
                             <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s ease;" onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background='white'">
                                 <td style="padding: 12px 16px;">
-                                    <div style="font-weight: 800; color: var(--k-text);">${escapeHtml(policy.policyName)}</div>
+                                    <div style="font-weight: 700; color: var(--k-text);">${escapeHtml(policy.policyName)}</div>
                                     <div style="font-size: 0.72rem; color: var(--k-accent-text); font-weight: 700;">${escapeHtml(policy.policyCode)}</div>
                                 </td>
                                 <td style="padding: 12px 16px;">
-                                    <span style="font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; ${typeBadgeStyle}">${escapeHtml(policy.policyType)}</span>
+                                    <span style="font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; ${typeBadgeStyle}">${escapeHtml(policy.policyType)}</span>
                                     <span style="font-size: 0.68rem; font-weight: 700; color: var(--k-muted); margin-left: 4px;">v${escapeHtml(policy.version)}</span>
                                 </td>
                                 <td style="padding: 12px 16px;">
@@ -327,7 +327,7 @@
                                 </td>
                                 <td style="padding: 12px 16px;">
                                     <div style="display: flex; align-items: center; gap: 8px;">
-                                        <span style="font-weight: 800; font-size: 0.8rem; color: ${stat.compliancePercentage >= 80 ? 'var(--k-success-text)' : 'var(--k-warning-text)'};">${stat.compliancePercentage}%</span>
+                                        <span style="font-weight: 700; font-size: 0.8rem; color: ${stat.compliancePercentage >= 80 ? 'var(--k-success-text)' : 'var(--k-warning-text)'};">${stat.compliancePercentage}%</span>
                                         <div style="width: 50px; background: var(--k-border); height: 5px; border-radius: 4px; overflow: hidden;">
                                             <div style="background: ${stat.compliancePercentage >= 80 ? 'var(--k-success)' : 'var(--k-warning)'}; height: 100%; width: ${stat.compliancePercentage}%;"></div>
                                         </div>
@@ -336,7 +336,7 @@
                                 </td>
                                 <td style="padding: 12px 16px;">
                                     <button onclick="window.KylrxCompanyPoliciesUIController.toggleActive('${escapeHtml(policy.policyCode)}')" style="background: none; border: none; cursor: pointer; padding: 0;">
-                                        <span style="font-size: 0.7rem; font-weight: 800; padding: 3px 8px; border-radius: 10px; background: ${policy.isActive ? 'var(--k-success-soft); color: var(--k-success-text);' : '#f1f5f9; color: var(--k-muted);'}">
+                                        <span style="font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 10px; background: ${policy.isActive ? 'var(--k-success-soft); color: var(--k-success-text);' : '#f1f5f9; color: var(--k-muted);'}">
                                             ${policy.isActive ? '● Active' : '○ Inactive'}
                                         </span>
                                     </button>

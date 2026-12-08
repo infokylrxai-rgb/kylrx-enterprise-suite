@@ -479,7 +479,7 @@
                     <div style="width: 56px; height: 56px; border-radius: 18px; background: var(--primary-light, #fdf2f8); color: var(--primary, #ec4899); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
                         <i data-lucide="target" style="width: 28px; height: 28px;"></i>
                     </div>
-                    <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-main, var(--k-text)); margin-bottom: 6px;">No Goals Found</h3>
+                    <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main, var(--k-text)); margin-bottom: 6px;">No Goals Found</h3>
                     <p style="font-size: 0.85rem; max-width: 440px; margin: 0 auto 1.5rem; line-height: 1.5;">
                         No goals match your active filters. You can create a personal goal with custom milestones or pick from standardized engineering templates.
                     </p>
@@ -519,7 +519,7 @@
             milestonesHtml = `
                 <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border, var(--k-border));">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                        <span style="font-size: 0.72rem; font-weight: 800; color: var(--text-muted, #9d6e87); text-transform: uppercase; letter-spacing: 0.05em;">Milestones Checklist</span>
+                        <span style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted, #9d6e87); text-transform: none; letter-spacing: normal;">Milestones Checklist</span>
                         <span style="font-size: 0.72rem; font-weight: 700; color: var(--primary, #ec4899);">${goal.measurement.milestones.filter(m => m.completed).length}/${goal.measurement.milestones.length} Done</span>
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 6px;">
@@ -556,25 +556,25 @@
                 <div>
                     <!-- Top Category & Status Header -->
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;">
-                        <span style="font-size: 0.72rem; font-weight: 800; color: var(--primary, #ec4899); background: var(--primary-light, #fdf2f8); border: 1px solid var(--primary-mid, var(--k-danger-border)); padding: 4px 10px; border-radius: 20px; text-transform: uppercase;">
+                        <span style="font-size: 0.72rem; font-weight: 700; color: var(--primary, #ec4899); background: var(--primary-light, #fdf2f8); border: 1px solid var(--primary-mid, var(--k-danger-border)); padding: 4px 10px; border-radius: 20px; text-transform: none;">
                             ${escapeHtml(goal.category || 'Technical Excellence')}
                         </span>
                         <div style="display: flex; align-items: center; gap: 6px;">
                             ${dateBadge}
-                            <span style="font-size: 0.72rem; font-weight: 800; background: ${sc.bg}; color: ${sc.text}; border: 1px solid ${sc.border}; padding: 3px 10px; border-radius: 20px; text-transform: uppercase;">
+                            <span style="font-size: 0.72rem; font-weight: 700; background: ${sc.bg}; color: ${sc.text}; border: 1px solid ${sc.border}; padding: 3px 10px; border-radius: 20px; text-transform: none;">
                                 ${sc.label}
                             </span>
                         </div>
                     </div>
 
                     <!-- Title -->
-                    <h3 style="font-size: 1.12rem; font-weight: 800; color: var(--text-main, var(--k-text)); margin-bottom: 8px; line-height: 1.35;">
+                    <h3 style="font-size: 1.12rem; font-weight: 700; color: var(--text-main, var(--k-text)); margin-bottom: 8px; line-height: 1.35;">
                         ${escapeHtml(goal.title)}
                     </h3>
 
                     <!-- Outcome Statement (PRD §1.1 Outcome) -->
                     <div style="background: var(--k-surface); border-left: 3.5px solid var(--primary, #ec4899); padding: 8px 12px; border-radius: 0 10px 10px 0; margin-bottom: 12px;">
-                        <div style="font-size: 0.68rem; font-weight: 800; color: var(--primary-dark, #be185d); text-transform: uppercase; margin-bottom: 2px;">
+                        <div style="font-size: 0.68rem; font-weight: 700; color: var(--primary-dark, #be185d); text-transform: none; margin-bottom: 2px;">
                             🎯 Desired Outcome
                         </div>
                         <p style="font-size: 0.83rem; color: var(--text-main, var(--k-text)); margin: 0; line-height: 1.4; font-weight: 500;">
@@ -595,7 +595,7 @@
                             <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted, #9d6e87);">
                                 Target: ${goal.measurement?.target || 100} ${escapeHtml(goal.measurement?.unit || '%')}
                             </span>
-                            <span style="font-size: 0.85rem; font-weight: 800; color: var(--primary-dark, #be185d);">${progress}%</span>
+                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary-dark, #be185d);">${progress}%</span>
                         </div>
                         <div style="width: 100%; height: 8px; background: var(--k-danger-soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--border, var(--k-border));">
                             <div style="width: ${progress}%; height: 100%; background: linear-gradient(90deg, #ec4899, #be185d); border-radius: 999px; transition: width 0.4s ease;"></div>
@@ -800,7 +800,7 @@
 
         container.innerHTML = milestones.map((m, idx) => `
             <div class="milestone-row" style="display: flex; gap: 8px; align-items: center; margin-bottom: 6px;">
-                <span style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); width: 20px;">#${idx + 1}</span>
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); width: 20px;">#${idx + 1}</span>
                 <input type="text" class="milestone-input" value="${escapeHtml(m.title || '')}" placeholder="Milestone outcome or deliverable..." style="flex: 1; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.82rem; outline: none; background: var(--k-surface);">
                 <button type="button" onclick="this.parentElement.remove()" style="background: none; border: none; color: var(--k-danger-text); cursor: pointer; padding: 4px;">
                     <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
@@ -818,7 +818,7 @@
         row.className = 'milestone-row';
         row.style.cssText = 'display: flex; gap: 8px; align-items: center; margin-bottom: 6px;';
         row.innerHTML = `
-            <span style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); width: 20px;">#${count}</span>
+            <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); width: 20px;">#${count}</span>
             <input type="text" class="milestone-input" placeholder="Milestone outcome or deliverable..." style="flex: 1; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.82rem; outline: none; background: var(--k-surface);">
             <button type="button" onclick="this.parentElement.remove()" style="background: none; border: none; color: var(--k-danger-text); cursor: pointer; padding: 4px;">
                 <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
@@ -1139,7 +1139,7 @@
 
                         <div style="flex: 1; background: var(--k-surface); border: 1px solid var(--border, var(--k-border)); border-radius: 12px; padding: 12px;">
                             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; flex-wrap: wrap; gap: 6px;">
-                                <span style="font-size: 0.82rem; font-weight: 800; color: var(--text-main, var(--k-text));">${conf.title}</span>
+                                <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-main, var(--k-text));">${conf.title}</span>
                                 <span style="font-size: 0.72rem; color: var(--text-muted, #9d6e87); font-weight: 600;">${formattedDate}</span>
                             </div>
                             
@@ -1180,8 +1180,8 @@
             <div style="background: var(--k-surface); border: 1.5px solid var(--border, var(--k-border)); border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; transition: 0.2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
                 <div>
                     <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-accent-text); background: var(--primary-light); padding: 2px 8px; border-radius: 6px; text-transform: uppercase;">${escapeHtml(tpl.category)}</span>
-                        <h4 style="font-size: 0.95rem; font-weight: 800; margin: 0; color: var(--text-main);">${escapeHtml(tpl.name)}</h4>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-accent-text); background: var(--primary-light); padding: 2px 8px; border-radius: 6px; text-transform: none;">${escapeHtml(tpl.category)}</span>
+                        <h4 style="font-size: 0.95rem; font-weight: 700; margin: 0; color: var(--text-main);">${escapeHtml(tpl.name)}</h4>
                     </div>
                     <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 4px; line-height: 1.35;">${escapeHtml(tpl.description)}</p>
                     <div style="font-size: 0.74rem; color: var(--primary-dark); font-weight: 600;">🎯 Outcome: ${escapeHtml(tpl.outcome)}</div>

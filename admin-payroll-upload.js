@@ -542,14 +542,14 @@ function renderResults() {
                 </span>
             </td>
             <td>
-                <div style="font-weight: 800;">${r.name}</div>
+                <div style="font-weight: 700;">${r.name}</div>
                 <div style="font-size: 0.7rem; color: var(--text-muted);">${r.id}</div>
             </td>
             <td>₹${Number(r.data["Salary (Base)"] || 0).toLocaleString()}</td>
             <td>₹${Number(r.data["PF Contribution"] || 0).toLocaleString()}</td>
             <td>${r.data["Variable Pay %"] || 0}% / ${r.data["Bonus Structure"] || 'Standard'}</td>
             <td>${r.data["ESOPs Grant"] || 'None'}</td>
-            <td style="font-weight: 800; color: var(--k-success-text);">₹${r.net.toLocaleString()}</td>
+            <td style="font-weight: 700; color: var(--k-success-text);">₹${r.net.toLocaleString()}</td>
         </tr>
     `).join('');
     if (window.lucide) lucide.createIcons();

@@ -43,8 +43,8 @@
         .policy-nav .nav-item:hover, .policy-nav .nav-item.active { background: var(--bg); color: var(--k-accent-text); }
 
         .policy-content { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; line-height: 1.7; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
-        h2 { font-size: 1.875rem; font-weight: 800; margin-bottom: 1.5rem; color: var(--text); letter-spacing: -1px; }
-        h3 { font-size: 1.25rem; font-weight: 800; margin: 2rem 0 1rem; color: var(--text); }
+        h2 { font-size: 1.875rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--text); letter-spacing: -1px; }
+        h3 { font-size: 1.25rem; font-weight: 700; margin: 2rem 0 1rem; color: var(--text); }
         p { margin-bottom: 1.25rem; color: var(--text-muted); font-weight: 500; }
         ul { margin-bottom: 1.5rem; padding-left: 1.5rem; color: var(--text-muted); }
         li { margin-bottom: 0.75rem; font-weight: 500; }
@@ -73,7 +73,7 @@
         .modal-icon.success { background: var(--k-success-soft); color: var(--k-success-text); }
         .modal-icon.info { background: var(--k-accent-soft); color: var(--k-accent-text); }
         
-        .modal-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .modal-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
         .modal-desc { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 2rem; line-height: 1.6; }
         .modal-btn { width: 100%; padding: 14px; border-radius: 14px; border: none; background: var(--primary); color: var(--k-on-accent); font-weight: 700; cursor: pointer; transition: 0.2s; }
         .modal-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
@@ -90,14 +90,14 @@
         .sidebar::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.1); border-radius: 10px; }
         .sidebar:hover::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.2); }
         .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; text-decoration: none; color: var(--k-accent-text); }
-        .logo-text { font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -1px; }
-        .nav-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin: 1.5rem 0 0.75rem 0.5rem; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -1px; }
+        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin: 1.5rem 0 0.75rem 0.5rem; }
         .nav-label:not(:first-of-type) { margin-top: 0.75rem; }
         .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.875rem; border-radius: 14px; transition: all 0.3s ease; margin-bottom: 4px; }
         .nav-link:hover { background: var(--primary-light); color: var(--k-accent-text); transform: translateX(6px); }
         .nav-link.active { background: var(--primary-light); color: var(--k-accent-text); }
         .profile-mini { margin-top: auto; background: var(--primary-light); padding: 1rem; border-radius: 16px; display: flex; align-items: center; gap: 12px; }
-        .avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--k-on-accent); }
+        .avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--k-on-accent); }
         .profile-info { flex: 1; min-width: 0; }
         .profile-name { font-size: 0.875rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
         .profile-role { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
@@ -112,9 +112,9 @@
         }
         .config-sidebar.active { right: 0; }
         .config-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
-        .config-header h2 { font-weight: 800; font-size: 1.25rem; }
+        .config-header h2 { font-weight: 700; font-size: 1.25rem; }
         .config-section { margin-bottom: 2rem; }
-        .config-section h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--k-accent-text); margin-bottom: 1.25rem; font-weight: 800; }
+        .config-section h3 { font-size: 0.75rem; text-transform: none; letter-spacing: normal; color: var(--k-accent-text); margin-bottom: 1.25rem; font-weight: 700; }
         .config-option { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding: 0.75rem; background: var(--k-subtle); border-radius: 12px; border: 1px solid var(--border); }
         .config-option span { font-size: 0.875rem; font-weight: 600; }
 
@@ -183,6 +183,7 @@
                 <div class="nav-item"><a href="#" class="nav-link" onclick="navigateTo('employee-docs.html')"><i data-lucide="file-text"></i><span>Documents</span></a></div>
                 <div class="nav-item"><a href="#" class="nav-link" onclick="window.location.href='employee-assets.html?id='+(new URLSearchParams(window.location.search).get('id')||window.__kylrxUid||'')"><i data-lucide="monitor"></i><span>Assets</span></a></div>
                 <div class="nav-item"><a href="#" class="nav-link active" onclick="navigateTo('employee-policy.html')"><i data-lucide="book-open"></i><span>Policies</span></a></div>
+                <div class="nav-item"><a href="employee-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy</span></a></div>
                 <div class="nav-item">
                     <div class="nav-link" style="cursor: pointer; justify-content: space-between;" onclick="toggleAppsMenu()">
                         <div style="display: flex; align-items: center; gap: 12px;">
@@ -216,14 +217,14 @@
             <div class="container">
         <header class="header">
             <div>
-                <h1 style="font-size: 2.25rem; font-weight: 800; margin-top: 1rem; letter-spacing: -1px;">Policy Center</h1>
+                <h1 style="font-size: 2.25rem; font-weight: 700; margin-top: 1rem; letter-spacing: -1px;">Policy Center</h1>
             </div>
             <div style="display: flex; align-items: center; gap: 0.75rem;">
                 <div id="backendStatusPill" style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); transition: 0.3s;">
                     <span id="backendStatusDot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--k-success); display: inline-block; box-shadow: 0 0 8px #10b981;"></span>
                     <span id="backendStatusText">Firebase Backend Online</span>
                 </div>
-                <div style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted); background: var(--k-surface); padding: 12px 16px; border-radius: 100px; border: 1px solid var(--border);">v2.4 • MAY 2026</div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); background: var(--k-surface); padding: 12px 16px; border-radius: 100px; border: 1px solid var(--border);">v2.4 • MAY 2026</div>
                 <div style="display: flex; align-items: center; gap: 0.75rem; background: var(--k-surface); padding: 6px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);">
                     <button class="action-btn-notif" title="Customize Layout" id="btnCustom" style="width: 42px; height: 42px;">
                         <i data-lucide="sliders-horizontal"></i>
@@ -262,10 +263,10 @@
 
                 <div style="margin-top: 2rem; padding: 2rem; border-radius: 16px; background: var(--bg); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
                     <div>
-                        <div style="font-size: 0.875rem; font-weight: 800; color: var(--text);">Acknowledge Policy</div>
+                        <div style="font-size: 0.875rem; font-weight: 700; color: var(--text);">Acknowledge Policy</div>
                         <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">By clicking, you confirm you've read the <span id="policyTitleConfirm">Code of Conduct</span>.</div>
                     </div>
-                    <button id="confirmBtn" style="padding: 12px 28px; border-radius: 12px; background: var(--primary); color: var(--k-on-accent); border: none; font-weight: 800; cursor: pointer; transition: 0.3s;" onclick="acknowledgePolicy()">Confirm Receipt</button>
+                    <button id="confirmBtn" style="padding: 12px 28px; border-radius: 12px; background: var(--primary); color: var(--k-on-accent); border: none; font-weight: 700; cursor: pointer; transition: 0.3s;" onclick="acknowledgePolicy()">Confirm Receipt</button>
                 </div>
             </div>
         </div>

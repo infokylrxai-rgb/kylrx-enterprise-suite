@@ -89,7 +89,7 @@
                 <div class="workflow-flow-node" data-step-no="${step.stepNo}" style="display: flex; align-items: stretch; margin-bottom: 1rem; position: relative;">
                     <!-- Step Sequence Number & Connector -->
                     <div style="display: flex; flex-direction: column; align-items: center; margin-right: 1.25rem; width: 36px;">
-                        <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--k-accent); color: var(--k-on-accent); font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(37,99,235,0.25); z-index: 2;">
+                        <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--k-accent); color: var(--k-on-accent); font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(37,99,235,0.25); z-index: 2;">
                             ${step.stepNo}
                         </div>
                         ${!isLast ? `<div style="flex: 1; width: 3px; background: #cbd5e1; margin: 6px 0;"></div>` : ''}
@@ -101,7 +101,7 @@
                             <!-- Header & Pill -->
                             <div>
                                 <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-                                    <span style="font-size: 0.82rem; font-weight: 800; color: var(--k-text); text-transform: uppercase; letter-spacing: 0.05em;">Step ${step.stepNo}</span>
+                                    <span style="font-size: 0.82rem; font-weight: 700; color: var(--k-text); text-transform: none; letter-spacing: normal;">Step ${step.stepNo}</span>
                                     
                                     <!-- Approver Type Pill -->
                                     <span class="approver-type-pill" style="display: inline-flex; align-items: center; gap: 5px; background: ${theme.bg}; color: ${theme.text}; border: 1px solid ${theme.border}; padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: 700;">
@@ -128,7 +128,7 @@
                                 <button type="button" class="btn btn-outline node-automation-btn" 
                                     onclick="KylrxWorkflowFlowDesigner.triggerStepAutomation('${workflow.workflowCode}', ${step.stepNo})"
                                     title="Configure step webhooks, alerts, and automated escalations"
-                                    style="background: var(--k-success-soft); border: 1.5px solid var(--k-success-border); color: var(--k-success-text); font-size: 0.72rem; font-weight: 800; padding: 5px 10px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;">
+                                    style="background: var(--k-success-soft); border: 1.5px solid var(--k-success-border); color: var(--k-success-text); font-size: 0.72rem; font-weight: 700; padding: 5px 10px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;">
                                     <i data-lucide="zap" style="width: 13px; height: 13px; color: var(--k-success-text);"></i> Automation
                                 </button>
 
@@ -156,7 +156,7 @@
         const headerHtml = `
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--k-border);">
                 <div>
-                    <h4 style="font-size: 1rem; font-weight: 800; color: var(--k-text); margin: 0;">${workflow.workflowCode || 'Workflow Chain'}</h4>
+                    <h4 style="font-size: 1rem; font-weight: 700; color: var(--k-text); margin: 0;">${workflow.workflowCode || 'Workflow Chain'}</h4>
                     <p style="font-size: 0.75rem; color: var(--k-muted); margin: 2px 0 0 0;">Module: <strong>${workflow.module}</strong> • Transaction: <strong>${workflow.transactionType}</strong> • Total Steps: <strong>${steps.length}</strong></p>
                 </div>
                 <div>
@@ -207,7 +207,7 @@
                             <i data-lucide="zap" style="width: 22px; height: 22px;"></i>
                         </div>
                         <div>
-                            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--k-text); margin: 0;">Step ${stepNo} Automation Actions</h3>
+                            <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--k-text); margin: 0;">Step ${stepNo} Automation Actions</h3>
                             <p style="font-size: 0.75rem; color: var(--k-muted); margin: 2px 0 0 0;">Workflow: ${workflowCode}</p>
                         </div>
                     </div>

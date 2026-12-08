@@ -4,9 +4,22 @@ import { collection, getDocs, setDoc, doc, getDoc, runTransaction, serverTimesta
 import { allocateAtomicEmployeeIds } from "./services/atomic-counter-service.js";
 import { fillEmployeeFormOptions } from "./employee-form-options.js";
 
-/* Aadhaar is always masked: the form takes the 12-digit number to check it, and only the last
- * 4 digits are saved. The full number is never stored anywhere. */
+/* Aadhaar: admin and HR see and download the full number. It is saved through the server into a
+ * store no browser can read (organizations/{org}/employee_identity); the employee record keeps
+ * only the last 4, so everyone else sees it masked. */
 function isValidAadhaar(d) { return /^[2-9]\d{11}$/.test(d); }
+async function saveAadhaar(employeeId, digits) {
+    const res = await fetch(`${(typeof window !== 'undefined' && window.API_BASE) || window.location.origin}/api/identity/aadhaar/${encodeURIComponent(employeeId)}`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aadhaarNumber: digits })
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok || !body.success) throw new Error(`The record was saved, but the Aadhaar number was not: ${body.error || 'HTTP ' + res.status}. Open the record and save it again.`);
+}
+async function loadAadhaar(employeeId) {
+    const res = await fetch(`${(typeof window !== 'undefined' && window.API_BASE) || window.location.origin}/api/identity/aadhaar/${encodeURIComponent(employeeId)}`);
+    const body = await res.json().catch(() => ({}));
+    return res.ok && body.success ? String(body.aadhaarNumber || '') : '';
+}
 
 function escapeHtml(str) {
     if (!str && str !== 0) return '';
@@ -367,11 +380,11 @@ function populateWidgetContent(id) {
                 <div style="display:flex; flex-direction:column; gap:10px;">
                     <div style="padding:10px; background:rgba(16, 185, 129, 0.1); border-radius:8px; border-left:4px solid #10b981;">
                         <div style="font-weight:700; font-size:0.8rem; color:var(--k-success-text);">Total Bonuses Paid</div>
-                        <div id="stat-bonus-val" style="font-size:1.2rem; font-weight:800;">₹0</div>
+                        <div id="stat-bonus-val" style="font-size:1.2rem; font-weight:700;">₹0</div>
                     </div>
                     <div style="padding:10px; background:rgba(239, 68, 68, 0.1); border-radius:8px; border-left:4px solid #ef4444;">
                         <div style="font-weight:700; font-size:0.8rem; color:var(--k-danger-text);">Total Penalties Applied</div>
-                        <div id="stat-penalty-val" style="font-size:1.2rem; font-weight:800;">₹0</div>
+                        <div id="stat-penalty-val" style="font-size:1.2rem; font-weight:700;">₹0</div>
                     </div>
                 </div>
             `;
@@ -469,8 +482,8 @@ function populateWidgetContent(id) {
                                     <i data-lucide="${icon}"></i>
                                 </div>
                                 <div>
-                                    <div style="font-weight: 800; font-size: 0.95rem;">${name}</div>
-                                    <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">${code} UNIT</div>
+                                    <div style="font-weight: 700; font-size: 0.95rem;">${name}</div>
+                                    <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal;">${code} UNIT</div>
                                 </div>
                             </div>
                             <div style="display: flex; gap: 8px;">
@@ -1425,7 +1438,7 @@ function renderEmployeeTableRows(employees) {
         <tr style="${isTrashed ? 'opacity: 0.6; background: rgba(239, 68, 68, 0.02);' : ''}">
             <td>
                 <div style="display: flex; align-items: center; gap: 12px;">
-                    <div style="width: 38px; height: 38px; background: ${isManager ? 'var(--primary-light)' : 'var(--k-subtle)'}; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: ${isManager ? 'var(--primary)' : 'var(--k-muted)'}; border: 1px solid ${isManager ? 'var(--primary-soft)' : 'var(--k-border)'};">
+                    <div style="width: 38px; height: 38px; background: ${isManager ? 'var(--primary-light)' : 'var(--k-subtle)'}; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: ${isManager ? 'var(--primary)' : 'var(--k-muted)'}; border: 1px solid ${isManager ? 'var(--primary-soft)' : 'var(--k-border)'};">
                         ${emp.name ? escapeHtml(emp.name.split(' ').map(n => n[0]).join('')) : '??'}
                     </div>
                     <div>
@@ -1440,19 +1453,19 @@ function renderEmployeeTableRows(employees) {
                 <div style="font-size: 0.7rem; color: var(--text-muted); font-family: monospace;">${escapeHtml(emp.departmentId || '---')}</div>
             </td>
             <td>
-                <span class="badge" style="background: ${isManager ? 'var(--k-danger-soft)' : ((emp.role || '').toLowerCase() === 'superadmin' ? '#e0e7ff' : ((emp.role || '').toLowerCase() === 'hradmin' || (emp.role || '').toLowerCase() === 'hrms' ? '#fce7f3' : 'var(--k-success-soft)'))}; color: ${isManager ? 'var(--k-danger-text)' : ((emp.role || '').toLowerCase() === 'superadmin' ? '#4338ca' : ((emp.role || '').toLowerCase() === 'hradmin' || (emp.role || '').toLowerCase() === 'hrms' ? '#db2777' : 'var(--k-success-text)'))}; font-weight: 800; text-transform: uppercase; font-size: 0.65rem;">
+                <span class="badge" style="background: ${isManager ? 'var(--k-danger-soft)' : ((emp.role || '').toLowerCase() === 'superadmin' ? '#e0e7ff' : ((emp.role || '').toLowerCase() === 'hradmin' || (emp.role || '').toLowerCase() === 'hrms' ? '#fce7f3' : 'var(--k-success-soft)'))}; color: ${isManager ? 'var(--k-danger-text)' : ((emp.role || '').toLowerCase() === 'superadmin' ? '#4338ca' : ((emp.role || '').toLowerCase() === 'hradmin' || (emp.role || '').toLowerCase() === 'hrms' ? '#db2777' : 'var(--k-success-text)'))}; font-weight: 700; text-transform: none; font-size: 0.65rem;">
                     ${escapeHtml((emp.role || 'employee').toLowerCase() === 'hradmin' ? 'HR ADMIN' : (emp.role || 'employee'))}
                 </span>
             </td>
             <td>
                 <div style="display: flex; flex-direction: column; gap: 4px; min-width: 160px;">
                     <div style="display: flex; align-items: center; gap: 6px;">
-                        <span class="badge-manager-l1" style="font-weight: 800; font-size: 0.65rem; background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); padding: 1px 6px; border-radius: 4px; white-space: nowrap;">L1</span>
+                        <span class="badge-manager-l1" style="font-weight: 700; font-size: 0.65rem; background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); padding: 1px 6px; border-radius: 4px; white-space: nowrap;">L1</span>
                         <span style="font-size: 0.76rem; font-weight: 600; color: var(--k-text); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(l1Display)}">${escapeHtml(l1Display)}</span>
                     </div>
                     ${l2Id ? `
                     <div style="display: flex; align-items: center; gap: 6px;">
-                        <span class="badge-manager-l2" style="font-weight: 800; font-size: 0.65rem; background: var(--k-violet-soft); color: var(--k-violet-text); border: 1px solid var(--k-border); padding: 1px 6px; border-radius: 4px; white-space: nowrap;">L2</span>
+                        <span class="badge-manager-l2" style="font-weight: 700; font-size: 0.65rem; background: var(--k-violet-soft); color: var(--k-violet-text); border: 1px solid var(--k-border); padding: 1px 6px; border-radius: 4px; white-space: nowrap;">L2</span>
                         <span style="font-size: 0.74rem; font-weight: 600; color: var(--k-muted); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(l2Display)}">${escapeHtml(l2Display)}</span>
                     </div>
                     ` : ''}
@@ -1567,11 +1580,11 @@ function renderEmployeeCards(employees) {
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 0.75rem;">
                         <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
-                            <div style="width: 40px; height: 40px; flex-shrink: 0; background: ${isManager ? 'var(--primary-light)' : 'var(--k-subtle)'}; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; color: ${isManager ? 'var(--primary)' : 'var(--k-muted)'}; border: 1px solid ${isManager ? 'var(--primary-soft)' : 'var(--k-border)'};">
+                            <div style="width: 40px; height: 40px; flex-shrink: 0; background: ${isManager ? 'var(--primary-light)' : 'var(--k-subtle)'}; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; color: ${isManager ? 'var(--primary)' : 'var(--k-muted)'}; border: 1px solid ${isManager ? 'var(--primary-soft)' : 'var(--k-border)'};">
                                 ${emp.name ? escapeHtml(emp.name.split(' ').map(n => n[0]).join('')) : '??'}
                             </div>
                             <div style="min-width: 0;">
-                                <div style="font-weight: 800; font-size: 0.92rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escapeHtml(emp.name || 'N/A')}">
+                                <div style="font-weight: 700; font-size: 0.92rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escapeHtml(emp.name || 'N/A')}">
                                     ${escapeHtml(emp.name || 'N/A')}
                                 </div>
                                 <div style="font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escapeHtml(emp.email || 'N/A')}">
@@ -1588,7 +1601,7 @@ function renderEmployeeCards(employees) {
 
                     <!-- Role, ID & Department Tags -->
                     <div style="display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 0.75rem;">
-                        <span class="badge" style="background: ${roleBg}; color: ${roleColor}; font-weight: 800; font-size: 0.65rem;">
+                        <span class="badge" style="background: ${roleBg}; color: ${roleColor}; font-weight: 700; font-size: 0.65rem;">
                             ${escapeHtml(roleLabel)}
                         </span>
                         <span style="font-family: monospace; font-size: 0.72rem; font-weight: 700; color: var(--k-text-2); background: var(--k-subtle); padding: 2px 7px; border-radius: 6px; border: 1px solid var(--k-border);" title="Employee ID">
@@ -1602,25 +1615,25 @@ function renderEmployeeCards(employees) {
                     <!-- Details Box -->
                     <div style="background: var(--k-subtle); border-radius: 12px; padding: 9px 11px; border: 1px solid var(--k-border); display: flex; flex-direction: column; gap: 5px; font-size: 0.76rem;">
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
-                            <span style="color: var(--text-muted); font-size: 0.68rem; font-weight: 700; text-transform: uppercase;">Reporting L1:</span>
+                            <span style="color: var(--text-muted); font-size: 0.68rem; font-weight: 700; text-transform: none;">Reporting L1:</span>
                             <span style="font-weight: 600; color: var(--k-text); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(l1Display)}">${escapeHtml(l1Display)}</span>
                         </div>
                         ${l2Id ? `
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
-                            <span style="color: var(--text-muted); font-size: 0.68rem; font-weight: 700; text-transform: uppercase;">Reporting L2:</span>
+                            <span style="color: var(--text-muted); font-size: 0.68rem; font-weight: 700; text-transform: none;">Reporting L2:</span>
                             <span style="font-weight: 600; color: var(--k-muted); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(l2Display)}">${escapeHtml(l2Display)}</span>
                         </div>
                         ` : ''}
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
-                            <span style="color: var(--text-muted); font-size: 0.68rem; font-weight: 700; text-transform: uppercase;">Salary:</span>
+                            <span style="color: var(--text-muted); font-size: 0.68rem; font-weight: 700; text-transform: none;">Salary:</span>
                             <span style="font-weight: 700; color: var(--text-main);">₹${Number(emp.salary || 0).toLocaleString()}</span>
                         </div>
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
-                            <span style="color: var(--text-muted); font-size: 0.68rem; font-weight: 700; text-transform: uppercase;">Contact:</span>
+                            <span style="color: var(--text-muted); font-size: 0.68rem; font-weight: 700; text-transform: none;">Contact:</span>
                             <span style="font-weight: 500; color: var(--text-muted);">${escapeHtml(emp.phone || '---')}</span>
                         </div>
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
-                            <span style="color: var(--text-muted); font-size: 0.68rem; font-weight: 700; text-transform: uppercase;">Joined:</span>
+                            <span style="color: var(--text-muted); font-size: 0.68rem; font-weight: 700; text-transform: none;">Joined:</span>
                             <span style="font-weight: 500; color: var(--text-muted);">${emp.joiningDate ? new Date(emp.joiningDate).toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'}) : '---'}</span>
                         </div>
                     </div>
@@ -1628,7 +1641,7 @@ function renderEmployeeCards(employees) {
 
                 <!-- Card Footer / Quick Actions -->
                 <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 8px;">
-                    <span style="font-size: 0.68rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Actions</span>
+                    <span style="font-size: 0.68rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal;">Actions</span>
                     <div style="display: flex; gap: 6px;">
                         <button class="btn-action" onclick="window.ManagerAssignmentController ? window.ManagerAssignmentController.openAssignmentModal('${escapeHtml(emp.id)}') : (window.openEditModal && window.openEditModal('${escapeHtml(emp.id)}'))" title="Assign L1/L2 Managers" style="color: var(--k-violet-text);">
                             <i data-lucide="git-pull-request" size="14"></i>
@@ -2356,7 +2369,7 @@ function setupEventListeners() {
             }
         }
 
-        // Aadhaar: check the full 12 digits, keep only the last 4 (it is always shown masked)
+        // Aadhaar: check the full 12 digits; the record keeps the last 4, the full number goes to the server store
         const aadhaarDigits = String(data.aadhaarNumber || '').replace(/\D/g, '');
         if (aadhaarDigits && !isValidAadhaar(aadhaarDigits)) {
             showError('Aadhaar number: it has 12 digits and does not start with 0 or 1. Please check it.');
@@ -2492,6 +2505,7 @@ function setupEventListeners() {
                 // "Update Successful"; it now reaches the catch below and is shown.
                 await setDoc(doc(db, "employees", editId), updatedEmployee, { merge: true });
                 await setDoc(doc(db, "users", editId), updatedEmployee, { merge: true });
+                if (aadhaarDigits) await saveAadhaar(editId, aadhaarDigits);
 
                 try {
                     const controller = new AbortController();
@@ -2661,6 +2675,7 @@ function setupEventListeners() {
                 // A failure here used to be logged and then reported as "Saved to Dashboard".
                 await setDoc(doc(db, "employees", employeeId), createdEmployee, { merge: true });
                 await setDoc(doc(db, "users", employeeId), createdEmployee, { merge: true });
+                if (aadhaarDigits) await saveAadhaar(employeeId, aadhaarDigits);
 
                 /*
                  * Bank and statutory details are saved only when they were entered. This used
@@ -2991,10 +3006,18 @@ window.openEditModal = async (id) => {
             form.aadhaarLast4.value = emp.aadhaarLast4 || emp['Aadhaar_Last_4'] || emp.statutory?.aadhaarLast4 || '';
         }
         if (form.aadhaarNumber) {
-            // only the last 4 are on record: show them masked; typing a new number replaces them
+            // admin/HR see the full number, fetched from the server store
             form.aadhaarNumber.value = '';
             form.aadhaarNumber.placeholder = form.aadhaarLast4 && form.aadhaarLast4.value
-                ? '•••• •••• ' + form.aadhaarLast4.value + '  (type to replace)' : 'e.g. 2345 6789 0123';
+                ? '•••• •••• ' + form.aadhaarLast4.value + '  (loading…)' : 'e.g. 2345 6789 0123';
+            const aadhaarField = form.aadhaarNumber;
+            const empKey = emp.id || emp.uid || emp.employeeId;
+            if (empKey && form.aadhaarLast4 && form.aadhaarLast4.value) {
+                loadAadhaar(empKey).then((n) => {
+                    if (n && !aadhaarField.value) aadhaarField.value = n.replace(/(\d{4})(\d{4})(\d{4})/, '$1 $2 $3');
+                    else if (!n) aadhaarField.placeholder = '•••• •••• ' + form.aadhaarLast4.value + '  (full number not on file: type it)';
+                }).catch(() => {});
+            }
         }
 
         if (window.updateRolesForDept) window.updateRolesForDept();

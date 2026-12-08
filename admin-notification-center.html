@@ -197,7 +197,7 @@
 
         .hub-title-block h1 {
             font-size: 1.5rem;
-            font-weight: 800;
+            font-weight: 700;
             margin: 0;
             display: flex;
             align-items: center;
@@ -275,7 +275,7 @@
             background: var(--k-danger);
             color: var(--k-on-danger);
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             min-width: 16px;
             height: 16px;
             border-radius: 50%;
@@ -347,13 +347,13 @@
         .kpi-card.kpi-info .kpi-icon-wrap { background: var(--k-success-soft); color: var(--success); }
 
         .kpi-info-block { display: flex; flex-direction: column; }
-        .kpi-val { font-size: 1.5rem; font-weight: 800; line-height: 1.1; color: var(--k-text); }
+        .kpi-val { font-size: 1.5rem; font-weight: 700; line-height: 1.1; color: var(--k-text); }
         .kpi-lbl {
             font-size: 0.7rem;
             font-weight: 700;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            text-transform: none;
+            letter-spacing: normal;
             margin-top: 3px;
         }
 
@@ -407,7 +407,7 @@
             font-size: 0.7rem;
             padding: 2px 7px;
             border-radius: 12px;
-            font-weight: 800;
+            font-weight: 700;
         }
 
         .search-box {
@@ -531,11 +531,11 @@
 
         .badge {
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             padding: 3px 8px;
             border-radius: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
+            text-transform: none;
+            letter-spacing: normal;
         }
         .badge-category { background: var(--k-subtle); color: var(--text-muted); }
         .badge-critical { background: var(--k-danger-soft); color: var(--danger); }
@@ -546,7 +546,7 @@
 
         .item-title {
             font-size: 1rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-main);
             margin: 6px 0 3px 0;
             display: flex;
@@ -576,13 +576,13 @@
             font-size: 0.7rem;
             font-weight: 700;
             color: var(--text-muted);
-            text-transform: uppercase;
+            text-transform: none;
             display: flex;
             align-items: center;
             gap: 4px;
         }
         .field-val { font-size: 0.875rem; font-weight: 700; color: var(--text-main); }
-        .field-val.urgent-countdown { color: var(--danger); font-weight: 800; }
+        .field-val.urgent-countdown { color: var(--danger); font-weight: 700; }
 
         .assignee-chip { display: inline-flex; align-items: center; gap: 6px; }
         .assignee-avatar {
@@ -592,7 +592,7 @@
             background: var(--k-violet-soft);
             color: var(--k-accent-text);
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -688,7 +688,7 @@
             align-items: center;
             margin-bottom: 1.25rem;
         }
-        .modal-header h3 { margin: 0; font-size: 1.125rem; font-weight: 800; color: var(--k-text); }
+        .modal-header h3 { margin: 0; font-size: 1.125rem; font-weight: 700; color: var(--k-text); }
         .modal-body .form-group {
             margin-bottom: 1rem;
             display: flex;
@@ -697,9 +697,9 @@
         }
         .modal-body label {
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-muted);
-            text-transform: uppercase;
+            text-transform: none;
         }
         .modal-body input, .modal-body select, .modal-body textarea {
             width: 100%;
@@ -800,6 +800,7 @@
                 <div class="nav-item"><a href="admin-document-templates.html" class="nav-link"><i data-lucide="file-text"></i><span>Templates</span></a></div>
                 <div class="nav-item"><a href="admin-message.html" class="nav-link"><i data-lucide="mail"></i><span>Messages</span></a></div>
                 <div class="nav-item"><a href="admin-notifications.html" class="nav-link"><i data-lucide="bell"></i><span>Notifications</span></a></div>
+                <div class="nav-item"><a href="admin-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy (DPDP)</span></a></div>
 
                 <div class="nav-label">Build</div>
                 <div class="nav-item"><a href="admin-workflow-builder.html" class="nav-link"><i data-lucide="workflow"></i><span>Workflows</span></a></div>
@@ -855,10 +856,6 @@
                             <i data-lucide="bell-ring" style="color: var(--k-accent-text);"></i>
                             Notification & Action Centre
                         </h1>
-                        <div id="firebase-status-badge" style="display:inline-flex; align-items:center; gap:6px; background:var(--k-success-soft); border:1px solid var(--k-success-border); color:var(--k-success-text); padding: 0.25rem 0.75rem; border-radius:9999px; font-size: 0.75rem; font-weight:700;" title="Directly connected to Google Cloud Firebase Firestore">
-                            <span class="live-pulse-dot" style="width:8px; height:8px; border-radius:50%; background:var(--k-success); box-shadow:0 0 0 2px rgba(16,185,129,0.3); display:inline-block;"></span>
-                            <span>Firebase: Connected • Telemetry Live</span>
-                        </div>
                     </div>
                     <p>Separating actionable operational work from broadcast information across all 11 enterprise facets</p>
                 </div>
@@ -893,13 +890,13 @@
                     </button>
 
                     <!-- Super Admin Badge Pill -->
-                    <div style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; background: var(--k-accent-soft); border: 1.5px solid var(--k-accent-border); color: var(--k-accent-text); font-weight: 800; font-size: 0.7rem; letter-spacing: 0.5px;">
+                    <div style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; background: var(--k-accent-soft); border: 1.5px solid var(--k-accent-border); color: var(--k-accent-text); font-weight: 700; font-size: 0.7rem; letter-spacing: normal;">
                         <i data-lucide="shield-check" style="width: 14px; height: 14px; color: var(--k-accent-text);"></i>
                         <span>SUPER ADMIN</span>
                     </div>
 
                     <!-- Avatar -->
-                    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--k-accent-soft); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.875rem; cursor: pointer;">NB</div>
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--k-accent-soft); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem; cursor: pointer;">NB</div>
                 </div>
             </header>
 
@@ -1130,7 +1127,7 @@
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: var(--k-text) !important;
                 margin-bottom: 4px;
@@ -1149,9 +1146,9 @@
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -1182,7 +1179,7 @@
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -1196,9 +1193,9 @@
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }

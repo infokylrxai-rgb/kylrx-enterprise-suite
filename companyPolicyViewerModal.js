@@ -132,11 +132,11 @@
             }
             .kpm-badge {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 padding: 3px 8px;
                 border-radius: 6px;
-                text-transform: uppercase;
-                letter-spacing: 0.05em;
+                text-transform: none;
+                letter-spacing: normal;
             }
             .kpm-badge-statutory { background: var(--k-danger-soft); color: var(--k-danger-text); }
             .kpm-badge-operational { background: var(--k-violet-soft); color: var(--k-violet-text); }
@@ -145,7 +145,7 @@
             .kpm-badge-version { background: var(--k-subtle); color: var(--k-text-2); }
             .kpm-title {
                 font-size: 1.35rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-text);
                 margin: 0;
             }
@@ -184,7 +184,7 @@
             }
             .kpm-body h3 {
                 font-size: 1.15rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-text);
                 margin: 1.5rem 0 0.5rem 0;
             }

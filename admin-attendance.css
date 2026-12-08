@@ -71,7 +71,7 @@
 
 .att-toolbar-info h2 {
     font-size: 1.25rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--att-text-main);
     margin: 0;
     display: flex;
@@ -297,7 +297,7 @@
     padding: 2px 8px;
     border-radius: 20px;
     font-size: 0.7rem;
-    font-weight: 800;
+    font-weight: 700;
     background: var(--k-border);
     color: var(--att-text-muted);
 }
@@ -338,7 +338,7 @@
 .att-console-title h3 {
     margin: 0;
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--att-text-main);
 }
 
@@ -359,8 +359,8 @@
     color: var(--att-text-muted);
     font-weight: 700;
     font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    text-transform: none;
+    letter-spacing: normal;
     padding: 14px 16px;
     border-bottom: 1px solid var(--att-border);
     white-space: nowrap;
@@ -393,7 +393,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
+    font-weight: 700;
     font-size: 0.8rem;
     border: 1px solid var(--k-accent-border);
 }
@@ -417,9 +417,9 @@
     padding: 4px 10px;
     border-radius: 20px;
     font-size: 0.7rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: normal;
 }
 
 .att-badge-present {
@@ -459,7 +459,7 @@
     padding: 2px 6px;
     border-radius: 4px;
     font-size: 0.7rem;
-    font-weight: 800;
+    font-weight: 700;
     background: var(--k-warning-soft);
     color: var(--k-warning-text);
     border: 1px solid var(--k-warning-border);
@@ -570,12 +570,12 @@
     font-size: 0.7rem;
     font-weight: 700;
     color: var(--att-text-muted);
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .att-calc-stat-val {
     font-size: 1.125rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--att-primary);
     margin-top: 2px;
 }

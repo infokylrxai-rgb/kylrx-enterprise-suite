@@ -499,7 +499,7 @@ function renderTablePreview(chartData, summary, query) {
         return `
             <tr>
                 <td style="font-weight:700; color:var(--text-main);">${label}</td>
-                <td style="font-weight:800; color:var(--k-accent-text);">${val.toLocaleString()}</td>
+                <td style="font-weight:700; color:var(--k-accent-text);">${val.toLocaleString()}</td>
                 <td><span style="background:var(--k-subtle); padding:2px 6px; border-radius:4px; font-weight:600;">${pct}%</span></td>
             </tr>
         `;
@@ -522,20 +522,20 @@ function renderSavedDashboards() {
             <div class="gallery-card">
                 <div>
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-                        <span style="background:var(--k-violet-soft); color:var(--primary-dark); font-size:0.72rem; font-weight:800; padding:3px 8px; border-radius:6px; text-transform:uppercase;">
+                        <span style="background:var(--k-violet-soft); color:var(--primary-dark); font-size:0.72rem; font-weight:700; padding:3px 8px; border-radius:6px; text-transform:none;">
                             ${dash.category || 'General'}
                         </span>
                         <span style="font-size:0.72rem; color:var(--text-muted);">${dash.widgets?.length || 0} Widgets</span>
                     </div>
 
-                    <div style="font-size:1.05rem; font-weight:800; color:var(--text-main); margin-bottom:0.4rem;">
+                    <div style="font-size:1.05rem; font-weight:700; color:var(--text-main); margin-bottom:0.4rem;">
                         ${dash.title}
                     </div>
                     <div style="font-size:0.8rem; color:var(--text-muted); line-height:1.45; margin-bottom:0.85rem;">
                         ${dash.description || ''}
                     </div>
 
-                    <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Included Visualizations</div>
+                    <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:none; margin-bottom:4px;">Included Visualizations</div>
                     <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:1rem;">
                         ${widgetTags}
                     </div>

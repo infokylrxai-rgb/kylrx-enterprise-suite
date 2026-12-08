@@ -69,13 +69,13 @@
 
         .card-title {
             font-size: 0.75rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-muted);
-            text-transform: uppercase;
+            text-transform: none;
             margin-bottom: 2rem;
             display: flex;
             justify-content: space-between;
-            letter-spacing: 0.5px;
+            letter-spacing: normal;
         }
 
         .doc-grid {
@@ -150,7 +150,7 @@
         .modal-icon.success { background: var(--k-success-soft); color: var(--k-success-text); }
         .modal-icon.info { background: var(--k-accent-soft); color: var(--k-accent-text); }
         
-        .modal-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .modal-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
         .modal-desc { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 2rem; line-height: 1.6; }
         .modal-btn { width: 100%; padding: 14px; border-radius: 14px; border: none; background: var(--primary); color: var(--k-on-accent); font-weight: 700; cursor: pointer; transition: 0.2s; }
         .modal-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
@@ -165,12 +165,12 @@
         .sidebar::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.1); border-radius: 10px; }
         .sidebar:hover::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.2); }
         .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; text-decoration: none; color: var(--k-accent-text); }
-        .logo-text { font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -1px; }
-        .nav-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin: 1.5rem 0 0.75rem 0.5rem; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -1px; }
+        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin: 1.5rem 0 0.75rem 0.5rem; }
         .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 1rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.875rem; border-radius: 14px; transition: 0.2s; margin-bottom: 4px; }
         .nav-link:hover, .nav-link.active { background: var(--k-accent-soft); color: var(--k-accent-text); }
         .profile-mini { margin-top: auto; background: var(--k-accent-soft); padding: 1rem; border-radius: 16px; display: flex; align-items: center; gap: 12px; }
-        .avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--k-on-accent); }
+        .avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--k-on-accent); }
         .profile-info { flex: 1; min-width: 0; }
         .profile-name { font-size: 0.875rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
         .profile-role { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
@@ -222,6 +222,7 @@
                 <div class="nav-item"><a href="#" class="nav-link" onclick="navigateTo('employee-docs.html')"><i data-lucide="file-text"></i><span>Documents</span></a></div>
                 <div class="nav-item"><a href="#" class="nav-link" onclick="window.location.href='employee-assets.html?id='+(new URLSearchParams(window.location.search).get('id')||window.__kylrxUid||'')"><i data-lucide="monitor"></i><span>Assets</span></a></div>
                 <div class="nav-item"><a href="#" class="nav-link" onclick="navigateTo('employee-policy.html')"><i data-lucide="book-open"></i><span>Policies</span></a></div>
+                <div class="nav-item"><a href="employee-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy</span></a></div>
             </nav>
 
             <div class="profile-mini">
@@ -240,7 +241,7 @@
             <div class="container">
         <header class="header">
             <div>
-                <h1 style="font-size: 2.25rem; font-weight: 800; letter-spacing: -1px;">Document Vault</h1>
+                <h1 style="font-size: 2.25rem; font-weight: 700; letter-spacing: -1px;">Document Vault</h1>
             </div>
             <div style="display: flex; align-items: center; gap: 1rem;">
                 <div id="backendStatusPill" style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); transition: 0.3s;">
@@ -250,7 +251,7 @@
                 <button
                     id="uploadBtn"
                     onclick="document.getElementById('fileInput').click()"
-                    style="padding: 12px 24px; border-radius: 12px; background: var(--primary); border: none; color: var(--k-on-accent); font-weight: 800; display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3); transition: 0.2s;">
+                    style="padding: 12px 24px; border-radius: 12px; background: var(--primary); border: none; color: var(--k-on-accent); font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3); transition: 0.2s;">
                     <i data-lucide="upload-cloud" size="18"></i> <span id="btnText">Upload Document</span>
                 </button>
             </div>

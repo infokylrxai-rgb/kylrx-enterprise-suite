@@ -354,8 +354,8 @@
                     <td style="padding: 10px 14px; font-size: 0.82rem; color: var(--k-muted);">${escapeHtml(r.department)}</td>
                     <td style="padding: 10px 14px;">
                         ${isOptedOut 
-                            ? '<span style="background: var(--k-danger-soft); color: var(--k-danger-text); font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">Opted Out</span>'
-                            : '<span style="background: var(--k-success-soft); color: var(--k-success-text); font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">Consent Granted</span>'}
+                            ? '<span style="background: var(--k-danger-soft); color: var(--k-danger-text); font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 4px;">Opted Out</span>'
+                            : '<span style="background: var(--k-success-soft); color: var(--k-success-text); font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 4px;">Consent Granted</span>'}
                     </td>
                     <td style="padding: 10px 14px; text-align: right;">
                         <button data-remove-recipient="${escapeHtml(r.id)}" style="background:none; border:none; color:var(--k-danger-text); cursor:pointer;" title="Remove">✕</button>
@@ -530,7 +530,7 @@
             <div class="ai-review-card">
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <strong style="font-size: 1.25rem; color: ${color};">${review.score}<span style="font-size: 0.7rem; color: var(--k-muted);">/100</span></strong>
-                    <span style="font-size: 0.78rem; font-weight: 800; color: ${color};">${label}</span>
+                    <span style="font-size: 0.78rem; font-weight: 700; color: ${color};">${label}</span>
                 </div>
                 ${review.issues.map(i => `<div class="ai-review-item" style="background: ${sev[i.severity][0]}; color: ${sev[i.severity][1]};"><strong>${escapeHtml(i.severity.toUpperCase())}</strong> · ${escapeHtml(i.message)}</div>`).join('')}
                 ${review.suggestions.map(s => `<div style="font-size: 0.76rem; color: var(--k-text-2);">• ${escapeHtml(s)}</div>`).join('')}
@@ -655,7 +655,7 @@
             batchesContainer.innerHTML = `
                 <div style="grid-column: 1 / -1; background: var(--k-subtle); border: 1.5px dashed var(--k-border); border-radius: 14px; padding: 2rem 1.5rem; text-align: center;">
                     <div style="font-size: 2rem; margin-bottom: 6px;">📋</div>
-                    <h4 style="font-size: 1rem; font-weight: 800; color: var(--k-text); margin: 0 0 6px 0;">No Batch Job Currently Executing</h4>
+                    <h4 style="font-size: 1rem; font-weight: 700; color: var(--k-text); margin: 0 0 6px 0;">No Batch Job Currently Executing</h4>
                     <p style="font-size: 0.82rem; color: var(--k-muted); max-width: 520px; margin: 0 auto 16px auto; line-height: 1.5;">
                         Choose an action and recipients in <strong>Tab 1 (Trigger Configuration)</strong>, then start the job to follow its batches here.
                     </p>
@@ -795,18 +795,18 @@
                 const isPartially = b.status === 'partially_completed';
                 const isRunning = b.status === 'processing';
 
-                let badgeHtml = '<span style="font-size: 0.72rem; font-weight: 800; background: var(--k-success-soft); color: var(--k-success-text); padding: 3px 8px; border-radius: 6px;">✓ Completed</span>';
+                let badgeHtml = '<span style="font-size: 0.72rem; font-weight: 700; background: var(--k-success-soft); color: var(--k-success-text); padding: 3px 8px; border-radius: 6px;">✓ Completed</span>';
                 if (bFail > 0 || isPartially) {
-                    badgeHtml = '<span style="font-size: 0.72rem; font-weight: 800; background: var(--k-danger-soft); color: var(--k-danger-text); padding: 3px 8px; border-radius: 6px;">⚠️ Has Failures</span>';
+                    badgeHtml = '<span style="font-size: 0.72rem; font-weight: 700; background: var(--k-danger-soft); color: var(--k-danger-text); padding: 3px 8px; border-radius: 6px;">⚠️ Has Failures</span>';
                 } else if (isRunning) {
-                    badgeHtml = '<span style="font-size: 0.72rem; font-weight: 800; background: var(--k-warning-soft); color: var(--k-warning-text); padding: 3px 8px; border-radius: 6px;">⏳ Processing</span>';
+                    badgeHtml = '<span style="font-size: 0.72rem; font-weight: 700; background: var(--k-warning-soft); color: var(--k-warning-text); padding: 3px 8px; border-radius: 6px;">⏳ Processing</span>';
                 }
 
                 return `
                     <div style="background: var(--k-surface); border: 1.5px solid ${bFail > 0 ? 'var(--k-danger-border)' : 'var(--k-border)'}; border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; align-items: center;">
                         <div>
                             <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 4px;">
-                                <span style="font-size: 0.72rem; font-weight: 800; background: var(--k-accent-soft); color: var(--k-accent-text); padding: 2px 6px; border-radius: 6px;">
+                                <span style="font-size: 0.72rem; font-weight: 700; background: var(--k-accent-soft); color: var(--k-accent-text); padding: 2px 6px; border-radius: 6px;">
                                     Batch ${b.batchIndex}
                                 </span>
                                 <strong style="font-size: 0.85rem; color: var(--k-text);">${b.size} items</strong>
@@ -834,14 +834,14 @@
                     failedItemsContainer.innerHTML = job.failedItems.map(f => `
                         <div style="background: var(--k-danger-soft); border: 1px solid var(--k-danger-border); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                             <div>
-                                <div style="font-size: 0.82rem; font-weight: 800; color: #9f1239;">
+                                <div style="font-size: 0.82rem; font-weight: 700; color: #9f1239;">
                                     ${escapeHtml(f.itemId)} — ${escapeHtml(f.recipient?.name || 'Recipient')}
                                 </div>
                                 <div style="font-size: 0.75rem; color: var(--k-danger-text); margin-top: 2px;">
                                     ${escapeHtml(f.errorReason)}
                                 </div>
                             </div>
-                            <span style="font-size: 0.68rem; font-weight: 800; background: var(--k-danger-soft); color: var(--k-danger-text); padding: 3px 8px; border-radius: 6px;">
+                            <span style="font-size: 0.68rem; font-weight: 700; background: var(--k-danger-soft); color: var(--k-danger-text); padding: 3px 8px; border-radius: 6px;">
                                 ${escapeHtml(f.errorCode || 'DISPATCH_ERROR')}
                             </span>
                         </div>
@@ -1046,7 +1046,7 @@
                 <div style="background: var(--k-surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                         <div style="display: flex; gap: 8px; align-items: center;">
-                            <span style="font-size: 0.75rem; font-weight: 800; background: var(--k-accent-soft); color: var(--k-accent-text); padding: 2px 6px; border-radius: 6px;">${escapeHtml(l.action)}</span>
+                            <span style="font-size: 0.75rem; font-weight: 700; background: var(--k-accent-soft); color: var(--k-accent-text); padding: 2px 6px; border-radius: 6px;">${escapeHtml(l.action)}</span>
                             <strong style="font-size: 0.85rem; color: var(--k-text);">Job: ${escapeHtml(l.jobId)}</strong>
                         </div>
                         <span style="font-size: 0.72rem; color: var(--k-muted);">${dateStr}</span>
@@ -1409,10 +1409,10 @@
                             <div style="background: var(--k-surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
                                 <div>
                                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
-                                        <span style="font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 12px; text-transform: uppercase; ${badgeColor}">${c.status}</span>
+                                        <span style="font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 12px; text-transform: none; ${badgeColor}">${c.status}</span>
                                         <span style="font-size: 0.7rem; color: var(--k-muted);">${new Date(c.updatedAt).toLocaleDateString()}</span>
                                     </div>
-                                    <h5 style="font-size: 0.95rem; font-weight: 800; color: var(--k-text); margin: 0 0 6px 0;">${escapeHtml(c.name)}</h5>
+                                    <h5 style="font-size: 0.95rem; font-weight: 700; color: var(--k-text); margin: 0 0 6px 0;">${escapeHtml(c.name)}</h5>
                                     <p style="font-size: 0.76rem; color: var(--k-muted); margin: 0 0 10px 0; line-height: 1.4;">${escapeHtml(c.description || '')}</p>
                                     
                                     <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.74rem; margin-bottom: 10px;">

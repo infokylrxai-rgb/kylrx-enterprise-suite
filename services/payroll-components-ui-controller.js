@@ -85,7 +85,7 @@
                 <!-- Action Bar & Header -->
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                     <div>
-                        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--k-text); margin: 0 0 6px 0; display: flex; align-items: center; gap: 10px;">
+                        <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--k-text); margin: 0 0 6px 0; display: flex; align-items: center; gap: 10px;">
                             <span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: var(--k-accent-soft); color: var(--k-accent-text); border-radius: 8px;">
                                 <i data-lucide="layers" style="width: 20px; height: 20px;"></i>
                             </span>
@@ -109,37 +109,37 @@
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 14px; padding: 1.2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Total Components</span>
+                            <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Total Components</span>
                             <span style="background: var(--k-subtle); color: var(--k-text-2); width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem;"><i data-lucide="list"></i></span>
                         </div>
-                        <h3 style="font-size: 1.75rem; font-weight: 800; color: var(--k-text); margin: 8px 0 0 0;">${totalCount}</h3>
+                        <h3 style="font-size: 1.75rem; font-weight: 700; color: var(--k-text); margin: 8px 0 0 0;">${totalCount}</h3>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin: 4px 0 0 0;">Configured for Organization</p>
                     </div>
 
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 14px; padding: 1.2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">Earnings</span>
+                            <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-success-text); text-transform: none;">Earnings</span>
                             <span style="background: var(--k-success-soft); color: var(--k-success-text); width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem;"><i data-lucide="arrow-down-left"></i></span>
                         </div>
-                        <h3 style="font-size: 1.75rem; font-weight: 800; color: var(--k-success-text); margin: 8px 0 0 0;">${earningsCount}</h3>
+                        <h3 style="font-size: 1.75rem; font-weight: 700; color: var(--k-success-text); margin: 8px 0 0 0;">${earningsCount}</h3>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin: 4px 0 0 0;">Salary Allowances &amp; Basic</p>
                     </div>
 
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 14px; padding: 1.2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-warning-text); text-transform: uppercase;">Deductions</span>
+                            <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-warning-text); text-transform: none;">Deductions</span>
                             <span style="background: var(--k-warning-soft); color: var(--k-warning-text); width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem;"><i data-lucide="arrow-up-right"></i></span>
                         </div>
-                        <h3 style="font-size: 1.75rem; font-weight: 800; color: var(--k-warning-text); margin: 8px 0 0 0;">${deductionsCount}</h3>
+                        <h3 style="font-size: 1.75rem; font-weight: 700; color: var(--k-warning-text); margin: 8px 0 0 0;">${deductionsCount}</h3>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin: 4px 0 0 0;">PF, ESI, PT &amp; TDS</p>
                     </div>
 
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 14px; padding: 1.2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-violet-text); text-transform: uppercase;">Statutory Linked</span>
+                            <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-violet-text); text-transform: none;">Statutory Linked</span>
                             <span style="background: var(--k-subtle); color: var(--k-violet-text); width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem;"><i data-lucide="shield-check"></i></span>
                         </div>
-                        <h3 style="font-size: 1.75rem; font-weight: 800; color: var(--k-violet-text); margin: 8px 0 0 0;">${statutoryCount}</h3>
+                        <h3 style="font-size: 1.75rem; font-weight: 700; color: var(--k-violet-text); margin: 8px 0 0 0;">${statutoryCount}</h3>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin: 4px 0 0 0;">Affects PF/ESI/PT/TDS Bases</p>
                     </div>
                 </div>
@@ -172,7 +172,7 @@
                     <div style="overflow-x: auto;">
                         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem;">
                             <thead>
-                                <tr style="background: var(--k-subtle); border-bottom: 1.5px solid var(--k-border); color: var(--k-text-2); font-weight: 700; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.05em;">
+                                <tr style="background: var(--k-subtle); border-bottom: 1.5px solid var(--k-border); color: var(--k-text-2); font-weight: 700; text-transform: none; font-size: 0.72rem; letter-spacing: normal;">
                                     <th style="padding: 12px 16px;">Component</th>
                                     <th style="padding: 12px 12px;">Type</th>
                                     <th style="padding: 12px 12px;">Calculation</th>
@@ -344,7 +344,7 @@
                 <div style="background: var(--k-surface); border-radius: 18px; max-width: 600px; width: 100%; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column;">
                     
                     <div style="padding: 1.25rem 1.5rem; border-bottom: 1.5px solid var(--k-border); display: flex; justify-content: space-between; align-items: center;">
-                        <h3 style="margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
+                        <h3 style="margin: 0; font-size: 1.2rem; font-weight: 700; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
                             <i data-lucide="calculator" style="color: var(--k-accent-text);"></i> Live Formula &amp; LOP Simulator
                         </h3>
                         <button type="button" onclick="document.getElementById('payrollSimulatorModal').innerHTML=''" style="background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--k-muted);">&times;</button>
@@ -427,7 +427,7 @@
 
         resultsEl.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-                <span style="font-size: 0.85rem; font-weight: 800; color: var(--k-text);">${comp.componentName} (${comp.componentCode})</span>
+                <span style="font-size: 0.85rem; font-weight: 700; color: var(--k-text);">${comp.componentName} (${comp.componentCode})</span>
                 <span style="font-size: 0.72rem; padding: 2px 8px; border-radius: 6px; background: ${comp.prorateOnLop ? 'var(--k-accent-soft)' : 'var(--k-subtle)'}; color: ${comp.prorateOnLop ? 'var(--k-accent-text)' : 'var(--k-muted)'}; font-weight: 700;">
                     ${comp.prorateOnLop ? 'LOP Prorated' : 'Fixed Component'}
                 </span>
@@ -436,16 +436,16 @@
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; text-align: center; margin-bottom: 0.75rem;">
                 <div style="background: var(--k-surface); padding: 8px; border-radius: 8px; border: 1px solid var(--k-border);">
                     <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700;">Scheduled Full Value</div>
-                    <div style="font-size: 1.1rem; font-weight: 800; color: var(--k-text);">₹${scheduledAmount.toLocaleString('en-IN')}</div>
+                    <div style="font-size: 1.1rem; font-weight: 700; color: var(--k-text);">₹${scheduledAmount.toLocaleString('en-IN')}</div>
                 </div>
                 <div style="background: var(--k-surface); padding: 8px; border-radius: 8px; border: 1px solid var(--k-border);">
                     <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700;">Proration Factor</div>
-                    <div style="font-size: 1.1rem; font-weight: 800; color: var(--k-accent-text);">${Math.round(prorationFactor * 10000) / 10000}</div>
+                    <div style="font-size: 1.1rem; font-weight: 700; color: var(--k-accent-text);">${Math.round(prorationFactor * 10000) / 10000}</div>
                     <div style="font-size: 0.65rem; color: var(--k-muted);">${paidDays}/${calendarDays} Days</div>
                 </div>
                 <div style="background: var(--k-surface); padding: 8px; border-radius: 8px; border: 1px solid var(--k-border);">
                     <div style="font-size: 0.7rem; color: var(--k-success-text); font-weight: 700;">Earned Pay Amount</div>
-                    <div style="font-size: 1.1rem; font-weight: 800; color: var(--k-success-text);">₹${earnedAmount.toLocaleString('en-IN')}</div>
+                    <div style="font-size: 1.1rem; font-weight: 700; color: var(--k-success-text);">₹${earnedAmount.toLocaleString('en-IN')}</div>
                 </div>
             </div>
 
@@ -504,7 +504,7 @@
                 <div style="background: var(--k-surface); border-radius: 18px; max-width: 650px; width: 100%; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; max-height: 90vh;">
                     
                     <div style="padding: 1.25rem 1.5rem; border-bottom: 1.5px solid var(--k-border); display: flex; justify-content: space-between; align-items: center;">
-                        <h3 style="margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--k-text);">
+                        <h3 style="margin: 0; font-size: 1.2rem; font-weight: 700; color: var(--k-text);">
                             ${isEdit ? `Edit Component: ${data.componentName}` : 'Add New Payroll Component'}
                         </h3>
                         <button type="button" onclick="document.getElementById('payrollEditModal').innerHTML=''" style="background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--k-muted);">&times;</button>
@@ -514,7 +514,7 @@
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                             <div>
                                 <label style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 4px;">Component Code *</label>
-                                <input type="text" id="formCompCode" value="${data.componentCode}" ${isEdit ? 'readonly style="background: var(--k-subtle);"' : ''} required placeholder="e.g. HRA, BASIC, MED_ALLOW" style="width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1.5px solid var(--k-border); border-radius: 8px; font-size: 0.85rem; text-transform: uppercase;">
+                                <input type="text" id="formCompCode" value="${data.componentCode}" ${isEdit ? 'readonly style="background: var(--k-subtle);"' : ''} required placeholder="e.g. HRA, BASIC, MED_ALLOW" style="width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1.5px solid var(--k-border); border-radius: 8px; font-size: 0.85rem; text-transform: none;">
                             </div>
                             <div>
                                 <label style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 4px;">Component Title *</label>
@@ -550,13 +550,13 @@
                             </div>
                             <div>
                                 <label style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 4px;">Percentage Basis (if percentage)</label>
-                                <input type="text" id="formPctBasis" value="${data.percentageBasis || ''}" placeholder="e.g. BASIC, GROSS, CTC" style="width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1.5px solid var(--k-border); border-radius: 8px; font-size: 0.85rem; text-transform: uppercase;">
+                                <input type="text" id="formPctBasis" value="${data.percentageBasis || ''}" placeholder="e.g. BASIC, GROSS, CTC" style="width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1.5px solid var(--k-border); border-radius: 8px; font-size: 0.85rem; text-transform: none;">
                             </div>
                         </div>
 
                         <!-- Statutory Flags & Toggles Grid -->
                         <div style="background: var(--k-subtle); border: 1.5px solid var(--k-border); border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem;">
-                            <span style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Statutory &amp; Calculation Flags</span>
+                            <span style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Statutory &amp; Calculation Flags</span>
                             
                             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;">
                                 <label style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; cursor: pointer;">

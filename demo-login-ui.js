@@ -7,7 +7,7 @@
 export const DEMO_BAR_HTML = `          <!-- One-Click Role Credentials Bar -->
           <div style="margin-bottom: 1.25rem; background: var(--k-subtle); border: 1.5px dashed var(--k-border); border-radius: 14px; padding: 12px 14px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-              <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.5px;">⚡ 1-Click Demo Login:</span>
+              <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-text-2); text-transform: none; letter-spacing: normal;">⚡ 1-Click Demo Login:</span>
               <span style="font-size: 0.7rem; color: var(--k-success-text); font-weight: 700;">● Ready</span>
             </div>
             <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
@@ -40,7 +40,7 @@ export const DEMO_MODAL_HTML = `  <!-- Demo Roles Selector Modal -->
           <div style="width:36px; height:36px; border-radius:10px; background:var(--k-accent-soft); color:var(--k-accent-text); display:flex; align-items:center; justify-content:center;">
             <i data-lucide="shield-check" style="width:20px; height:20px;"></i>
           </div>
-          <h3 style="margin:0; font-size:1.25rem; font-weight:800; color:var(--k-text);">Quick Role Access</h3>
+          <h3 style="margin:0; font-size:1.25rem; font-weight:700; color:var(--k-text);">Quick Role Access</h3>
         </div>
         <button id="closeDemoRolesBtn" style="background:transparent; border:none; color:var(--k-muted); font-size:1.2rem; cursor:pointer; padding:4px;">✕</button>
       </div>

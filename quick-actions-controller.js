@@ -418,12 +418,12 @@ class QuickActionsControllerClass {
                 <div class="qa-preview-sheet">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--k-border); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
                         <div>
-                            <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-accent-text); text-transform: uppercase; letter-spacing: 1px;">Kylrx.ai Enterprise Vault</span>
-                            <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 4px 0;">${doc.title}</h2>
+                            <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-accent-text); text-transform: none; letter-spacing: normal;">Kylrx.ai Enterprise Vault</span>
+                            <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--k-text); margin: 4px 0;">${doc.title}</h2>
                             <p style="font-size: 0.8rem; color: var(--k-muted); margin: 0;">Identifier: ${doc.id} • Category: ${doc.category.toUpperCase()}</p>
                         </div>
                         <div style="text-align: right;">
-                            <span style="background: var(--k-success-soft); color: var(--k-success-text); font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--k-success-border);">
+                            <span style="background: var(--k-success-soft); color: var(--k-success-text); font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--k-success-border);">
                                 ${doc.status}
                             </span>
                             <div style="font-size: 0.72rem; color: var(--k-muted); margin-top: 6px;">Effective: ${doc.date}</div>
@@ -431,17 +431,17 @@ class QuickActionsControllerClass {
                     </div>
 
                     <div style="margin-bottom: 1.5rem;">
-                        <h4 style="font-size: 0.85rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Executive Summary & Scope</h4>
+                        <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--k-text-2); text-transform: none; letter-spacing: normal; margin-bottom: 8px;">Executive Summary & Scope</h4>
                         <p style="font-size: 0.9rem; line-height: 1.6; color: var(--k-text-2); margin: 0;">${doc.summary}</p>
                     </div>
 
                     <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 10px; padding: 1.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
                         <div>
-                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: uppercase;">Issuing Authority</div>
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Issuing Authority</div>
                             <div style="font-size: 0.85rem; font-weight: 700; color: var(--k-text);">${doc.issuer}</div>
                         </div>
                         <div>
-                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: uppercase;">Cryptographic Hash</div>
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Cryptographic Hash</div>
                             <div style="font-size: 0.8rem; font-family: monospace; color: var(--k-accent-text);">SHA256: 7f83b165...94c3</div>
                         </div>
                     </div>
@@ -1214,11 +1214,11 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
 
         container.innerHTML = `
             <div style="background: var(--k-surface); border-radius: 16px; border: 1px solid var(--qa-border); padding: 1.5rem; display: flex; align-items: center; gap: 1.25rem;">
-                <div style="width: 58px; height: 58px; border-radius: 16px; background: var(--k-accent); color: var(--k-on-accent); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; font-weight: 800;">${esc(initials)}</div>
+                <div style="width: 58px; height: 58px; border-radius: 16px; background: var(--k-accent); color: var(--k-on-accent); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; font-weight: 700;">${esc(initials)}</div>
                 <div style="flex: 1; min-width: 0;">
                     <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap;">
-                        <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--k-text);">${show(name)}</h3>
-                        <span style="background: var(--k-success-soft); color: var(--k-success-text); font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid var(--k-success-border);">${esc(status)}</span>
+                        <h3 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--k-text);">${show(name)}</h3>
+                        <span style="background: var(--k-success-soft); color: var(--k-success-text); font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 20px; border: 1px solid var(--k-success-border);">${esc(status)}</span>
                     </div>
                     <p style="margin: 0; font-size: 0.85rem; color: var(--k-muted); font-weight: 600;">${show(emp.designation)} • ID: ${esc(emp.employeeId || emp.id)}</p>
                 </div>
@@ -1227,17 +1227,17 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
             <div class="qa-stat-grid">
                 <div class="qa-stat-card">
                     <span class="qa-stat-label">Department</span>
-                    <span style="font-size: 1.05rem; font-weight: 800; color: var(--k-text);">${show(emp.departmentName || emp.department)}</span>
+                    <span style="font-size: 1.05rem; font-weight: 700; color: var(--k-text);">${show(emp.departmentName || emp.department)}</span>
                     <span class="qa-stat-sub">${show(emp.locationName || emp.locationCode || emp.location)}</span>
                 </div>
                 <div class="qa-stat-card">
                     <span class="qa-stat-label">Employment Type</span>
-                    <span style="font-size: 1.05rem; font-weight: 800; color: var(--k-text);">${show(emp.employeeTypeName || emp.employmentType || emp.employeeType)}</span>
+                    <span style="font-size: 1.05rem; font-weight: 700; color: var(--k-text);">${show(emp.employeeTypeName || emp.employmentType || emp.employeeType)}</span>
                     <span class="qa-stat-sub">${joinedText ? "Joined " + esc(joinedText) : none}</span>
                 </div>
                 <div class="qa-stat-card">
                     <span class="qa-stat-label">Business Unit</span>
-                    <span style="font-size: 1.05rem; font-weight: 800; color: var(--k-text);">${show(emp.businessUnitName || emp.businessUnitCode)}</span>
+                    <span style="font-size: 1.05rem; font-weight: 700; color: var(--k-text);">${show(emp.businessUnitName || emp.businessUnitCode)}</span>
                     <span class="qa-stat-sub">${emp.costCenterCode ? "Cost centre " + esc(emp.costCenterCode) : none}</span>
                 </div>
             </div>
@@ -1678,7 +1678,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
                 <div class="qa-preview-header">
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <i data-lucide="file-check" style="color: var(--k-accent-text); width: 20px; height: 20px;"></i>
-                        <h3 id="qaPreviewTitle" style="font-size: 1.1rem; font-weight: 800; margin: 0; color: var(--qa-text-main);">Document Preview</h3>
+                        <h3 id="qaPreviewTitle" style="font-size: 1.1rem; font-weight: 700; margin: 0; color: var(--qa-text-main);">Document Preview</h3>
                     </div>
                     <button class="qa-drawer-close" onclick="window.QuickActionsController.closePreview()" title="Close Preview">
                         <i data-lucide="x" style="width: 18px; height: 18px;"></i>
@@ -1735,7 +1735,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
                     <!-- Punch Controls -->
                     <div style="background: var(--k-surface); border: 1px solid var(--qa-border); border-radius: 16px; padding: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                         <div>
-                            <div style="font-size: 0.72rem; font-weight: 800; color: var(--qa-text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Shift Controls</div>
+                            <div style="font-size: 0.72rem; font-weight: 700; color: var(--qa-text-muted); text-transform: none; letter-spacing: normal;">Shift Controls</div>
                             <div style="font-size: 0.88rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">Standard Hours: 09:00 AM – 06:00 PM</div>
                         </div>
                         <div class="qa-punch-actions">
@@ -1843,7 +1843,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
 
                     <!-- Leave Application Form -->
                     <div class="qa-form-card">
-                        <div style="font-size: 0.85rem; font-weight: 800; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
+                        <div style="font-size: 0.85rem; font-weight: 700; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
                             <i data-lucide="calendar" style="width: 16px; height: 16px; color: var(--k-warning-text);"></i>
                             <span>New Leave Request</span>
                         </div>
@@ -1962,7 +1962,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
 
                     <!-- Task Submission Form -->
                     <div class="qa-form-card">
-                        <div style="font-size: 0.85rem; font-weight: 800; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
+                        <div style="font-size: 0.85rem; font-weight: 700; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
                             <i data-lucide="edit-3" style="width: 16px; height: 16px; color: var(--k-violet-text);"></i>
                             <span>Submit Status Report</span>
                         </div>
@@ -2008,7 +2008,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
                     <!-- Active Tasks Stream -->
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                            <span style="font-size: 0.8rem; font-weight: 800; color: var(--qa-text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Today's Standup Tasks</span>
+                            <span style="font-size: 0.8rem; font-weight: 700; color: var(--qa-text-muted); text-transform: none; letter-spacing: normal;">Today's Standup Tasks</span>
                             <span style="font-size: 0.72rem; color: var(--k-muted);">Click checkbox to complete</span>
                         </div>
                         <div id="qaTaskListContainer" style="display: flex; flex-direction: column; gap: 8px;">
@@ -2079,7 +2079,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
                         <div>
                             <div style="display: flex; align-items: center; gap: 8px;">
                                 <span style="width: 10px; height: 10px; background: var(--k-success); border-radius: 50%; box-shadow: 0 0 10px #10b981; display: inline-block;"></span>
-                                <span style="font-size: 0.95rem; font-weight: 800; letter-spacing: 0.5px;">Kylrx AI TVC Node // ONLINE</span>
+                                <span style="font-size: 0.95rem; font-weight: 700; letter-spacing: normal;">Kylrx AI TVC Node // ONLINE</span>
                             </div>
                             <div style="font-size: 0.75rem; color: var(--k-muted); margin-top: 4px;">Node Cluster: TVC-PROD-01 • Latency: 12ms • Protocol: WSS/AES-256 Telemetry</div>
                         </div>

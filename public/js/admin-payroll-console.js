@@ -150,11 +150,11 @@ class AdminPayrollConsole {
     modal.innerHTML = `
       <div style="background: var(--k-surface); border-radius: 20px; padding: 2rem; width: 90%; max-width: 480px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);">
         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;">
-          <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--k-accent-soft); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center; font-weight: 800;">
+          <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--k-accent-soft); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center; font-weight: 700;">
             4E
           </div>
           <div>
-            <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--k-text); margin: 0;">4-Eyes Disbursement Approval</h3>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--k-text); margin: 0;">4-Eyes Disbursement Approval</h3>
             <p style="font-size: 0.8rem; color: var(--k-muted); margin: 0;">Decentro Fabric Gateway Staging</p>
           </div>
         </div>

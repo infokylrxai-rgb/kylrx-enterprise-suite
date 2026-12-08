@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="admin-dashboard.css">
     <link rel="stylesheet" href="sidebar-lock.css">
     <script src="lucide.min.js"></script>
+    <script src="utils/xlsx-lazy.js"></script>
     <script>
         function renderLucideIcons() {
             if (window.lucide && typeof window.lucide.createIcons === 'function') {
@@ -116,13 +117,13 @@
             font-size: 0.75rem;
             font-weight: 700;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            text-transform: none;
+            letter-spacing: normal;
         }
 
         .kpi-details .kpi-amount {
             font-size: 1.5rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-main);
             letter-spacing: -0.4px;
         }
@@ -165,7 +166,7 @@
 
         .panel-title {
             font-size: 1rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-main);
             display: flex;
             align-items: center;
@@ -175,14 +176,14 @@
         /* Status Badges */
         .status-badge {
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             padding: 3px 8px;
             border-radius: 6px;
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
+            text-transform: none;
+            letter-spacing: normal;
         }
 
         .status-badge.pending {
@@ -334,12 +335,12 @@
             font-size: 0.7rem;
             color: var(--text-muted);
             font-weight: 700;
-            text-transform: uppercase;
+            text-transform: none;
         }
 
         .stat-chip-text strong {
             font-size: 0.875rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-text);
         }
 
@@ -412,7 +413,7 @@
             align-items: center;
             gap: 8px;
             font-size: 0.8rem;
-            font-weight: 800;
+            font-weight: 700;
             margin-bottom: 1.25rem;
             transition: all 0.2s ease;
         }
@@ -476,7 +477,7 @@
             background: var(--k-subtle);
             color: var(--k-text-2);
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             width: 20px;
             height: 20px;
             border-radius: 50%;
@@ -558,7 +559,7 @@
 
         .generic-title-info {
             font-size: 0.875rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-text);
             display: flex;
             align-items: center;
@@ -665,7 +666,7 @@
             align-items: center;
             justify-content: center;
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             flex-shrink: 0;
             background: var(--k-subtle);
             color: var(--text-muted);
@@ -916,7 +917,7 @@
 
         .modal-header h3 {
             font-size: 1.125rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-text);
             margin: 0;
         }
@@ -1007,7 +1008,7 @@
             border: 1.5px solid rgba(168, 85, 247, 0.45);
             color: #6b21a8;
             font-size: 0.8rem;
-            font-weight: 800;
+            font-weight: 700;
             box-shadow: 0 2px 10px rgba(168, 85, 247, 0.15);
             transition: all 0.25s ease;
             cursor: pointer;
@@ -1097,7 +1098,7 @@
         }
         .admin-qa-title {
             font-size: 1rem;
-            font-weight: 800;
+            font-weight: 700;
             color: #ffffff;
             letter-spacing: -0.2px;
             display: flex;
@@ -1112,7 +1113,7 @@
             border: 1px solid rgba(192, 132, 252, 0.4);
             padding: 3px 9px;
             border-radius: 6px;
-            letter-spacing: 0.03em;
+            letter-spacing: normal;
         }
         .admin-qa-controls-grid {
             display: grid;
@@ -1321,12 +1322,6 @@
         <span id="toastMsg" style="font-weight: 700; color: var(--k-text);"></span>
     </div>
 
-    <!-- Consolidated Floating Firebase Connection Badge (fixed bottom-4 right-4 z-50) -->
-    <div id="firebaseConnectionBadge" class="firebase-status-badge connecting" title="Firestore Connection Status">
-        <span class="status-dot"></span>
-        <span id="firebaseStatusText">Connecting to Firestore...</span>
-    </div>
-
     <div class="dashboard-container">
         <!-- ── UNIFIED HRMS STRATEGIC SIDEBAR ── -->
         <aside class="sidebar">
@@ -1363,6 +1358,7 @@
 
                 <div class="nav-label">Workspace</div>
                 <div class="nav-item"><a href="hrms-workflow-builder.html" class="nav-link"><i data-lucide="workflow"></i><span>Workflows</span></a></div>
+                <div class="nav-item"><a href="admin-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy (DPDP)</span></a></div>
                 <div class="nav-item"><a href="hrms-settings.html" class="nav-link"><i data-lucide="settings"></i><span>Settings</span></a></div>
 
                 </nav>
@@ -1425,11 +1421,11 @@
                                 <span id="profileBadgeRoleText">Super Admin (Full Access)</span>
                                 <i data-lucide="shield-check" size="14"></i>
                             </div>
-                            <div id="profileTrigger" style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #6366f1, #9333ea); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.875rem; cursor: pointer; box-shadow: 0 2px 6px rgba(147, 51, 234, 0.3); flex-shrink: 0;" class="p-avatar" title="superadmin@kylrx.ai">SA</div>
+                            <div id="profileTrigger" style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #6366f1, #9333ea); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem; cursor: pointer; box-shadow: 0 2px 6px rgba(147, 51, 234, 0.3); flex-shrink: 0;" class="p-avatar" title="superadmin@kylrx.ai">SA</div>
                         </div>
                     </div>
 
-                    <div style="display: flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); cursor: pointer; flex-shrink: 0;" onclick="if(typeof openAppRegistryModal==='function')openAppRegistryModal();">
+                    <div style="display: flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 700; color: var(--text-muted); cursor: pointer; flex-shrink: 0;" onclick="if(typeof openAppRegistryModal==='function')openAppRegistryModal();">
                         <span>Custom Apps</span>
                         <i data-lucide="settings" style="width: 14px; height: 14px; color: var(--k-accent-text);"></i>
                     </div>
@@ -1439,7 +1435,7 @@
             <!-- ── WELCOME TITLE ROW ── -->
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                 <div class="welcome-text">
-                    <h1 style="font-size: 1.875rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 4px;">Welcome back<span id="welcomeUserName"></span> 💳</h1>
+                    <h1 style="font-size: 1.875rem; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 4px;">Welcome back<span id="welcomeUserName"></span> 💳</h1>
                     <p style="color: var(--text-muted); font-size: 0.875rem; font-weight: 500;">Live workforce overview, disbursement gate, and administrative controls</p>
                 </div>
                 <div style="display: flex; gap: 12px; align-items: center;">
@@ -1682,7 +1678,7 @@
                         <!-- 8-Point Bank Validation Panel & Issues Box -->
                         <div class="validation-split-grid">
                             <div>
-                                <div style="font-size: 0.875rem; font-weight: 800; color: var(--k-text); margin-bottom: 0.75rem;">Bank File Validation</div>
+                                <div style="font-size: 0.875rem; font-weight: 700; color: var(--k-text); margin-bottom: 0.75rem;">Bank File Validation</div>
                                 
                                 <div class="checklist-grid" id="validationChecklistGrid">
                                     <div class="check-item pending"><i data-lucide="circle"></i><span>Payroll approved</span></div>
@@ -1711,7 +1707,7 @@
                             <div class="issues-alert-box">
                                 <div>
                                     <div class="issues-header">
-                                        <span style="font-size: 0.8rem; font-weight: 800; color: var(--k-text-2);">Validation Issues</span>
+                                        <span style="font-size: 0.8rem; font-weight: 700; color: var(--k-text-2);">Validation Issues</span>
                                         <span class="issues-badge" id="issuesCount">0</span>
                                     </div>
                                     <ul class="issues-list" id="issuesList">
@@ -2034,7 +2030,7 @@
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <span style="color: var(--text-muted); font-weight: 600;">Role:</span>
-                        <span id="modalAuthRole" style="background: var(--k-violet-soft); color: var(--k-violet-text); font-weight: 800; font-size: 0.7rem; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--k-violet-border);">SUPER_ADMIN</span>
+                        <span id="modalAuthRole" style="background: var(--k-violet-soft); color: var(--k-violet-text); font-weight: 700; font-size: 0.7rem; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--k-violet-border);">SUPER_ADMIN</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: var(--text-muted); font-weight: 600;">Organization:</span>
@@ -2044,7 +2040,7 @@
 
                 <!-- Custom Claims Permissions List -->
                 <div>
-                    <div style="font-weight: 800; font-size: 0.75rem; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Pipeline Bypass Claims (Verified):</div>
+                    <div style="font-weight: 700; font-size: 0.75rem; color: var(--k-text-2); text-transform: none; letter-spacing: normal; margin-bottom: 6px;">Pipeline Bypass Claims (Verified):</div>
                     <div id="modalClaimsList" style="display: flex; flex-wrap: wrap; gap: 6px;">
                         <span style="background: var(--k-accent-soft); color: var(--k-accent-text); padding: 3px 8px; border-radius: 6px; font-family: monospace; font-size: 0.7rem; font-weight: 700;">all</span>
                         <span style="background: var(--k-accent-soft); color: var(--k-accent-text); padding: 3px 8px; border-radius: 6px; font-family: monospace; font-size: 0.7rem; font-weight: 700;">manage_payroll</span>
@@ -2118,8 +2114,9 @@
             computeSha256, 
             compileGenericBankExport, 
             storeInMemoryVault, 
-            getFromMemoryVault 
+            getFromMemoryVault
         } from "./bank-export-service.js";
+        import { logExport } from "./data-export-log.js";
 
         // ── CLIENT AUTHENTICATION & SUPER ADMIN ROLE-ROUTING STATE ──
         let currentAuthUser = null;
@@ -2515,33 +2512,31 @@
             const exportBody = document.getElementById('exportPreviewBody');
             if (!exportBody) return;
 
-            let records = cachedEmployeeRecords;
-            if (!records || records.length === 0) {
-                records = [
-                    { id: 'EMP001', name: 'Abhishek Rai', rawAccount: '50100492819200', ifsc: 'SBIN0001234', net: 45200, date: '30-09-2026', ref: 'SAL-SEP-001', remarks: 'Salary Sep 2026' },
-                    { id: 'EMP002', name: 'Rohit Kumar', rawAccount: '50100492819201', ifsc: 'HDFC0001234', net: 36500, date: '30-09-2026', ref: 'SAL-SEP-002', remarks: 'Salary Sep 2026' },
-                    { id: 'EMP003', name: 'Sneha Sharma', rawAccount: '50100492819202', ifsc: 'ICIC0001234', net: 41000, date: '30-09-2026', ref: 'SAL-SEP-003', remarks: 'Salary Sep 2026' },
-                    { id: 'EMP004', name: 'Kavita Verma', rawAccount: '50100492819203', ifsc: 'UTIB0001234', net: 58000, date: '30-09-2026', ref: 'SAL-SEP-004', remarks: 'Salary Sep 2026' }
-                ];
+            // Only this period's live payroll records; never sample people or sample account numbers
+            const records = cachedEmployeeRecords || [];
+            const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            if (!records.length) {
+                exportBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding: 1.5rem; color: var(--k-text-2);">No payroll records for this period yet.</td></tr>`;
             }
 
             const showRawPii = true; // HR and admins see full account numbers so they can check them
 
-            exportBody.innerHTML = records.map(r => {
-                const raw = r.rawAccount || rawAccountMemoryVault.get(r.id) || getFromMemoryVault(r.id) || '50100492819200';
-                const displayAcc = showRawPii 
-                    ? `<span style="font-family:'Roboto Mono',monospace;">${String(raw).replace(/[^0-9A-Za-z -]/g, '')}</span>` 
-                    : (maskAccountNumber(raw) || '••••••••');
+            if (records.length) exportBody.innerHTML = records.map(r => {
+                const raw = r.rawAccount || rawAccountMemoryVault.get(r.id) || getFromMemoryVault(r.id) || '';
+                const missing = '<span style="color: var(--k-danger-text); font-weight: 600;">Missing</span>';
+                const displayAcc = !raw ? missing : (showRawPii
+                    ? `<span style="font-family:'Roboto Mono',monospace;">${String(raw).replace(/[^0-9A-Za-z -]/g, '')}</span>`
+                    : (maskAccountNumber(raw) || '••••••••'));
                 return `
                     <tr>
-                        <td>${r.id}</td>
-                        <td class="name-col">${r.name}</td>
+                        <td>${esc(r.id)}</td>
+                        <td class="name-col">${esc(r.name)}</td>
                         <td>${displayAcc}</td>
-                        <td>${r.ifsc}</td>
+                        <td>${r.ifsc && r.ifsc !== '--' ? esc(r.ifsc) : missing}</td>
                         <td>${formatInr(r.net)}</td>
-                        <td>${r.date}</td>
-                        <td>${r.ref}</td>
-                        <td>${r.remarks}</td>
+                        <td>${esc(r.date)}</td>
+                        <td>${esc(r.ref)}</td>
+                        <td>${esc(r.remarks)}</td>
                     </tr>
                 `;
             }).join('');
@@ -2921,7 +2916,7 @@
 
                         return `
                             <li style="display:flex; align-items:flex-start; gap:8px; margin-bottom: 4px;">
-                                <span style="display:inline-flex; align-items:center; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; font-family: 'Roboto Mono', monospace; background: ${pillBg}; color: ${pillColor}; border: 1px solid ${pillBorder}; flex-shrink: 0; margin-top: 1px;">${code}</span>
+                                <span style="display:inline-flex; align-items:center; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; font-family: 'Roboto Mono', monospace; background: ${pillBg}; color: ${pillColor}; border: 1px solid ${pillBorder}; flex-shrink: 0; margin-top: 1px;">${code}</span>
                                 <span style="font-size: 0.75rem; color: var(--k-text-2); line-height: 1.35;">
                                     <strong style="color: var(--k-text);">${empLabel}:</strong> ${message}
                                 </span>
@@ -2988,8 +2983,8 @@
             tbody.innerHTML = activeIssues.map(iss => {
                 const isBlocking = iss.severity === 'BLOCKING';
                 const sevBadge = isBlocking
-                    ? '<span style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:6px; font-size: 0.7rem; font-weight:800; background:var(--k-danger-soft); color:var(--k-danger-text);">BLOCKING</span>'
-                    : '<span style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:6px; font-size: 0.7rem; font-weight:800; background:var(--k-warning-soft); color:var(--k-warning-text);">WARNING</span>';
+                    ? '<span style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:6px; font-size: 0.7rem; font-weight:700; background:var(--k-danger-soft); color:var(--k-danger-text);">BLOCKING</span>'
+                    : '<span style="display:inline-flex; align-items:center; padding:2px 8px; border-radius:6px; font-size: 0.7rem; font-weight:700; background:var(--k-warning-soft); color:var(--k-warning-text);">WARNING</span>';
 
                 let inputMaskAttrs = 'type="text"';
                 let placeholder = iss.suggestedFix || 'Enter valid value';
@@ -3157,97 +3152,149 @@
                 return;
             }
 
-            window.showToast("Assembling secure banking export payload...");
+            // The bank pays exactly what is in this file, so it is built only from this period's
+            // live payroll records (cachedEmployeeRecords), never from samples, and only when every
+            // row has a real account number and IFSC.
+            const records = cachedEmployeeRecords || [];
+            if (!records.length) {
+                window.showToast(`No payroll records for ${CURRENT_PERIOD} yet: there is nothing to put in a bank file.`);
+                return;
+            }
+            const incomplete = disbursementGaps(records);
+            if (incomplete.length) {
+                window.showToast(`Bank file not generated: ${incomplete.length} employee(s) have no account number or IFSC (${incomplete.slice(0, 3).map(r => r.name).join(', ')}${incomplete.length > 3 ? '…' : ''}). Fix their bank details first.`);
+                return;
+            }
+            const debitAccountNumber = askDebitAccount();
+            if (!debitAccountNumber) return;
 
-            const employeesSnapshot = [
-                { id: 'EMP001', name: 'Abhishek Rai', net: 45200, ifsc: 'SBIN0001234' },
-                { id: 'EMP002', name: 'Rohit Kumar', net: 36500, ifsc: 'HDFC0001234' },
-                { id: 'EMP003', name: 'Sneha Sharma', net: 41000, ifsc: 'ICIC0001234' }
-            ];
-
-            const batchRecords = employeesSnapshot.map(emp => ({
-                employee_id: emp.id,
-                employee_name: emp.name,
-                account_number: getFromMemoryVault(emp.id) || '50100492819200',
-                ifsc_code: emp.ifsc,
-                net_payable_amount: emp.net,
-                payment_reference: `SAL-SEP-${emp.id.replace('EMP', '')}`,
-                remarks: 'Salary Sep 2026'
-            }));
-
-            const batchMetadata = {
-                batch_id: 'BATCH-SAL-2026-09',
-                batch_name: currentSelectedBatch.name,
-                disbursement_type: 'SALARY',
-                payment_date: '2026-09-30',
-                record_count: batchRecords.length,
-                total_amount: 122700,
-                status: 'APPROVED'
-            };
-
-            const exportResult = compileGenericBankExport(batchMetadata, batchRecords, {
+            window.showToast("Assembling the bank file...");
+            const batchId = `BATCH-SAL-${CURRENT_PERIOD.replace(/\s+/g, '-').toUpperCase()}`;
+            const compiled = await compileGenericBankExport({
+                employees: records.map(r => ({ id: r.id, name: r.name, rawBankAccount: getFromMemoryVault(r.id) || r.rawAccount, ifsc: r.ifsc, net: r.net, paymentReference: r.ref })),
+                periodLabel: CURRENT_PERIOD,
                 format: 'CSV',
-                includeHeaderTrailer: true
+                debitAccountNumber,
+                batchId,
+                operator: (currentAuthUser && currentAuthUser.uid) || 'unknown'
             });
+            const totalAmount = records.reduce((sum, r) => sum + (Number(r.net) || 0), 0);
 
-            const content = exportResult.content;
-            const checksum = await computeSha256(content);
+            // full account numbers: recorded in the organization's audit log first; no record, no file
+            try {
+                await logExport('Bank disbursement file', { filter: CURRENT_PERIOD, columns: ['CSV'], rowCount: records.length });
+            } catch (err) {
+                window.showToast(`Bank file not generated: ${err.message}. Try again.`);
+                return;
+            }
 
             try {
                 if (db) {
                     await addDoc(collection(db, "disbursement_logs"), {
-                        batch_id: batchMetadata.batch_id,
-                        batch_name: batchMetadata.batch_name,
-                        generated_by: '—',
-                        record_count: batchMetadata.record_count,
-                        total_amount: batchMetadata.total_amount,
-                        checksum: checksum,
+                        batch_id: batchId,
+                        batch_name: currentSelectedBatch.name,
+                        generated_by: (currentAuthUser && currentAuthUser.uid) || null,
+                        record_count: records.length,
+                        total_amount: totalAmount,
+                        checksum: compiled.metadata.checksum,
                         exported_at: serverTimestamp(),
                         format: 'GENERIC_NEFT_RTGS_CSV'
                     });
-
-                    const batchDocRef = doc(db, "payroll_disbursement_batches", batchMetadata.batch_id);
-                    await setDoc(batchDocRef, {
+                    await setDoc(doc(db, "payroll_disbursement_batches", batchId), {
                         status: 'FILE_GENERATED',
                         stage_number: 5,
-                        checksum: checksum,
+                        checksum: compiled.metadata.checksum,
                         file_generated_at: serverTimestamp()
                     }, { merge: true });
                 }
             } catch (err) {
-                console.warn("Audit log notice:", err.message);
+                console.warn("Disbursement log notice:", err.message);
             }
 
             updateProcessFlowStepper(5);
-
-            const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.setAttribute('href', url);
-            link.setAttribute('download', `KYLRX_SALARY_BANK_DISBURSEMENT_SEP2026.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-
-            window.showToast(`Bank file generated & SHA-256 audit verified: ${checksum.substring(0, 10)}...`);
+            saveFile(new Blob([compiled.fileContent], { type: compiled.mimeType }), compiled.fileName);
+            window.showToast(`Bank file generated for ${records.length} employee(s), ${formatInr(totalAmount)}. SHA-256 ${String(compiled.metadata.checksum).substring(0, 10)}…`);
         };
 
-        window.downloadExport = function(type) {
+        // Rows that cannot be paid: no account number or no IFSC
+        function disbursementGaps(records) {
+            return records.filter(r => !(getFromMemoryVault(r.id) || r.rawAccount) || !r.ifsc || r.ifsc === '--');
+        }
+
+        // The company account the salaries are paid from. Asked once per browser session; it is
+        // the organization's own account, checked to be 9-18 digits, never a sample number.
+        function askDebitAccount() {
+            const saved = sessionStorage.getItem('kylrx_debit_account') || '';
+            const entered = prompt('Company bank account number the salaries are paid from (it goes in the bank file):', saved);
+            if (entered === null) return '';
+            const digits = entered.replace(/\s/g, '');
+            if (!/^\d{9,18}$/.test(digits)) {
+                window.showToast('That is not a bank account number: 9 to 18 digits. The file was not generated.');
+                return '';
+            }
+            sessionStorage.setItem('kylrx_debit_account', digits);
+            return digits;
+        }
+
+        function saveFile(blob, fileName) {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+        }
+
+        // The payout register of this period, from the live payroll records. Admin/HR verify
+        // payments against it, so account numbers are in full; the download is audit-logged first.
+        window.downloadExport = async function(type) {
             if (activeIssues.filter(i => i.severity === 'BLOCKING').length > 0) {
                 window.showToast("Action Blocked: Resolve validation errors before exporting.");
                 openIssuesModal();
                 return;
             }
+            const records = cachedEmployeeRecords || [];
+            if (!records.length) {
+                window.showToast(`No payroll records for ${CURRENT_PERIOD} yet: there is nothing to export.`);
+                return;
+            }
+            try {
+                await logExport('Payout register', { filter: CURRENT_PERIOD, columns: [type], rowCount: records.length });
+            } catch (err) {
+                window.showToast(`Download not started: ${err.message}. Try again.`);
+                return;
+            }
 
-            const ext = type === 'excel' ? 'xlsx' : 'csv';
-            const dummyData = "Employee ID,Name,Account Number,IFSC,Amount,Date,Reference\nEMP001,Abhishek Rai,••••••••1234,SBIN0001234,45200,30-09-2026,SAL-SEP-001\nEMP002,Rohit Kumar,••••••••5678,HDFC0001234,36500,30-09-2026,SAL-SEP-002\nEMP003,Sneha Sharma,••••••••1290,ICIC0001234,41000,30-09-2026,SAL-SEP-003";
-            const blob = new Blob([dummyData], { type: type === 'excel' ? 'application/vnd.ms-excel' : 'text/csv' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `Payroll_Export_Sep2026.${ext}`;
-            a.click();
-            window.showToast(`Downloaded ${type.toUpperCase()} file.`);
+            const header = ['Employee ID', 'Name', 'Account Number', 'IFSC', 'Amount', 'Date', 'Reference', 'Remarks'];
+            const rows = records.map(r => [r.id, r.name, getFromMemoryVault(r.id) || r.rawAccount || '', r.ifsc === '--' ? '' : r.ifsc, Number(r.net) || 0, r.date, r.ref, r.remarks]);
+            const base = `Payout_Register_${CURRENT_PERIOD.replace(/\s+/g, '_')}`;
+
+            if (type === 'excel') {
+                try {
+                    const XLSX = window.XLSX || (window.loadXLSX && await window.loadXLSX());
+                    if (!XLSX) throw new Error('the spreadsheet library is not available');
+                    // account numbers as text, so Excel does not round them
+                    const sheet = XLSX.utils.aoa_to_sheet([header, ...rows.map(r => r.map((v, i) => (i === 2 ? String(v) : v)))]);
+                    const book = XLSX.utils.book_new();
+                    XLSX.utils.book_append_sheet(book, sheet, 'Payout register');
+                    XLSX.writeFile(book, `${base}.xlsx`);
+                    window.showToast(`Downloaded the payout register for ${records.length} employee(s).`);
+                    return;
+                } catch (err) {
+                    window.showToast(`Excel could not be made (${err.message}); downloading CSV instead.`);
+                }
+            }
+            // long digit strings stay text in Excel ("=""…"""), and cells starting with = + - @ are neutralised
+            const cell = (v) => {
+                const s = String(v == null ? '' : v);
+                if (/^\d{9,}$/.test(s)) return `"=""${s}"""`;
+                return /[",\n]/.test(s) || /^[=+\-@]/.test(s) ? `"${s.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"` : s;
+            };
+            const csv = [header, ...rows].map(r => r.map(cell).join(',')).join('\r\n');
+            saveFile(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' }), `${base}.csv`);
+            window.showToast(`Downloaded the payout register for ${records.length} employee(s).`);
         };
 
         window.openUploadResponseModal = function() {

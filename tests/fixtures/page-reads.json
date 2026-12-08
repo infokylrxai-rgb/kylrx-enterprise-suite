@@ -405,8 +405,7 @@
    "admin-dashboard.html",
    "admin-message.html",
    "admin-onboarding-upload.html",
-   "admin-settings.html",
-   "employee-message.html"
+   "admin-settings.html"
   ]
  },
  {
@@ -722,27 +721,6 @@
   "path": "employee_apps/u1",
   "doc": true,
   "constraints": [],
-  "pages": [
-   "employee-dashboard.html"
-  ]
- },
- {
-  "path": "users",
-  "doc": false,
-  "constraints": [
-   {
-    "kind": "where",
-    "field": "orgId",
-    "op": "==",
-    "value": "org_a"
-   },
-   {
-    "kind": "where",
-    "field": "department",
-    "op": "==",
-    "value": "General"
-   }
-  ],
   "pages": [
    "employee-dashboard.html"
   ]

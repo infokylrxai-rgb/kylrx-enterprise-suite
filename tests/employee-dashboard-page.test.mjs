@@ -27,7 +27,7 @@ async function boot({ signedIn = true, orgKnown = true, search = '?id=other', lo
   const { window } = dom;
   windows.push(window);
   for (const [k, v] of Object.entries(local)) window.localStorage.setItem(k, v);
-  const rec = { queries: [], snapshots: [], docs: [] };
+  const rec = { queries: [], snapshots: [], docs: [], fetches: [] };
   const stubs = Object.fromEntries(importedNames.map(n => [n, () => ({})]));
   Object.assign(stubs, {
     db: {}, auth: { currentUser: signedIn ? { uid: ME.uid } : null },
@@ -50,6 +50,7 @@ async function boot({ signedIn = true, orgKnown = true, search = '?id=other', lo
   });
   window.__stubs = stubs;
   window.lucide = { createIcons: () => {} };
+  window.fetch = async (url) => { rec.fetches.push(String(url)); return { ok: true, json: async () => ({ success: true, people: [] }) }; };
   window.eval(`(function () { const { ${Object.keys(stubs).join(', ')} } = window.__stubs; ${body} })();`);
   await tick();
   return { window, document: window.document, rec };
@@ -71,15 +72,16 @@ describe('employee-dashboard.html', () => {
     const { rec } = await boot();
     const holidays = rec.queries.find(q => q.col === 'holidays');
     assert.ok(holidays && holidays.constraints.some(c => c.mine), 'holidays query is not organization-scoped');
-    const users = rec.queries.filter(q => q.col === 'users');
-    assert.ok(users.length > 0, 'no teammates query ran');
-    assert.deepEqual(users.filter(q => !q.constraints.some(c => c.mine)), [], 'a users query without the organization filter');
+    // teammates come from the org-scoped people directory, never from colleagues' Firestore records
+    assert.ok(rec.fetches.some(u => u.startsWith('/api/directory?department=')), 'no teammates lookup ran');
+    assert.equal(rec.queries.filter(q => q.col === 'users').length, 0, 'colleague records are not read from Firestore');
   });
 
   it('signed out: no profile, no holidays, no teammates', async () => {
     const { rec } = await boot({ signedIn: false, orgKnown: false });
     assert.equal(rec.snapshots.filter(p => String(p).startsWith('users/')).length, 0);
     assert.equal(rec.queries.filter(q => q.col === 'holidays' || q.col === 'users').length, 0);
+    assert.equal(rec.fetches.filter(u => u.startsWith('/api/directory')).length, 0);
   });
 
   it('an unverifiable organization loads no profile', async () => {

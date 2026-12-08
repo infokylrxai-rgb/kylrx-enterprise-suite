@@ -311,7 +311,7 @@
                     <div style="width: 54px; height: 54px; border-radius: 16px; background: var(--k-accent-soft); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
                         <i data-lucide="target" style="width: 28px; height: 28px;"></i>
                     </div>
-                    <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--k-text); margin-bottom: 6px;">No Strategic Goals Found</h3>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--k-text); margin-bottom: 6px;">No Strategic Goals Found</h3>
                     <p style="font-size: 0.85rem; color: var(--k-muted); max-width: 420px; margin: 0 auto 1.5rem;">
                         No goals match the selected filter criteria. You can create your own goal or choose an existing template to get started.
                     </p>
@@ -348,7 +348,7 @@
                 if (goal.status === 'completed') {
                     scheduleBadge = `<span style="font-size: 0.72rem; color: var(--k-success-text); font-weight: 700;">Completed on schedule</span>`;
                 } else if (diffDays < 0) {
-                    scheduleBadge = `<span style="font-size: 0.72rem; color: var(--k-danger-text); font-weight: 800;">${Math.abs(diffDays)}d overdue</span>`;
+                    scheduleBadge = `<span style="font-size: 0.72rem; color: var(--k-danger-text); font-weight: 700;">${Math.abs(diffDays)}d overdue</span>`;
                 } else {
                     scheduleBadge = `<span style="font-size: 0.72rem; color: var(--k-accent-text); font-weight: 700;">${diffDays} days remaining</span>`;
                 }
@@ -362,17 +362,17 @@
                     <div>
                         <!-- Header Badges -->
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 8px;">
-                            <span style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; background: var(--k-subtle); color: var(--k-text-2); padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border);">
+                            <span style="font-size: 0.68rem; font-weight: 700; text-transform: none; letter-spacing: normal; background: var(--k-subtle); color: var(--k-text-2); padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border);">
                                 ${goal.category || 'Strategic Goal'}
                             </span>
-                            <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 800; background: ${statusConfig.bg}; color: ${statusConfig.color}; padding: 4px 10px; border-radius: 20px;">
+                            <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 700; background: ${statusConfig.bg}; color: ${statusConfig.color}; padding: 4px 10px; border-radius: 20px;">
                                 <i data-lucide="${statusConfig.icon}" style="width: 12px; height: 12px;"></i>
                                 ${statusConfig.label}
                             </span>
                         </div>
 
                         <!-- Title & Outcome -->
-                        <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-main, var(--k-text)); margin: 0 0 8px; line-height: 1.35;">
+                        <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main, var(--k-text)); margin: 0 0 8px; line-height: 1.35;">
                             ${escapeHtml(goal.title)}
                         </h3>
                         <p style="font-size: 0.82rem; color: var(--text-muted, var(--k-muted)); line-height: 1.5; margin: 0 0 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
@@ -382,10 +382,10 @@
                         <!-- Measurement & Target Metric Box -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--border, var(--k-border)); border-radius: 12px; padding: 12px; margin-bottom: 14px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                                <span style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--k-muted);">
+                                <span style="font-size: 0.7rem; font-weight: 700; text-transform: none; color: var(--k-muted);">
                                     Measurement (${goal.measurement?.method || 'Target'})
                                 </span>
-                                <span style="font-size: 0.95rem; font-weight: 800; color: var(--primary, var(--k-accent-text));">
+                                <span style="font-size: 0.95rem; font-weight: 700; color: var(--primary, var(--k-accent-text));">
                                     ${goal.measurement?.current !== undefined ? goal.measurement.current : '--'} / ${goal.measurement?.target || 100} <span style="font-size: 0.75rem; color: var(--k-muted);">${goal.measurement?.unit || '%'}</span>
                                 </span>
                             </div>
@@ -399,8 +399,8 @@
                         <!-- Progress Bar & Slider Controller -->
                         <div style="margin-bottom: 14px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                                <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Overall Progress</span>
-                                <span style="font-size: 0.85rem; font-weight: 800; color: ${goal.progress >= 100 ? 'var(--k-success-text)' : 'var(--primary, var(--k-accent-text))'};">${goal.progress || 0}%</span>
+                                <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Overall Progress</span>
+                                <span style="font-size: 0.85rem; font-weight: 700; color: ${goal.progress >= 100 ? 'var(--k-success-text)' : 'var(--primary, var(--k-accent-text))'};">${goal.progress || 0}%</span>
                             </div>
                             <div style="width: 100%; height: 8px; background: var(--k-border); border-radius: 100px; overflow: hidden; margin-bottom: 6px;">
                                 <div style="width: ${goal.progress || 0}%; height: 100%; background: ${goal.progress >= 100 ? 'var(--k-success)' : (goal.status === 'paused' ? 'var(--k-warning)' : 'var(--primary, var(--k-accent))')}; border-radius: 100px; transition: width 0.3s ease;"></div>
@@ -417,7 +417,7 @@
                         ${milestones.length > 0 ? `
                             <div style="margin-bottom: 14px; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--k-surface);">
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                                    <span style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--k-muted);">
+                                    <span style="font-size: 0.7rem; font-weight: 700; text-transform: none; color: var(--k-muted);">
                                         Milestones Checklist (${completedMilestones}/${milestones.length})
                                     </span>
                                 </div>
@@ -540,7 +540,7 @@
                     <div style="width: 54px; height: 54px; border-radius: 16px; background: var(--k-accent-soft); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
                         <i data-lucide="layout-template" style="width: 28px; height: 28px;"></i>
                     </div>
-                    <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--k-text); margin-bottom: 6px;">No Module Templates Found</h3>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--k-text); margin-bottom: 6px;">No Module Templates Found</h3>
                     <p style="font-size: 0.85rem; color: var(--k-muted); max-width: 440px; margin: 0 auto 1.5rem;">
                         No templates match the selected module, scope, or status criteria. Shared templates can be provided by administrators, and managers can create personal copies anytime.
                     </p>
@@ -560,8 +560,8 @@
 
             // Scope Badge
             const scopeBadge = isPersonal
-                ? `<span style="background: var(--k-violet-soft); color: var(--k-violet-text); border: 1px solid #f0abfc; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; text-transform: uppercase;">Personal Copy (${escapeHtml(tpl.ownerName || 'Manager')})</span>`
-                : `<span style="background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; text-transform: uppercase;">Shared Admin Template</span>`;
+                ? `<span style="background: var(--k-violet-soft); color: var(--k-violet-text); border: 1px solid #f0abfc; font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; text-transform: none;">Personal Copy (${escapeHtml(tpl.ownerName || 'Manager')})</span>`
+                : `<span style="background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; text-transform: none;">Shared Admin Template</span>`;
 
             // Status Badge and Expected Behavior note (PRD 1.3)
             let statusBadge = '';
@@ -569,15 +569,15 @@
             let borderAccent = '#3b82f6';
 
             if (isArchived) {
-                statusBadge = `<span style="background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border); font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; text-transform: uppercase;">Archived (${tpl.version})</span>`;
+                statusBadge = `<span style="background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border); font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 20px; text-transform: none;">Archived (${tpl.version})</span>`;
                 behaviorNote = `<div style="font-size: 0.72rem; color: var(--k-danger-text); font-weight: 700; margin-top: 4px;">• Retained for history; unavailable for new use</div>`;
                 borderAccent = '#e11d48';
             } else if (isDraft) {
-                statusBadge = `<span style="background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border); font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; text-transform: uppercase;">Draft (${tpl.version})</span>`;
+                statusBadge = `<span style="background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border); font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 20px; text-transform: none;">Draft (${tpl.version})</span>`;
                 behaviorNote = `<div style="font-size: 0.72rem; color: var(--k-warning-text); font-weight: 700; margin-top: 4px;">• Editable; not available for general use</div>`;
                 borderAccent = '#f59e0b';
             } else {
-                statusBadge = `<span style="background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; text-transform: uppercase;">Published (${tpl.version})</span>`;
+                statusBadge = `<span style="background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 20px; text-transform: none;">Published (${tpl.version})</span>`;
                 behaviorNote = `<div style="font-size: 0.72rem; color: var(--k-success-text); font-weight: 700; margin-top: 4px;">• Available to permitted users</div>`;
                 borderAccent = '#10b981';
             }
@@ -590,7 +590,7 @@
                 <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid ${borderAccent};">
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                            <span style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; background: var(--k-subtle); color: var(--k-text-2); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border);">
+                            <span style="font-size: 0.7rem; font-weight: 700; text-transform: none; background: var(--k-subtle); color: var(--k-text-2); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border);">
                                 Module: ${tpl.module.toUpperCase()}
                             </span>
                             ${statusBadge}
@@ -600,7 +600,7 @@
                             ${scopeBadge}
                         </div>
 
-                        <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--k-text); margin: 0 0 6px;">
+                        <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--k-text); margin: 0 0 6px;">
                             ${escapeHtml(tpl.name)}
                         </h3>
                         <p style="font-size: 0.8rem; color: var(--k-muted); line-height: 1.4; margin: 0 0 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
@@ -826,7 +826,7 @@
 
         container.innerHTML = milestones.map((m, idx) => `
             <div class="milestone-row" style="display: flex; gap: 8px; align-items: center; margin-bottom: 6px;">
-                <span style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); width: 20px;">#${idx + 1}</span>
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); width: 20px;">#${idx + 1}</span>
                 <input type="text" class="milestone-input" value="${escapeHtml(m.title || '')}" placeholder="Milestone outcome or deliverable..." style="flex: 1; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.82rem; outline: none; background: var(--k-subtle);">
                 <button type="button" onclick="this.parentElement.remove()" style="background: none; border: none; color: var(--k-danger-text); cursor: pointer; padding: 4px;">
                     <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
@@ -844,7 +844,7 @@
         row.className = 'milestone-row';
         row.style.cssText = 'display: flex; gap: 8px; align-items: center; margin-bottom: 6px;';
         row.innerHTML = `
-            <span style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); width: 20px;">#${count}</span>
+            <span style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); width: 20px;">#${count}</span>
             <input type="text" class="milestone-input" placeholder="Milestone outcome or deliverable..." style="flex: 1; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.82rem; outline: none; background: var(--k-subtle);">
             <button type="button" onclick="this.parentElement.remove()" style="background: none; border: none; color: var(--k-danger-text); cursor: pointer; padding: 4px;">
                 <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
@@ -1254,8 +1254,8 @@
             <div style="background: var(--k-surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; transition: border-color 0.2s;">
                 <div style="flex: 1;">
                     <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 4px;">
-                        <span style="font-size: 0.65rem; font-weight: 800; background: var(--k-accent-soft); color: var(--k-accent-text); padding: 2px 6px; border-radius: 6px;">${t.category}</span>
-                        <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--k-text); margin: 0;">${escapeHtml(t.name)}</h4>
+                        <span style="font-size: 0.65rem; font-weight: 700; background: var(--k-accent-soft); color: var(--k-accent-text); padding: 2px 6px; border-radius: 6px;">${t.category}</span>
+                        <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--k-text); margin: 0;">${escapeHtml(t.name)}</h4>
                     </div>
                     <p style="font-size: 0.78rem; color: var(--k-muted); margin: 0; line-height: 1.4;">${escapeHtml(t.description)}</p>
                 </div>
@@ -1389,13 +1389,13 @@
             return `
                 <div style="background: ${isLocked ? 'var(--k-subtle)' : 'var(--k-surface)'}; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 8px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                        <span style="font-size: 0.82rem; font-weight: 800; color: var(--k-text);">${escapeHtml(f.label || f.fieldKey)}</span>
+                        <span style="font-size: 0.82rem; font-weight: 700; color: var(--k-text);">${escapeHtml(f.label || f.fieldKey)}</span>
                         ${isLocked ? `
-                            <span style="font-size: 0.68rem; font-weight: 800; background: var(--k-danger-soft); color: var(--k-danger-text); padding: 2px 6px; border-radius: 6px; display: flex; align-items: center; gap: 4px;">
+                            <span style="font-size: 0.68rem; font-weight: 700; background: var(--k-danger-soft); color: var(--k-danger-text); padding: 2px 6px; border-radius: 6px; display: flex; align-items: center; gap: 4px;">
                                 <i data-lucide="lock" style="width: 10px; height: 10px;"></i> Locked
                             </span>
                         ` : `
-                            <span style="font-size: 0.68rem; font-weight: 800; background: var(--k-success-soft); color: var(--k-success-text); padding: 2px 6px; border-radius: 6px; display: flex; align-items: center; gap: 4px;">
+                            <span style="font-size: 0.68rem; font-weight: 700; background: var(--k-success-soft); color: var(--k-success-text); padding: 2px 6px; border-radius: 6px; display: flex; align-items: center; gap: 4px;">
                                 <i data-lucide="unlock" style="width: 10px; height: 10px;"></i> Permitted
                             </span>
                         `}
@@ -1758,10 +1758,10 @@
                     <div style="background: ${isCurrent ? 'var(--k-accent-soft)' : 'var(--k-subtle)'}; border: 1.5px solid ${isCurrent ? 'var(--k-accent-border)' : 'var(--k-border)'}; border-radius: 14px; padding: 14px; position: relative;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                             <div style="display: flex; align-items: center; gap: 8px;">
-                                <span style="font-size: 0.85rem; font-weight: 800; color: var(--k-accent-text); background: var(--k-surface); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--k-accent-border);">
+                                <span style="font-size: 0.85rem; font-weight: 700; color: var(--k-accent-text); background: var(--k-surface); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--k-accent-border);">
                                     ${escapeHtml(ver.version)}
                                 </span>
-                                ${isCurrent ? '<span style="font-size: 0.65rem; font-weight: 800; background: var(--k-accent); color: var(--k-on-accent); padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">Active Current</span>' : ''}
+                                ${isCurrent ? '<span style="font-size: 0.65rem; font-weight: 700; background: var(--k-accent); color: var(--k-on-accent); padding: 2px 6px; border-radius: 4px; text-transform: none;">Active Current</span>' : ''}
                             </div>
                             <span style="font-size: 0.72rem; color: var(--k-muted);">${dateStr}</span>
                         </div>

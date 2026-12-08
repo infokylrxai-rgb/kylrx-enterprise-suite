@@ -85,8 +85,8 @@
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: .06em;
+      text-transform: none;
+      letter-spacing: normal;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -144,7 +144,7 @@
 
     .page-hero h1 {
       font-size: 1.875rem;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -.5px;
       margin-bottom: 4px;
     }
@@ -248,7 +248,7 @@
 
     .custom-modal-title {
       font-size: 1.25rem;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--k-text);
       margin-bottom: 0.5rem;
       letter-spacing: -0.5px;
@@ -344,6 +344,7 @@
                 <div class="nav-item"><a href="admin-document-templates.html" class="nav-link"><i data-lucide="file-text"></i><span>Templates</span></a></div>
                 <div class="nav-item"><a href="admin-message.html" class="nav-link"><i data-lucide="mail"></i><span>Messages</span></a></div>
                 <div class="nav-item"><a href="admin-notifications.html" class="nav-link"><i data-lucide="bell"></i><span>Notifications</span></a></div>
+                <div class="nav-item"><a href="admin-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy (DPDP)</span></a></div>
 
                 <div class="nav-label">Build</div>
                 <div class="nav-item"><a href="admin-workflow-builder.html" class="nav-link"><i data-lucide="workflow"></i><span>Workflows</span></a></div>
@@ -515,7 +516,7 @@
             <div class="form-group">
               <label for="ifsc"><i data-lucide="shield"></i>IFSC Code</label>
               <input type="text" id="ifsc" name="ifsc" placeholder="SBIN0001234"
-                maxlength="11" required style="text-transform:uppercase;" />
+                maxlength="11" required style="text-transform:none;" />
             </div>
 
             <!-- Amount -->
@@ -544,7 +545,7 @@
       <!-- Where submitted transfers go: listed here with their status (bank_transfers) -->
       <section id="recentTransfers" style="margin-top: 1.5rem; background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem;">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 0.75rem;">
-          <h2 style="font-size: 1.125rem; font-weight: 800; margin: 0; color: var(--k-text);">Recent transfers</h2>
+          <h2 style="font-size: 1.125rem; font-weight: 700; margin: 0; color: var(--k-text);">Recent transfers</h2>
           <a href="admin-bank-approvals.html" style="font-size: 0.875rem; font-weight: 700; color: var(--k-accent-text); text-decoration: none;">Open Bank Verifications &rarr;</a>
         </div>
         <p style="font-size: 0.8rem; color: var(--k-muted); margin: 0 0 0.75rem;">Submitted transfers wait here as "Under Review" until they are approved or rejected in the Bank Verifications tab.</p>
@@ -607,7 +608,7 @@
               '<td style="padding:8px;">&#8377;' + escT(Number(t.amount || 0).toLocaleString('en-IN')) + '</td>' +
               '<td style="padding:8px;">' + escT(t.bankName) + ' &middot; ' + escT(String(t.accountNum || '').slice(-4).padStart(8, '•')) + '</td>' +
               '<td style="padding:8px;">' + escT(when ? when.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '—') + '</td>' +
-              '<td style="padding:8px;"><span style="padding:2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; ' + (STATUS_STYLE[t.status] || STATUS_STYLE['Under Review']) + '">' + escT(t.status || 'Under Review') + '</span>' +
+              '<td style="padding:8px;"><span style="padding:2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; ' + (STATUS_STYLE[t.status] || STATUS_STYLE['Under Review']) + '">' + escT(t.status || 'Under Review') + '</span>' +
               (t.status === 'Rejected' && t.rejectionReason ? '<div style="font-size:0.75rem; color: var(--k-muted); margin-top:2px;">' + escT(t.rejectionReason) + '</div>' : '') + '</td></tr>';
           }).join('') + '</tbody></table></div>';
       } catch (err) {
@@ -1046,7 +1047,7 @@ ${payload.emailMessage}`
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: var(--k-text) !important;
                 margin-bottom: 4px;
@@ -1065,9 +1066,9 @@ ${payload.emailMessage}`
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -1098,7 +1099,7 @@ ${payload.emailMessage}`
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -1112,9 +1113,9 @@ ${payload.emailMessage}`
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }

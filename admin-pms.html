@@ -42,7 +42,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 800;
+            font-weight: 700;
             flex-shrink: 0;
         }
 
@@ -69,10 +69,10 @@
         }
         .input-group label {
             font-size: 0.7rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            text-transform: none;
+            letter-spacing: normal;
         }
         .input-control {
             padding: 11px 14px;
@@ -95,9 +95,9 @@
             padding: 4px 10px;
             border-radius: 20px;
             font-size: 0.7rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: normal;
         }
         .badge-active { background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); }
         .badge-scheduled { background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); }
@@ -112,7 +112,7 @@
             border: none;
             padding: 12px 20px;
             border-radius: 12px;
-            font-weight: 800;
+            font-weight: 700;
             font-size: 0.875rem;
             cursor: pointer;
             display: inline-flex;
@@ -310,7 +310,7 @@
             <div id="centerMessageIconContainer" style="width: 60px; height: 60px; border-radius: 20px; margin: 0 auto 1.25rem; display: flex; align-items: center; justify-content: center; background: var(--k-accent-soft); color: var(--k-accent-text);">
                 <i id="centerMessageIcon" data-lucide="info" style="width: 28px; height: 28px;"></i>
             </div>
-            <h3 id="centerMessageTitle" style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0 0 0.5rem;">Notification</h3>
+            <h3 id="centerMessageTitle" style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0 0 0.5rem;">Notification</h3>
             <p id="centerMessageText" style="font-size: 0.875rem; color: var(--k-text-2); margin: 0 0 1.5rem; line-height: 1.5; word-break: break-word;"></p>
             <button type="button" class="btn-primary" onclick="closeCenterMessage()" style="width: 100%; justify-content: center; padding: 0.75rem 1.5rem; border-radius: 14px; font-weight: 700; font-size: 1rem; cursor: pointer; border: none; background: var(--k-accent); color: var(--k-on-accent);">
                 OK
@@ -326,13 +326,13 @@
                     <i id="centerPromptIcon" data-lucide="alert-circle" style="width: 26px; height: 26px;"></i>
                 </div>
                 <div>
-                    <h3 id="centerPromptTitle" style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0 0 0.25rem;">Reject Deliverable</h3>
+                    <h3 id="centerPromptTitle" style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0 0 0.25rem;">Reject Deliverable</h3>
                     <p id="centerPromptMessage" style="font-size: 0.875rem; color: var(--k-muted); margin: 0; line-height: 1.45;">Enter specific reason / remediation feedback for deliverable rejection:</p>
                 </div>
             </div>
 
             <div style="margin-bottom: 1.5rem;">
-                <label style="display: block; font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Remediation Feedback / Reason *</label>
+                <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none; letter-spacing: normal; margin-bottom: 0.5rem;">Remediation Feedback / Reason *</label>
                 <textarea id="centerPromptInput" rows="3" style="width: 100%; box-sizing: border-box; padding: 0.75rem 1rem; border-radius: 14px; border: 1.5px solid var(--k-border); font-size: 0.875rem; font-family: inherit; resize: vertical; outline: none; transition: border-color 0.2s, box-shadow 0.2s; color: var(--k-text); line-height: 1.45; background: var(--k-subtle);" placeholder="Enter specific reason / remediation feedback..."></textarea>
             </div>
 
@@ -357,7 +357,7 @@
                         <i data-lucide="file-text" style="width: 22px; height: 22px;"></i>
                     </div>
                     <div>
-                        <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--k-text);">Attachment Inspector</h2>
+                        <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--k-text);">Attachment Inspector</h2>
                         <p style="margin: 2px 0 0; font-size: 0.8rem; color: var(--text-muted);" id="attModalSubtext">PMS Document & Deliverable Evidence</p>
                     </div>
                 </div>
@@ -368,7 +368,7 @@
 
             <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; margin-bottom: 1.5rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                    <span style="font-weight: 800; color: var(--k-text); font-size: 1rem; word-break: break-all;" id="attModalFileName">document.pdf</span>
+                    <span style="font-weight: 700; color: var(--k-text); font-size: 1rem; word-break: break-all;" id="attModalFileName">document.pdf</span>
                     <span class="cycle-badge badge-scheduled" id="attModalFileSize">0 KB</span>
                 </div>
                 <div style="font-size: 0.75rem; color: var(--text-muted);" id="attModalDate">Uploaded: Recent</div>
@@ -397,7 +397,7 @@
                         <i data-lucide="upload-cloud" style="width: 22px; height: 22px;"></i>
                     </div>
                     <div>
-                        <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--k-text);">Upload PMS Document</h2>
+                        <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--k-text);">Upload PMS Document</h2>
                         <p style="margin: 2px 0 0; font-size: 0.8rem; color: var(--text-muted);">Add policy guidelines, appraisal templates, or evaluation frameworks</p>
                     </div>
                 </div>
@@ -459,7 +459,7 @@
                         <i data-lucide="send" style="width: 22px; height: 22px;"></i>
                     </div>
                     <div>
-                        <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--k-text);">PMS Cycle Rollout Status</h2>
+                        <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--k-text);">PMS Cycle Rollout Status</h2>
                         <p style="margin: 2px 0 0; font-size: 0.8rem; color: var(--text-muted);">Real-time dispatch to enrolled employees</p>
                     </div>
                 </div>
@@ -490,7 +490,7 @@
                         <i data-lucide="git-pull-request" style="width: 22px; height: 22px;"></i>
                     </div>
                     <div>
-                        <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--k-text);">Delegate Review Evaluation</h2>
+                        <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--k-text);">Delegate Review Evaluation</h2>
                         <p style="margin: 2px 0 0; font-size: 0.8rem; color: var(--text-muted);">Reassign evaluation authority with immutable audit trace</p>
                     </div>
                 </div>
@@ -579,6 +579,7 @@
                 <div class="nav-item"><a href="admin-document-templates.html" class="nav-link"><i data-lucide="file-text"></i><span>Templates</span></a></div>
                 <div class="nav-item"><a href="admin-message.html" class="nav-link"><i data-lucide="mail"></i><span>Messages</span></a></div>
                 <div class="nav-item"><a href="admin-notifications.html" class="nav-link"><i data-lucide="bell"></i><span>Notifications</span></a></div>
+                <div class="nav-item"><a href="admin-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy (DPDP)</span></a></div>
 
                 <div class="nav-label">Build</div>
                 <div class="nav-item"><a href="admin-workflow-builder.html" class="nav-link"><i data-lucide="workflow"></i><span>Workflows</span></a></div>
@@ -621,7 +622,7 @@
                 </div>
 
                 <div style="display: flex; align-items: center; gap: 1rem;">
-                    <div style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; background: var(--k-accent-soft); border: 1.5px solid var(--k-accent-border); color: var(--k-accent-text); font-weight: 800; font-size: 0.7rem; letter-spacing: 0.5px;">
+                    <div style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; background: var(--k-accent-soft); border: 1.5px solid var(--k-accent-border); color: var(--k-accent-text); font-weight: 700; font-size: 0.7rem; letter-spacing: normal;">
                         <i data-lucide="shield-check" style="width: 14px; height: 14px; color: var(--k-accent-text);"></i>
                         <span>SUPER ADMIN PMS ENGINE</span>
                     </div>
@@ -630,7 +631,7 @@
 
             <!-- Page Title -->
             <div style="margin-bottom: 1.5rem;">
-                <h1 style="font-size: 1.875rem; font-weight: 800; letter-spacing: -0.5px; margin: 0 0 6px 0;">Welcome back<span id="welcomeUserName"></span> 🎯</h1>
+                <h1 style="font-size: 1.875rem; font-weight: 700; letter-spacing: -0.5px; margin: 0 0 6px 0;">Welcome back<span id="welcomeUserName"></span> 🎯</h1>
                 <p style="color: var(--text-muted); font-size: 1rem; margin: 0;">Super Admin Cycle Engine, Document Attachments, Manager Deliverable Evaluation, and Employee Real-Time Progress Oversight.</p>
             </div>
 
@@ -669,8 +670,8 @@
                             <i data-lucide="repeat"></i>
                         </div>
                         <div>
-                            <div style="font-size: 1.875rem; font-weight: 800; color: var(--k-text);" id="statTotalCycles">0</div>
-                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Cycles</div>
+                            <div style="font-size: 1.875rem; font-weight: 700; color: var(--k-text);" id="statTotalCycles">0</div>
+                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Total Cycles</div>
                         </div>
                     </div>
 
@@ -679,8 +680,8 @@
                             <i data-lucide="play-circle"></i>
                         </div>
                         <div>
-                            <div style="font-size: 1.875rem; font-weight: 800; color: var(--k-success-text);" id="statActiveCycle">None</div>
-                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Active Cycle</div>
+                            <div style="font-size: 1.875rem; font-weight: 700; color: var(--k-success-text);" id="statActiveCycle">None</div>
+                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Active Cycle</div>
                         </div>
                     </div>
 
@@ -689,8 +690,8 @@
                             <i data-lucide="users"></i>
                         </div>
                         <div>
-                            <div style="font-size: 1.875rem; font-weight: 800; color: var(--k-text);" id="statEnrolledWorkforce">0</div>
-                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Enrolled Personnel</div>
+                            <div style="font-size: 1.875rem; font-weight: 700; color: var(--k-text);" id="statEnrolledWorkforce">0</div>
+                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Enrolled Personnel</div>
                         </div>
                     </div>
 
@@ -699,8 +700,8 @@
                             <i data-lucide="percent"></i>
                         </div>
                         <div>
-                            <div style="font-size: 1.875rem; font-weight: 800; color: var(--k-warning-text);" id="statAvgCompletion">0%</div>
-                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Completion Rate</div>
+                            <div style="font-size: 1.875rem; font-weight: 700; color: var(--k-warning-text);" id="statAvgCompletion">0%</div>
+                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Completion Rate</div>
                         </div>
                     </div>
                 </div>
@@ -712,7 +713,7 @@
                         <div class="section-card">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                                 <div>
-                                    <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--k-text);">Review Cycles Directory</h2>
+                                    <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--k-text);">Review Cycles Directory</h2>
                                     <p style="font-size: 0.875rem; color: var(--text-muted); margin: 2px 0 0;">Manage scheduled cadences, documents, and trigger full workforce rollouts</p>
                                 </div>
                                 <button class="btn-secondary" onclick="loadCyclesList()">
@@ -723,7 +724,7 @@
                             <div style="overflow-x: auto;">
                                 <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem;">
                                     <thead>
-                                        <tr style="border-bottom: 2px solid var(--border); text-align: left; color: var(--text-muted); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">
+                                        <tr style="border-bottom: 2px solid var(--border); text-align: left; color: var(--text-muted); font-size: 0.7rem; font-weight: 700; text-transform: none; letter-spacing: normal;">
                                             <th style="padding: 12px 14px;">Cycle Details</th>
                                             <th style="padding: 12px 14px;">Cadence</th>
                                             <th style="padding: 12px 14px;">Period</th>
@@ -752,7 +753,7 @@
                                 <div style="width: 36px; height: 36px; border-radius: 10px; background: var(--k-accent-soft); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center;">
                                     <i data-lucide="calendar-plus" style="width: 20px; height: 20px;"></i>
                                 </div>
-                                <h3 style="font-size: 1.125rem; font-weight: 800; margin: 0; color: var(--k-text);">Create & Schedule Cycle</h3>
+                                <h3 style="font-size: 1.125rem; font-weight: 700; margin: 0; color: var(--k-text);">Create & Schedule Cycle</h3>
                             </div>
 
                             <form id="cycleCreateForm" onsubmit="handleCreateCycle(event)">
@@ -784,7 +785,7 @@
 
 
                                 <div style="padding: 12px; background: var(--k-accent-soft); border-radius: 12px; border: 1px solid var(--k-accent-border); margin-bottom: 1.5rem; font-size: 0.8rem; color: var(--k-accent-text); line-height: 1.4;">
-                                    <div style="font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+                                    <div style="font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
                                         <i data-lucide="bell" style="width: 14px; height: 14px;"></i> Automated Rollout Dispatch:
                                     </div>
                                     Upon rollout, in-app notifications and email alerts (<code style="background: var(--k-surface); padding: 2px 4px; border-radius: 4px;">/api/email/send</code>) will automatically dispatch to all enrolled workforce members.
@@ -807,7 +808,7 @@
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                                     <div style="display: flex; align-items: center; gap: 6px;">
                                         <i data-lucide="paperclip" style="width: 14px; height: 14px; color: var(--k-accent-text);"></i>
-                                        <span style="font-size: 0.75rem; font-weight: 800; color: var(--k-text); text-transform: uppercase; letter-spacing: 0.5px;">Attached Cycle Documents</span>
+                                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--k-text); text-transform: none; letter-spacing: normal;">Attached Cycle Documents</span>
                                     </div>
                                     <span class="cycle-badge badge-scheduled" id="cycleFilesCountBadge">0 Files</span>
                                 </div>
@@ -830,7 +831,7 @@
                         <div class="section-card">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                                 <div>
-                                    <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--k-text);">Workforce Deliverables & Approvals</h2>
+                                    <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--k-text);">Workforce Deliverables & Approvals</h2>
                                     <p style="font-size: 0.875rem; color: var(--text-muted); margin: 2px 0 0;">Inspect deliverables, download attached evidence, and execute Binary Accept / Reject evaluations</p>
                                 </div>
                                 <div style="display: flex; gap: 10px;">
@@ -843,7 +844,7 @@
                             <div style="overflow-x: auto;">
                                 <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem;">
                                     <thead>
-                                        <tr style="border-bottom: 2px solid var(--border); text-align: left; color: var(--text-muted); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">
+                                        <tr style="border-bottom: 2px solid var(--border); text-align: left; color: var(--text-muted); font-size: 0.7rem; font-weight: 700; text-transform: none; letter-spacing: normal;">
                                             <th style="padding: 12px 14px;">Deliverable / Task</th>
                                             <th style="padding: 12px 14px;">Assignee</th>
                                             <th style="padding: 12px 14px;">Status</th>
@@ -872,7 +873,7 @@
                                 <div style="width: 36px; height: 36px; border-radius: 10px; background: var(--k-success-soft); color: var(--k-success-text); display: flex; align-items: center; justify-content: center;">
                                     <i data-lucide="plus-circle" style="width: 20px; height: 20px;"></i>
                                 </div>
-                                <h3 style="font-size: 1.125rem; font-weight: 800; margin: 0; color: var(--k-text);">Assign Team Goal</h3>
+                                <h3 style="font-size: 1.125rem; font-weight: 700; margin: 0; color: var(--k-text);">Assign Team Goal</h3>
                             </div>
 
                             <form id="assignDeliverableForm" onsubmit="handleAssignDeliverable(event)">
@@ -936,11 +937,11 @@
                 <div class="section-card" style="background: linear-gradient(135deg, #1e293b, #0f172a); color: white; border: none; margin-bottom: 2rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
                         <div>
-                            <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; letter-spacing: 0.5px;">Live Progress Formula: (completedTasks / totalTasks) * 100</span>
-                            <h2 style="font-size: 1.5rem; font-weight: 800; margin: 4px 0 0; color: white;">Workforce Real-Time Progress Tracker</h2>
+                            <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none; letter-spacing: normal;">Live Progress Formula: (completedTasks / totalTasks) * 100</span>
+                            <h2 style="font-size: 1.5rem; font-weight: 700; margin: 4px 0 0; color: white;">Workforce Real-Time Progress Tracker</h2>
                         </div>
                         <div style="min-width: 280px;">
-                            <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; margin-bottom: 6px; display: block;">Select Personnel to Inspect:</label>
+                            <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none; margin-bottom: 6px; display: block;">Select Personnel to Inspect:</label>
                             <select id="empProgressSelect" class="input-control" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;" onchange="loadEmployeeTaskProgress(this.value)">
                             </select>
                         </div>
@@ -951,9 +952,9 @@
                         <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px;">
                             <div>
                                 <span style="font-size: 0.8rem; color: var(--k-muted); font-weight: 600;">Cycle Completion Ratio:</span>
-                                <span id="empProgressRatioText" style="font-size: 1.125rem; font-weight: 800; color: #38bdf8; margin-left: 8px;">0 / 0 Tasks Completed</span>
+                                <span id="empProgressRatioText" style="font-size: 1.125rem; font-weight: 700; color: #38bdf8; margin-left: 8px;">0 / 0 Tasks Completed</span>
                             </div>
-                            <div style="font-size: 1.875rem; font-weight: 800; color: #38bdf8;" id="empProgressPercentBadge">0%</div>
+                            <div style="font-size: 1.875rem; font-weight: 700; color: #38bdf8;" id="empProgressPercentBadge">0%</div>
                         </div>
 
                         <div style="width: 100%; height: 12px; background: rgba(255,255,255,0.15); border-radius: 20px; overflow: hidden;">
@@ -969,7 +970,7 @@
                         <div class="section-card">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                                 <div>
-                                    <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--k-text);">Task Work Log & Deliverables</h2>
+                                    <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--k-text);">Task Work Log & Deliverables</h2>
                                     <p style="font-size: 0.875rem; color: var(--text-muted); margin: 2px 0 0;">Inspect self-assigned goals, verify deliverable files, and toggle status</p>
                                 </div>
                             </div>
@@ -977,7 +978,7 @@
                             <div style="overflow-x: auto;">
                                 <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem;">
                                     <thead>
-                                        <tr style="border-bottom: 2px solid var(--border); text-align: left; color: var(--text-muted); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">
+                                        <tr style="border-bottom: 2px solid var(--border); text-align: left; color: var(--text-muted); font-size: 0.7rem; font-weight: 700; text-transform: none; letter-spacing: normal;">
                                             <th style="padding: 12px 14px;">Task / Work Item</th>
                                             <th style="padding: 12px 14px;">Type</th>
                                             <th style="padding: 12px 14px;">Due Date</th>
@@ -1005,7 +1006,7 @@
                                 <div style="width: 36px; height: 36px; border-radius: 10px; background: var(--k-info-soft); color: var(--k-info-text); display: flex; align-items: center; justify-content: center;">
                                     <i data-lucide="file-plus-2" style="width: 20px; height: 20px;"></i>
                                 </div>
-                                <h3 style="font-size: 1.125rem; font-weight: 800; margin: 0; color: var(--k-text);">Record Task Work Log</h3>
+                                <h3 style="font-size: 1.125rem; font-weight: 700; margin: 0; color: var(--k-text);">Record Task Work Log</h3>
                             </div>
 
                             <form id="empLogTaskForm" onsubmit="handleEmpLogTask(event)">
@@ -1057,7 +1058,7 @@
                 <div class="section-card">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                         <div>
-                            <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--k-text);">Traceable Manager Review Delegation Audit Stream</h2>
+                            <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--k-text);">Traceable Manager Review Delegation Audit Stream</h2>
                             <p style="font-size: 0.875rem; color: var(--text-muted); margin: 2px 0 0;">Immutable, tamper-evident audit records of all evaluation reassignment actions</p>
                         </div>
                         <span class="cycle-badge badge-scheduled" id="auditCountBadge">0 Reassignments</span>
@@ -1082,8 +1083,8 @@
                             <i data-lucide="files"></i>
                         </div>
                         <div>
-                            <div style="font-size: 1.875rem; font-weight: 800; color: var(--k-text);" id="repoStatTotalFiles">0</div>
-                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Uploaded Files</div>
+                            <div style="font-size: 1.875rem; font-weight: 700; color: var(--k-text);" id="repoStatTotalFiles">0</div>
+                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Total Uploaded Files</div>
                         </div>
                     </div>
 
@@ -1092,8 +1093,8 @@
                             <i data-lucide="file-text"></i>
                         </div>
                         <div>
-                            <div style="font-size: 1.875rem; font-weight: 800; color: var(--k-success-text);" id="repoStatCycleFiles">0</div>
-                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Cycle Guidelines</div>
+                            <div style="font-size: 1.875rem; font-weight: 700; color: var(--k-success-text);" id="repoStatCycleFiles">0</div>
+                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Cycle Guidelines</div>
                         </div>
                     </div>
 
@@ -1102,8 +1103,8 @@
                             <i data-lucide="check-square"></i>
                         </div>
                         <div>
-                            <div style="font-size: 1.875rem; font-weight: 800; color: var(--k-text);" id="repoStatTaskFiles">0</div>
-                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Work Deliverables</div>
+                            <div style="font-size: 1.875rem; font-weight: 700; color: var(--k-text);" id="repoStatTaskFiles">0</div>
+                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Work Deliverables</div>
                         </div>
                     </div>
 
@@ -1112,8 +1113,8 @@
                             <i data-lucide="hard-drive"></i>
                         </div>
                         <div>
-                            <div style="font-size: 1.875rem; font-weight: 800; color: var(--k-warning-text);" id="repoStatStorage">0 KB</div>
-                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Stored Size</div>
+                            <div style="font-size: 1.875rem; font-weight: 700; color: var(--k-warning-text);" id="repoStatStorage">0 KB</div>
+                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Total Stored Size</div>
                         </div>
                     </div>
                 </div>
@@ -1122,7 +1123,7 @@
                 <div class="section-card">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
                         <div>
-                            <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: var(--k-text);">Uploaded PMS Files & Evidence Directory</h2>
+                            <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0; color: var(--k-text);">Uploaded PMS Files & Evidence Directory</h2>
                             <p style="font-size: 0.875rem; color: var(--text-muted); margin: 2px 0 0;">Unified access to all PMS cycle guidelines, manager PRD deliverables, employee work proofs, and policy documents.</p>
                         </div>
                         <div style="display: flex; gap: 10px; align-items: center;">
@@ -1156,7 +1157,7 @@
                     <div style="overflow-x: auto;">
                         <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem;">
                             <thead>
-                                <tr style="border-bottom: 2px solid var(--border); text-align: left; color: var(--text-muted); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">
+                                <tr style="border-bottom: 2px solid var(--border); text-align: left; color: var(--text-muted); font-size: 0.7rem; font-weight: 700; text-transform: none; letter-spacing: normal;">
                                     <th style="padding: 12px 14px;">File Name & Type</th>
                                     <th style="padding: 12px 14px;">Category</th>
                                     <th style="padding: 12px 14px;">Origin / Associated Record</th>
@@ -1579,7 +1580,7 @@
                 return `
                     <tr style="border-bottom: 1px solid var(--border);">
                         <td style="padding: 14px;">
-                            <div style="font-weight: 800; color: var(--k-text);">${c.cycleName}</div>
+                            <div style="font-weight: 700; color: var(--k-text);">${c.cycleName}</div>
                             <div style="font-size: 0.75rem; color: var(--text-muted); font-family: monospace;">${c.cycleId || c.id}</div>
                         </td>
                         <td style="padding: 14px;">
@@ -1693,7 +1694,7 @@
                     return `
                         <tr style="border-bottom: 1px solid var(--border);">
                             <td style="padding: 14px;">
-                                <div style="font-weight: 800; color: var(--k-text);">${t.title}</div>
+                                <div style="font-weight: 700; color: var(--k-text);">${t.title}</div>
                                 <div style="font-size: 0.75rem; color: var(--text-muted);">${t.description ? t.description.substring(0, 40) + '...' : 'No description'}</div>
                             </td>
                             <td style="padding: 14px;">
@@ -1839,7 +1840,7 @@
                     return `
                         <tr style="border-bottom: 1px solid var(--border);">
                             <td style="padding: 14px;">
-                                <div style="font-weight: 800; color: var(--k-text); ${isDone ? 'text-decoration: line-through; opacity: 0.7;' : ''}">${t.title}</div>
+                                <div style="font-weight: 700; color: var(--k-text); ${isDone ? 'text-decoration: line-through; opacity: 0.7;' : ''}">${t.title}</div>
                                 <div style="font-size: 0.75rem; color: var(--text-muted);">${t.description || 'No description'}</div>
                             </td>
                             <td style="padding: 14px;">
@@ -1950,7 +1951,7 @@
             listEl.innerHTML = allAudits.map(a => `
                 <div style="padding: 14px 18px; background: var(--k-subtle); border-radius: 14px; border: 1px solid var(--border); font-size: 0.875rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                        <span style="font-weight: 800; color: var(--k-text);">Personnel: ${a.employeeName || a.employeeId}</span>
+                        <span style="font-weight: 700; color: var(--k-text);">Personnel: ${a.employeeName || a.employeeId}</span>
                         <span style="font-size: 0.75rem; color: var(--text-muted); font-family: monospace;">${a.delegatedAt ? new Date(a.delegatedAt).toLocaleString() : 'Recent'}</span>
                     </div>
                     <div style="color: var(--k-text-2); margin-bottom: 4px;">

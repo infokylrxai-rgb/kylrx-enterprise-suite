@@ -120,8 +120,8 @@
             padding: 3px 10px;
             border-radius: 20px;
             font-size: 0.7rem;
-            font-weight: 800;
-            text-transform: uppercase;
+            font-weight: 700;
+            text-transform: none;
         }
 
         .badge-blue { background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); }
@@ -136,7 +136,7 @@
             border: none;
             padding: 10px 18px;
             border-radius: 10px;
-            font-weight: 800;
+            font-weight: 700;
             font-size: 0.8rem;
             cursor: pointer;
             display: inline-flex;
@@ -184,7 +184,7 @@
             background: var(--k-subtle);
             padding: 3px 8px;
             border-radius: 6px;
-            letter-spacing: 1px;
+            letter-spacing: normal;
             font-weight: 700;
             color: var(--k-text);
         }
@@ -242,6 +242,7 @@
                 <div class="nav-item"><a href="admin-document-templates.html" class="nav-link"><i data-lucide="file-text"></i><span>Templates</span></a></div>
                 <div class="nav-item"><a href="admin-message.html" class="nav-link"><i data-lucide="mail"></i><span>Messages</span></a></div>
                 <div class="nav-item"><a href="admin-notifications.html" class="nav-link"><i data-lucide="bell"></i><span>Notifications</span></a></div>
+                <div class="nav-item"><a href="admin-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy (DPDP)</span></a></div>
 
                 <div class="nav-label">Build</div>
                 <div class="nav-item"><a href="admin-workflow-builder.html" class="nav-link"><i data-lucide="workflow"></i><span>Workflows</span></a></div>
@@ -294,7 +295,7 @@
                 <div>
                     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
                         <span class="badge-pill badge-blue"></span>
-                        <h1 style="font-size: 1.875rem; font-weight: 800; color: var(--k-text); margin: 0; letter-spacing: -0.5px;">Payroll, Email & Account Views</h1>
+                        <h1 style="font-size: 1.875rem; font-weight: 700; color: var(--k-text); margin: 0; letter-spacing: -0.5px;">Payroll, Email & Account Views</h1>
                     </div>
                     <p style="font-size: 0.875rem; color: var(--k-muted); margin: 0;">Payroll setup, deduction-related notification rules, role-isolated account views, and non-negotiable payroll safeguards.</p>
                 </div>
@@ -302,8 +303,8 @@
                 <!-- Simulation Operator Session Bar -->
                 <div style="background: var(--k-surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
                     <div>
-                        <div style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Simulated Role</div>
-                        <div style="font-size: 0.875rem; font-weight: 800; color: var(--k-accent-text);" id="activeRoleDisplay">HR / Payroll</div>
+                        <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Simulated Role</div>
+                        <div style="font-size: 0.875rem; font-weight: 700; color: var(--k-accent-text);" id="activeRoleDisplay">HR / Payroll</div>
                     </div>
                     <select id="operatorRoleSelect" onchange="switchOperatorRole(this.value)" style="padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.8rem; font-weight: 700; background: var(--k-subtle); cursor: pointer;">
                         <option value="hr_payroll" selected>HR / Payroll (Authorized)</option>
@@ -343,7 +344,7 @@
             <!-- ================================================================= -->
             <div id="pane_setup" class="tab-pane">
                 <div class="card-surface" style="background: linear-gradient(135deg, var(--k-accent-soft), var(--k-surface)); border-color: var(--k-accent-border);">
-                    <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--k-accent-text); margin: 0 0 6px 0;">3.1 Payroll Setup Workflow</h3>
+                    <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--k-accent-text); margin: 0 0 6px 0;">3.1 Payroll Setup Workflow</h3>
                     <p style="font-size: 0.8rem; color: var(--k-accent-text); margin: 0; line-height: 1.4;">
                         Authorised HR/Payroll users select events, timing offsets, approved templates, and recipient cohorts. Rules are saved in pending approval until authorized activation.
                     </p>
@@ -352,15 +353,15 @@
                 <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
                     <!-- Configuration Form -->
                     <div class="card-surface">
-                        <h4 style="font-size: 1rem; font-weight: 800; color: var(--k-text); margin: 0 0 14px 0;">Configure Payroll Notification Rule</h4>
+                        <h4 style="font-size: 1rem; font-weight: 700; color: var(--k-text); margin: 0 0 14px 0;">Configure Payroll Notification Rule</h4>
 
                         <div style="margin-bottom: 12px;">
-                            <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Rule Name *</label>
+                            <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Rule Name *</label>
                             <input type="text" id="ruleNameInput" class="input-field" value="Advance Recovery 3-Day Reminder Notice">
                         </div>
 
                         <div style="margin-bottom: 12px;">
-                            <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Payroll Event / Trigger *</label>
+                            <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Payroll Event / Trigger *</label>
                             <select id="ruleEventSelect" class="input-field">
                                 <option value="payroll.deduction_scheduled">payroll.deduction_scheduled (Upcoming Scheduled Deduction)</option>
                                 <option value="payroll.salary_credited">payroll.salary_credited (Monthly Salary Credit Advice)</option>
@@ -371,7 +372,7 @@
 
                         <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; margin-bottom: 12px;">
                             <div>
-                                <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Reference Date Type *</label>
+                                <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Reference Date Type *</label>
                                 <select id="ruleRefTypeSelect" class="input-field">
                                     <option value="deduction_effective_date">deduction_effective_date (Deduction Day)</option>
                                     <option value="payroll_cutoff_date">payroll_cutoff_date (Payroll Cut-off)</option>
@@ -379,14 +380,14 @@
                                 </select>
                             </div>
                             <div>
-                                <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Timing Offset (Days)</label>
+                                <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Timing Offset (Days)</label>
                                 <input type="number" id="ruleOffsetDaysInput" class="input-field" value="-3">
                                 <div style="font-size: 0.7rem; color: var(--k-muted); margin-top: 2px;">Negative = Before, Positive = After</div>
                             </div>
                         </div>
 
                         <div style="margin-bottom: 12px;">
-                            <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Approved Email Template *</label>
+                            <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Approved Email Template *</label>
                             <select id="ruleTemplateSelect" class="input-field">
                                 <option value="TPL-PAY-DEDUCT-01">TPL-PAY-DEDUCT-01: Pre-Deduction Informational Schedule Reminder [Approved]</option>
                                 <option value="TPL-PAY-ADVICE-02">TPL-PAY-ADVICE-02: Monthly Salary Disbursement Advice [Approved]</option>
@@ -395,7 +396,7 @@
                         </div>
 
                         <div style="margin-bottom: 16px;">
-                            <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Permitted Recipients Selector *</label>
+                            <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Permitted Recipients Selector *</label>
                             <select id="ruleRecipientsSelect" class="input-field">
                                 <option value="cohort">Cohort: Employees with Scheduled Asset / Loan Deductions</option>
                                 <option value="all_employees">All Active Employees (Full Roster)</option>
@@ -411,13 +412,13 @@
 
                     <!-- Approval & Status Inspector -->
                     <div class="card-surface">
-                        <h4 style="font-size: 1rem; font-weight: 800; color: var(--k-text); margin: 0 0 10px 0;">Client Approval Gate & Rules</h4>
+                        <h4 style="font-size: 1rem; font-weight: 700; color: var(--k-text); margin: 0 0 10px 0;">Client Approval Gate & Rules</h4>
                         <p style="font-size: 0.8rem; color: var(--k-muted); margin: 0 0 12px 0;">Rules require review before activation into live payroll dispatch.</p>
 
                         <div id="ruleSaveOutcomeBox" style="display: none; padding: 12px; border-radius: 10px; margin-bottom: 12px; font-size: 0.8rem;"></div>
 
                         <div style="border-top: 1px solid var(--border); padding-top: 12px;">
-                            <div style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; margin-bottom: 8px;">Active & Pending Rules</div>
+                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none; margin-bottom: 8px;">Active & Pending Rules</div>
                             <div id="rulesListContainer" style="display: flex; flex-direction: column; gap: 8px;"></div>
                         </div>
                     </div>
@@ -440,24 +441,24 @@
                 <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.5rem;">
                     <!-- Simulator Controls -->
                     <div class="card-surface">
-                        <h4 style="font-size: 1rem; font-weight: 800; color: var(--k-text); margin: 0 0 12px 0;">Deduction Timing Simulator</h4>
+                        <h4 style="font-size: 1rem; font-weight: 700; color: var(--k-text); margin: 0 0 12px 0;">Deduction Timing Simulator</h4>
                         
                         <div style="margin-bottom: 12px;">
-                            <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Employee Profile</label>
+                            <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Employee Profile</label>
                             <select id="simEmployeeSelect" class="input-field">
                                 <option value="EMP-1001">EMP-1001: Alex Rivera (Engineering)</option>
                             </select>
                         </div>
 
                         <div style="margin-bottom: 12px;">
-                            <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Reference Deduction Date</label>
+                            <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Reference Deduction Date</label>
                             <input type="date" id="simRefDateInput" class="input-field" value="2026-10-31">
                         </div>
 
                         <div style="margin-bottom: 14px;">
-                            <label style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Configurable Offset (Days from Reference Date)</label>
+                            <label style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Configurable Offset (Days from Reference Date)</label>
                             <div style="display: flex; gap: 8px; margin-top: 4px;">
-                                <input type="number" id="simOffsetDaysInput" class="input-field" value="-3" style="width: 90px; text-align: center; font-weight: 800;">
+                                <input type="number" id="simOffsetDaysInput" class="input-field" value="-3" style="width: 90px; text-align: center; font-weight: 700;">
                                 <button onclick="setOffsetPreset(-3)" class="btn-action-primary" style="background: var(--k-subtle); color: var(--k-text-2); border: 1px solid var(--border);">3 Days Before (-3)</button>
                                 <button onclick="setOffsetPreset(0)" class="btn-action-primary" style="background: var(--k-subtle); color: var(--k-text-2); border: 1px solid var(--border);">On Date (0)</button>
                                 <button onclick="setOffsetPreset(2)" class="btn-action-primary" style="background: var(--k-subtle); color: var(--k-text-2); border: 1px solid var(--border);">2 Days After (+2)</button>
@@ -474,13 +475,13 @@
                     <div class="card-surface" id="emailPreviewSurface">
                         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px;">
                             <span class="badge-pill badge-amber">Notification Dispatch Preview</span>
-                            <span id="computedDispatchBadge" style="font-size: 0.75rem; font-weight: 800; color: var(--k-accent-text);">Dispatch: 2026-10-28</span>
+                            <span id="computedDispatchBadge" style="font-size: 0.75rem; font-weight: 700; color: var(--k-accent-text);">Dispatch: 2026-10-28</span>
                         </div>
 
                         <!-- Email Header Mockup -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px;">
                             <div style="font-size: 0.75rem; color: var(--k-muted); margin-bottom: 4px;">To: <strong id="previewRecipient" style="color: var(--k-text);">alex.rivera@example.com</strong></div>
-                            <div style="font-size: 0.875rem; font-weight: 800; color: var(--k-text); margin-bottom: 6px;" id="previewSubject">[SCHEDULE REMINDER - NOT A DEBIT] Upcoming Scheduled Payroll Deduction Notice</div>
+                            <div style="font-size: 0.875rem; font-weight: 700; color: var(--k-text); margin-bottom: 6px;" id="previewSubject">[SCHEDULE REMINDER - NOT A DEBIT] Upcoming Scheduled Payroll Deduction Notice</div>
                             <div style="display: flex; gap: 6px;">
                                 <span class="badge-pill badge-green">isActualDeduction: false</span>
                                 <span class="badge-pill badge-green">isInformationalReminder: true</span>
@@ -501,7 +502,7 @@
                 <div class="card-surface" style="background: var(--k-subtle); border-color: var(--k-violet-border);">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <div>
-                            <h3 style="font-size: 1.125rem; font-weight: 800; color: #581c87; margin: 0 0 4px 0;">3.3 Account View & Sensitive Data Masking</h3>
+                            <h3 style="font-size: 1.125rem; font-weight: 700; color: #581c87; margin: 0 0 4px 0;">3.3 Account View & Sensitive Data Masking</h3>
                             <p style="font-size: 0.8rem; color: var(--k-violet-text); margin: 0;">
                                 Users see only permitted information. Sensitive identifiers (Bank accounts, PAN, Tax IDs) are dynamically masked across all payloads.
                             </p>
@@ -515,7 +516,7 @@
                     <div class="card-surface" id="accountDetailsCard">
                         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;">
                             <div>
-                                <h4 style="font-size: 1.125rem; font-weight: 800; color: var(--k-text); margin: 0;" id="accEmpName">Alex Rivera</h4>
+                                <h4 style="font-size: 1.125rem; font-weight: 700; color: var(--k-text); margin: 0;" id="accEmpName">Alex Rivera</h4>
                                 <span style="font-size: 0.75rem; color: var(--k-muted);" id="accEmpDept">Engineering • Full-Time Staff</span>
                             </div>
                             <span class="badge-pill badge-green" id="accStatusBadge">ACTIVE</span>
@@ -523,18 +524,18 @@
 
                         <!-- Masked Sensitive Identifiers -->
                         <div style="margin-bottom: 16px;">
-                            <div style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; margin-bottom: 8px;">Masked Identifiers</div>
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none; margin-bottom: 8px;">Masked Identifiers</div>
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
                                 <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px;">
-                                    <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 800;">BANK ACCOUNT NUMBER</div>
+                                    <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700;">BANK ACCOUNT NUMBER</div>
                                     <div class="masked-val" id="accMaskedBank">••••••••9876</div>
                                 </div>
                                 <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px;">
-                                    <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 800;">PERMANENT ACCOUNT NUMBER (PAN)</div>
+                                    <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700;">PERMANENT ACCOUNT NUMBER (PAN)</div>
                                     <div class="masked-val" id="accMaskedTax">••••••••988A</div>
                                 </div>
                                 <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px;">
-                                    <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 800;">NATIONAL IDENTIFIER (UID)</div>
+                                    <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700;">NATIONAL IDENTIFIER (UID)</div>
                                     <div class="masked-val" id="accMaskedUid">••••••••3322</div>
                                 </div>
                             </div>
@@ -542,7 +543,7 @@
 
                         <!-- Financial Structure & History (Role Isolated) -->
                         <div id="accFinancialSection">
-                            <div style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; margin-bottom: 6px;">Salary Structure & History</div>
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none; margin-bottom: 6px;">Salary Structure & History</div>
                             <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; font-size: 0.8rem;">
                                 <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
                                     <span>Gross Monthly Compensation:</span>
@@ -554,7 +555,7 @@
                                 </div>
                             </div>
 
-                            <div style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; margin-bottom: 6px;">Payslip History</div>
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none; margin-bottom: 6px;">Payslip History</div>
                             <div id="accPayslipTable" style="font-size: 0.8rem;"></div>
                         </div>
                     </div>
@@ -562,7 +563,7 @@
                     <!-- Sensitive Access Audit Log -->
                     <div class="card-surface">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                            <h4 style="font-size: 1rem; font-weight: 800; color: var(--k-text); margin: 0;">Sensitive Access Audit Trail</h4>
+                            <h4 style="font-size: 1rem; font-weight: 700; color: var(--k-text); margin: 0;">Sensitive Access Audit Trail</h4>
                             <button onclick="refreshAccountAudits()" style="background: none; border: none; color: var(--k-accent-text); font-size: 0.75rem; font-weight: 700; cursor: pointer;">Refresh</button>
                         </div>
                         <div id="accountAuditsContainer" style="max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;"></div>
@@ -579,7 +580,7 @@
                     <div style="display: flex; align-items: flex-start; gap: 12px;">
                         <i data-lucide="shield-ban" style="width: 24px; height: 24px; color: var(--k-danger-text); flex-shrink: 0;"></i>
                         <div>
-                            <h4 style="font-size: 1rem; font-weight: 800; color: var(--k-danger-text); margin: 0 0 4px 0;">3.4 Non-Negotiable AI Guardrail</h4>
+                            <h4 style="font-size: 1rem; font-weight: 700; color: var(--k-danger-text); margin: 0 0 4px 0;">3.4 Non-Negotiable AI Guardrail</h4>
                             <p style="font-size: 0.8rem; color: var(--k-danger-text); margin: 0; line-height: 1.5;">
                                 "AI must not decide deduction amounts or dates." — System enforcement strictly prevents autonomous AI models or builders from setting financial amounts or calendar dates. Financial decisions require explicit authorized human operator approval.
                             </p>
@@ -590,10 +591,10 @@
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
                     <!-- Guardrail Verification Testing -->
                     <div class="card-surface">
-                        <h4 style="font-size: 1rem; font-weight: 800; color: var(--k-text); margin: 0 0 10px 0;">Test AI Financial Restriction Guard</h4>
+                        <h4 style="font-size: 1rem; font-weight: 700; color: var(--k-text); margin: 0 0 10px 0;">Test AI Financial Restriction Guard</h4>
                         <p style="font-size: 0.8rem; color: var(--k-muted); margin: 0 0 14px 0;">Simulate an attempt by an autonomous AI agent to set deduction amounts:</p>
 
-                        <button onclick="testAiAutonomousBlock()" style="background: var(--k-danger); color: var(--k-on-danger); border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 0.8rem; cursor: pointer;">
+                        <button onclick="testAiAutonomousBlock()" style="background: var(--k-danger); color: var(--k-on-danger); border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer;">
                             Simulate Blocked AI Financial Decision
                         </button>
 
@@ -602,7 +603,7 @@
 
                     <!-- Client Approval Policy -->
                     <div class="card-surface">
-                        <h4 style="font-size: 1rem; font-weight: 800; color: var(--k-text); margin: 0 0 10px 0;">Client-Defined Approval Policy</h4>
+                        <h4 style="font-size: 1rem; font-weight: 700; color: var(--k-text); margin: 0 0 10px 0;">Client-Defined Approval Policy</h4>
                         <div style="font-size: 0.8rem; color: var(--k-text-2); line-height: 1.6;">
                             <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding: 8px 0;">
                                 <span>Require Approval for Activation:</span>
@@ -626,7 +627,7 @@
 
                 <!-- Immutable Change History -->
                 <div class="card-surface">
-                    <h4 style="font-size: 1rem; font-weight: 800; color: var(--k-text); margin: 0 0 10px 0;">Payroll Configuration Change Ledger</h4>
+                    <h4 style="font-size: 1rem; font-weight: 700; color: var(--k-text); margin: 0 0 10px 0;">Payroll Configuration Change Ledger</h4>
                     <p style="font-size: 0.8rem; color: var(--k-muted); margin: 0 0 12px 0;">Immutable chronological audit trail of all payroll rule edits and status transitions.</p>
                     <div id="changeHistoryContainer" style="display: flex; flex-direction: column; gap: 8px;"></div>
                 </div>
@@ -637,7 +638,7 @@
             <!-- ================================================================= -->
             <div id="pane_matrix" class="tab-pane" style="display: none;">
                 <div class="card-surface">
-                    <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--k-text); margin: 0 0 6px 0;">3.5 Core User Roles & Responsibilities Matrix</h3>
+                    <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--k-text); margin: 0 0 6px 0;">3.5 Core User Roles & Responsibilities Matrix</h3>
                     <p style="font-size: 0.8rem; color: var(--k-muted); margin: 0 0 16px 0;">Strict scope boundaries enforced by the authorization engine.</p>
 
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;">
@@ -796,7 +797,7 @@
                     return `
                         <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; justify-content: space-between; align-items: center;">
                             <div>
-                                <div style="font-weight: 800; font-size: 0.8rem; color: var(--k-text);">${escapeHtml(r.name)}</div>
+                                <div style="font-weight: 700; font-size: 0.8rem; color: var(--k-text);">${escapeHtml(r.name)}</div>
                                 <div style="font-size: 0.7rem; color: var(--k-muted);">${escapeHtml(r.event)} • Offset: ${r.timing?.offsetDays}d</div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 8px;">
@@ -992,7 +993,7 @@
         <div class="modal" style="background: var(--k-surface); border-radius: 20px; padding: 2rem; max-width: 480px; width: 90%; box-shadow: 0 20px 40px rgba(0,0,0,0.15); border: 1px solid var(--k-border); position: relative;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                 <div>
-                    <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;">Custom App Registry</h2>
+                    <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0;">Custom App Registry</h2>
                     <p style="font-size: 0.8rem; color: var(--k-muted); margin: 4px 0 0 0;">Custom-map external tools in real time to the sidebar</p>
                 </div>
                 <button onclick="document.getElementById('customAppsModal').style.display='none'" style="border: none; background: var(--k-subtle); border-radius: 10px; width: 32px; height: 32px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--k-muted);"><i data-lucide="x"></i></button>
@@ -1000,18 +1001,18 @@
             
             <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem;">
                 <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
-                    <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Tool/App Name</label>
+                    <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Tool/App Name</label>
                     <input type="text" id="appNameInput" placeholder="e.g. AWS Console" style="padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.875rem; outline: none;">
                 </div>
                 <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
-                    <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">External Link (URL)</label>
+                    <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">External Link (URL)</label>
                     <input type="text" id="appUrlInput" placeholder="e.g. console.aws.amazon.com" style="padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.875rem; outline: none;">
                 </div>
                 <button onclick="window.addCustomApp && window.addCustomApp()" style="background: var(--k-accent); color: var(--k-on-accent); border: none; border-radius: 10px; padding: 10px 16px; font-size: 0.875rem; font-weight: 700; cursor: pointer;">Map Tool Link</button>
             </div>
 
             <div style="border-top: 1px solid var(--k-border); padding-top: 1.25rem;">
-                <h3 style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; margin-bottom: 10px;">Mapped Connections</h3>
+                <h3 style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none; margin-bottom: 10px;">Mapped Connections</h3>
                 <div id="registryAppsList" style="display: flex; flex-direction: column; gap: 8px; max-height: 180px; overflow-y: auto;"></div>
             </div>
         </div>

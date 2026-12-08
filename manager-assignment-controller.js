@@ -264,7 +264,7 @@
             return `
                 <tr style="border-bottom: 1px solid var(--k-border); font-size: 0.78rem;">
                     <td style="padding: 10px 12px;">
-                        <span style="font-weight: 800; font-size: 0.7rem; padding: 2px 8px; border-radius: 6px; ${levelStyle}">
+                        <span style="font-weight: 700; font-size: 0.7rem; padding: 2px 8px; border-radius: 6px; ${levelStyle}">
                             ${item.level || 'L1'}
                         </span>
                     </td>
@@ -282,7 +282,7 @@
         container.innerHTML = `
             <table style="width: 100%; border-collapse: collapse; text-align: left;">
                 <thead>
-                    <tr style="background: var(--k-subtle); border-bottom: 1px solid var(--k-border); font-size: 0.7rem; color: var(--k-muted); text-transform: uppercase;">
+                    <tr style="background: var(--k-subtle); border-bottom: 1px solid var(--k-border); font-size: 0.7rem; color: var(--k-muted); text-transform: none;">
                         <th style="padding: 8px 12px;">Tier</th>
                         <th style="padding: 8px 12px;">Previous Manager</th>
                         <th style="padding: 8px 12px;">New Assigned Manager</th>
@@ -620,7 +620,7 @@
                 <div class="org-node" style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 12px; padding: 14px 18px; min-width: 250px; max-width: 320px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 12px;">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
                         <div>
-                            <div style="font-weight: 800; font-size: 0.9rem; color: var(--k-text);">${name}</div>
+                            <div style="font-weight: 700; font-size: 0.9rem; color: var(--k-text);">${name}</div>
                             <div style="font-size: 0.72rem; color: var(--k-muted); font-family: monospace;">${id} • ${desig}</div>
                         </div>
                         <button type="button" class="btn btn-secondary" onclick="ManagerAssignmentController.openAssignmentModal('${id}')" title="Reassign Managers" style="padding: 4px 8px; font-size: 0.7rem; border-radius: 6px; background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); cursor: pointer;">
@@ -633,12 +633,12 @@
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--k-border); padding-top: 6px;">
                         <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.7rem;">
-                            <span style="font-weight: 800; color: var(--k-accent-text); background: var(--k-accent-soft); padding: 1px 6px; border-radius: 4px;">L1</span>
+                            <span style="font-weight: 700; color: var(--k-accent-text); background: var(--k-accent-soft); padding: 1px 6px; border-radius: 4px;">L1</span>
                             <span style="color: var(--k-text-2); font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 170px;" title="${l1Display}">${l1Display}</span>
                         </div>
                         ${l2 ? `
                         <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.7rem;">
-                            <span style="font-weight: 800; color: var(--k-violet-text); background: var(--k-violet-soft); padding: 1px 6px; border-radius: 4px;">L2</span>
+                            <span style="font-weight: 700; color: var(--k-violet-text); background: var(--k-violet-soft); padding: 1px 6px; border-radius: 4px;">L2</span>
                             <span style="color: var(--k-text-2); font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 170px;" title="${l2Display}">${l2Display}</span>
                         </div>
                         ` : ''}

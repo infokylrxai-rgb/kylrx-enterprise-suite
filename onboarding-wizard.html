@@ -80,7 +80,7 @@
         }
 
         .completion-pct {
-            font-weight: 800;
+            font-weight: 700;
             color: var(--primary-dark);
             font-size: 1.25rem;
         }
@@ -109,17 +109,17 @@
 
         .step-indicator {
             font-size: 0.75rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--primary-dark);
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            text-transform: none;
+            letter-spacing: normal;
             margin-bottom: 1rem;
             display: block;
         }
 
         h2 {
             font-size: 1.875rem;
-            font-weight: 800;
+            font-weight: 700;
             margin-bottom: 2rem;
         }
 
@@ -174,7 +174,7 @@
         .btn {
             padding: 1rem 2rem;
             border-radius: 16px;
-            font-weight: 800;
+            font-weight: 700;
             font-size: 1rem;
             cursor: pointer;
             transition: 0.3s;
@@ -296,7 +296,7 @@
 
         .dialog-title {
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-main);
             margin-bottom: 0.5rem;
         }
@@ -515,7 +515,7 @@
                 case 'ids':
                     html = `
                         <div class="form-group full" style="border: 1px solid var(--border); padding: 1.5rem; border-radius: 16px; margin-bottom: 1rem;">
-                            <label style="font-weight: 800; font-size: 1rem; color: var(--text-main);">Identity Proof (Aadhar / PAN / Passport) *</label>
+                            <label style="font-weight: 700; font-size: 1rem; color: var(--text-main);">Identity Proof (Aadhar / PAN / Passport) *</label>
                             <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">Upload a scanned copy of your official identity card.</p>
                             <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 10px;">
                                 <input type="file" id="file_identity" onchange="simulateDocUpload('Identity Proof', this)" style="display: none;">
@@ -533,7 +533,7 @@
                         </div>
 
                         <div class="form-group full" style="border: 1px solid var(--border); padding: 1.5rem; border-radius: 16px;">
-                            <label style="font-weight: 800; font-size: 1rem; color: var(--text-main);">Address Proof (Passport / Utility Bill / Rent Agreement) *</label>
+                            <label style="font-weight: 700; font-size: 1rem; color: var(--text-main);">Address Proof (Passport / Utility Bill / Rent Agreement) *</label>
                             <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">Upload a scanned copy containing your permanent address.</p>
                             <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 10px;">
                                 <input type="file" id="file_address" onchange="simulateDocUpload('Address Proof', this)" style="display: none;">
@@ -554,7 +554,7 @@
                 case 'academic':
                     html = `
                         <div class="form-group full" style="border: 1px solid var(--border); padding: 1.5rem; border-radius: 16px;">
-                            <label style="font-weight: 800; font-size: 1rem; color: var(--text-main);">Academic Certificates (Degree / Graduation Certificate) *</label>
+                            <label style="font-weight: 700; font-size: 1rem; color: var(--text-main);">Academic Certificates (Degree / Graduation Certificate) *</label>
                             <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">Upload a scanned copy of your highest educational degree.</p>
                             <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 10px;">
                                 <input type="file" id="file_academic" onchange="simulateDocUpload('Academic Certificates', this)" style="display: none;">
@@ -611,12 +611,12 @@
                                 <div style="display: flex; align-items: center; gap: 12px;">
                                     <div style="width: 44px; height: 44px; background: var(--k-surface); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary-dark); border: 1px solid var(--border);"><i data-lucide="shield-check"></i></div>
                                     <div>
-                                        <h3 style="font-weight: 800; font-size: 1.125rem; color: var(--text-main);">${currentRole.title}</h3>
+                                        <h3 style="font-weight: 700; font-size: 1.125rem; color: var(--text-main);">${currentRole.title}</h3>
                                         <p style="font-size: 0.8rem; color: var(--text-muted);">${currentRole.desc}</p>
                                     </div>
                                 </div>
                                 <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
-                                    <h4 style="font-size: 0.875rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 8px;">System Privileges &amp; Module Access</h4>
+                                    <h4 style="font-size: 0.875rem; font-weight: 700; text-transform: none; color: var(--text-muted); letter-spacing: normal; margin-bottom: 8px;">System Privileges &amp; Module Access</h4>
                                     <p style="font-size: 0.875rem; font-weight: 700; color: var(--primary-dark);">${modules}</p>
                                 </div>
                             </div>
@@ -629,7 +629,7 @@
                         const alertsEnabled = window.onboardingHrConfig.probation_alerts_enabled !== false;
                         html = `
                             <div class="form-group full" style="border: 1px solid var(--border); padding: 2rem; border-radius: 24px; background: var(--k-warning-soft); border-color: var(--k-warning-border); margin-top: 1rem;">
-                                <h3 style="font-weight: 800; font-size: 1.125rem; color: var(--k-warning-text); margin-bottom: 8px; display: flex; align-items: center; gap: 8px;"><i data-lucide="award"></i> Probation Policy Consent</h3>
+                                <h3 style="font-weight: 700; font-size: 1.125rem; color: var(--k-warning-text); margin-bottom: 8px; display: flex; align-items: center; gap: 8px;"><i data-lucide="award"></i> Probation Policy Consent</h3>
                                 <p style="font-size: 0.875rem; color: var(--k-warning-text); line-height: 1.6; margin-bottom: 1.5rem;">
                                     Your employment is subject to a standard probation period of <strong>${probationMonths} Months</strong> starting from your date of joining. Upon successful evaluation, your status will be converted to a confirmed permanent position.
                                 </p>

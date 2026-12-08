@@ -27,8 +27,8 @@
             border: 1px solid var(--border);
             box-shadow: var(--shadow-sm);
         }
-        .stat-card h3 { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; font-weight: 800; letter-spacing: 0.05em; }
-        .stat-val { font-size: 1.875rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.25rem; }
+        .stat-card h3 { font-size: 0.75rem; color: var(--text-muted); text-transform: none; margin-bottom: 0.5rem; font-weight: 700; letter-spacing: normal; }
+        .stat-val { font-size: 1.875rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem; }
         .stat-trend { font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; gap: 4px; }
         .trend-up { color: var(--k-success-text); }
         .trend-down { color: var(--k-danger-text); }
@@ -46,7 +46,7 @@
             box-shadow: var(--shadow-md);
         }
         .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-        .chart-title { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+        .chart-title { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
         .chart-icon { color: var(--k-accent-text); width: 20px; height: 20px; }
 
         @media print {
@@ -115,6 +115,7 @@
                 <div class="nav-item"><a href="admin-document-templates.html" class="nav-link"><i data-lucide="file-text"></i><span>Templates</span></a></div>
                 <div class="nav-item"><a href="admin-message.html" class="nav-link"><i data-lucide="mail"></i><span>Messages</span></a></div>
                 <div class="nav-item"><a href="admin-notifications.html" class="nav-link"><i data-lucide="bell"></i><span>Notifications</span></a></div>
+                <div class="nav-item"><a href="admin-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy (DPDP)</span></a></div>
 
                 <div class="nav-label">Build</div>
                 <div class="nav-item"><a href="admin-workflow-builder.html" class="nav-link"><i data-lucide="workflow"></i><span>Workflows</span></a></div>
@@ -226,8 +227,8 @@
                     <div style="position: relative; width: 100%; height: 260px; display: flex; align-items: center; justify-content: center;">
                         <canvas id="payrollChart"></canvas>
                         <div id="payrollCenterOverlay" style="position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center;">
-                            <span id="payrollCenterAmount" style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); line-height: 1.2;">₹0</span>
-                            <span id="payrollCenterSubtitle" style="font-size: 0.7rem; color: var(--k-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Loading…</span>
+                            <span id="payrollCenterAmount" style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); line-height: 1.2;">₹0</span>
+                            <span id="payrollCenterSubtitle" style="font-size: 0.7rem; color: var(--k-muted); font-weight: 600; text-transform: none; letter-spacing: normal;">Loading…</span>
                         </div>
                     </div>
                     <p id="payrollNote" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.75rem;"></p>
@@ -240,8 +241,8 @@
                     <p id="forecastNote" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.75rem;"></p>
                     <div class="slider-container" style="margin-top: 2rem; padding: 1.5rem; background: var(--k-subtle); border-radius: 16px; border: 1px dashed var(--border);">
                         <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
-                            <span style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Prediction Horizon</span>
-                            <span id="sliderVal" style="font-size: 0.875rem; font-weight: 800; color: var(--k-accent-text);">3 Months</span>
+                            <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Prediction Horizon</span>
+                            <span id="sliderVal" style="font-size: 0.875rem; font-weight: 700; color: var(--k-accent-text);">3 Months</span>
                         </div>
                         <input type="range" id="horizonSlider" min="1" max="12" value="3" style="width: 100%; cursor: pointer; accent-color: var(--primary);">
                     </div>
@@ -251,20 +252,20 @@
             <!-- Audit Trail for Hierarchy Governance -->
             <div class="card" style="margin-top: 2rem; padding: 2rem; background: var(--k-surface); border-radius: 24px; border: 1px solid var(--border); box-shadow: var(--shadow-md);">
                 <div class="chart-header" style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
-                    <div class="chart-title" style="font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 10px;">
+                    <div class="chart-title" style="font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 10px;">
                         <i data-lucide="history" class="chart-icon" style="color: var(--k-accent-text);"></i> 
                         <span>Manager Governance Audit Trail</span>
                     </div>
-                    <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-accent-text); background: var(--primary-light); padding: 4px 10px; border-radius: 100px;">Latest 15 changes</span>
+                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-accent-text); background: var(--primary-light); padding: 4px 10px; border-radius: 100px;">Latest 15 changes</span>
                 </div>
                 <div style="overflow-x: auto;">
                     <table style="width: 100%; border-collapse: collapse;">
                         <thead>
                             <tr style="border-bottom: 2px solid var(--border);">
-                                <th style="text-align: left; padding: 12px; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Employee</th>
-                                <th style="text-align: left; padding: 12px; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Transfer Detail</th>
-                                <th style="text-align: left; padding: 12px; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Status</th>
-                                <th style="text-align: left; padding: 12px; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Completed Date</th>
+                                <th style="text-align: left; padding: 12px; font-size: 0.75rem; color: var(--text-muted); text-transform: none;">Employee</th>
+                                <th style="text-align: left; padding: 12px; font-size: 0.75rem; color: var(--text-muted); text-transform: none;">Transfer Detail</th>
+                                <th style="text-align: left; padding: 12px; font-size: 0.75rem; color: var(--text-muted); text-transform: none;">Status</th>
+                                <th style="text-align: left; padding: 12px; font-size: 0.75rem; color: var(--text-muted); text-transform: none;">Completed Date</th>
                             </tr>
                         </thead>
                         <tbody id="auditTrailList">
@@ -301,7 +302,7 @@
                     <div style="background: var(--primary-glow); color: var(--k-accent-text); padding: 8px; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
                         <i data-lucide="megaphone" style="width: 20px; height: 20px;"></i>
                     </div>
-                    <h3 style="font-weight:800; font-size: 1.25rem; margin: 0; color: var(--k-text);">Analytics Broadcast</h3>
+                    <h3 style="font-weight:700; font-size: 1.25rem; margin: 0; color: var(--k-text);">Analytics Broadcast</h3>
                 </div>
                 <button id="btnCloseBroadcastModal" style="background:none; border:none; cursor:pointer; color:var(--text-muted); padding: 4px; display: flex; align-items: center;"><i data-lucide="x"></i></button>
             </div>
@@ -310,13 +311,13 @@
             
             <div style="display:flex; flex-direction:column; gap:16px;">
                 <div>
-                    <label style="font-size: 0.75rem; font-weight:800; color:var(--text-muted); margin-bottom:6px; display:block; text-transform: uppercase; letter-spacing: 0.5px;">Message Text</label>
+                    <label style="font-size: 0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:6px; display:block; text-transform: none; letter-spacing: normal;">Message Text</label>
                     <textarea id="broadcastText" rows="4" maxlength="1000" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:10px; font-size: 0.875rem; font-family: inherit; font-weight: 500; resize: none;" placeholder="e.g., Weekly average productivity reached 87%. Great job team!"></textarea>
                     <div id="broadcastNotice" style="display:none; margin-top: 8px; font-size: 0.75rem; color: var(--k-warning-text); background: var(--k-warning-soft); border: 1px solid var(--k-warning-border); border-radius: 8px; padding: 8px 10px;"></div>
                 </div>
                 
                 <div>
-                    <label style="font-size: 0.75rem; font-weight:800; color:var(--text-muted); margin-bottom:6px; display:block; text-transform: uppercase; letter-spacing: 0.5px;">Target Audience</label>
+                    <label style="font-size: 0.75rem; font-weight:700; color:var(--text-muted); margin-bottom:6px; display:block; text-transform: none; letter-spacing: normal;">Target Audience</label>
                     <select id="broadcastTarget" style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:10px; font-size: 0.875rem; font-family: inherit; font-weight: 600; background: var(--k-surface); cursor: pointer;">
                         <option value="all">All Employees</option>
                         <option value="manager">Managers Only</option>
@@ -535,7 +536,7 @@
                             <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-main);">${esc(c.currentDepartment)} → ${esc(c.newDepartment)}</div>
                             <div style="font-size: 0.75rem; color: var(--text-muted);">${esc(c.currentManagerName)} → ${esc(c.newManagerName)}</div>
                         </td>
-                        <td style="padding: 12px;"><span style="font-size: 0.75rem; font-weight: 800; color: ${color(c.status)};">${esc(c.status)}</span></td>
+                        <td style="padding: 12px;"><span style="font-size: 0.75rem; font-weight: 700; color: ${color(c.status)};">${esc(c.status)}</span></td>
                         <td style="padding: 12px; font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">${at ? esc(new Date(at).toLocaleDateString()) : 'Pending'}</td>
                     </tr>`;
             }).join('');
@@ -667,7 +668,7 @@
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: var(--k-text) !important;
                 margin-bottom: 4px;
@@ -686,9 +687,9 @@
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -719,7 +720,7 @@
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -733,9 +734,9 @@
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }

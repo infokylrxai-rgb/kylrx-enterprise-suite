@@ -401,7 +401,7 @@ function renderAlertCards() {
                 <div style="width: 54px; height: 54px; border-radius: 50%; background: var(--k-success-soft); color: var(--k-success-text); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
                     <i data-lucide="shield-check" style="width: 28px; height: 28px;"></i>
                 </div>
-                <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--k-text); margin: 0 0 0.4rem 0;">Zero Active Threshold Breaches</h3>
+                <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--k-text); margin: 0 0 0.4rem 0;">Zero Active Threshold Breaches</h3>
                 <p style="color: var(--k-muted); font-size: 0.85rem; max-width: 480px; margin: 0 auto 1.25rem;">Connected to Firebase Firestore backend in zero state. No rules are currently breached or alerting.</p>
                 <div style="display:flex; justify-content:center; gap:10px;">
                     <button class="btn-hub" onclick="restoreAlerts()" style="color:var(--k-accent-text); background:var(--k-accent-soft); border-color:var(--k-accent-border); font-weight:700;">
@@ -470,7 +470,7 @@ function renderAlertCards() {
                     </div>
 
                     <div style="margin-bottom:0.75rem;">
-                        <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px;">Recipients & Escalation</div>
+                        <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:none; margin-bottom:4px;">Recipients & Escalation</div>
                         <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
                             ${recipientsList}
                             ${rule.escalation ? `<span style="background:var(--k-danger-soft); border:1px solid var(--k-danger-border); color:var(--k-danger-text); padding:2px 7px; border-radius:4px; font-size:0.75rem; font-weight:700;">➔ Escalates to ${rule.escalation.escalateTo || rule.escalation}</span>` : ''}
@@ -478,7 +478,7 @@ function renderAlertCards() {
                     </div>
 
                     <div class="pipeline-preview">
-                        <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:2px;">Underlying Automation Pipeline</div>
+                        <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:none; margin-bottom:2px;">Underlying Automation Pipeline</div>
                         ${pipelineSteps}
                     </div>
                 </div>

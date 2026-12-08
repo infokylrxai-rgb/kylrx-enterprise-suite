@@ -80,16 +80,16 @@
                         <i data-lucide="cross" style="width: 22px; height: 22px; color: #ffffff;"></i>
                     </div>
                     <div>
-                        <h4 style="margin: 0; font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">ESIC &amp; Medical Insurance Statutory Profile</h4>
+                        <h4 style="margin: 0; font-size: 0.98rem; font-weight: 700; letter-spacing: -0.01em; color: #ffffff;">ESIC &amp; Medical Insurance Statutory Profile</h4>
                         <p style="margin: 2px 0 0 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.85);">• 18-Column Schema &amp; Decentro IP Verification Gate</p>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
-                    <span id="esicIpStatusHeaderBadge" style="padding: 4px 10px; border-radius: 9999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; background: ${ipBadge.bg}; color: ${ipBadge.color}; border: 1px solid ${ipBadge.border}; display: inline-flex; align-items: center; gap: 4px;">
+                    <span id="esicIpStatusHeaderBadge" style="padding: 4px 10px; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; text-transform: none; background: ${ipBadge.bg}; color: ${ipBadge.color}; border: 1px solid ${ipBadge.border}; display: inline-flex; align-items: center; gap: 4px;">
                         <i data-lucide="${ipBadge.icon || 'check-circle'}" style="width: 12px; height: 12px;"></i>
                         <span id="esicIpStatusHeaderText">Status: ${ipBadge.label}</span>
                     </span>
-                    <button type="button" id="btnVerifyDecentroEsic" class="btn" style="background: var(--k-surface); color: var(--k-info-text); font-size: 0.76rem; font-weight: 800; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.2s ease;">
+                    <button type="button" id="btnVerifyDecentroEsic" class="btn" style="background: var(--k-surface); color: var(--k-info-text); font-size: 0.76rem; font-weight: 700; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.2s ease;">
                         <i data-lucide="refresh-cw" id="esicVerifyIcon" style="width: 13px; height: 13px;"></i>
                         <span id="esicVerifyBtnText">Verify via Decentro/ESIC</span>
                     </button>
@@ -100,7 +100,7 @@
             <div style="padding: 1.25rem;">
                 <!-- Live Status Pills Matrix (PRD Section 13) -->
                 <div style="margin-bottom: 1.25rem;">
-                    <div style="font-size: 0.72rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                    <div style="font-size: 0.72rem; font-weight: 700; color: var(--k-text-2); text-transform: none; letter-spacing: normal; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
                         <i data-lucide="activity" style="width: 14px; height: 14px; color: var(--k-info-text);"></i>
                         Live Statutory Status &amp; Dependent Pills
                     </div>
@@ -108,7 +108,7 @@
                         <!-- Insured Person Status Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">IP Status</span>
-                            <span id="pillIpStatus" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800; color: ${ipBadge.color}; background: ${ipBadge.bg}; border: 1px solid ${ipBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillIpStatus" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; color: ${ipBadge.color}; background: ${ipBadge.bg}; border: 1px solid ${ipBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 <i data-lucide="${ipBadge.icon || 'check-circle'}" style="width: 11px; height: 11px;"></i>
                                 <span id="textIpStatus">${ipBadge.label}</span>
                             </span>
@@ -117,7 +117,7 @@
                         <!-- Aadhaar Seeding Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">Aadhaar Seeding</span>
-                            <span id="pillAadhaarSeeding" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800; color: ${aadhaarBadge.color}; background: ${aadhaarBadge.bg}; border: 1px solid ${aadhaarBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillAadhaarSeeding" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; color: ${aadhaarBadge.color}; background: ${aadhaarBadge.bg}; border: 1px solid ${aadhaarBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 <i data-lucide="${aadhaarBadge.icon || 'shield-check'}" style="width: 11px; height: 11px;"></i>
                                 <span id="textAadhaarSeeding">${aadhaarBadge.label}</span>
                             </span>
@@ -126,7 +126,7 @@
                         <!-- Family/Dependent Details Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">Family/Dependents</span>
-                            <span id="pillFamilyDetails" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800; color: ${familyBadge.color}; background: ${familyBadge.bg}; border: 1px solid ${familyBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillFamilyDetails" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; color: ${familyBadge.color}; background: ${familyBadge.bg}; border: 1px solid ${familyBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 <i data-lucide="${familyBadge.icon || 'users'}" style="width: 11px; height: 11px;"></i>
                                 <span id="textFamilyDetails">${familyBadge.label}</span>
                             </span>
@@ -135,7 +135,7 @@
                         <!-- Verification Status Pill -->
                         <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;">
                             <span style="font-size: 0.68rem; color: var(--k-muted); font-weight: 700;">Decentro IP Auth</span>
-                            <span id="pillIpVerification" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800; color: ${verifyBadge.color}; background: ${verifyBadge.bg}; border: 1px solid ${verifyBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
+                            <span id="pillIpVerification" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; color: ${verifyBadge.color}; background: ${verifyBadge.bg}; border: 1px solid ${verifyBadge.border}; padding: 2px 8px; border-radius: 6px; width: fit-content;">
                                 <i data-lucide="${verifyBadge.icon || 'check-circle'}" style="width: 11px; height: 11px;"></i>
                                 <span id="textIpVerification">${verifyBadge.label}</span>
                             </span>
@@ -146,42 +146,42 @@
                 <!-- Detailed Attributes Grid (All 18 Attributes Visualized) -->
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; background: var(--k-subtle); padding: 14px; border-radius: 12px; border: 1px solid var(--k-border); margin-bottom: 1.25rem;">
                     <div>
-                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">Insured Person (IP) Number</div>
-                        <div id="esicDisplayIpNumber" style="font-size: 0.95rem; font-weight: 800; color: var(--k-info-text); font-family: monospace; margin-top: 2px;">
+                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: none;">Insured Person (IP) Number</div>
+                        <div id="esicDisplayIpNumber" style="font-size: 0.95rem; font-weight: 700; color: var(--k-info-text); font-family: monospace; margin-top: 2px;">
                             ${escapeHtml(ipNumber)}
                         </div>
                     </div>
 
                     <div>
-                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">ESIC Employer Code (17 Digits)</div>
+                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: none;">ESIC Employer Code (17 Digits)</div>
                         <div style="font-size: 0.88rem; font-weight: 700; color: var(--k-text); font-family: monospace; margin-top: 2px;">
                             ${escapeHtml(employerCode)}
                         </div>
                     </div>
 
                     <div>
-                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">Medical Dispensary / Clinic</div>
+                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: none;">Medical Dispensary / Clinic</div>
                         <div id="esicDisplayDispensary" style="font-size: 0.86rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">
                             ${escapeHtml(dispensary)}
                         </div>
                     </div>
 
                     <div>
-                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">Contribution State Jurisdiction</div>
+                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: none;">Contribution State Jurisdiction</div>
                         <div id="esicDisplayState" style="font-size: 0.86rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">
                             ${escapeHtml(state)}
                         </div>
                     </div>
 
                     <div>
-                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">Date of ESIC Joining / Exit</div>
+                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: none;">Date of ESIC Joining / Exit</div>
                         <div style="font-size: 0.84rem; font-weight: 600; color: var(--k-text-2); margin-top: 2px;">
                             ${escapeHtml(esicDoj)} &nbsp;→&nbsp; <span style="color: ${esicDoe === 'Active / Covered' ? 'var(--k-success-text)' : 'var(--k-danger-text)'}">${escapeHtml(esicDoe)}</span>
                         </div>
                     </div>
 
                     <div>
-                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: uppercase;">Official Source &amp; Reference</div>
+                        <div style="font-size: 0.7rem; color: var(--k-muted); font-weight: 700; text-transform: none;">Official Source &amp; Reference</div>
                         <div style="font-size: 0.84rem; font-weight: 600; color: var(--k-text-2); margin-top: 2px;">
                             <span id="esicDisplaySource">${escapeHtml(source)}</span> &bull; <span id="esicDisplayRef" style="font-family: monospace; font-size: 0.76rem;">${escapeHtml(refNo)}</span>
                         </div>
@@ -191,7 +191,7 @@
                 <!-- Statutory Wage Ceiling & Contribution Math Box (PRD §§ 4 & 11) -->
                 <div style="background: var(--k-success-soft); border: 1px dashed var(--k-success-border); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 0.74rem; font-weight: 800; color: var(--k-success-text); display: flex; align-items: center; gap: 6px;">
+                        <span style="font-size: 0.74rem; font-weight: 700; color: var(--k-success-text); display: flex; align-items: center; gap: 6px;">
                             <i data-lucide="calculator" style="width: 14px; height: 14px; color: var(--k-success-text);"></i>
                             Statutory Ceiling &amp; Prorated Contribution Ledger
                         </span>

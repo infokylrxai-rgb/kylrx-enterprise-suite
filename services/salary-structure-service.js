@@ -436,7 +436,7 @@
                                 <i data-lucide="layers" style="width: 22px; height: 22px;"></i>
                             </div>
                             <div>
-                                <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--k-text); margin: 0;">Salary Structure &amp; Compensation Console</h2>
+                                <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--k-text); margin: 0;">Salary Structure &amp; Compensation Console</h2>
                                 <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
                                     Cloud Firestore: <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; color: var(--k-accent-text); font-weight: 700;">organizations/{orgId}/salary_structures/{employeeId}_v_{effectiveDate}</code>
                                 </p>
@@ -448,19 +448,19 @@
                 <!-- Compensation Architecture Banner -->
                 <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Specs</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Specs</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">9 Strict Attributes</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Formula Evaluation</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Formula Evaluation</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-success-text); margin-top: 2px;">FLAT &amp; Referenced (e.g. BASIC)</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Revision Versioning</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Revision Versioning</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-violet-text); margin-top: 2px;">Timeline: {emp}_v_{date}</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Payroll Linkage</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Payroll Linkage</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-accent-text); margin-top: 2px;">Decoupled Payout Dispatch</p>
                     </div>
                 </div>
@@ -470,14 +470,14 @@
                     <table class="preview-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.82rem;">
                         <thead style="background: var(--k-subtle); position: sticky; top: 0; z-index: 2;">
                             <tr style="border-bottom: 1px solid var(--border);">
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2);">Revision ID</th>
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2);">Employee</th>
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2);">Effective Date</th>
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2);">Structure Code</th>
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2);">Components</th>
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2);">Monthly Gross</th>
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2);">Annual CTC</th>
-                                <th style="padding: 12px 14px; font-weight: 800; color: var(--k-text-2); text-align: center;">Status</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2);">Revision ID</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2);">Employee</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2);">Effective Date</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2);">Structure Code</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2);">Components</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2);">Monthly Gross</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2);">Annual CTC</th>
+                                <th style="padding: 12px 14px; font-weight: 700; color: var(--k-text-2); text-align: center;">Status</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -495,29 +495,29 @@
                                         <td style="padding: 12px 14px; font-family: monospace; font-weight: 700; color: var(--k-accent-text);">
                                             ${s.id}
                                         </td>
-                                        <td style="padding: 12px 14px; font-weight: 800; color: var(--k-text);">
+                                        <td style="padding: 12px 14px; font-weight: 700; color: var(--k-text);">
                                             ${s.employeeId}
                                         </td>
                                         <td style="padding: 12px 14px; font-size: 0.78rem; color: var(--k-text-2);">
                                             ${s.effectiveFrom}
                                         </td>
                                         <td style="padding: 12px 14px;">
-                                            <span style="font-size: 0.72rem; font-weight: 800; background: var(--k-violet-soft); color: var(--k-violet-text); padding: 2px 8px; border-radius: 6px;">
+                                            <span style="font-size: 0.72rem; font-weight: 700; background: var(--k-violet-soft); color: var(--k-violet-text); padding: 2px 8px; border-radius: 6px;">
                                                 ${s.salaryStructureCode}
                                             </span>
                                         </td>
                                         <td style="padding: 12px 14px; max-width: 280px;">
                                             ${compBadges}
                                         </td>
-                                        <td style="padding: 12px 14px; font-weight: 800; color: var(--k-success-text); font-size: 0.85rem;">
+                                        <td style="padding: 12px 14px; font-weight: 700; color: var(--k-success-text); font-size: 0.85rem;">
                                             ₹${(s.grossMonthly || 0).toLocaleString('en-IN')}
                                         </td>
-                                        <td style="padding: 12px 14px; font-weight: 800; color: var(--k-text); font-size: 0.85rem;">
+                                        <td style="padding: 12px 14px; font-weight: 700; color: var(--k-text); font-size: 0.85rem;">
                                             ₹${(s.annualCTC || 0).toLocaleString('en-IN')}
                                         </td>
                                         <td style="padding: 12px 14px; text-align: center;">
                                             ${s.isActive
-                                                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 800; padding: 2px 8px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-success-border);">Active</span>`
+                                                ? `<span style="color: var(--k-success-text); background: var(--k-success-soft); font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-size: 0.7rem; border: 1px solid var(--k-success-border);">Active</span>`
                                                 : `<span style="color: var(--k-muted); background: var(--k-subtle); font-weight: 600; padding: 2px 8px; border-radius: 9999px; font-size: 0.7rem;">Archived</span>`
                                             }
                                         </td>

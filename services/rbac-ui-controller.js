@@ -61,7 +61,7 @@
         const val = String(permission || 'None').toUpperCase();
         switch (val) {
             case 'FULL':
-                return 'background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); font-weight: 800;';
+                return 'background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); font-weight: 700;';
             case 'EDIT':
                 return 'background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border); font-weight: 700;';
             case 'APPROVE':
@@ -102,7 +102,7 @@
                             <i data-lucide="shield-check" style="width: 26px; height: 26px;"></i>
                         </div>
                         <div>
-                            <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;">RBAC &amp; Permission Overrides Console</h2>
+                            <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0;">RBAC &amp; Permission Overrides Console</h2>
                             <p style="font-size: 0.8rem; color: var(--text-muted); margin: 3px 0 0 0;">
                                 Hybrid Role-Based Access Control and Employee Privilege Overrides
                             </p>
@@ -118,20 +118,20 @@
                 <!-- Summary Cards -->
                 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
                     <div style="background: var(--k-accent-soft); border: 1px solid var(--k-accent-border); border-radius: 14px; padding: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-accent-text); text-transform: uppercase;">Standard Roles</span>
-                        <p style="font-size: 1.4rem; font-weight: 800; color: var(--k-accent-text); margin: 4px 0 0 0;" id="statTotalRoles">${roles.length}</p>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-accent-text); text-transform: none;">Standard Roles</span>
+                        <p style="font-size: 1.4rem; font-weight: 700; color: var(--k-accent-text); margin: 4px 0 0 0;" id="statTotalRoles">${roles.length}</p>
                     </div>
                     <div style="background: var(--k-danger-soft); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: #9d174d; text-transform: uppercase;">Active Overrides</span>
-                        <p style="font-size: 1.4rem; font-weight: 800; color: var(--k-danger-text); margin: 4px 0 0 0;" id="statTotalOverrides">${overrides.length}</p>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: #9d174d; text-transform: none;">Active Overrides</span>
+                        <p style="font-size: 1.4rem; font-weight: 700; color: var(--k-danger-text); margin: 4px 0 0 0;" id="statTotalOverrides">${overrides.length}</p>
                     </div>
                     <div style="background: var(--k-success-soft); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-success-text); text-transform: uppercase;">Super Admin Lock</span>
-                        <p style="font-size: 1.4rem; font-weight: 800; color: var(--k-success-text); margin: 4px 0 0 0;">Active (Immutable)</p>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-success-text); text-transform: none;">Super Admin Lock</span>
+                        <p style="font-size: 1.4rem; font-weight: 700; color: var(--k-success-text); margin: 4px 0 0 0;">Active (Immutable)</p>
                     </div>
                     <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-violet-text); text-transform: uppercase;">Governed Modules</span>
-                        <p style="font-size: 1.4rem; font-weight: 800; color: var(--k-violet-text); margin: 4px 0 0 0;">8 Modules</p>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-violet-text); text-transform: none;">Governed Modules</span>
+                        <p style="font-size: 1.4rem; font-weight: 700; color: var(--k-violet-text); margin: 4px 0 0 0;">8 Modules</p>
                     </div>
                 </div>
 
@@ -149,7 +149,7 @@
                 <div id="viewSystemRoles" style="display: block;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 8px;">
                         <div>
-                            <h3 style="font-size: 1rem; font-weight: 800; margin: 0; color: var(--k-text);">Standard System Roles</h3>
+                            <h3 style="font-size: 1rem; font-weight: 700; margin: 0; color: var(--k-text);">Standard System Roles</h3>
                             <p style="font-size: 0.75rem; color: var(--text-muted); margin: 2px 0 0 0;">Default base profiles defining organizational scope and core module entitlements.</p>
                         </div>
                         <button type="button" class="btn btn-primary" id="btnAddNewRole" style="padding: 8px 16px; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px;">
@@ -161,12 +161,12 @@
                         <table style="width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left;">
                             <thead>
                                 <tr style="background: var(--k-subtle); border-bottom: 1px solid var(--border);">
-                                    <th style="padding: 12px 14px; font-weight: 800;">Role Code</th>
-                                    <th style="padding: 12px 14px; font-weight: 800;">Role Title</th>
-                                    <th style="padding: 12px 14px; font-weight: 800;">Scope</th>
-                                    ${MODULE_COLUMNS.map(col => `<th style="padding: 12px 10px; font-weight: 800; text-align: center;">${col.label}</th>`).join('')}
-                                    <th style="padding: 12px 14px; font-weight: 800; text-align: center;">Status</th>
-                                    <th style="padding: 12px 14px; font-weight: 800; text-align: right;">Action</th>
+                                    <th style="padding: 12px 14px; font-weight: 700;">Role Code</th>
+                                    <th style="padding: 12px 14px; font-weight: 700;">Role Title</th>
+                                    <th style="padding: 12px 14px; font-weight: 700;">Scope</th>
+                                    ${MODULE_COLUMNS.map(col => `<th style="padding: 12px 10px; font-weight: 700; text-align: center;">${col.label}</th>`).join('')}
+                                    <th style="padding: 12px 14px; font-weight: 700; text-align: center;">Status</th>
+                                    <th style="padding: 12px 14px; font-weight: 700; text-align: right;">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="tbodySystemRoles">
@@ -180,7 +180,7 @@
                 <div id="viewUserOverrides" style="display: none;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 8px;">
                         <div>
-                            <h3 style="font-size: 1rem; font-weight: 800; margin: 0; color: var(--k-text);">Employee-Specific Permission Overrides</h3>
+                            <h3 style="font-size: 1rem; font-weight: 700; margin: 0; color: var(--k-text);">Employee-Specific Permission Overrides</h3>
                             <p style="font-size: 0.75rem; color: var(--text-muted); margin: 2px 0 0 0;">
                                 Direct grant of elevated privileges to specific employees without changing their formal job title.
                             </p>
@@ -208,12 +208,12 @@
                         <table style="width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left;">
                             <thead>
                                 <tr style="background: var(--k-subtle); border-bottom: 1px solid var(--border);">
-                                    <th style="padding: 12px 14px; font-weight: 800;">Employee ID</th>
-                                    <th style="padding: 12px 14px; font-weight: 800;">Target Name / Title</th>
-                                    <th style="padding: 12px 14px; font-weight: 800;">Scope</th>
-                                    ${MODULE_COLUMNS.map(col => `<th style="padding: 12px 10px; font-weight: 800; text-align: center;">${col.label}</th>`).join('')}
-                                    <th style="padding: 12px 14px; font-weight: 800; text-align: center;">Status</th>
-                                    <th style="padding: 12px 14px; font-weight: 800; text-align: right;">Action</th>
+                                    <th style="padding: 12px 14px; font-weight: 700;">Employee ID</th>
+                                    <th style="padding: 12px 14px; font-weight: 700;">Target Name / Title</th>
+                                    <th style="padding: 12px 14px; font-weight: 700;">Scope</th>
+                                    ${MODULE_COLUMNS.map(col => `<th style="padding: 12px 10px; font-weight: 700; text-align: center;">${col.label}</th>`).join('')}
+                                    <th style="padding: 12px 14px; font-weight: 700; text-align: center;">Status</th>
+                                    <th style="padding: 12px 14px; font-weight: 700; text-align: right;">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="tbodyUserOverrides">
@@ -230,7 +230,7 @@
                     <button type="button" id="btnRbacModalClose" style="position: absolute; right: 20px; top: 20px; background: none; border: none; font-size: 1.25rem; color: var(--text-muted); cursor: pointer;">
                         <i data-lucide="x"></i>
                     </button>
-                    <h3 id="rbacModalTitle" style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--k-text);">Configure Permission Profile</h3>
+                    <h3 id="rbacModalTitle" style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--k-text);">Configure Permission Profile</h3>
                     <p id="rbacModalSubtitle" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem;">Set modular authorizations and access boundary.</p>
 
                     <form id="rbacModalForm">
@@ -239,7 +239,7 @@
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                             <div>
                                 <label style="font-size: 0.78rem; font-weight: 700; color: var(--k-text-2); display: block; margin-bottom: 4px;" id="modalCodeLabel">Role Code *</label>
-                                <input type="text" id="modalCodeInput" required style="width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase;">
+                                <input type="text" id="modalCodeInput" required style="width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.85rem; font-family: monospace; text-transform: none;">
                             </div>
                             <div>
                                 <label style="font-size: 0.78rem; font-weight: 700; color: var(--k-text-2); display: block; margin-bottom: 4px;">Display Title *</label>
@@ -272,7 +272,7 @@
                             <textarea id="modalDescInput" rows="2" style="width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.85rem;" placeholder="Scope and authorization notes..."></textarea>
                         </div>
 
-                        <h4 style="font-size: 0.85rem; font-weight: 800; color: var(--k-text); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                        <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--k-text); margin-bottom: 0.75rem; text-transform: none; letter-spacing: normal;">
                             Module Capabilities Matrix
                         </h4>
 
@@ -320,9 +320,9 @@
             const isSuper = role.roleCode === 'ROLE_SUPER_ADMIN' || role.isImmutable;
             return `
                 <tr style="border-bottom: 1px solid var(--border);">
-                    <td style="padding: 10px 14px; font-weight: 800; font-family: monospace;">
+                    <td style="padding: 10px 14px; font-weight: 700; font-family: monospace;">
                         ${role.roleCode}
-                        ${isSuper ? '<span style="font-size: 0.65rem; background: var(--k-danger-soft); color: var(--k-danger-text); padding: 2px 6px; border-radius: 6px; margin-left: 6px; font-weight: 800;">LOCKED</span>' : ''}
+                        ${isSuper ? '<span style="font-size: 0.65rem; background: var(--k-danger-soft); color: var(--k-danger-text); padding: 2px 6px; border-radius: 6px; margin-left: 6px; font-weight: 700;">LOCKED</span>' : ''}
                     </td>
                     <td style="padding: 10px 14px; font-weight: 600;">${role.roleName}</td>
                     <td style="padding: 10px 14px;">
@@ -367,7 +367,7 @@
             const empName = ov.roleName || `Override for ${empId}`;
             return `
                 <tr style="border-bottom: 1px solid var(--border);">
-                    <td style="padding: 10px 14px; font-weight: 800; font-family: monospace; color: var(--k-danger-text);">${empId}</td>
+                    <td style="padding: 10px 14px; font-weight: 700; font-family: monospace; color: var(--k-danger-text);">${empId}</td>
                     <td style="padding: 10px 14px; font-weight: 600;">${empName}</td>
                     <td style="padding: 10px 14px;">
                         <span style="font-size: 0.72rem; padding: 3px 8px; border-radius: 8px; background: var(--k-danger-soft); color: #9d174d; font-weight: 700;">

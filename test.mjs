@@ -306,7 +306,7 @@
             const scores = users.map(u => Number(u.aiProductivityScore) || 0).filter(s => s > 0);
             if (scores.length === 0) {
                 box.innerHTML = `
-                    <div style="font-size: 3.5rem; font-weight: 800; color: var(--text-muted);">--</div>
+                    <div style="font-size: 3.5rem; font-weight: 700; color: var(--text-muted);">--</div>
                     <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">Awaiting Telemetry</div>
                 `;
                 return;
@@ -317,7 +317,7 @@
             const color = avg > 70 ? 'var(--success)' : (avg > 40 ? 'var(--primary)' : 'var(--danger)');
 
             box.innerHTML = `
-                <div style="font-size: 3.5rem; font-weight: 800; color: ${color};">${avg}%</div>
+                <div style="font-size: 3.5rem; font-weight: 700; color: ${color};">${avg}%</div>
                 <div style="font-size: 0.8rem; font-weight: 700; color: ${color};">${trend} Efficiency</div>
             `;
         }
@@ -725,7 +725,7 @@
                         <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--primary);"></div>
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <div>
-                                <h4 style="font-weight: 800; font-size: 0.9rem; text-transform: capitalize;">${t.name}</h4>
+                                <h4 style="font-weight: 700; font-size: 0.9rem; text-transform: capitalize;">${t.name}</h4>
                                 <p style="font-size: 0.7rem; color: var(--text-muted);">${t.memberCount || 0} Operators • ${t.leader ? 1 : (t.leaders?.length || 0)} Leaders</p>
                             </div>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted); flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg>
@@ -754,21 +754,21 @@
                 <div style="display: flex; flex-direction: column; gap: 1rem; max-height: 500px; overflow-y: auto; padding-right: 10px;">
                     <div style="background: rgba(59, 130, 246, 0.05); padding: 12px; border-radius: 12px; border: 1px solid var(--primary); display: flex; align-items: center; gap: 10px;">
                         <i data-lucide="lock" style="width: 16px; color: var(--primary);"></i>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--primary); text-transform: uppercase;">Secure Unit Initialization</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--primary); text-transform: none;">Secure Unit Initialization</span>
                     </div>
                     
                     <div>
-                        <label style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Mission Parameters (Team Name)</label>
+                        <label style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Mission Parameters (Team Name)</label>
                         <input type="text" id="newTeamName" placeholder="e.g. Threat Response Unit" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); outline: none; margin-top: 4px;">
                     </div>
                     
                     <div>
-                        <label style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Operational Goals</label>
+                        <label style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Operational Goals</label>
                         <textarea id="newTeamGoal" placeholder="Define the mission objective..." style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); outline: none; margin-top: 4px; height: 80px;"></textarea>
                     </div>
                     
                     <div>
-                        <label style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Team Leader Assignment</label>
+                        <label style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Team Leader Assignment</label>
                         <div style="position: relative; margin-top: 8px; margin-bottom: 8px;">
                             <select id="newTeamLeaderSelect" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); outline: none; font-family: inherit; font-size: 0.8rem;">
                                 <option value="">-- Assign Team Leader (Optional) --</option>
@@ -782,7 +782,7 @@
                     </div>
 
                     <div>
-                        <label style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Operator Assignment</label>
+                        <label style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Operator Assignment</label>
                         <div style="position: relative; margin-top: 8px;">
                             <select id="initialMemberSelect" multiple style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); outline: none; height: 180px; font-family: inherit; font-size: 0.8rem;">
                                 ${deptUsers.length > 0 ? deptUsers.map(u => `
@@ -794,7 +794,7 @@
                         </div>
                     </div>
 
-                    <button onclick="saveTeam()" style="background: var(--primary); color: white; border: none; border-radius: 12px; padding: 14px; font-weight: 800; cursor: pointer; position: sticky; bottom: 0; box-shadow: 0 -4px 12px rgba(0,0,0,0.05);">Deploy Team</button>
+                    <button onclick="saveTeam()" style="background: var(--primary); color: white; border: none; border-radius: 12px; padding: 14px; font-weight: 700; cursor: pointer; position: sticky; bottom: 0; box-shadow: 0 -4px 12px rgba(0,0,0,0.05);">Deploy Team</button>
                 </div>
             `;
             lucide.createIcons();
@@ -838,7 +838,7 @@
                     subManager: null
                 });
                 loadTeams();
-                document.getElementById('teamEditor').innerHTML = '<div style="height: 100%; display: flex; align-items: center; justify-content: center; color: var(--success); font-weight: 800; text-align: center;">Mission parameters successfully deployed.</div>';
+                document.getElementById('teamEditor').innerHTML = '<div style="height: 100%; display: flex; align-items: center; justify-content: center; color: var(--success); font-weight: 700; text-align: center;">Mission parameters successfully deployed.</div>';
             } catch (e) { console.error("Deployment failed:", e); }
         };
 
@@ -864,21 +864,21 @@
                     <div style="display: flex; flex-direction: column; gap: 1.5rem; animation: slideIn 0.3s ease-out;">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                             <div>
-                                <h3 style="font-weight: 800; font-size: 1.2rem; text-transform: capitalize;">${t.name}</h3>
+                                <h3 style="font-weight: 700; font-size: 1.2rem; text-transform: capitalize;">${t.name}</h3>
                                 <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">${t.goal || 'No objective defined.'}</p>
                             </div>
-                            <div style="background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 4px 10px; border-radius: 8px; font-size: 0.65rem; font-weight: 800;">ACTIVE UNIT</div>
+                            <div style="background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 4px 10px; border-radius: 8px; font-size: 0.65rem; font-weight: 700;">ACTIVE UNIT</div>
                         </div>
 
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                             <div class="role-box" onclick="openMemberPicker('${id}', 'leader')" style="background: var(--bg); border: 1px solid var(--border); padding: 16px; border-radius: 16px; cursor: pointer; transition: 0.2s;">
-                                <div style="font-size: 0.65rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Team Leader</div>
+                                <div style="font-size: 0.65rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Team Leader</div>
                                 <div style="font-weight: 700; font-size: 0.9rem; margin-top: 8px; color: ${t.leader ? 'var(--text)' : 'var(--text-muted)'};">
                                     ${t.leader ? t.leader.name : 'Assign Leader'}
                                 </div>
                             </div>
                             <div class="role-box" onclick="openMemberPicker('${id}', 'subManager')" style="background: var(--bg); border: 1px solid var(--border); padding: 16px; border-radius: 16px; cursor: pointer; transition: 0.2s;">
-                                <div style="font-size: 0.65rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Sub-Manager</div>
+                                <div style="font-size: 0.65rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Sub-Manager</div>
                                 <div style="font-weight: 700; font-size: 0.9rem; margin-top: 8px; color: ${t.subManager ? 'var(--text)' : 'var(--text-muted)'};">
                                     ${t.subManager ? t.subManager.name : 'Assign Support'}
                                 </div>
@@ -887,8 +887,8 @@
 
                         <div>
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                                <label style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Assigned Workforce</label>
-                                <button onclick="openMemberPicker('${id}', 'member')" style="background: none; border: none; color: var(--primary); font-size: 0.7rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                                <label style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Assigned Workforce</label>
+                                <button onclick="openMemberPicker('${id}', 'member')" style="background: none; border: none; color: var(--primary); font-size: 0.7rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px;">
                                     <i data-lucide="plus-circle" style="width: 14px;"></i> Add Operator
                                 </button>
                             </div>
@@ -896,7 +896,7 @@
                                 ${t.members && t.members.length > 0 ? t.members.map(m => `
                                     <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px;">
                                         <div style="display: flex; align-items: center; gap: 10px;">
-                                            <div style="width: 32px; height: 32px; border-radius: 10px; background: var(--border); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.75rem; color: var(--primary);">${m.name.charAt(0)}</div>
+                                            <div style="width: 32px; height: 32px; border-radius: 10px; background: var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem; color: var(--primary);">${m.name.charAt(0)}</div>
                                             <span style="font-size: 0.85rem; font-weight: 600;">${m.name}</span>
                                         </div>
                                         <button onclick="removeTeamMember('${id}', '${m.id}')" style="background: none; border: none; color: var(--danger); cursor: pointer; opacity: 0.6; transition: 0.2s;"><i data-lucide="x-circle" style="width: 18px;"></i></button>
@@ -905,7 +905,7 @@
                             </div>
                         </div>
 
-                        <button onclick="deleteTeam('${id}')" style="margin-top: 10px; background: rgba(239, 68, 68, 0.05); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.1); border-radius: 12px; padding: 14px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <button onclick="deleteTeam('${id}')" style="margin-top: 10px; background: rgba(239, 68, 68, 0.05); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.1); border-radius: 12px; padding: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
                             <i data-lucide="trash-2" style="width: 18px;"></i> Decommission Team
                         </button>
                     </div>
@@ -1039,7 +1039,7 @@
                             <span style="font-weight:700;">${r.employeeName || 'Team Member'}</span>
                             <span style="color:#64748b; font-size:0.75rem; margin-left:6px;">${(r.summary || 'No summary').substring(0, 40)}...</span>
                         </div>
-                        <span style="background:#fef3c7; color:#d97706; font-size:0.65rem; font-weight:800; padding:2px 7px; border-radius:6px; white-space:nowrap;">Pending</span>
+                        <span style="background:#fef3c7; color:#d97706; font-size:0.65rem; font-weight:700; padding:2px 7px; border-radius:6px; white-space:nowrap;">Pending</span>
                     </div>
                 `).join('');
                 if (window.lucide) lucide.createIcons();
@@ -1066,10 +1066,10 @@
                     <div id="mgr-eod-${r.id}" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:1.25rem;">
                         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
                             <div>
-                                <div style="font-weight:800; font-size:0.9rem;">${r.employeeName || 'Team Member'}</div>
+                                <div style="font-weight:700; font-size:0.9rem;">${r.employeeName || 'Team Member'}</div>
                                 <div style="font-size:0.72rem; color:#64748b; margin-top:2px;">${r.submittedAt ? new Date(r.submittedAt.seconds * 1000).toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}) : 'Time unknown'}</div>
                             </div>
-                            <span style="background:#fef3c7; color:#d97706; font-size:0.7rem; font-weight:800; padding:4px 10px; border-radius:100px;">Pending</span>
+                            <span style="background:#fef3c7; color:#d97706; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:100px;">Pending</span>
                         </div>
                         <p style="font-size:0.82rem; color:#475569; line-height:1.6; margin-bottom:1rem; background:white; padding:10px 12px; border-radius:10px; border:1px solid #e2e8f0;">${r.summary || r.tasks || 'No summary provided.'}</p>
                         <div style="display:flex; gap:8px; align-items:center;">

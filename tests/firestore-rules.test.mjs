@@ -28,6 +28,8 @@ const ctx = {
   mgr:      () => env.authenticatedContext('mgr_a', { orgId: 'orgA', role: 'Manager' }).firestore(),
   hr:       () => env.authenticatedContext('hr_a',  { orgId: 'orgA', role: 'HRMS' }).firestore(),
   emp:      () => env.authenticatedContext('emp_a', { orgId: 'orgA', role: 'Employee' }).firestore(),
+  emp2:     () => env.authenticatedContext('emp_a2', { orgId: 'orgA', role: 'Employee', email: 'two@a.test' }).firestore(),
+  aud:      () => env.authenticatedContext('aud_a', { orgId: 'orgA', role: 'auditor' }).firestore(),
   empB:     () => env.authenticatedContext('emp_b', { orgId: 'orgB', role: 'Employee' }).firestore(),
   ghost:    () => env.authenticatedContext('ghost').firestore(),                // signed in, no claims, no users doc
   legacy:   () => env.authenticatedContext('legacy').firestore(),               // users doc has no orgId/role
@@ -61,6 +63,12 @@ async function seed() {
     await set('organizations/orgA/business_units/bu1', { name: 'BU' });
     await set('organizations/orgA/employee_identity/emp_a', { orgId: 'orgA', employeeId: 'emp_a', aadhaarNumber: '234567890123' });
     await set('payroll_profiles/pp1', { orgId: 'orgA', employeeId: 'emp_a', ctc: 100 });
+    await set('users/emp_a2', { orgId: 'orgA', role: 'Employee', email: 'two@a.test', pan: 'ABCDE1234F' });
+    await set('users/aud_a', { orgId: 'orgA', role: 'auditor' });
+    await set('employees/emp_a', { orgId: 'orgA', name: 'A', linkedAuthUid: 'emp_a' });
+    await set('employees/emp_a/documents/d1', { name: 'pan.pdf' });
+    await set('organizations/orgA/employee_finance/emp_a', { employeeId: 'emp_a', banking: { accountNumber: '50100234567890' } });
+    await set('organizations/orgA/salary_structures/s1', { employeeId: 'emp_a', annualCtc: 1200000 });
     await set('organizations/orgA/config/admin_custom_apps', { customApps: [{ name: 'Datadog', url: 'https://app.datadoghq.com/' }] });
     await set('notifications/n1',        { orgId: 'orgA', title: 'Policy update', message: 'Read it', target: 'all', readBy: [], clearedBy: [] });
     await set('notifications/n_shared',  { orgId: 'orgA', title: 'Shared', target: 'all', readBy: ['mgr_a'], clearedBy: ['mgr_a'] });
@@ -119,8 +127,8 @@ describe('users', () => {
     await no(getDoc(doc(ctx.saB(), 'users/emp_a')));
   });
   it('employee reads own profile', () => ok(getDoc(doc(ctx.emp(), 'users/emp_a'))));
-  it('employee lists users of own org when the query filters orgId', () =>
-    ok(getDocs(query(collection(ctx.emp(), 'users'), where('orgId', '==', 'orgA')))));
+  it('employee cannot list the users of their org (DPDP: colleagues come from /api/directory)', () =>
+    no(getDocs(query(collection(ctx.emp(), 'users'), where('orgId', '==', 'orgA')))));
   it('unfiltered list of users is rejected (rules are not filters)', () =>
     no(getDocs(collection(ctx.emp(), 'users'))));
   it('SELF-CREATE cannot claim an arbitrary orgId (tenant takeover)', () =>
@@ -434,8 +442,42 @@ describe('employee_identity (retired full Aadhaar store)', () => {
   }
 });
 
-// Gaps found by this suite that need a product decision before changing; flip to no() once fixed
-describe('KNOWN GAPS (current behaviour, not yet restricted)', () => {
-  it('any same-org employee can overwrite payroll_profiles via the top-level catch-all', () =>
-    ok(updateDoc(doc(ctx.emp(), 'payroll_profiles/pp1'), { ctc: 999999 })));
+// DPDP data minimisation: colleagues cannot read each other's personal data
+describe('personal data is visible to the person, HR/admin and auditors only', () => {
+  it('an employee cannot read a colleague profile, employee record or documents', async () => {
+    await no(getDoc(doc(ctx.emp2(), 'users/emp_a')));
+    await no(getDoc(doc(ctx.emp2(), 'employees/emp_a')));
+    await no(getDoc(doc(ctx.emp2(), 'employees/emp_a/documents/d1')));
+  });
+  it('an employee cannot list the org users', () =>
+    no(getDocs(query(collection(ctx.emp2(), 'users'), where('orgId', '==', 'orgA')))));
+  it('an employee finds their own profile by the email in their token (login.js)', () =>
+    ok(getDocs(query(collection(ctx.emp2(), 'users'), where('email', '==', 'two@a.test')))));
+  it('an employee reads their own employee record and documents', async () => {
+    await ok(getDoc(doc(ctx.emp(), 'employees/emp_a')));
+    await ok(getDoc(doc(ctx.emp(), 'employees/emp_a/documents/d1')));
+  });
+  it('HR, managers and auditors read profiles in their org', async () => {
+    await ok(getDoc(doc(ctx.hr(), 'users/emp_a2')));
+    await ok(getDoc(doc(ctx.mgr(), 'users/emp_a2')));
+    await ok(getDoc(doc(ctx.aud(), 'users/emp_a2')));
+    await ok(getDocs(query(collection(ctx.hr(), 'users'), where('orgId', '==', 'orgA'))));
+  });
+  it('bank details and pay structures: own, HR/admin and auditor only', async () => {
+    for (const p of ['organizations/orgA/employee_finance/emp_a', 'organizations/orgA/salary_structures/s1', 'payroll_profiles/pp1']) {
+      await ok(getDoc(doc(ctx.emp(), p)));
+      await ok(getDoc(doc(ctx.hr(), p)));
+      await ok(getDoc(doc(ctx.saA(), p)));
+      await ok(getDoc(doc(ctx.aud(), p)));
+      await no(getDoc(doc(ctx.emp2(), p)));
+    }
+    await no(getDoc(doc(ctx.mgr(), 'organizations/orgA/employee_finance/emp_a')));
+  });
+  it('only HR/admin write bank details, pay structures and payroll profiles', async () => {
+    await no(updateDoc(doc(ctx.emp(), 'payroll_profiles/pp1'), { ctc: 999999 }));
+    await no(setDoc(doc(ctx.emp(), 'organizations/orgA/employee_finance/emp_a'), { x: 1 }, { merge: true }));
+    await no(setDoc(doc(ctx.mgr(), 'organizations/orgA/salary_structures/s1'), { x: 1 }, { merge: true }));
+    await ok(updateDoc(doc(ctx.hr(), 'payroll_profiles/pp1'), { ctc: 200 }));
+    await ok(setDoc(doc(ctx.hr(), 'organizations/orgA/employee_finance/emp_a'), { x: 1 }, { merge: true }));
+  });
 });

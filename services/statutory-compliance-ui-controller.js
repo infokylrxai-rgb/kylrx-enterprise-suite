@@ -82,7 +82,7 @@
                 <!-- Header & Action Bar -->
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                     <div>
-                        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--k-text); margin: 0 0 6px 0; display: flex; align-items: center; gap: 10px;">
+                        <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--k-text); margin: 0 0 6px 0; display: flex; align-items: center; gap: 10px;">
                             <i data-lucide="scale" style="color: var(--k-accent-text); width: 28px; height: 28px;"></i>
                             Statutory &amp; Compliance Rules Console
                         </h2>
@@ -107,37 +107,37 @@
                 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;">
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 18px; padding: 1.25rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                            <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Total Schemes</span>
+                            <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Total Schemes</span>
                             <span style="background: var(--k-accent-soft); color: var(--k-accent-text); width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center;"><i data-lucide="file-text" style="width: 16px;"></i></span>
                         </div>
-                        <h3 style="font-size: 1.8rem; font-weight: 800; color: var(--k-text); margin: 8px 0 0 0;">${allRules.length}</h3>
+                        <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--k-text); margin: 8px 0 0 0;">${allRules.length}</h3>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin: 4px 0 0 0;">All India &amp; State Schemes</p>
                     </div>
 
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 18px; padding: 1.25rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                            <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Mandated / Applicable</span>
+                            <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Mandated / Applicable</span>
                             <span style="background: var(--k-success-soft); color: var(--k-success-text); width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center;"><i data-lucide="check-circle-2" style="width: 16px;"></i></span>
                         </div>
-                        <h3 style="font-size: 1.8rem; font-weight: 800; color: var(--k-success-text); margin: 8px 0 0 0;">${applicableCount}</h3>
+                        <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--k-success-text); margin: 8px 0 0 0;">${applicableCount}</h3>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin: 4px 0 0 0;">Active for Payroll Ledger</p>
                     </div>
 
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 18px; padding: 1.25rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                            <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Jurisdictions</span>
+                            <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Jurisdictions</span>
                             <span style="background: var(--k-subtle); color: var(--k-violet-text); width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center;"><i data-lucide="map-pin" style="width: 16px;"></i></span>
                         </div>
-                        <h3 style="font-size: 1.8rem; font-weight: 800; color: var(--k-violet-text); margin: 8px 0 0 0;">${states.length}</h3>
+                        <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--k-violet-text); margin: 8px 0 0 0;">${states.length}</h3>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin: 4px 0 0 0;">States &amp; Central Coverage</p>
                     </div>
 
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 18px; padding: 1.25rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                            <span style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Compliance Alerts</span>
+                            <span style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Compliance Alerts</span>
                             <span style="background: var(--k-danger-soft); color: var(--k-danger-text); width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center;"><i data-lucide="bell" style="width: 16px;"></i></span>
                         </div>
-                        <h3 style="font-size: 1.8rem; font-weight: 800; color: ${alertsCount > 0 ? '#e11d48' : 'var(--k-muted)'}; margin: 8px 0 0 0;">${alertsCount}</h3>
+                        <h3 style="font-size: 1.8rem; font-weight: 700; color: ${alertsCount > 0 ? '#e11d48' : 'var(--k-muted)'}; margin: 8px 0 0 0;">${alertsCount}</h3>
                         <p style="font-size: 0.75rem; color: var(--k-muted); margin: 4px 0 0 0;">Pending Remittances</p>
                     </div>
                 </div>
@@ -172,15 +172,15 @@
                         <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
                             <thead>
                                 <tr style="background: var(--k-subtle); border-bottom: 1.5px solid var(--k-border);">
-                                    <th style="padding: 14px 18px; font-weight: 800; color: var(--k-text-2); font-size: 0.72rem; text-transform: uppercase;">Scheme</th>
-                                    <th style="padding: 14px 18px; font-weight: 800; color: var(--k-text-2); font-size: 0.72rem; text-transform: uppercase;">State</th>
-                                    <th style="padding: 14px 18px; font-weight: 800; color: var(--k-text-2); font-size: 0.72rem; text-transform: uppercase; text-align: center;">Applicable</th>
-                                    <th style="padding: 14px 18px; font-weight: 800; color: var(--k-text-2); font-size: 0.72rem; text-transform: uppercase;">Reg Number</th>
-                                    <th style="padding: 14px 18px; font-weight: 800; color: var(--k-text-2); font-size: 0.72rem; text-transform: uppercase;">Wage Ceiling / Rule</th>
-                                    <th style="padding: 14px 18px; font-weight: 800; color: var(--k-text-2); font-size: 0.72rem; text-transform: uppercase;">EE Share</th>
-                                    <th style="padding: 14px 18px; font-weight: 800; color: var(--k-text-2); font-size: 0.72rem; text-transform: uppercase;">ER Share</th>
-                                    <th style="padding: 14px 18px; font-weight: 800; color: var(--k-text-2); font-size: 0.72rem; text-transform: uppercase; text-align: center;">Due Day</th>
-                                    <th style="padding: 14px 18px; font-weight: 800; color: var(--k-text-2); font-size: 0.72rem; text-transform: uppercase; text-align: right;">Actions</th>
+                                    <th style="padding: 14px 18px; font-weight: 700; color: var(--k-text-2); font-size: 0.72rem; text-transform: none;">Scheme</th>
+                                    <th style="padding: 14px 18px; font-weight: 700; color: var(--k-text-2); font-size: 0.72rem; text-transform: none;">State</th>
+                                    <th style="padding: 14px 18px; font-weight: 700; color: var(--k-text-2); font-size: 0.72rem; text-transform: none; text-align: center;">Applicable</th>
+                                    <th style="padding: 14px 18px; font-weight: 700; color: var(--k-text-2); font-size: 0.72rem; text-transform: none;">Reg Number</th>
+                                    <th style="padding: 14px 18px; font-weight: 700; color: var(--k-text-2); font-size: 0.72rem; text-transform: none;">Wage Ceiling / Rule</th>
+                                    <th style="padding: 14px 18px; font-weight: 700; color: var(--k-text-2); font-size: 0.72rem; text-transform: none;">EE Share</th>
+                                    <th style="padding: 14px 18px; font-weight: 700; color: var(--k-text-2); font-size: 0.72rem; text-transform: none;">ER Share</th>
+                                    <th style="padding: 14px 18px; font-weight: 700; color: var(--k-text-2); font-size: 0.72rem; text-transform: none; text-align: center;">Due Day</th>
+                                    <th style="padding: 14px 18px; font-weight: 700; color: var(--k-text-2); font-size: 0.72rem; text-transform: none; text-align: right;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -215,11 +215,11 @@
         let dueBadge = `<span style="display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; background: var(--k-subtle); color: var(--k-text-2);">Day ${rule.dueDateDay}</span>`;
         if (rule.isApplicable && rule.isActive) {
             if (daysRemaining <= 2 && daysRemaining >= 0) {
-                dueBadge = `<span style="display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border);">Day ${rule.dueDateDay} (in ${daysRemaining}d)</span>`;
+                dueBadge = `<span style="display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border);">Day ${rule.dueDateDay} (in ${daysRemaining}d)</span>`;
             } else if (daysRemaining <= 5 && daysRemaining > 2) {
                 dueBadge = `<span style="display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; background: var(--k-warning-soft); color: var(--k-warning-text); border: 1px solid var(--k-warning-border);">Day ${rule.dueDateDay} (in ${daysRemaining}d)</span>`;
             } else if (daysRemaining < 0) {
-                dueBadge = `<span style="display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; background: var(--k-danger-soft); color: var(--k-danger-text);">Day ${rule.dueDateDay} (Overdue)</span>`;
+                dueBadge = `<span style="display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; background: var(--k-danger-soft); color: var(--k-danger-text);">Day ${rule.dueDateDay} (Overdue)</span>`;
             }
         }
 
@@ -233,7 +233,7 @@
         return `
             <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s ease;" onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background='white'">
                 <td style="padding: 14px 18px;">
-                    <div style="font-weight: 800; color: var(--k-text); font-size: 0.88rem;">${rule.complianceName}</div>
+                    <div style="font-weight: 700; color: var(--k-text); font-size: 0.88rem;">${rule.complianceName}</div>
                     <div style="font-family: monospace; font-size: 0.72rem; color: var(--k-muted); margin-top: 2px;">${rule.complianceCode}</div>
                 </td>
                 <td style="padding: 14px 18px;">
@@ -295,7 +295,7 @@
                         <i data-lucide="alert-triangle" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div>
-                        <h4 style="margin: 0 0 4px 0; font-size: 0.95rem; font-weight: 800; color: var(--k-warning-text);">
+                        <h4 style="margin: 0 0 4px 0; font-size: 0.95rem; font-weight: 700; color: var(--k-warning-text);">
                             Compliance Reminders Active (${activeAlerts.length} Remittance Deadlines Approaching)
                         </h4>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -375,7 +375,7 @@
                 <div style="background: var(--k-surface); width: 560px; max-width: 94%; border-radius: 24px; padding: 2rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); border: 1px solid var(--k-border); position: relative;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--k-border); padding-bottom: 1rem;">
                         <div>
-                            <h3 style="margin: 0; font-size: 1.25rem; font-weight: 800; color: var(--k-text);">
+                            <h3 style="margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--k-text);">
                                 ${isEdit ? `Edit Policy (${rule.complianceCode})` : 'New Statutory Compliance Policy'}
                             </h3>
                             <p style="margin: 2px 0 0 0; font-size: 0.8rem; color: var(--k-muted);">
@@ -390,56 +390,56 @@
                     <form id="statutoryRuleForm" onsubmit="window.KylrxStatutoryComplianceUIController.handleFormSubmit(event, ${isEdit ? `'${rule.complianceCode}'` : 'null'})">
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                             <div class="form-group">
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Compliance Code *</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Compliance Code *</label>
                                 <input type="text" id="modalComplianceCode" value="${rule ? rule.complianceCode : ''}" ${isEdit ? 'disabled' : ''} placeholder="e.g. COMP_PF" required style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.85rem; font-family: monospace; outline: none;">
                             </div>
                             <div class="form-group">
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">State / Jurisdiction *</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">State / Jurisdiction *</label>
                                 <input type="text" id="modalState" value="${rule ? rule.state : 'All India'}" placeholder="e.g. Karnataka or All India" required style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.85rem; outline: none;">
                             </div>
                         </div>
 
                         <div class="form-group" style="margin-bottom: 1rem;">
-                            <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Compliance Name / Title *</label>
+                            <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Compliance Name / Title *</label>
                             <input type="text" id="modalComplianceName" value="${rule ? rule.complianceName : ''}" placeholder="e.g. Employees Provident Fund" required style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.85rem; outline: none;">
                         </div>
 
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                             <div class="form-group">
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Applicable</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Applicable</label>
                                 <select id="modalApplicable" style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.85rem; outline: none; background: var(--k-surface);">
                                     <option value="true" ${!rule || rule.isApplicable ? 'selected' : ''}>Yes (Mandatory)</option>
                                     <option value="false" ${rule && !rule.isApplicable ? 'selected' : ''}>No (Exempt)</option>
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Registration Number</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Registration Number</label>
                                 <input type="text" id="modalRegistrationNumber" value="${rule ? rule.registrationNumber : ''}" placeholder="e.g. KN/BNG/0012345/000" style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.85rem; outline: none;">
                             </div>
                         </div>
 
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                             <div class="form-group">
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Effective From</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Effective From</label>
                                 <input type="date" id="modalEffectiveFrom" value="${rule ? (rule.effectiveFrom || '2026-01-01') : '2026-01-01'}" style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.85rem; outline: none;">
                             </div>
                             <div class="form-group">
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Wage Ceiling or Rule</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Wage Ceiling or Rule</label>
                                 <input type="text" id="modalWageCeiling" value="${rule ? rule.wageCeiling : 15000}" placeholder="e.g. 15000 or Slab Formula" style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.85rem; outline: none;">
                             </div>
                         </div>
 
                         <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
                             <div class="form-group">
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">EE Rate (%)</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">EE Rate (%)</label>
                                 <input type="number" step="0.01" id="modalEeRate" value="${rule ? rule.employeeContributionRate : 12}" required style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.85rem; outline: none;">
                             </div>
                             <div class="form-group">
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">ER Rate (%)</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">ER Rate (%)</label>
                                 <input type="number" step="0.01" id="modalErRate" value="${rule ? rule.employerContributionRate : 12}" required style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.85rem; outline: none;">
                             </div>
                             <div class="form-group">
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase;">Due Day (1-31)</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none;">Due Day (1-31)</label>
                                 <input type="number" min="1" max="31" id="modalDueDay" value="${rule ? rule.dueDateDay : 15}" required style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--k-border); border-radius: 10px; font-size: 0.85rem; outline: none;">
                             </div>
                         </div>
@@ -540,7 +540,7 @@
                 <div style="background: var(--k-surface); width: 680px; max-width: 94%; max-height: 85vh; overflow-y: auto; border-radius: 24px; padding: 2rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); border: 1px solid var(--k-border); position: relative;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--k-border); padding-bottom: 1rem;">
                         <div>
-                            <h3 style="margin: 0; font-size: 1.25rem; font-weight: 800; color: var(--k-text);">
+                            <h3 style="margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--k-text);">
                                 Regional Professional Tax &amp; LWF Slabs Matrix
                             </h3>
                             <p style="margin: 2px 0 0 0; font-size: 0.8rem; color: var(--k-muted);">
@@ -555,7 +555,7 @@
                     <!-- Karnataka PT Slabs Card -->
                     <div style="background: var(--k-subtle); border: 1.5px solid var(--k-border); border-radius: 16px; padding: 1.25rem; margin-bottom: 1.25rem;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                            <h4 style="margin: 0; font-size: 0.95rem; font-weight: 800; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
+                            <h4 style="margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
                                 <span style="background: var(--k-violet-soft); color: var(--k-violet-text); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem;">Karnataka</span>
                                 Professional Tax (PT)
                             </h4>
@@ -580,7 +580,7 @@
                     <!-- Maharashtra PT Slabs Card -->
                     <div style="background: var(--k-subtle); border: 1.5px solid var(--k-border); border-radius: 16px; padding: 1.25rem; margin-bottom: 1.25rem;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                            <h4 style="margin: 0; font-size: 0.95rem; font-weight: 800; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
+                            <h4 style="margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--k-text); display: flex; align-items: center; gap: 8px;">
                                 <span style="background: var(--k-info-soft); color: var(--k-info-text); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem;">Maharashtra</span>
                                 Professional Tax (PT)
                             </h4>
@@ -608,7 +608,7 @@
 
                     <!-- Labour Welfare Fund (LWF) Matrix Card -->
                     <div style="background: var(--k-subtle); border: 1.5px solid var(--k-border); border-radius: 16px; padding: 1.25rem; margin-bottom: 1.5rem;">
-                        <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 800; color: var(--k-text);">
+                        <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700; color: var(--k-text);">
                             Labour Welfare Fund (LWF) Provisions
                         </h4>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.8rem;">

@@ -86,7 +86,7 @@ body > main {
 
 .sidebar .logo-text {
     font-size: 1.25rem !important;
-    font-weight: 800 !important;
+    font-weight: 700 !important;
     letter-spacing: -0.5px !important;
     color: var(--k-text) !important;
     white-space: nowrap !important;
@@ -158,10 +158,10 @@ body > main {
 /* 4. SECTION LABELS */
 .sidebar .nav-label {
     font-size: 0.7rem !important;
-    font-weight: 800 !important;
+    font-weight: 700 !important;
     color: var(--k-muted) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.08em !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
     padding: 1rem 0.5rem 0.25rem !important;
     margin: 0 !important;
     line-height: 1 !important;

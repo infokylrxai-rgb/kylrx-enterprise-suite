@@ -70,12 +70,12 @@
             width: 100%; border-collapse: collapse; margin-top: 2rem;
         }
 
-        .doc-table th { text-align: left; padding: 1rem; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .doc-table th { text-align: left; padding: 1rem; color: var(--text-muted); font-size: 0.75rem; text-transform: none; letter-spacing: normal; }
         .doc-table td { padding: 1.25rem 1rem; border-top: 1px solid var(--border); font-size: 0.875rem; }
 
         .security-badge {
             background: var(--k-success-soft); color: var(--k-success-text); padding: 4px 10px; border-radius: 100px;
-            font-size: 0.7rem; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;
+            font-size: 0.7rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;
         }
 
         .archive-list {
@@ -111,7 +111,7 @@
             <div style="width: 64px; height: 64px; background: var(--k-accent-soft); color: var(--k-accent-text); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
                 <i data-lucide="send" size="32"></i>
             </div>
-            <h2 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--k-text);" id="disburseModalTitle">Confirm Disbursement</h2>
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--k-text);" id="disburseModalTitle">Confirm Disbursement</h2>
             <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 2rem; line-height: 1.6;" id="disburseModalDesc">...</p>
             <div style="display: flex; gap: 12px;">
                 <button class="btn btn-outline" style="flex: 1; padding: 14px; border-radius: 12px; justify-content: center;" onclick="document.getElementById('disburseModal').style.display='none'">Cancel</button>
@@ -126,7 +126,7 @@
             <div style="width: 64px; height: 64px; background: var(--k-danger-soft); color: var(--k-danger-text); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
                 <i data-lucide="alert-triangle" size="32"></i>
             </div>
-            <h2 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--k-text);">Missing Bank Details</h2>
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--k-text);">Missing Bank Details</h2>
             <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 2rem; line-height: 1.6;" id="exportConfirmModalDesc">...</p>
             <div style="display: flex; gap: 12px;">
                 <button class="btn btn-outline" style="flex: 1; padding: 14px; border-radius: 12px; justify-content: center;" onclick="document.getElementById('exportConfirmModal').style.display='none'">Cancel</button>
@@ -140,7 +140,7 @@
         <div style="background: var(--k-surface); padding: 2rem; border-radius: 24px; width: 90%; max-width: 600px; height: 80vh; display: flex; flex-direction: column; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--border);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-shrink: 0;">
                 <div>
-                    <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--k-text);" id="vaultModalTitle">Secure Document Vault</h2>
+                    <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--k-text);" id="vaultModalTitle">Secure Document Vault</h2>
                     <p style="color: var(--text-muted); font-size: 0.875rem;" id="vaultModalSubtitle">Viewing archived records</p>
                 </div>
                 <button onclick="document.getElementById('vaultModal').style.display='none'" style="background: none; border: none; cursor: pointer; color: var(--text-muted);"><i data-lucide="x" size="24"></i></button>
@@ -221,6 +221,7 @@
                 <div class="nav-item"><a href="admin-document-templates.html" class="nav-link"><i data-lucide="file-text"></i><span>Templates</span></a></div>
                 <div class="nav-item"><a href="admin-message.html" class="nav-link"><i data-lucide="mail"></i><span>Messages</span></a></div>
                 <div class="nav-item"><a href="admin-notifications.html" class="nav-link"><i data-lucide="bell"></i><span>Notifications</span></a></div>
+                <div class="nav-item"><a href="admin-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy (DPDP)</span></a></div>
 
                 <div class="nav-label">Build</div>
                 <div class="nav-item"><a href="admin-workflow-builder.html" class="nav-link"><i data-lucide="workflow"></i><span>Workflows</span></a></div>
@@ -287,29 +288,29 @@
                 <div class="doc-left">
                     <div class="doc-card">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <h3 style="font-weight: 800;">Batch Generation Command</h3>
+                            <h3 style="font-weight: 700;">Batch Generation Command</h3>
                             <div class="security-badge"><i data-lucide="shield" size="12"></i> AES-256 Encrypted</div>
                         </div>
                         
                         <div class="doc-category-grid">
                             <div class="category-item" onclick="filterDocsByType('Payslip')">
                                 <i data-lucide="file-spreadsheet" size="32"></i>
-                                <h4 style="font-size: 0.875rem; font-weight: 800;">Monthly Payslips</h4>
+                                <h4 style="font-size: 0.875rem; font-weight: 700;">Monthly Payslips</h4>
                                 <p style="font-size: 0.7rem; color: var(--text-muted);">Full-Time Employees</p>
                             </div>
                             <div class="category-item" onclick="filterDocsByType('Invoice')">
                                 <i data-lucide="receipt" size="32"></i>
-                                <h4 style="font-size: 0.875rem; font-weight: 800;">Service Invoices</h4>
+                                <h4 style="font-size: 0.875rem; font-weight: 700;">Service Invoices</h4>
                                 <p style="font-size: 0.7rem; color: var(--text-muted);">Interns & Consultants</p>
                             </div>
                             <div class="category-item" onclick="filterDocsByType('F&F Settlement')">
                                 <i data-lucide="award" size="32"></i>
-                                <h4 style="font-size: 0.875rem; font-weight: 800;">Experience Letters</h4>
+                                <h4 style="font-size: 0.875rem; font-weight: 700;">Experience Letters</h4>
                                 <p style="font-size: 0.7rem; color: var(--text-muted);">F&amp;F &amp; Settlements</p>
                             </div>
                             <div class="category-item" onclick="switchPayrollTab('disbursement')">
                                 <i data-lucide="trending-up" size="32"></i>
-                                <h4 style="font-size: 0.875rem; font-weight: 800;">Payroll Disbursement Hub</h4>
+                                <h4 style="font-size: 0.875rem; font-weight: 700;">Payroll Disbursement Hub</h4>
                                 <p style="font-size: 0.7rem; color: var(--text-muted);">Generate &amp; Export</p>
                             </div>
                         </div>
@@ -317,7 +318,7 @@
 
                     <div class="doc-card" style="margin-top: 2rem; border-color: #10b981;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                            <h3 style="font-weight: 800; color: var(--k-success-text);">1-Click Salary Disbursement</h3>
+                            <h3 style="font-weight: 700; color: var(--k-success-text);">1-Click Salary Disbursement</h3>
                             <div class="security-badge" style="background: var(--k-accent-soft); color: var(--k-accent-text);"><i data-lucide="lock" size="12"></i> Admin Controlled</div>
                         </div>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
@@ -344,7 +345,7 @@
                     </div>
 
                     <div class="doc-card" style="margin-top: 2rem;">
-                        <h3 style="font-weight: 800; margin-bottom: 1.5rem;">Recent Generations</h3>
+                        <h3 style="font-weight: 700; margin-bottom: 1.5rem;">Recent Generations</h3>
                         <table class="doc-table">
                             <thead>
                                 <tr>
@@ -384,22 +385,22 @@
 
                 <div class="doc-right">
                     <div class="ai-glass-card" style="background: var(--k-surface); border: 1px solid var(--border); padding: 1.5rem; cursor: pointer; transition: all 0.2s ease;" onclick="window.location.href='admin-dashboard-builder.html'" onmouseover="this.style.borderColor='var(--primary)'; this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='var(--border)'; this.style.transform='none';">
-                        <h3 style="font-weight: 800; margin-bottom: 1.5rem;">Payroll Distribution</h3>
+                        <h3 style="font-weight: 700; margin-bottom: 1.5rem;">Payroll Distribution</h3>
                         <canvas id="payrollChart" height="250"></canvas>
                         <div style="margin-top: 1.5rem; display: grid; gap: 10px;">
                             <div style="display: flex; justify-content: space-between; font-size: 0.875rem;">
                                 <span style="color: var(--text-muted);">Total Disbursed</span>
-                                <span id="totalDisbursed" style="font-weight: 800;">₹0.00</span>
+                                <span id="totalDisbursed" style="font-weight: 700;">₹0.00</span>
                             </div>
                             <div style="display: flex; justify-content: space-between; font-size: 0.875rem;">
                                 <span style="color: var(--text-muted);">Tax Deductions (TDS)</span>
-                                <span id="totalTDS" style="font-weight: 800; color: var(--k-danger-text);">₹0.00</span>
+                                <span id="totalTDS" style="font-weight: 700; color: var(--k-danger-text);">₹0.00</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="ai-glass-card" style="background: var(--k-surface); border: 1px solid var(--border); padding: 1.5rem; margin-top: 2rem;">
-                        <h3 style="font-weight: 800; margin-bottom: 1rem;">Automated Archives</h3>
+                        <h3 style="font-weight: 700; margin-bottom: 1rem;">Automated Archives</h3>
                         <div class="archive-list">
                             <div class="archive-item">
                                 <div><p style="font-weight: 700; font-size: 0.8rem;">September 2026</p><p style="font-size: 0.7rem; color: var(--text-muted);">842 Documents</p></div>
@@ -432,8 +433,8 @@
                                 <i data-lucide="layers" size="22"></i>
                             </div>
                             <div>
-                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Monthly Outflow</div>
-                                <div id="kpiTotalOutflow" style="font-size: 1.25rem; font-weight: 800; color: var(--text-main);">₹0.00</div>
+                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Total Monthly Outflow</div>
+                                <div id="kpiTotalOutflow" style="font-size: 1.25rem; font-weight: 700; color: var(--text-main);">₹0.00</div>
                             </div>
                         </div>
                         <div id="kpiTotalOutflowSub" style="margin-top: 8px; font-size: 0.7rem; color: var(--k-success-text); font-weight: 700;">Loading...</div>
@@ -444,8 +445,8 @@
                                 <i data-lucide="check-circle" size="22"></i>
                             </div>
                             <div>
-                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Disbursed (Settled)</div>
-                                <div id="kpiDisbursed" style="font-size: 1.25rem; font-weight: 800; color: var(--k-success-text);">₹0.00</div>
+                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Disbursed (Settled)</div>
+                                <div id="kpiDisbursed" style="font-size: 1.25rem; font-weight: 700; color: var(--k-success-text);">₹0.00</div>
                             </div>
                         </div>
                         <div id="kpiDisbursedSub" style="margin-top: 8px; font-size: 0.7rem; color: var(--k-success-text); font-weight: 700;">Loading...</div>
@@ -456,8 +457,8 @@
                                 <i data-lucide="clock" size="22"></i>
                             </div>
                             <div>
-                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Pending Authorization</div>
-                                <div id="kpiPending" style="font-size: 1.25rem; font-weight: 800; color: var(--k-warning-text);">₹0.00</div>
+                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Pending Authorization</div>
+                                <div id="kpiPending" style="font-size: 1.25rem; font-weight: 700; color: var(--k-warning-text);">₹0.00</div>
                             </div>
                         </div>
                         <div id="kpiPendingSub" style="margin-top: 8px; font-size: 0.7rem; color: var(--k-warning-text); font-weight: 700;">Loading...</div>
@@ -468,8 +469,8 @@
                                 <i data-lucide="shield-check" size="22"></i>
                             </div>
                             <div>
-                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Statutory Remittances</div>
-                                <div id="kpiStatutory" style="font-size: 1.25rem; font-weight: 800; color: var(--k-info-text);">₹0.00</div>
+                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Statutory Remittances</div>
+                                <div id="kpiStatutory" style="font-size: 1.25rem; font-weight: 700; color: var(--k-info-text);">₹0.00</div>
                             </div>
                         </div>
                         <div id="kpiStatutorySub" style="margin-top: 8px; font-size: 0.7rem; color: var(--k-info-text); font-weight: 700;">Loading...</div>
@@ -481,7 +482,7 @@
                     <div class="doc-card" style="border-color: #10b981;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
                             <div>
-                                <h3 style="font-weight: 800; color: var(--k-success-text); font-size: 1.125rem;">Super Admin 1-Click Salary Disbursement Hub</h3>
+                                <h3 style="font-weight: 700; color: var(--k-success-text); font-size: 1.125rem;">Super Admin 1-Click Salary Disbursement Hub</h3>
                                 <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Direct automated bank transfer execution without third-party redirects.</p>
                             </div>
                             <span class="badge" style="background: var(--k-success-soft); color: var(--k-success-text); font-weight: 700; padding: 6px 12px; border-radius: 8px;">
@@ -491,17 +492,17 @@
                         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
                             <div style="padding: 12px; background: var(--k-subtle); border-radius: 12px; border: 1px solid var(--border);">
                                 <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">PAYMENT GATEWAY</div>
-                                <div style="font-size: 1rem; font-weight: 800; color: var(--text-main); margin-top: 4px;">HDFC Direct Host-to-Host</div>
+                                <div style="font-size: 1rem; font-weight: 700; color: var(--text-main); margin-top: 4px;">HDFC Direct Host-to-Host</div>
                                 <div style="font-size: 0.7rem; color: var(--k-success-text); font-weight: 600;">API Ping: 18ms (Online)</div>
                             </div>
                             <div style="padding: 12px; background: var(--k-subtle); border-radius: 12px; border: 1px solid var(--border);">
                                 <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">TRANSFER RAILS</div>
-                                <div style="font-size: 1rem; font-weight: 800; color: var(--text-main); margin-top: 4px;">NEFT / RTGS / IMPS</div>
+                                <div style="font-size: 1rem; font-weight: 700; color: var(--text-main); margin-top: 4px;">NEFT / RTGS / IMPS</div>
                                 <div style="font-size: 0.7rem; color: var(--k-success-text); font-weight: 600;">Bank Format: RBI-Standard</div>
                             </div>
                             <div style="padding: 12px; background: var(--k-subtle); border-radius: 12px; border: 1px solid var(--border);">
                                 <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">AUDIT &amp; ENCRYPTION</div>
-                                <div style="font-size: 1rem; font-weight: 800; color: var(--text-main); margin-top: 4px;">AES-256 + HMAC-SHA</div>
+                                <div style="font-size: 1rem; font-weight: 700; color: var(--text-main); margin-top: 4px;">AES-256 + HMAC-SHA</div>
                                 <div style="font-size: 0.7rem; color: var(--k-success-text); font-weight: 600;">Multi-Sig Verified</div>
                             </div>
                         </div>
@@ -516,31 +517,31 @@
                     </div>
 
                     <div class="doc-card">
-                        <h3 style="font-weight: 800; margin-bottom: 1rem; font-size: 1rem;">Batch Stepper &amp; Signoff</h3>
+                        <h3 style="font-weight: 700; margin-bottom: 1rem; font-size: 1rem;">Batch Stepper &amp; Signoff</h3>
                         <div style="display: flex; flex-direction: column; gap: 12px;">
                             <div style="display: flex; align-items: center; gap: 10px;">
-                                <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--k-success); color: var(--k-on-success); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.75rem;">✓</div>
+                                <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--k-success); color: var(--k-on-success); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem;">✓</div>
                                 <div>
                                     <div style="font-size: 0.875rem; font-weight: 700;">1. Biometric Attendance Sync</div>
                                     <div style="font-size: 0.7rem; color: var(--text-muted);">92 of 92 Timesheets Approved</div>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 10px;">
-                                <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--k-success); color: var(--k-on-success); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.75rem;">✓</div>
+                                <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--k-success); color: var(--k-on-success); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem;">✓</div>
                                 <div>
                                     <div style="font-size: 0.875rem; font-weight: 700;">2. Bank Verification Check</div>
                                     <div style="font-size: 0.7rem; color: var(--text-muted);">Penny Drop &amp; IFSC Validated</div>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 10px;">
-                                <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--k-accent); color: var(--k-on-accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.75rem;">3</div>
+                                <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--k-accent); color: var(--k-on-accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem;">3</div>
                                 <div>
                                     <div style="font-size: 0.875rem; font-weight: 700; color: var(--k-accent-text);">3. Super Admin Signoff</div>
                                     <div style="font-size: 0.7rem; color: var(--text-muted);">Ready for Batch Trigger</div>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 10px;">
-                                <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--k-border); color: var(--k-muted); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.75rem;">4</div>
+                                <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--k-border); color: var(--k-muted); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem;">4</div>
                                 <div>
                                     <div style="font-size: 0.875rem; font-weight: 700; color: var(--k-muted);">4. Gateway Dispatch &amp; UTR</div>
                                     <div style="font-size: 0.7rem; color: var(--text-muted);">Instant UTR Settlement</div>
@@ -554,7 +555,7 @@
                 <div class="doc-card">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
                         <div>
-                            <h3 style="font-weight: 800; font-size: 1.125rem;">Disbursement Register &amp; Employee Ledger</h3>
+                            <h3 style="font-weight: 700; font-size: 1.125rem;">Disbursement Register &amp; Employee Ledger</h3>
                             <p style="font-size: 0.8rem; color: var(--text-muted);">Cycle: October 2026 • Verified Banking Channels</p>
                         </div>
                         <div style="display: flex; gap: 8px;">
@@ -594,8 +595,8 @@
                                 <i data-lucide="landmark" size="22"></i>
                             </div>
                             <div>
-                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">PF &amp; ECR Challan</div>
-                                <div id="kpiPF" style="font-size: 1.25rem; font-weight: 800; color: var(--k-accent-text);">—</div>
+                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">PF &amp; ECR Challan</div>
+                                <div id="kpiPF" style="font-size: 1.25rem; font-weight: 700; color: var(--k-accent-text);">—</div>
                             </div>
                         </div>
                         <div id="kpiPFSub" style="margin-top: 8px; font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">Loading...</div>
@@ -606,8 +607,8 @@
                                 <i data-lucide="shield-check" size="22"></i>
                             </div>
                             <div>
-                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">ESIC Contribution</div>
-                                <div id="kpiESIC" style="font-size: 1.25rem; font-weight: 800; color: var(--k-success-text);">—</div>
+                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">ESIC Contribution</div>
+                                <div id="kpiESIC" style="font-size: 1.25rem; font-weight: 700; color: var(--k-success-text);">—</div>
                             </div>
                         </div>
                         <div id="kpiESICSub" style="margin-top: 8px; font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">Loading...</div>
@@ -618,8 +619,8 @@
                                 <i data-lucide="file-check" size="22"></i>
                             </div>
                             <div>
-                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">PT &amp; TDS (24Q)</div>
-                                <div id="kpiPT" style="font-size: 1.25rem; font-weight: 800; color: var(--k-warning-text);">—</div>
+                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">PT &amp; TDS (24Q)</div>
+                                <div id="kpiPT" style="font-size: 1.25rem; font-weight: 700; color: var(--k-warning-text);">—</div>
                             </div>
                         </div>
                         <div id="kpiPTSub" style="margin-top: 8px; font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">Loading...</div>
@@ -630,8 +631,8 @@
                                 <i data-lucide="scale" size="22"></i>
                             </div>
                             <div>
-                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Gratuity &amp; NPS</div>
-                                <div id="kpiGratuity" style="font-size: 1.25rem; font-weight: 800; color: var(--k-violet-text);">—</div>
+                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Gratuity &amp; NPS</div>
+                                <div id="kpiGratuity" style="font-size: 1.25rem; font-weight: 700; color: var(--k-violet-text);">—</div>
                             </div>
                         </div>
                         <div id="kpiGratuitySub" style="margin-top: 8px; font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">Loading...</div>
@@ -642,7 +643,7 @@
                 <div class="doc-card" style="margin-bottom: 2rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; gap: 12px; flex-wrap: wrap;">
                         <div>
-                            <h3 style="font-weight: 800; font-size: 1.125rem;">Statutory Remittance &amp; Filing Hub</h3>
+                            <h3 style="font-weight: 700; font-size: 1.125rem;">Statutory Remittance &amp; Filing Hub</h3>
                             <p id="complianceRunInfo" style="font-size: 0.8rem; color: var(--text-muted);">From your statutory engine batches and finalized payroll runs.</p>
                         </div>
                         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
@@ -678,7 +679,7 @@
                 <!-- Statutory identifiers check -->
                 <div class="doc-card" id="identifierCheckCard" style="margin-bottom: 2rem; display: none;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                        <h3 style="font-weight: 800; font-size: 1rem;">Statutory Identifiers on Record</h3>
+                        <h3 style="font-weight: 700; font-size: 1rem;">Statutory Identifiers on Record</h3>
                         <span id="identifierCheckedAt" style="font-size: 0.75rem; color: var(--text-muted);"></span>
                     </div>
                     <div id="identifierCheckBody"></div>
@@ -981,7 +982,7 @@
                             <p style="font-size: 0.75rem; color: var(--text-muted);">${d.docType} • ${d.docId || d.id}</p>
                         </div>
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <span style="font-size: 0.7rem; font-weight: 800; background: var(--k-success-soft); color: var(--k-success-text); padding: 2px 8px; border-radius: 100px;">${d.status}</span>
+                            <span style="font-size: 0.7rem; font-weight: 700; background: var(--k-success-soft); color: var(--k-success-text); padding: 2px 8px; border-radius: 100px;">${d.status}</span>
                             <button onclick="downloadPayrollDoc('${d.id}')" style="background: none; border: none; cursor: pointer; color: var(--k-accent-text); display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; transition: 0.2s;" onmouseover="this.style.background='var(--k-info-soft)'" onmouseout="this.style.background='none'">
                                 <i data-lucide="download" size="16"></i>
                             </button>
@@ -1140,7 +1141,7 @@
                             </td>
                             <td style="font-weight: 600;">${fmtRs(r.gross)}</td>
                             <td style="color: var(--k-danger-text); font-weight: 600;">-${fmtRs(r.deductions)}</td>
-                            <td style="font-weight: 800; color: var(--k-success-text);">${fmtRs(r.net)}</td>
+                            <td style="font-weight: 700; color: var(--k-success-text);">${fmtRs(r.net)}</td>
                             <td><span class="badge" style="background: ${statusColor.bg}; color: ${statusColor.color};">${statusColor.label}</span></td>
                             <td>${actionBtn}</td>
                         </tr>`;
@@ -1254,7 +1255,7 @@
                         <td>${escC(x.members)}</td>
                         <td style="font-weight: 600;">${inrExact(x.employerShare)}</td>
                         <td style="font-weight: 600;">${inrExact(x.employeeShare)}</td>
-                        <td style="font-weight: 800; color: var(--k-accent-text);">${inrExact(x.total)}</td>
+                        <td style="font-weight: 700; color: var(--k-accent-text);">${inrExact(x.total)}</td>
                         <td>${x.file || x.reference
                             ? `<code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; font-size: 0.7rem;">${escC(x.reference || x.file)}</code>${x.batchId ? `<div style="font-size: 0.7rem;color:var(--text-muted);margin-top:2px;">${escC(x.batchId)}</div>` : ''}`
                             : `<span style="font-size: 0.75rem;color:var(--text-muted);">${x.batchId ? escC(x.batchId) : 'Not generated'}</span>`}</td>
@@ -1283,14 +1284,14 @@
                 const color = { ok: '#059669', missing: '#b91c1c', 'invalid format': '#b91c1c', 'not set': '#b45309' };
                 document.getElementById('identifierCheckedAt').textContent = `Checked ${new Date(d.checkedAt).toLocaleString()}`;
                 body.innerHTML = `
-                    <div style="font-size: 0.8rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">Company (${d.summary.companyOk}/${d.summary.companyChecked} in order)</div>
+                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">Company (${d.summary.companyOk}/${d.summary.companyChecked} in order)</div>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 1rem;">
                         ${d.company.map(c => `<div style="border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;">
                             <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">${escC(c.label)}</div>
-                            <div style="font-size: 0.8rem; font-weight: 800; color: ${color[c.status]};">${c.status === 'ok' ? '✓ ' + escC(c.value) : escC(c.status)}</div>
+                            <div style="font-size: 0.8rem; font-weight: 700; color: ${color[c.status]};">${c.status === 'ok' ? '✓ ' + escC(c.value) : escC(c.status)}</div>
                         </div>`).join('')}
                     </div>
-                    <div style="font-size: 0.8rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">Employees (${d.summary.employeesChecked - d.summary.employeesWithIssues}/${d.summary.employeesChecked} complete)</div>
+                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">Employees (${d.summary.employeesChecked - d.summary.employeesWithIssues}/${d.summary.employeesChecked} complete)</div>
                     <table class="doc-table"><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>IDENTIFIERS</th></tr></thead><tbody>
                         ${d.employees.map(e => `<tr><td style="font-weight: 700;">${escC(e.name)}</td><td>${escC(e.department || '—')}</td><td>${e.issues.length
                             ? e.issues.map(i => `<span class="badge" style="background:var(--k-danger-soft);color:var(--k-danger-text);margin:0 4px 4px 0;display:inline-block;">${escC(i)}</span>`).join('')
@@ -1313,6 +1314,9 @@
             btn.disabled = true;
             try {
                 const d = await complianceApi(`/filing-pack?period=${encodeURIComponent(period)}`);
+                // per-employee pay lines: recorded in the audit log before the file is handed over
+                const { logExport } = await import('./data-export-log.js');
+                await logExport('Statutory filing pack CSV', { filter: String(d.period || period), rowCount: (d.employeeLines || []).length });
                 const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
                 const lines = [
                     ['Statutory filing pack', monthLabel(d.period)].map(cell).join(','),
@@ -1397,7 +1401,7 @@
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: var(--k-text) !important;
                 margin-bottom: 4px;
@@ -1416,9 +1420,9 @@
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -1449,7 +1453,7 @@
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -1463,9 +1467,9 @@
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }

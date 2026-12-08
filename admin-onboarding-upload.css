@@ -45,7 +45,7 @@ body {
 
 .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; color: var(--k-accent-text); text-decoration: none; }
 .logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--k-on-accent); box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); }
-.logo-text { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; color: white; }
+.logo-text { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px; color: white; }
 
 .nav-link {
     display: flex; align-items: center; gap: 12px; padding: 12px 1.5rem; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 1rem; transition: all 0.25s; border-radius: 12px;
@@ -57,7 +57,7 @@ body {
 .main-content { margin-left: var(--sidebar-width); flex: 1; padding: 2rem; }
 
 .header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
-.welcome-text h1 { font-size: 1.875rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 4px; }
+.welcome-text h1 { font-size: 1.875rem; font-weight: 700; letter-spacing: -1px; margin-bottom: 4px; }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 12px; font-weight: 700; font-size: 0.875rem; cursor: pointer; transition: all 0.2s; border: none; }
@@ -134,7 +134,7 @@ body {
 
 /* Table Styling */
 table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-th { text-align: left; padding: 1rem; color: var(--text-muted); border-bottom: 1px solid var(--glass-border); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+th { text-align: left; padding: 1rem; color: var(--text-muted); border-bottom: 1px solid var(--glass-border); font-size: 0.75rem; text-transform: none; letter-spacing: normal; font-weight: 700; }
 td { padding: 1rem; border-bottom: 1px solid var(--glass-border); font-size: 0.875rem; }
 tr:hover td { background: rgba(255,255,255,0.02); }
 

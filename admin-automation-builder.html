@@ -67,10 +67,10 @@
         }
 
         .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; color: var(--k-accent-text); text-decoration: none; }
-        .logo-text { font-size: 1.5rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.5px; }
         .nav-menu { flex: 1; list-style: none; overflow-y: auto; scrollbar-width: thin; padding-right: 4px; margin-bottom: 1rem; }
         .nav-item { margin-bottom: 0.25rem; }
-        .nav-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em; margin: 1.25rem 0 0.5rem 0.5rem; opacity: 0.6; }
+        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: none; letter-spacing: normal; margin: 1.25rem 0 0.5rem 0.5rem; opacity: 0.6; }
         .nav-link { display: flex; align-items: center; gap: 12px; padding: 10px 0.75rem; color: var(--k-text-2); text-decoration: none; font-weight: 500; font-size: 0.875rem; border-radius: 10px; transition: all 0.2s ease; margin-bottom: 2px; }
         .nav-link:hover { background: var(--k-accent-soft); color: var(--k-accent-text); }
         .nav-link.active { background: var(--k-accent-soft); color: var(--k-accent-text); font-weight: 700; position: relative; }
@@ -106,7 +106,7 @@
         .flow-title-box { display: flex; align-items: center; gap: 12px; }
         .flow-name-input {
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-main);
             border: 1px solid transparent;
             padding: 4px 8px;
@@ -128,8 +128,8 @@
             padding: 4px 12px;
             border-radius: 9999px;
             font-size: 0.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
+            font-weight: 700;
+            text-transform: none;
             cursor: pointer;
             border: 1px solid transparent;
             transition: 0.2s;
@@ -226,9 +226,9 @@
             padding: 4px 10px;
             border-radius: 8px;
             font-size: 0.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: normal;
         }
 
         /* Node Badge Themes */
@@ -246,13 +246,13 @@
             font-size: 0.7rem;
             font-weight: 700;
             color: var(--k-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            text-transform: none;
+            letter-spacing: normal;
         }
 
         .node-title {
             font-size: 1rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-main);
             margin-bottom: 4px;
         }
@@ -349,11 +349,11 @@
         }
         .branch-tag {
             font-size: 0.75rem;
-            font-weight: 800;
+            font-weight: 700;
             padding: 4px 12px;
             border-radius: 9999px;
             margin-bottom: 1rem;
-            text-transform: uppercase;
+            text-transform: none;
         }
         .branch-tag.yes { background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); }
         .branch-tag.no { background: var(--k-danger-soft); color: var(--k-danger-text); border: 1px solid var(--k-danger-border); }
@@ -459,7 +459,7 @@
         }
         .center-modal-title {
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--k-text);
             margin-bottom: 0.5rem;
             letter-spacing: -0.02em;
@@ -537,6 +537,7 @@
                 <div class="nav-item"><a href="admin-document-templates.html" class="nav-link"><i data-lucide="file-text"></i><span>Templates</span></a></div>
                 <div class="nav-item"><a href="admin-message.html" class="nav-link"><i data-lucide="mail"></i><span>Messages</span></a></div>
                 <div class="nav-item"><a href="admin-notifications.html" class="nav-link"><i data-lucide="bell"></i><span>Notifications</span></a></div>
+                <div class="nav-item"><a href="admin-privacy.html" class="nav-link"><i data-lucide="shield"></i><span>Privacy (DPDP)</span></a></div>
 
                 <div class="nav-label">Build</div>
                 <div class="nav-item"><a href="admin-workflow-builder.html" class="nav-link"><i data-lucide="workflow"></i><span>Workflows</span></a></div>
@@ -594,7 +595,6 @@
                         <input type="text" id="workflowNameInput" class="flow-name-input" value="Employee Exit & Offboarding Governance" title="Click to rename workflow">
                         <div style="display: flex; gap: 8px; align-items: center; margin-top: 2px;">
                             <span class="status-pill active" id="statusPill" onclick="toggleWorkflowStatus()">Active Flow</span>
-                            <span class="status-pill active" id="firebaseStatusPill" style="background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); font-size: 0.75rem; display: inline-flex; align-items: center; gap: 4px;"><i data-lucide="database" size="12"></i> Firebase: Connected</span>
                             <span style="font-size: 0.75rem; color: var(--text-muted);">Engine: Common 8-Stage Architecture</span>
                         </div>
                     </div>
@@ -636,7 +636,7 @@
                     <div class="drawer-header">
                         <div>
                             <span id="drawerBadge" class="node-type-badge badge-trigger">Trigger</span>
-                            <h3 id="drawerTitle" style="font-size: 1.125rem; font-weight: 800; margin-top: 4px;">Element Inspector</h3>
+                            <h3 id="drawerTitle" style="font-size: 1.125rem; font-weight: 700; margin-top: 4px;">Element Inspector</h3>
                         </div>
                         <button onclick="closeInspector()" style="background: none; border: none; cursor: pointer; color: var(--text-muted); padding: 4px;">
                             <i data-lucide="x" size="20"></i>
@@ -651,7 +651,7 @@
             <!-- Real-Time Simulation Console -->
             <div class="simulation-console" id="simulationConsole">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid #1e293b; padding-bottom: 4px;">
-                    <span style="font-weight: 800; color: #38bdf8;">⚡ LIVE PIPELINE EXECUTION TRACE (Common Automation Engine)</span>
+                    <span style="font-weight: 700; color: #38bdf8;">⚡ LIVE PIPELINE EXECUTION TRACE (Common Automation Engine)</span>
                     <button onclick="document.getElementById('simulationConsole').classList.remove('open')" style="background: none; border: none; color: var(--k-muted); cursor: pointer;">✕</button>
                 </div>
                 <div id="simulationLogs"></div>
@@ -664,7 +664,7 @@
         <div style="background: var(--k-surface); border-radius: 20px; width: 90%; max-width: 620px; padding: 2rem; box-shadow: var(--shadow-lg);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                 <div>
-                    <h3 style="font-weight: 800; font-size: 1.25rem;">Enterprise Workflow Templates</h3>
+                    <h3 style="font-weight: 700; font-size: 1.25rem;">Enterprise Workflow Templates</h3>
                     <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Pre-configured multi-stage flows running on the Common Automation Engine</p>
                 </div>
                 <button onclick="closeTemplateModal()" style="background: none; border: none; cursor: pointer; color: var(--text-muted); padding: 4px;"><i data-lucide="x"></i></button>
@@ -672,28 +672,28 @@
             <div style="display: flex; flex-direction: column; gap: 12px; max-height: 480px; overflow-y: auto;">
                 <div onclick="loadTemplate('exit')" style="padding: 1.25rem; border: 1px solid var(--border); border-radius: 14px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-weight: 800; color: var(--text-main);">1. Employee Exit Automation (Standard Flow)</span>
+                        <span style="font-weight: 700; color: var(--text-main);">1. Employee Exit Automation (Standard Flow)</span>
                         <span class="node-type-badge badge-exit" style="background:var(--k-danger-soft); color:var(--k-danger-text);">13 STEPS (FULL FLOW)</span>
                     </div>
                     <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">Resignation trigger ➔ Full-Time check ➔ Start Exit Workflow ➔ Manager approval ➔ Asset clearance ➔ IT+Admin+Finance clearances ➔ 2 days wait ➔ Notify HR if overdue ➔ Start F&F ➔ Relieving + Experience Letters ➔ Update Employee status ➔ Vault archive ➔ Exit completed</p>
                 </div>
                 <div onclick="loadTemplate('onboarding')" style="padding: 1.25rem; border: 1px solid var(--border); border-radius: 14px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-weight: 800; color: var(--text-main);">2. New Hire Onboarding & Provisioning</span>
+                        <span style="font-weight: 700; color: var(--text-main);">2. New Hire Onboarding & Provisioning</span>
                         <span class="node-type-badge" style="background:var(--k-violet-soft); color:var(--k-violet-text);">6 STEPS</span>
                     </div>
                     <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">Candidate invited ➔ Documents verification ➔ HR approval ➔ Google/Slack provisioning ➔ Welcome notification ➔ Completed</p>
                 </div>
                 <div onclick="loadTemplate('leave')" style="padding: 1.25rem; border: 1px solid var(--border); border-radius: 14px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-weight: 800; color: var(--text-main);">3. Leave Policy & SLA Escalation Flow</span>
+                        <span style="font-weight: 700; color: var(--text-main);">3. Leave Policy & SLA Escalation Flow</span>
                         <span class="node-type-badge" style="background:var(--k-info-soft); color:var(--k-info-text);">8 STEPS</span>
                     </div>
                     <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">Leave applied ➔ Balance check ➔ Consecutive days branch ➔ Manager approval ➔ 24h escalation ➔ Balance debit ➔ Notification</p>
                 </div>
                 <div onclick="loadTemplate('payroll')" style="padding: 1.25rem; border: 1px solid var(--border); border-radius: 14px; cursor: pointer; transition: 0.2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-weight: 800; color: var(--text-main);">4. Monthly Payroll Disbursement & Statutory Run</span>
+                        <span style="font-weight: 700; color: var(--text-main);">4. Monthly Payroll Disbursement & Statutory Run</span>
                         <span class="node-type-badge" style="background:var(--k-success-soft); color:var(--k-success-text);">7 STEPS</span>
                     </div>
                     <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">Payroll cycle trigger ➔ Zero exceptions condition ➔ Maker-Checker approval ➔ HDFC CMS export ➔ ECR/Form 24Q filing ➔ Slips published</p>
@@ -707,7 +707,7 @@
         <div style="background: var(--k-surface); border-radius: 20px; width: 90%; max-width: 680px; padding: 2rem; box-shadow: var(--shadow-lg);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
                 <div>
-                    <h3 style="font-weight: 800; font-size: 1.25rem;">Add Workflow Element</h3>
+                    <h3 style="font-weight: 700; font-size: 1.25rem;">Add Workflow Element</h3>
                     <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Choose from the 9 standard building blocks of the Kylrx Automation Engine</p>
                 </div>
                 <button onclick="closeInsertModal()" style="background: none; border: none; cursor: pointer; color: var(--text-muted); padding: 4px;"><i data-lucide="x"></i></button>
@@ -719,7 +719,7 @@
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-trigger"><i data-lucide="zap" size="14"></i> Trigger</span>
                     </div>
-                    <div style="font-weight: 800; font-size: 0.875rem; margin-top: 6px;">When does it start?</div>
+                    <div style="font-weight: 700; font-size: 0.875rem; margin-top: 6px;">When does it start?</div>
                     <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Employee created, resignation submitted, payroll started</div>
                 </div>
 
@@ -728,7 +728,7 @@
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-condition"><i data-lucide="filter" size="14"></i> Condition</span>
                     </div>
-                    <div style="font-weight: 800; font-size: 0.875rem; margin-top: 6px;">When should it continue?</div>
+                    <div style="font-weight: 700; font-size: 0.875rem; margin-top: 6px;">When should it continue?</div>
                     <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Employee Type = Full Time AND BU = Technology</div>
                 </div>
 
@@ -737,7 +737,7 @@
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-branch"><i data-lucide="git-branch" size="14"></i> Branch</span>
                     </div>
-                    <div style="font-weight: 800; font-size: 0.875rem; margin-top: 6px;">What if different cases exist?</div>
+                    <div style="font-weight: 700; font-size: 0.875rem; margin-top: 6px;">What if different cases exist?</div>
                     <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Has assets? Yes / No condition fork</div>
                 </div>
 
@@ -746,7 +746,7 @@
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-approval"><i data-lucide="user-check" size="14"></i> Approval</span>
                     </div>
-                    <div style="font-weight: 800; font-size: 0.875rem; margin-top: 6px;">Who must approve?</div>
+                    <div style="font-weight: 700; font-size: 0.875rem; margin-top: 6px;">Who must approve?</div>
                     <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Manager ➔ HR Operations ➔ Finance Controller</div>
                 </div>
 
@@ -755,7 +755,7 @@
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-wait"><i data-lucide="clock" size="14"></i> Wait</span>
                     </div>
-                    <div style="font-weight: 800; font-size: 0.875rem; margin-top: 6px;">How long should Kylrx wait?</div>
+                    <div style="font-weight: 700; font-size: 0.875rem; margin-top: 6px;">How long should Kylrx wait?</div>
                     <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Pause execution for 2 business days / 48 hours</div>
                 </div>
 
@@ -764,7 +764,7 @@
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-escalation"><i data-lucide="alert-triangle" size="14"></i> Escalation</span>
                     </div>
-                    <div style="font-weight: 800; font-size: 0.875rem; margin-top: 6px;">What happens if nobody acts?</div>
+                    <div style="font-weight: 700; font-size: 0.875rem; margin-top: 6px;">What happens if nobody acts?</div>
                     <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Reminder ➔ Skip-level ➔ Escalation to HR Head</div>
                 </div>
 
@@ -773,7 +773,7 @@
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-action"><i data-lucide="play-circle" size="14"></i> Action</span>
                     </div>
-                    <div style="font-weight: 800; font-size: 0.875rem; margin-top: 6px;">What should Kylrx do?</div>
+                    <div style="font-weight: 700; font-size: 0.875rem; margin-top: 6px;">What should Kylrx do?</div>
                     <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Assign policy, calculate F&F, generate letter, debit ledger</div>
                 </div>
 
@@ -782,7 +782,7 @@
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-notification"><i data-lucide="bell" size="14"></i> Notification</span>
                     </div>
-                    <div style="font-weight: 800; font-size: 0.875rem; margin-top: 6px;">Who should be informed?</div>
+                    <div style="font-weight: 700; font-size: 0.875rem; margin-top: 6px;">Who should be informed?</div>
                     <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Multi-channel alerts to Employee, Manager, HR, IT</div>
                 </div>
 
@@ -791,7 +791,7 @@
                     <div style="display: flex; align-items: center; gap: 8px;">
                         <span class="node-type-badge badge-end"><i data-lucide="check-circle-2" size="14"></i> End</span>
                     </div>
-                    <div style="font-weight: 800; font-size: 0.875rem; margin-top: 6px;">When is it complete?</div>
+                    <div style="font-weight: 700; font-size: 0.875rem; margin-top: 6px;">When is it complete?</div>
                     <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Workflow terminal reached, record archived, immutable audit ledger sealed</div>
                 </div>
             </div>
@@ -874,7 +874,7 @@
                 text-align: left;
             }
             #customAppsModal .modal h2 {
-                font-weight: 800;
+                font-weight: 700;
                 font-size: 1.25rem;
                 color: var(--k-text) !important;
                 margin-bottom: 4px;
@@ -893,9 +893,9 @@
             }
             #customAppsModal .modal label {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 display: block;
                 margin-bottom: 4px;
             }
@@ -926,7 +926,7 @@
                 border: none;
                 border-radius: 12px;
                 padding: 14px;
-                font-weight: 800;
+                font-weight: 700;
                 cursor: pointer;
                 transition: 0.2s;
                 text-align: center;
@@ -940,9 +940,9 @@
             }
             #customAppsModal .modal h3 {
                 font-size: 0.7rem;
-                font-weight: 800;
+                font-weight: 700;
                 color: var(--k-muted) !important;
-                text-transform: uppercase;
+                text-transform: none;
                 margin-bottom: 10px;
                 margin-top: 0;
             }

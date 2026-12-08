@@ -747,12 +747,12 @@
                 <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem;">
                     <thead>
                         <tr style="background: var(--k-subtle); border-bottom: 2px solid var(--k-border); color: var(--k-text-2);">
-                            <th style="padding: 14px 16px; font-weight: 800; width: 130px;">BU Code</th>
-                            <th style="padding: 14px 16px; font-weight: 800; min-width: 180px;">Business Unit Title</th>
-                            <th style="padding: 14px 16px; font-weight: 800; min-width: 160px;">BU Head</th>
-                            <th style="padding: 14px 16px; font-weight: 800;">Permitted Types</th>
-                            <th style="padding: 14px 16px; font-weight: 800; width: 110px; text-align: center;">Active Status</th>
-                            <th style="padding: 14px 16px; font-weight: 800; width: 120px; text-align: center;">Actions</th>
+                            <th style="padding: 14px 16px; font-weight: 700; width: 130px;">BU Code</th>
+                            <th style="padding: 14px 16px; font-weight: 700; min-width: 180px;">Business Unit Title</th>
+                            <th style="padding: 14px 16px; font-weight: 700; min-width: 160px;">BU Head</th>
+                            <th style="padding: 14px 16px; font-weight: 700;">Permitted Types</th>
+                            <th style="padding: 14px 16px; font-weight: 700; width: 110px; text-align: center;">Active Status</th>
+                            <th style="padding: 14px 16px; font-weight: 700; width: 120px; text-align: center;">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -785,7 +785,7 @@
 
             html += `
                 <tr id="row_bu_${bu.businessUnitCode}" style="border-bottom: 1px solid var(--k-border); transition: background 0.15s; opacity: ${bu.isActive ? '1' : '0.65'};">
-                    <td style="padding: 12px 16px; font-family: monospace; font-weight: 800; color: var(--k-accent-text);">
+                    <td style="padding: 12px 16px; font-family: monospace; font-weight: 700; color: var(--k-accent-text);">
                         ${bu.businessUnitCode}
                     </td>
                     <td style="padding: 12px 16px; font-weight: 600; color: var(--k-text);">
@@ -812,7 +812,7 @@
                             style="cursor: pointer; border: none; background: none; padding: 0;"
                             title="Click to toggle Active status"
                         >
-                            <span style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 9999px; font-size: 0.72rem; font-weight: 800; background: ${bu.isActive ? 'var(--k-success-soft)' : 'var(--k-danger-soft)'}; color: ${bu.isActive ? 'var(--k-success-text)' : 'var(--k-danger-text)'}; border: 1px solid ${bu.isActive ? 'var(--k-success-border)' : 'var(--k-danger-border)'};">
+                            <span style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; background: ${bu.isActive ? 'var(--k-success-soft)' : 'var(--k-danger-soft)'}; color: ${bu.isActive ? 'var(--k-success-text)' : 'var(--k-danger-text)'}; border: 1px solid ${bu.isActive ? 'var(--k-success-border)' : 'var(--k-danger-border)'};">
                                 <i class="fas ${bu.isActive ? 'fa-check' : 'fa-times'}"></i>
                                 ${bu.isActive ? 'Active (Yes)' : 'Inactive (No)'}
                             </span>
@@ -861,7 +861,7 @@
             <div class="modal" style="background: var(--k-surface); border-radius: 24px; padding: 2rem; max-width: 580px; width: 92%; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); border: 1px solid var(--k-border); position: relative;">
                 <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--k-border); padding-bottom: 1rem; margin-bottom: 1.25rem;">
                     <div>
-                        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;" id="buModalTitle">Add Business Unit</h2>
+                        <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0;" id="buModalTitle">Add Business Unit</h2>
                         <p style="font-size: 0.8rem; color: var(--k-muted); margin: 3px 0 0;">Ingest and store business unit</p>
                     </div>
                     <button type="button" onclick="window.KylrxBusinessUnitController.closeBuModal()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--k-muted);">
@@ -874,18 +874,18 @@
 
                     <!-- Field 1: Business_Unit_Code -->
                     <div style="margin-bottom: 1rem;">
-                        <label style="display: block; font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; margin-bottom: 4px;">
+                        <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none; margin-bottom: 4px;">
                             1. Business Unit Code (Business_Unit_Code) *
                         </label>
                         <input type="text" id="buModalCode" required placeholder="e.g. BU_CORP_01 or BU-TECH" 
-                            style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--k-border); font-family: monospace; font-size: 0.9rem; font-weight: 700; text-transform: uppercase; outline: none; box-sizing: border-box;"
+                            style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--k-border); font-family: monospace; font-size: 0.9rem; font-weight: 700; text-transform: none; outline: none; box-sizing: border-box;"
                         />
                         <span style="font-size: 0.7rem; color: var(--k-muted); margin-top: 2px; display: block;">Primary document key under organizations/{orgId}/business_units</span>
                     </div>
 
                     <!-- Field 2: Business_Unit_Name -->
                     <div style="margin-bottom: 1rem;">
-                        <label style="display: block; font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; margin-bottom: 4px;">
+                        <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none; margin-bottom: 4px;">
                             2. Business Unit Name (Business_Unit_Name) *
                         </label>
                         <input type="text" id="buModalName" required placeholder="e.g. Corporate Operations" 
@@ -895,7 +895,7 @@
 
                     <!-- Field 3: Head_Employee_ID with Dynamic Head Selection -->
                     <div style="margin-bottom: 1rem;">
-                        <label style="display: block; font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; margin-bottom: 4px;">
+                        <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none; margin-bottom: 4px;">
                             3. BU Head (Head_Employee_ID)
                         </label>
                         <select id="buModalHeadSelect" 
@@ -908,7 +908,7 @@
 
                     <!-- Field 4: Active Status -->
                     <div style="margin-bottom: 1.25rem;">
-                        <label style="display: block; font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; margin-bottom: 4px;">
+                        <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none; margin-bottom: 4px;">
                             4. Active Status (Active: Yes / No) *
                         </label>
                         <select id="buModalActive" 
@@ -921,7 +921,7 @@
 
                     <!-- PRD §10: Permitted Employee Types -->
                     <div style="margin-bottom: 1.5rem; background: var(--k-subtle); padding: 12px 16px; border-radius: 14px; border: 1px solid var(--k-border);">
-                        <label style="display: block; font-size: 0.75rem; font-weight: 800; color: var(--k-text-2); text-transform: uppercase; margin-bottom: 8px;">
+                        <label style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--k-text-2); text-transform: none; margin-bottom: 8px;">
                             Permitted Employee Types
                         </label>
                         <div id="buModalTypesContainer" style="display: flex; flex-wrap: wrap; gap: 8px;">

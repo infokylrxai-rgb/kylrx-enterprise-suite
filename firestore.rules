@@ -190,6 +190,21 @@ service cloud.firestore {
         allow write: if canAccessAdmin() && isSameTenant(orgId);
       }
 
+      // Bank accounts and statutory ids, and pay structures: HR/admin and auditors read the
+      // org's; an employee reads only their own. Managers and colleagues do not (DPDP).
+      match /employee_finance/{docId} {
+        allow read: if signedIn() && isSameTenant(orgId) && (
+          isSuperAdmin() || isHrRole() || isAuditor() || ownsEmployeeId(docId)
+          || (resource.data.get('employeeId', null) != null && ownsEmployeeId(resource.data.get('employeeId', null))));
+        allow write: if (isSuperAdmin() || isHrRole()) && isSameTenant(orgId);
+      }
+      match /salary_structures/{docId} {
+        allow read: if signedIn() && isSameTenant(orgId) && (
+          isSuperAdmin() || isHrRole() || isAuditor()
+          || (resource.data.get('employeeId', null) != null && ownsEmployeeId(resource.data.get('employeeId', null))));
+        allow write: if (isSuperAdmin() || isHrRole()) && isSameTenant(orgId);
+      }
+
       // Retired: briefly held full Aadhaar numbers. Aadhaar is now always masked and only the
       // last 4 digits are stored, so no app user may read or write here. Named explicitly so the
       // org-wide catch-all below never opens it; leftover documents are deleted from the console.
@@ -288,7 +303,8 @@ service cloud.firestore {
           'counters', 'audit_logs', 'employees', 'statutory_rules', 'roles',
           'user_permission_overrides', 'user_permissions', 'workflows', 'payroll_components',
           'workflow_instances', 'approval_tasks', 'employee_pt_details',
-          'employee_esic_details', 'employee_pf_details', 'employee_identity'
+          'employee_esic_details', 'employee_pf_details', 'employee_identity',
+          'employee_finance', 'salary_structures'
         ];
       }
 
@@ -472,8 +488,15 @@ service cloud.firestore {
     // Users & Compliance Profiles
     // ─────────────────────────────────────────────────────────────────
     match /users/{userId} {
-      // Own profile, or profiles in the same organization
-      allow read: if signedIn() && (request.auth.uid == userId || tenantRead());
+      // DPDP data minimisation: a profile holds PAN, phone, address and pay, so an employee reads
+      // only their own (by uid, linked uid, or the email in their sign-in token). Staff and
+      // auditors read profiles in their organization. Colleagues' names come from /api/directory.
+      allow read: if signedIn() && (
+        request.auth.uid == userId
+        || resource.data.get('linkedAuthUid', null) == request.auth.uid
+        || (request.auth.token.get('email', null) != null && resource.data.get('email', null) == request.auth.token.get('email', null))
+        || (tenantRead() && (isStaff() || isAuditor()))
+      );
       // Restrict create so a new doc cannot set role above 'Employee'.
       // HR may onboard Employee-role users in their own org (hrms-dashboard, recruitment).
       // A self-created profile may not name an org (it would join any tenant): orgId is
@@ -556,13 +579,19 @@ service cloud.firestore {
     // PRD Section 13: Employee Master, Job Details & Official Documents
     // ─────────────────────────────────────────────────────────────────
     match /employees/{employeeId} {
-      allow read: if tenantRead();
+      // Staff and auditors read the org's records; an employee reads only their own
+      allow read: if tenantRead() && (
+        isStaff() || isAuditor() || ownsEmployeeId(employeeId)
+        || resource.data.get('linkedAuthUid', null) == request.auth.uid
+        || resource.data.get('uid', null) == request.auth.uid
+      );
       allow create: if isStaff() && tenantCreate();
       allow update: if isStaff() && tenantUpdate();
       allow delete: if isStaff() && tenantRead();
 
       match /documents/{docId} {
-        allow read: if parentInTenant(/databases/$(database)/documents/employees/$(employeeId));
+        allow read: if parentInTenant(/databases/$(database)/documents/employees/$(employeeId))
+          && (isStaff() || isAuditor() || ownsEmployeeId(employeeId));
         allow write: if isStaff() && parentInTenant(/databases/$(database)/documents/employees/$(employeeId));
       }
     }
@@ -664,8 +693,21 @@ service cloud.firestore {
       allow delete: if tenantRead() && isStaff();
     }
 
-    // Every other top-level collection (messages,
-    // payroll_profiles, holidays, ...): same organization only. Collections with
+    // Pay and bank details per employee: HR/admin and auditors, plus the employee's own record
+    match /payroll_profiles/{profileId} {
+      allow read: if tenantRead() && (canView() || ownsEmployeeId(profileId)
+        || (resource.data.get('employeeId', null) != null && ownsEmployeeId(resource.data.get('employeeId', null))));
+      allow create: if (isSuperAdmin() || isHrRole()) && tenantCreate();
+      allow update: if (isSuperAdmin() || isHrRole()) && tenantUpdate();
+      allow delete: if (isSuperAdmin() || isHrRole()) && tenantRead();
+    }
+
+    // Privacy requests and the breach register: read and written only by the server
+    // (routes/privacy.js), which checks the role and keeps the history; no client access.
+    match /privacy_requests/{id} { allow read, write: if false; }
+    match /privacy_incidents/{id} { allow read, write: if false; }
+
+    // Every other top-level collection (messages, holidays, ...): same organization only. Collections with
     // an explicit rule above are excluded so this fallback never loosens them.
     match /{collection}/{document} {
       allow read: if tenantRead() && !isExplicitCollection(collection);
@@ -681,7 +723,8 @@ service cloud.firestore {
         'compliance_returns', 'statutory_exceptions', 'bank_files', 'bank_reconciliations',
         'disbursement_logs', 'candidates', 'recruitment_events', 'users',
         'bu_employee_type_rules', 'alert_trigger_registry', 'workflows', 'employees', 'audit_logs', 'notifications',
-        'bank_transfers', 'bank_verifications', 'leave_requests', 'attendance', 'employee_eods'
+        'bank_transfers', 'bank_verifications', 'leave_requests', 'attendance', 'employee_eods',
+        'payroll_profiles', 'privacy_requests', 'privacy_incidents'
       ];
     }
   }

@@ -120,10 +120,10 @@
             gap: 6px;
             padding: 6px 14px;
             border-radius: 20px;
-            font-weight: 800;
+            font-weight: 700;
             font-size: 0.75rem;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
+            letter-spacing: normal;
+            text-transform: none;
         }
         .pill-blue { background: var(--k-accent-soft); color: var(--k-accent-text); border: 1px solid var(--k-accent-border); }
         .pill-green { background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); }
@@ -200,7 +200,7 @@
                     <div class="metric-pill pill-blue" style="background: rgba(37,99,235,0.2); color: #93c5fd; border-color: rgba(147,197,253,0.3); margin-bottom: 12px;">
                         Performance Management System
                     </div>
-                    <h1 style="font-size: 2.25rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px;">Kylrx Performance Hub</h1>
+                    <h1 style="font-size: 2.25rem; font-weight: 700; letter-spacing: -1px; margin-bottom: 8px;">Kylrx Performance Hub</h1>
                     <p style="font-size: 1rem; color: var(--k-muted); max-width: 620px; line-height: 1.6;">
                         Autonomous review cycle engine, real-time goal progress tracker, binary accept/reject evaluation, and traceable peer evaluation delegation.
                     </p>
@@ -208,8 +208,8 @@
 
                 <div style="display: flex; gap: 1rem; align-items: center;">
                     <div style="background: rgba(255,255,255,0.08); padding: 1.25rem 1.5rem; border-radius: 18px; border: 1px solid rgba(255,255,255,0.12); text-align: center;">
-                        <div style="font-size: 1.875rem; font-weight: 800; color: #60a5fa;" id="hubActiveCycleName">--</div>
-                        <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: uppercase;">Active Cycle</div>
+                        <div style="font-size: 1.875rem; font-weight: 700; color: #60a5fa;" id="hubActiveCycleName">--</div>
+                        <div style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Active Cycle</div>
                     </div>
                 </div>
             </div>
@@ -222,7 +222,7 @@
             <div class="portal-card">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                     <div>
-                        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main);">Super Admin PMS Cycle Engine</h2>
+                        <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main);">Super Admin PMS Cycle Engine</h2>
                         <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 2px;">Create, schedule, and rollout review cycles with automatic employee email and in-app dispatches.</p>
                     </div>
                     <a href="admin-pms.html" class="btn-action">
@@ -232,18 +232,18 @@
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
                     <div style="padding: 1.5rem; background: var(--bg); border-radius: 16px; border: 1px solid var(--border);">
-                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Cycle Cadences</div>
-                        <div style="font-size: 1.25rem; font-weight: 800; margin: 6px 0; color: var(--text-main);">Quarterly • Biannual • Annual • Custom</div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Cycle Cadences</div>
+                        <div style="font-size: 1.25rem; font-weight: 700; margin: 6px 0; color: var(--text-main);">Quarterly • Biannual • Annual • Custom</div>
                         <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Configure start and end date pickers with automated enrollment.</p>
                     </div>
                     <div style="padding: 1.5rem; background: var(--bg); border-radius: 16px; border: 1px solid var(--border);">
-                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Workforce Dispatch</div>
-                        <div style="font-size: 1.25rem; font-weight: 800; margin: 6px 0; color: var(--k-success-text);">In-App + Email Trigger</div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Workforce Dispatch</div>
+                        <div style="font-size: 1.25rem; font-weight: 700; margin: 6px 0; color: var(--k-success-text);">In-App + Email Trigger</div>
                         <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Automated execution of <code>/api/email/send</code> to all active personnel.</p>
                     </div>
                     <div style="padding: 1.5rem; background: var(--bg); border-radius: 16px; border: 1px solid var(--border);">
-                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Delegation Audit Trail</div>
-                        <div style="font-size: 1.25rem; font-weight: 800; margin: 6px 0; color: var(--k-accent-text);">Transparent & Immutable</div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Delegation Audit Trail</div>
+                        <div style="font-size: 1.25rem; font-weight: 700; margin: 6px 0; color: var(--k-accent-text);">Transparent & Immutable</div>
                         <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Tracks originalManagerId, delegatedToId, delegatedAt, and reason.</p>
                     </div>
                 </div>
@@ -257,7 +257,7 @@
             <div class="portal-card">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                     <div>
-                        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main);">Manager Review & Evaluation Portal</h2>
+                        <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main);">Manager Review & Evaluation Portal</h2>
                         <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 2px;">Assign deliverables, inspect work logs, take binary accept/reject actions, and delegate reviews.</p>
                     </div>
                     <a href="manager-performance.html" class="btn-action">
@@ -267,18 +267,18 @@
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
                     <div style="padding: 1.5rem; background: var(--bg); border-radius: 16px; border: 1px solid var(--border);">
-                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Direct Task Assignment</div>
-                        <div style="font-size: 1.25rem; font-weight: 800; margin: 6px 0; color: var(--k-accent-text);">Assign Team Goals</div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Direct Task Assignment</div>
+                        <div style="font-size: 1.25rem; font-weight: 700; margin: 6px 0; color: var(--k-accent-text);">Assign Team Goals</div>
                         <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Managers assign specific deliverables directly to enrolled reportees.</p>
                     </div>
                     <div style="padding: 1.5rem; background: var(--bg); border-radius: 16px; border: 1px solid var(--border);">
-                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Binary Evaluation</div>
-                        <div style="font-size: 1.25rem; font-weight: 800; margin: 6px 0; color: var(--k-success-text);">Accept or Reject</div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Binary Evaluation</div>
+                        <div style="font-size: 1.25rem; font-weight: 700; margin: 6px 0; color: var(--k-success-text);">Accept or Reject</div>
                         <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Rejected tasks move back to employee's active queue with reviewer remarks.</p>
                     </div>
                     <div style="padding: 1.5rem; background: var(--bg); border-radius: 16px; border: 1px solid var(--border);">
-                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Traceable Delegation</div>
-                        <div style="font-size: 1.25rem; font-weight: 800; margin: 6px 0; color: var(--k-violet-text);">Peer Evaluation Reassignment</div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Traceable Delegation</div>
+                        <div style="font-size: 1.25rem; font-weight: 700; margin: 6px 0; color: var(--k-violet-text);">Peer Evaluation Reassignment</div>
                         <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Immediate reassignments visible on review cards with full historical audit.</p>
                     </div>
                 </div>
@@ -292,7 +292,7 @@
             <div class="portal-card">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                     <div>
-                        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main);">Employee Task Logging & Submissions</h2>
+                        <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main);">Employee Task Logging & Submissions</h2>
                         <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 2px;">Record work logs, create self-assigned deliverables, and monitor real-time completion percentage.</p>
                     </div>
                     <a href="employee-appraisal.html" class="btn-action">
@@ -302,18 +302,18 @@
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
                     <div style="padding: 1.5rem; background: var(--bg); border-radius: 16px; border: 1px solid var(--border);">
-                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Work Log Submissions</div>
-                        <div style="font-size: 1.25rem; font-weight: 800; margin: 6px 0; color: var(--k-accent-text);">Self-Assigned Tasks</div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Work Log Submissions</div>
+                        <div style="font-size: 1.25rem; font-weight: 700; margin: 6px 0; color: var(--k-accent-text);">Self-Assigned Tasks</div>
                         <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Detailed work logs, milestone records, and instant task completion toggles.</p>
                     </div>
                     <div style="padding: 1.5rem; background: var(--bg); border-radius: 16px; border: 1px solid var(--border);">
-                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Strict Formula</div>
-                        <div style="font-size: 1.25rem; font-weight: 800; margin: 6px 0; color: var(--k-success-text);">(completed / total) * 100</div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Strict Formula</div>
+                        <div style="font-size: 1.25rem; font-weight: 700; margin: 6px 0; color: var(--k-success-text);">(completed / total) * 100</div>
                         <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Dynamic real-time completion percentage updated upon every task action.</p>
                     </div>
                     <div style="padding: 1.5rem; background: var(--bg); border-radius: 16px; border: 1px solid var(--border);">
-                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Active Rework Queue</div>
-                        <div style="font-size: 1.25rem; font-weight: 800; margin: 6px 0; color: var(--k-danger-text);">Feedback Loop</div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Active Rework Queue</div>
+                        <div style="font-size: 1.25rem; font-weight: 700; margin: 6px 0; color: var(--k-danger-text);">Feedback Loop</div>
                         <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Tasks rejected by reviewers automatically return to queue with remarks.</p>
                     </div>
                 </div>

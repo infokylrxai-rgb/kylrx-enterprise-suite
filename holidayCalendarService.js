@@ -847,7 +847,7 @@
                 <!-- Header & Stats Overview -->
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                     <div>
-                        <h2 style="font-size: 1.45rem; font-weight: 800; color: var(--k-text); margin: 0 0 4px 0; display: flex; align-items: center; gap: 10px;">
+                        <h2 style="font-size: 1.45rem; font-weight: 700; color: var(--k-text); margin: 0 0 4px 0; display: flex; align-items: center; gap: 10px;">
                             <span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #ec4899, #be185d); color: white;">📅</span>
                             Holiday Calendars & Location Governance
                         </h2>
@@ -866,23 +866,23 @@
                 <!-- KPI Metric Cards -->
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Active Calendars</div>
-                        <div style="font-size: 1.75rem; font-weight: 800; color: var(--k-violet-text); margin-top: 4px;">${calendars.length}</div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Active Calendars</div>
+                        <div style="font-size: 1.75rem; font-weight: 700; color: var(--k-violet-text); margin-top: 4px;">${calendars.length}</div>
                         <div style="font-size: 0.72rem; color: var(--k-success-text); font-weight: 600; margin-top: 2px;">Multi-location sets mapped</div>
                     </div>
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Total Annual Holidays</div>
-                        <div style="font-size: 1.75rem; font-weight: 800; color: var(--k-text); margin-top: 4px;">${totalHolidays}</div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Total Annual Holidays</div>
+                        <div style="font-size: 1.75rem; font-weight: 700; color: var(--k-text); margin-top: 4px;">${totalHolidays}</div>
                         <div style="font-size: 0.72rem; color: var(--k-muted); font-weight: 600; margin-top: 2px;">Year ${activeCal.year || 2026} closures</div>
                     </div>
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Mandatory Closures</div>
-                        <div style="font-size: 1.75rem; font-weight: 800; color: var(--k-success-text); margin-top: 4px;">${mandatoryCount}</div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Mandatory Closures</div>
+                        <div style="font-size: 1.75rem; font-weight: 700; color: var(--k-success-text); margin-top: 4px;">${mandatoryCount}</div>
                         <div style="font-size: 0.72rem; color: var(--k-success-text); font-weight: 600; margin-top: 2px;">Compulsory paid leaves</div>
                     </div>
                     <div style="background: var(--k-surface); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-                        <div style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">Optional / Floating</div>
-                        <div style="font-size: 1.75rem; font-weight: 800; color: var(--k-warning-text); margin-top: 4px;">${optionalCount}</div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">Optional / Floating</div>
+                        <div style="font-size: 1.75rem; font-weight: 700; color: var(--k-warning-text); margin-top: 4px;">${optionalCount}</div>
                         <div style="font-size: 0.72rem; color: var(--k-warning-text); font-weight: 600; margin-top: 2px;">Quota: 2 claims / year</div>
                     </div>
                 </div>
@@ -898,7 +898,7 @@
                                 </option>
                             `).join('')}
                         </select>
-                        <span style="display: inline-block; padding: 4px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 800; background: var(--k-success-soft); color: var(--k-success-text);">
+                        <span style="display: inline-block; padding: 4px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 700; background: var(--k-success-soft); color: var(--k-success-text);">
                             ${activeCal.locationCode} ACTIVE
                         </span>
                     </div>
@@ -919,7 +919,7 @@
                         <div style="overflow-x: auto;">
                             <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem;">
                                 <thead>
-                                    <tr style="background: var(--k-subtle); border-bottom: 1px solid var(--k-border); color: var(--k-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;">
+                                    <tr style="background: var(--k-subtle); border-bottom: 1px solid var(--k-border); color: var(--k-muted); font-size: 0.72rem; text-transform: none; letter-spacing: normal;">
                                         <th style="padding: 12px 16px;">Date</th>
                                         <th style="padding: 12px 16px;">Holiday Name</th>
                                         <th style="padding: 12px 16px;">Type</th>
@@ -946,17 +946,17 @@
                                                 </span>
                                             </td>
                                             <td style="padding: 14px 16px; text-align: center;">
-                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isOptional" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; ${h.isOptional ? 'background: var(--k-warning-soft); color: var(--k-warning-text);' : 'background: var(--k-subtle); color: var(--k-muted);'}">
+                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isOptional" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; ${h.isOptional ? 'background: var(--k-warning-soft); color: var(--k-warning-text);' : 'background: var(--k-subtle); color: var(--k-muted);'}">
                                                     ${h.isOptional ? 'YES (Floating)' : 'NO (Mandatory)'}
                                                 </button>
                                             </td>
                                             <td style="padding: 14px 16px; text-align: center;">
-                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isPaid" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; ${h.isPaid ? 'background: var(--k-success-soft); color: var(--k-success-text);' : 'background: var(--k-danger-soft); color: var(--k-danger-text);'}">
+                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isPaid" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; ${h.isPaid ? 'background: var(--k-success-soft); color: var(--k-success-text);' : 'background: var(--k-danger-soft); color: var(--k-danger-text);'}">
                                                     ${h.isPaid ? 'PAID (0 LOP)' : 'UNPAID'}
                                                 </button>
                                             </td>
                                             <td style="padding: 14px 16px; text-align: center;">
-                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isActive" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; ${h.isActive !== false ? 'background: var(--k-success-soft); color: var(--k-success-text);' : 'background: var(--k-subtle); color: var(--k-muted);'}">
+                                                <button type="button" class="toggle-flag-btn" data-cal="${activeCal.calendarCode}" data-id="${h.id}" data-flag="isActive" style="background: none; border: none; cursor: pointer; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; ${h.isActive !== false ? 'background: var(--k-success-soft); color: var(--k-success-text);' : 'background: var(--k-subtle); color: var(--k-muted);'}">
                                                     ${h.isActive !== false ? 'ACTIVE' : 'INACTIVE'}
                                                 </button>
                                             </td>
@@ -985,7 +985,7 @@
                                     <div style="border: 1px solid var(--k-border); border-radius: 14px; padding: 1rem; background: var(--k-surface);">
                                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid var(--k-border); padding-bottom: 6px;">
                                             <strong style="color: var(--k-text); font-size: 0.95rem;">${monthName} 2026</strong>
-                                            <span style="font-size: 0.75rem; font-weight: 800; color: ${mHolidays.length ? '#4f46e5' : 'var(--k-muted)'};">
+                                            <span style="font-size: 0.75rem; font-weight: 700; color: ${mHolidays.length ? '#4f46e5' : 'var(--k-muted)'};">
                                                 ${mHolidays.length} holiday${mHolidays.length === 1 ? '' : 's'}
                                             </span>
                                         </div>
@@ -997,7 +997,7 @@
                                                     <div>
                                                         <strong style="color: var(--k-text);">${h.holidayDate.split('-')[2]}</strong>: ${h.holidayName}
                                                     </div>
-                                                    <span style="font-size: 0.68rem; font-weight: 800; color: ${h.isOptional ? 'var(--k-warning-text)' : 'var(--k-success-text)'};">
+                                                    <span style="font-size: 0.68rem; font-weight: 700; color: ${h.isOptional ? 'var(--k-warning-text)' : 'var(--k-success-text)'};">
                                                         ${h.isOptional ? 'FLOATING' : 'MANDATORY'}
                                                     </span>
                                                 </div>
@@ -1091,7 +1091,7 @@
 
         overlay.innerHTML = `
             <div style="background: var(--k-surface); border-radius: 20px; width: 440px; padding: 2rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); border: 1px solid var(--k-border); font-family: inherit;">
-                <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0 0 1rem 0;">Add Annual Holiday</h3>
+                <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0 0 1rem 0;">Add Annual Holiday</h3>
                 <form id="addHolidayInnerForm" style="display: flex; flex-direction: column; gap: 1rem;">
                     <div>
                         <label style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 4px;">Calendar Code</label>
@@ -1182,7 +1182,7 @@
 
         overlay.innerHTML = `
             <div style="background: var(--k-surface); border-radius: 20px; width: 440px; padding: 2rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); border: 1px solid var(--k-border); font-family: inherit;">
-                <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0 0 1rem 0;">Create Holiday Calendar</h3>
+                <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0 0 1rem 0;">Create Holiday Calendar</h3>
                 <form id="addCalendarInnerForm" style="display: flex; flex-direction: column; gap: 1rem;">
                     <div>
                         <label style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--k-text-2); margin-bottom: 4px;">Calendar Code</label>

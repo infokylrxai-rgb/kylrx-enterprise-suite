@@ -736,7 +736,7 @@
                             <div style="width: 36px; height: 36px; border-radius: 10px; background: var(--k-accent-soft); color: var(--k-accent-text); display: flex; align-items: center; justify-content: center;">
                                 <i data-lucide="clock" style="width: 20px; height: 20px;"></i>
                             </div>
-                            <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--k-text); margin: 0;" id="shiftModalTitle">New Shift Policy</h2>
+                            <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--k-text); margin: 0;" id="shiftModalTitle">New Shift Policy</h2>
                         </div>
                         <button type="button" id="btnCloseShiftModal" style="background: none; border: none; font-size: 1.5rem; color: var(--k-muted); cursor: pointer; padding: 4px;">&times;</button>
                     </div>
@@ -744,11 +744,11 @@
                     <form id="shiftForm">
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
                             <div>
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">1. Shift Code * (Primary Key)</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">1. Shift Code * (Primary Key)</label>
                                 <input type="text" id="inputShiftCode" placeholder="e.g. SH_GEN_01" style="width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.9rem; margin-top: 6px; box-sizing: border-box;" required>
                             </div>
                             <div>
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">2. Shift Name * (Display Title)</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">2. Shift Name * (Display Title)</label>
                                 <input type="text" id="inputShiftName" placeholder="e.g. General Corporate Shift" style="width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.9rem; margin-top: 6px; box-sizing: border-box;" required>
                             </div>
                         </div>
@@ -756,15 +756,15 @@
                         <!-- Time Pickers -->
                         <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
                             <div>
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">3. Start Time * (HH:mm)</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">3. Start Time * (HH:mm)</label>
                                 <input type="time" id="inputShiftStartTime" value="09:30" style="width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.9rem; margin-top: 6px; box-sizing: border-box;" required>
                             </div>
                             <div>
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">4. End Time * (HH:mm)</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">4. End Time * (HH:mm)</label>
                                 <input type="time" id="inputShiftEndTime" value="18:30" style="width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.9rem; margin-top: 6px; box-sizing: border-box;" required>
                             </div>
                             <div>
-                                <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">5. Break Minutes *</label>
+                                <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none;">5. Break Minutes *</label>
                                 <input type="number" id="inputShiftBreakMinutes" value="60" min="0" max="240" style="width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.9rem; margin-top: 6px; box-sizing: border-box;" required>
                             </div>
                         </div>
@@ -772,19 +772,19 @@
                         <!-- Grace Tolerances & Thresholds -->
                         <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem;">
                             <div>
-                                <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">6. Grace In (Mins)</label>
+                                <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">6. Grace In (Mins)</label>
                                 <input type="number" id="inputGraceInMinutes" value="15" min="0" max="60" style="width: 100%; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.85rem; margin-top: 4px; box-sizing: border-box;" required>
                             </div>
                             <div>
-                                <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">7. Grace Out (Mins)</label>
+                                <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">7. Grace Out (Mins)</label>
                                 <input type="number" id="inputGraceOutMinutes" value="15" min="0" max="60" style="width: 100%; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.85rem; margin-top: 4px; box-sizing: border-box;" required>
                             </div>
                             <div>
-                                <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">8. Half Day (Mins)</label>
+                                <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">8. Half Day (Mins)</label>
                                 <input type="number" id="inputHalfDayMinutes" value="240" min="60" max="480" style="width: 100%; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.85rem; margin-top: 4px; box-sizing: border-box;" required>
                             </div>
                             <div>
-                                <label style="font-size: 0.72rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">9. Full Day (Mins)</label>
+                                <label style="font-size: 0.72rem; font-weight: 700; color: var(--k-muted); text-transform: none;">9. Full Day (Mins)</label>
                                 <input type="number" id="inputFullDayMinutes" value="480" min="120" max="720" style="width: 100%; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--k-border); font-family: inherit; font-size: 0.85rem; margin-top: 4px; box-sizing: border-box;" required>
                             </div>
                         </div>
@@ -803,7 +803,7 @@
 
                         <!-- Weekly Off Pattern Multi-Select Checkboxes -->
                         <div style="margin-bottom: 1.25rem; background: var(--k-subtle); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--k-border);">
-                            <label style="font-size: 0.75rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase; display: block; margin-bottom: 8px;">12. Weekly Off Pattern (Structured Checkboxes)</label>
+                            <label style="font-size: 0.75rem; font-weight: 700; color: var(--k-muted); text-transform: none; display: block; margin-bottom: 8px;">12. Weekly Off Pattern (Structured Checkboxes)</label>
                             <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; font-weight: 600; color: var(--k-text-2);">
                                 <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" name="woDays" value="Sun" checked> Sunday</label>
                                 <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" name="woDays" value="Sat"> Saturday (All)</label>
@@ -971,7 +971,7 @@
                                 <i data-lucide="clock" style="width: 22px; height: 22px;"></i>
                             </div>
                             <div>
-                                <h2 style="font-size: 1.3rem; font-weight: 800; color: var(--k-text); margin: 0;">Shifts &amp; Week-offs Management Console</h2>
+                                <h2 style="font-size: 1.3rem; font-weight: 700; color: var(--k-text); margin: 0;">Shifts &amp; Week-offs Management Console</h2>
                                 <p style="font-size: 0.8rem; color: var(--k-muted); margin: 2px 0 0 0;">
                                     Strict 13-attribute schema with dynamic attendance evaluation and cross-midnight support
                                 </p>
@@ -988,19 +988,19 @@
                 <!-- Attributes Summary Cards -->
                 <div style="background: var(--k-subtle); border: 1px solid var(--k-border); border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">1. Code Attribute</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">1. Code Attribute</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">Shift_Code (PK)</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">2. Schedule Hours</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">2. Schedule Hours</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-text); margin-top: 2px;">Start_Time / End_Time (HH:mm)</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">3. Week-off Policy</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">3. Week-off Policy</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-accent-text); margin-top: 2px;">Weekly_Off_Pattern</p>
                     </div>
                     <div>
-                        <span style="font-size: 0.7rem; font-weight: 800; color: var(--k-muted); text-transform: uppercase;">4. Operational Status</span>
+                        <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-muted); text-transform: none;">4. Operational Status</span>
                         <p style="font-size: 0.82rem; font-weight: 700; color: var(--k-success-text); margin-top: 2px;">Active (${activeCount}/${totalCount})</p>
                     </div>
                 </div>
@@ -1010,23 +1010,23 @@
                     <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem;">
                         <thead>
                             <tr style="background: var(--k-subtle); border-bottom: 1.5px solid var(--k-border);">
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">#</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Shift Code</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Shift Name</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Timings</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Break &amp; Grace</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Thresholds (Half/Full)</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2);">Week-Off</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2); text-align: center;">Flags</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2); text-align: center;">Status</th>
-                                <th style="padding: 12px 16px; font-weight: 800; color: var(--k-text-2); text-align: right;">Actions</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">#</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Shift Code</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Shift Name</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Timings</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Break &amp; Grace</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Thresholds (Half/Full)</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">Week-Off</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2); text-align: center;">Flags</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2); text-align: center;">Status</th>
+                                <th style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2); text-align: right;">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             ${shifts.map((s, idx) => {
                                 const statusBadge = s.isActive
-                                    ? '<span style="background: var(--k-success-soft); color: var(--k-success-text); padding: 4px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 800;">Active</span>'
-                                    : '<span style="background: var(--k-danger-soft); color: var(--k-danger-text); padding: 4px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 800;">Inactive</span>';
+                                    ? '<span style="background: var(--k-success-soft); color: var(--k-success-text); padding: 4px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 700;">Active</span>'
+                                    : '<span style="background: var(--k-danger-soft); color: var(--k-danger-text); padding: 4px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 700;">Inactive</span>';
 
                                 const nightBadge = s.isNightShift
                                     ? '<span style="background: #312e81; color: #e0e7ff; padding: 2px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700;">Night</span>'
@@ -1039,7 +1039,7 @@
                                 return `
                                     <tr style="border-bottom: 1px solid var(--k-border); transition: background 0.15s;" onmouseover="this.style.background='var(--k-subtle)'" onmouseout="this.style.background='white'">
                                         <td style="padding: 12px 16px; color: var(--k-muted); font-weight: 600;">${idx + 1}</td>
-                                        <td style="padding: 12px 16px; font-weight: 800; color: var(--k-text); font-family: monospace;">${s.shiftCode}</td>
+                                        <td style="padding: 12px 16px; font-weight: 700; color: var(--k-text); font-family: monospace;">${s.shiftCode}</td>
                                         <td style="padding: 12px 16px; font-weight: 700; color: var(--k-text-2);">${s.shiftName}</td>
                                         <td style="padding: 12px 16px; font-family: monospace; font-size: 0.82rem; font-weight: 700; color: var(--k-accent-text);">
                                             ${s.startTime} - ${s.endTime}
