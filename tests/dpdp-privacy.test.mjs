@@ -138,6 +138,22 @@ test('payroll disbursement exports real records only, never samples, and logs be
     assert.match(page, /import \{ logExport \} from "\.\/data-export-log\.js";/);
 });
 
+test('payroll disbursement: the pay period is picked in the header, this month by default, never a fixed month', () => {
+    const page = read('payroll-disbursement.html');
+    assert.ok(!/September 2026|Sep 2026|30-09-2026|SAL-SEP-/.test(page), 'no fixed September period left');
+    assert.match(page, /<input type="month" id="disbursementPeriodPicker"/);
+    const start = page.indexOf('const PERIOD_MONTHS');
+    const src = page.slice(start, page.indexOf('const PAY_PERIOD ='));
+    const resolvePayPeriod = new Function(`${src}; return resolvePayPeriod;`)();
+    assert.deepEqual(resolvePayPeriod('?period=2027-02'), { key: '2027-02', label: 'February 2027', short: 'Feb', year: 2027, payDate: '28-02-2027' });
+    assert.equal(resolvePayPeriod('?period=2028-02').payDate, '29-02-2028');
+    const now = new Date();
+    const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    assert.equal(resolvePayPeriod('').key, thisMonth);
+    assert.equal(resolvePayPeriod('?period=2026-13').key, thisMonth, 'a bad period falls back to this month');
+    assert.ok(start < page.indexOf("where(\"wagePeriod\", \"==\", CURRENT_PERIOD)"), 'defined before the listeners use it');
+});
+
 test('only admin and HR can take out files with full bank details, whoever can open the page', () => {
     const src = read('routes/privacy.js');
     assert.ok(src.includes("const FULL_DATA_EXPORTS = ['Bank transfer file', 'Bank disbursement file', 'Payout register', 'Statutory filing pack CSV'];"));
