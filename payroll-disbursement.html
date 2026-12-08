@@ -1512,20 +1512,6 @@
                         </button>
                     </div>
 
-                    <!-- 3. Reveal Unmasked PII Toggle -->
-                    <div class="qa-toggle-item" title="Reveals raw 9-18 digit account numbers in export preview">
-                        <div class="qa-toggle-info">
-                            <span class="qa-toggle-label">
-                                <i data-lucide="eye" size="14" style="color: #38bdf8;"></i>
-                                Reveal Raw Account & UAN
-                            </span>
-                            <span class="qa-toggle-sub">Unmask PII in data grids</span>
-                        </div>
-                        <label class="qa-switch">
-                            <input type="checkbox" id="toggleUnmaskPii" onchange="window.togglePiiUnmask(this.checked)">
-                            <span class="qa-slider"></span>
-                        </label>
-                    </div>
                 </div>
             </section>
 
@@ -1773,7 +1759,7 @@
 
                             <div class="security-footer-note">
                                 <i data-lucide="info" size="14"></i>
-                                <span>Note: Account numbers are masked for security. Full details available in exported file only.</span>
+                                <span>Account numbers are shown in full so you can check them against the bank file.</span>
                             </div>
                         </div>
                     </div>
@@ -1849,7 +1835,7 @@
                             <li><i data-lucide="check"></i> Maker Checker approval</li>
                             <li><i data-lucide="check"></i> Payroll locked after approval</li>
                             <li><i data-lucide="check"></i> Audit log for generation/download</li>
-                            <li><i data-lucide="check"></i> Bank account numbers masked in UI</li>
+                            <li><i data-lucide="check"></i> Full account numbers for HR to verify</li>
                         </ul>
                     </div>
 
@@ -2539,12 +2525,12 @@
                 ];
             }
 
-            const showRawPii = isUnmaskPiiChecked && activeRole === 'SUPER_ADMIN';
+            const showRawPii = true; // HR and admins see full account numbers so they can check them
 
             exportBody.innerHTML = records.map(r => {
                 const raw = r.rawAccount || rawAccountMemoryVault.get(r.id) || getFromMemoryVault(r.id) || '50100492819200';
                 const displayAcc = showRawPii 
-                    ? `<strong style="color:var(--k-info-text); font-family:'Roboto Mono',monospace;">${raw}</strong> <span style="font-size: 0.7rem; color:var(--k-info-text); background:var(--k-info-soft); padding:1px 5px; border-radius:4px; font-weight:800;">RAW</span>` 
+                    ? `<span style="font-family:'Roboto Mono',monospace;">${String(raw).replace(/[^0-9A-Za-z -]/g, '')}</span>` 
                     : (maskAccountNumber(raw) || '••••••••');
                 return `
                     <tr>
@@ -2564,8 +2550,8 @@
             if (footerNote) {
                 if (showRawPii) {
                     footerNote.innerHTML = `
-                        <i data-lucide="shield-alert" size="14" style="color: var(--k-danger-text);"></i>
-                        <span style="color: var(--k-danger-text); font-weight: 700;">Privileged Display: Raw bank accounts & UANs revealed under SUPER_ADMIN claim ('view_unmasked_pii').</span>
+                        <i data-lucide="info" size="14"></i>
+                        <span>Account numbers are shown in full so you can check them against the bank file.</span>
                     `;
                 } else {
                     footerNote.innerHTML = `

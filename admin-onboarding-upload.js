@@ -3864,7 +3864,7 @@ function renderParsedEmployeeFinancePreview(fileName, sheetName, records, errors
             const statutoryBadges = (uanPill + esicPill + npsPill + gratPill) || '<span style="color: var(--k-muted); font-size: 0.7rem;">None</span>';
 
             const rawAcc = r.Account_Number || (r.banking && r.banking.accountNumber) || '';
-            const maskedAcc = r.maskedAccountNumber || (rawAcc ? ('••••••••••' + String(rawAcc).slice(-4)) : '—');
+            const maskedAcc = rawAcc ? String(rawAcc) : (r.maskedAccountNumber || '—'); // admins see the full number to check it
 
             return `
                 <tr>

@@ -70,11 +70,11 @@ router.use(authorize(ADMIN_HR_ROLES, 'compliance_officer'));
 
 // Compliance privilege comes only from the verified identity (req.user, set by verifyToken from the
 // token / users doc), never from headers or query strings. Anything not listed here is masked.
-const PAYROLL_PRIVILEGED = new Set(['superadmin', 'admin', 'hrpayroll', 'payrolladmin']);
+const PAYROLL_PRIVILEGED = new Set(['superadmin', 'admin', 'hrms', 'hradmin', 'hrpayroll', 'payrolladmin']);
 const COMPLIANCE_OFFICER = 'complianceofficer';
 function complianceRole(req) {
   const raw = req.user && req.user.role;
-  const key = String(raw || '').toLowerCase().replace(/[s_-]+/g, '');
+  const key = String(raw || '').toLowerCase().replace(/[\s_-]+/g, '');
   if (PAYROLL_PRIVILEGED.has(key)) return 'PAYROLL_ADMIN';
   if (key === COMPLIANCE_OFFICER) return 'COMPLIANCE_OFFICER';
   return raw || null;

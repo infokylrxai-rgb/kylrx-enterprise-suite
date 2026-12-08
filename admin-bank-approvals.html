@@ -444,8 +444,8 @@
                             </div>
                             <div class="data-point">
                                 <label>Account Number</label>
-                                <p>•••• •••• ${data.accountNum ? data.accountNum.slice(-4) : '****'}</p>
-                                ${data.changeRequested && data.approvedAccount && data.approvedAccount.accountNum ? `<p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Replaces account ending ${String(data.approvedAccount.accountNum).slice(-4)}</p>` : ''}
+                                <p>${data.accountNum ? String(data.accountNum).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])) : 'Not given'}</p>
+                                ${data.changeRequested && data.approvedAccount && data.approvedAccount.accountNum ? `<p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Replaces account ${String(data.approvedAccount.accountNum).replace(/[^0-9A-Za-z -]/g, '')}</p>` : ''}
                             </div>
                             <div class="data-point">
                                 <label>Routing Code (IFSC)</label>

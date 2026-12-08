@@ -3,7 +3,7 @@ const router = express.Router();
 const logger = require('../utils/logger');
 const { rawCollection } = require('../config/firebase');
 const { orgDocs } = require('../config/tenant');
-const { verifyToken, authorize, ADMIN_HR_ROLES, requireOrg } = require('../middleware/authMiddleware');
+const { verifyToken, authorize, ADMIN_HR_ROLES, requireOrg, seesFullIdentifiers } = require('../middleware/authMiddleware');
 
 router.use(verifyToken);
 router.use(requireOrg);
@@ -233,9 +233,10 @@ router.get('/identifiers', async (req, res) => {
             orgDocs(rawCollection, 'esic_compliance_batches', orgId)
         ]);
         const org = orgSnap.exists ? orgSnap.data() : {};
+        const full = seesFullIdentifiers(req.user); // admins and HR see PAN/TAN in full
         const check = (label, value, format, required = true) => ({
             label,
-            value: value ? (label.includes('PAN') || label.includes('TAN') ? `${value.slice(0, 3)}•••${value.slice(-2)}` : value) : null,
+            value: value ? (!full && (label.includes('PAN') || label.includes('TAN')) ? `${value.slice(0, 3)}•••${value.slice(-2)}` : value) : null,
             status: !value ? (required ? 'missing' : 'not set') : (format && !format.test(value) ? 'invalid format' : 'ok')
         });
         const esicCode = first(org, ['esicEmployerCode', 'esic_employer_code', 'ESIC_Code']) || (esicBatches.find(b => b.employer_code) || {}).employer_code || '';

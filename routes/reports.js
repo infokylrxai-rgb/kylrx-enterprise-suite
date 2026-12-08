@@ -3,7 +3,7 @@ const router = express.Router();
 const logger = require('../utils/logger');
 const { rawCollection } = require('../config/firebase');
 const { orgDocs } = require('../config/tenant');
-const { verifyToken, authorize, ADMIN_HR_ROLES, requireOrg } = require('../middleware/authMiddleware');
+const { verifyToken, authorize, ADMIN_HR_ROLES, requireOrg, seesFullIdentifiers } = require('../middleware/authMiddleware');
 const { buildMasterReport } = require('../services/master-report');
 
 router.use(verifyToken);
@@ -35,7 +35,8 @@ router.get('/master', authorize(ADMIN_HR_ROLES), async (req, res) => {
 
         const report = buildMasterReport({
             users, employees, exits, bank, finance,
-            salaries: salarySnap.docs.map(d => d.data())
+            salaries: salarySnap.docs.map(d => d.data()),
+            maskIdentifiers: !seesFullIdentifiers(req.user)
         });
         const rows = wanted === 'All' ? report.rows : report.rows.filter(r => r.status === wanted);
         res.set('Cache-Control', 'no-store');

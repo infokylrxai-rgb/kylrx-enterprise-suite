@@ -52,7 +52,7 @@ function render() {
         const el = document.querySelector(`[data-count="${k}"]`);
         if (el) el.textContent = state.counts[k] || 0;
     }
-    $('mrNote').textContent = `Showing ${rows.length} of ${state.counts[state.status] || 0} ${state.status === 'All' ? 'employees' : state.status.toLowerCase() + ' employees'}. Account and PAN numbers are masked.`;
+    $('mrNote').textContent = `Showing ${rows.length} of ${state.counts[state.status] || 0} ${state.status === 'All' ? 'employees' : state.status.toLowerCase() + ' employees'}.`;
 }
 
 async function load() {
@@ -75,7 +75,9 @@ async function load() {
 function exportCsv() {
     const groups = ['master', 'job', 'finance'].filter(g => state.sections.has(g));
     const header = ['Status', ...groups.flatMap(g => COLUMNS[g].map(([, label]) => label))];
-    const quote = (v) => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) || /^[=+\-@]/.test(s) ? `"${s.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"` : s; };
+    // long digit strings (account, UAN, ESIC, phone) stay text in Excel, which would otherwise
+    // show 5.01E+13 and drop digits past the 15th
+    const quote = (v) => { const s = String(v == null ? '' : v); if (/^\d{9,}$/.test(s)) return `"=""${s}"""`; return /[",\n]/.test(s) || /^[=+\-@]/.test(s) ? `"${s.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"` : s; };
     const lines = [header, ...visibleRows().map(r => [r.status, ...groups.flatMap(g => COLUMNS[g].map(([k]) => (r[g] || {})[k]))])]
         .map(row => row.map(quote).join(','));
     const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });

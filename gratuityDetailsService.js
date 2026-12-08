@@ -514,7 +514,7 @@
             paymentReference,
             decentroDisbursementId,
             disbursedAmount: payoutAmount,
-            beneficiaryAccount: `******${String(accNumber).slice(-4)}`,
+            beneficiaryAccount: String(accNumber), // in full: HR checks it against the bank statement
             beneficiaryIfsc: ifsc,
             beneficiaryName: accountHolderName,
             disbursedAt: new Date().toISOString()

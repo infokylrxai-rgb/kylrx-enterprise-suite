@@ -27,8 +27,8 @@ test('one row per employee with master, job and finance details', () => {
     assert.equal(asha.job.businessUnit, 'BU-TECH');
     assert.equal(asha.job.dateOfJoining, '2024-06-01');
     assert.equal(asha.finance.bankName, 'HDFC Bank');
-    assert.equal(asha.finance.account, '•••• 7890', 'account number is masked');
-    assert.equal(asha.finance.pan, 'AB•••••34F');
+    assert.equal(asha.finance.account, '50100234567890', 'admins and HR see the full account number');
+    assert.equal(asha.finance.pan, 'ABCDE1234F');
     assert.equal(asha.finance.salaryStructure, 'FY26');
     assert.equal(asha.finance.annualCtc, 1200000);
     assert.deepEqual(counts, { All: 4, Active: 2, Resigned: 1, Exited: 1 });
@@ -46,9 +46,24 @@ test('status: an open exit is Resigned, a finalised or inactive one is Exited', 
     assert.equal(bilal.job.resignationDate, '2026-12-01');
 });
 
-test('no full account number appears anywhere in the report', () => {
-    const json = JSON.stringify(buildMasterReport({ users, finance, today: '2026-12-07' }));
-    assert.ok(!json.includes('50100234567890'));
+test('masked for anyone who is not admin or HR (e.g. an auditor)', () => {
+    const { rows } = buildMasterReport({ users, finance, today: '2026-12-07', maskIdentifiers: true });
+    assert.equal(rows[0].finance.account, '•••• 7890');
+    assert.equal(rows[0].finance.pan, 'AB•••••34F');
+    assert.ok(!JSON.stringify(rows).includes('50100234567890'));
+});
+
+test('the route masks only for roles outside admin/HR', async () => {
+    const src = fs.readFileSync(new URL('../routes/reports.js', import.meta.url), 'utf8');
+    assert.ok(src.includes('maskIdentifiers: !seesFullIdentifiers(req.user)'));
+    const { seesFullIdentifiers } = (await import('../middleware/authMiddleware.js')).default;
+    for (const role of ['Super Admin', 'super_admin', 'Admin', 'hr_admin', 'HRMS', 'hr_payroll']) assert.ok(seesFullIdentifiers({ role }), role);
+    for (const role of ['auditor', 'manager', 'employee', '']) assert.ok(!seesFullIdentifiers({ role }), role);
+});
+
+test('the CSV keeps long numbers as text so Excel does not round them', () => {
+    const js = fs.readFileSync(new URL('../admin-master-report.js', import.meta.url), 'utf8');
+    assert.ok(js.includes('if (/^\\d{9,}$/.test(s)) return `"=""${s}"""`;'));
 });
 
 test('the route is admin/HR only, org-scoped, and mounted', () => {
