@@ -123,3 +123,17 @@ test('privacy pages exist and are in every sidebar', () => {
     const emp = read('employee-privacy.html');
     assert.ok(emp.includes("api('/my-data')") && emp.includes("api('/requests'"));
 });
+
+test('payroll disbursement exports real records only, never samples, and logs before handing over', () => {
+    const page = read('payroll-disbursement.html');
+    for (const sample of ['50100492819200', 'Abhishek Rai', 'Rohit Kumar', 'Sneha Sharma', 'dummyData']) assert.ok(!page.includes(sample), sample);
+    const gen = page.slice(page.indexOf('window.generateBankFile = async function'), page.indexOf('function disbursementGaps'));
+    assert.ok(gen.includes('const records = cachedEmployeeRecords || [];'));
+    assert.ok(gen.includes('disbursementGaps(records)'), 'blocked when an account number or IFSC is missing');
+    assert.ok(gen.includes('askDebitAccount()'), 'the payer account is the organization\'s, not a sample');
+    assert.ok(gen.indexOf("await logExport('Bank disbursement file'") < gen.indexOf('saveFile('));
+    const exp = page.slice(page.indexOf('window.downloadExport = async function'));
+    assert.ok(exp.includes('const records = cachedEmployeeRecords || [];'));
+    assert.ok(exp.indexOf("await logExport('Payout register'") < exp.indexOf('XLSX.writeFile'));
+    assert.match(page, /import \{ logExport \} from "\.\/data-export-log\.js";/);
+});
