@@ -137,3 +137,10 @@ test('payroll disbursement exports real records only, never samples, and logs be
     assert.ok(exp.indexOf("await logExport('Payout register'") < exp.indexOf('XLSX.writeFile'));
     assert.match(page, /import \{ logExport \} from "\.\/data-export-log\.js";/);
 });
+
+test('only admin and HR can take out files with full bank details, whoever can open the page', () => {
+    const src = read('routes/privacy.js');
+    assert.ok(src.includes("const FULL_DATA_EXPORTS = ['Bank transfer file', 'Bank disbursement file', 'Payout register', 'Statutory filing pack CSV'];"));
+    assert.ok(src.includes('if (FULL_DATA_EXPORTS.includes(what) && !seesFullIdentifiers(req.user)) {'));
+    assert.ok(src.indexOf('PERSONAL_DATA_EXPORT_REFUSED') < src.indexOf("'PERSONAL_DATA_EXPORT', {"));
+});

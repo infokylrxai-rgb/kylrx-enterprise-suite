@@ -3,7 +3,7 @@ const router = express.Router();
 const logger = require('../utils/logger');
 const { rawCollection } = require('../config/firebase');
 const { orgDocs } = require('../config/tenant');
-const { verifyToken, authorize, ADMIN_HR_ROLES, requireOrg, isReadOnlyRole } = require('../middleware/authMiddleware');
+const { verifyToken, authorize, ADMIN_HR_ROLES, requireOrg, isReadOnlyRole, seesFullIdentifiers } = require('../middleware/authMiddleware');
 const { recordAudit } = require('../services/audit-log');
 const P = require('../services/privacy');
 
@@ -290,11 +290,20 @@ router.patch('/incidents/:id', ADMIN_HR, async (req, res) => {
 });
 
 // ── Download log: a page calls this before it hands over a file of personal data ──
+// Files built in the browser with full account numbers: only admin and HR may take them out.
+// The page stops the download when this refuses, so a manager or auditor who can open the page
+// still gets no file. (The Master Report CSV is masked by the server for them, so it is allowed.)
+const FULL_DATA_EXPORTS = ['Bank transfer file', 'Bank disbursement file', 'Payout register', 'Statutory filing pack CSV'];
+
 router.post('/export-log', async (req, res) => {
     try {
         const b = req.body || {};
         const what = String(b.what || '').trim().slice(0, 100);
         if (!what) return res.status(400).json({ success: false, error: 'what is required' });
+        if (FULL_DATA_EXPORTS.includes(what) && !seesFullIdentifiers(req.user)) {
+            await recordAudit(req, 'PERSONAL_DATA_EXPORT_REFUSED', { what });
+            return res.status(403).json({ success: false, error: 'only admin and HR can download full bank details' });
+        }
         await recordAudit(req, 'PERSONAL_DATA_EXPORT', {
             what,
             filter: String(b.filter || '').slice(0, 200),
