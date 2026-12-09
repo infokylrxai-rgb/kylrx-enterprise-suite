@@ -23,6 +23,7 @@ const documentService = new PayrollDocumentService();
 const disbursementService = new PayrollDisbursementService();
 const { getServiceForOrg } = require('../services/payroll/payoutServiceFactory');
 const { resolveOrgFromWebhook } = require('../services/payroll/webhookOrgResolver');
+const { startPayRun } = require('../services/payroll/salaryPayRun');
 // Used only to read cashfree_transfer_index when resolving which tenant a callback is
 // for. Tolerant of an unconfigured Admin SDK: the resolver treats a missing db as
 // "cannot resolve", which the webhook handler answers with a retryable 503.
@@ -494,6 +495,49 @@ async function handleCashfreeWebhook(req, res) {
   }
 }
 
+/**
+ * POST /api/payroll/disburse/pay-run
+ * One click: builds a payment from every unpaid payslip of the caller's organisation.
+ * Amounts and accounts are read on the server; the request body is not used for either.
+ * The batch then waits for a second admin to approve and send it.
+ */
+async function startSalaryPayRun(req, res) {
+  try {
+    const orgId = req.user?.orgId || null;
+    // Refuse early when no gateway is connected, rather than after locking every payslip.
+    const service = await getServiceForOrg(orgId);
+    const { batch, skipped } = await startPayRun({ db: webhookDb, service, orgId, makerId: req.user?.id || null });
+    const { records, ...meta } = batch;
+    return res.status(201).json({ success: true, batch: meta, skipped });
+  } catch (error) {
+    if (error.code === 'payout_account_not_connected') {
+      return res.status(409).json({ success: false, error: error.message, code: error.code });
+    }
+    if (error.name === 'PayRunError' || error.name === 'PayoutValidationError') {
+      return res.status(error.statusCode || 400).json({ success: false, error: error.message, skipped: (error.details && error.details.skipped) || [] });
+    }
+    console.error('[PAYROLL_CTRL] Pay run error:', error);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+}
+
+/**
+ * POST /api/payroll/disburse/batch/:batchId/cancel
+ * Cancels a batch nobody has approved yet; its payslips go back to unpaid.
+ */
+async function cancelDisbursementBatch(req, res) {
+  try {
+    const result = await disbursementService.cancelDisbursementBatch(req.params.batchId, req.user?.id || null, req.user?.orgId || null);
+    return res.status(200).json(result);
+  } catch (error) {
+    if (error.name === 'PayoutValidationError') {
+      return res.status(error.statusCode || 400).json({ success: false, error: error.message });
+    }
+    console.error('[PAYROLL_CTRL] Cancel batch error:', error);
+    return res.status(500).json({ success: false, error: error.message });
+  }
+}
+
 module.exports = {
   resolveStoredBeneficiaries,
   documentService,
@@ -512,5 +556,7 @@ module.exports = {
   executeDisbursementBatch,
   getDisbursementBatchStatus,
   handleCashfreeWebhook,
-  reconcileDisbursementBatch
+  reconcileDisbursementBatch,
+  startSalaryPayRun,
+  cancelDisbursementBatch
 };

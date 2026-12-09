@@ -230,6 +230,8 @@ class PayrollDisbursementService {
         orgId,
         employeeId: emp.id || emp.employeeId || `EMP${String(idx + 1).padStart(4, '0')}`,
         employeeName: emp.name || emp.employeeName || 'Staff Member',
+        // The payslip this payment settles, so its status can follow the gateway's
+        payrollDocId: emp.payrollDocId || null,
         amount: netPayable,
         currency: 'INR',
         channel: payoutChannel.toUpperCase(),
@@ -300,6 +302,11 @@ class PayrollDisbursementService {
 
     if (batch.status === 'APPROVED' || batch.status === 'DISBURSED') {
       return { success: true, message: `Batch ${batchId} is already approved.`, batch };
+    }
+    // A cancelled, failed or running batch is not approvable: approving a cancelled one
+    // would pay payslips that were already released for another payment.
+    if (batch.status !== 'PENDING_APPROVAL') {
+      throw new PayoutValidationError(`Batch ${batchId} cannot be approved: it is ${batch.status}.`, 409, { batchId, status: batch.status });
     }
 
     // STRICT 4-EYES RULE: Maker cannot approve their own batch
@@ -407,6 +414,7 @@ class PayrollDisbursementService {
     batch.status = this._deriveBatchStatus(batch);
     batch.updatedAt = new Date().toISOString();
     const persisted = await this._chunkedBatchSave(batch, validRecords);
+    await this._syncPayslips(batch, validRecords);
 
     return {
       success: true,
@@ -549,6 +557,7 @@ class PayrollDisbursementService {
       batch.updatedAt = new Date().toISOString();
       this._localBatches.set(batchId, batch);
       await this._chunkedBatchSave(batch, dirty);
+      await this._syncPayslips(batch, dirty);
     }
     return { batchId, checked: pending.length, updated: updated.length, changes: updated, status: batch.status };
   }
@@ -669,6 +678,7 @@ class PayrollDisbursementService {
       // Only the reconciled record is rewritten; rewriting all of them would cost N
       // writes per callback, i.e. N^2 writes per payroll run.
       await this._chunkedBatchSave(this._localBatches.get(matchedBatchId), reconciledRecord ? [reconciledRecord] : []);
+      await this._syncPayslips(this._localBatches.get(matchedBatchId), reconciledRecord ? [reconciledRecord] : []);
     }
     if (this.db && typeof this.db.collection === 'function') {
       await safeDb(this.db.collection('webhook_audit_logs').add({
@@ -793,6 +803,45 @@ class PayrollDisbursementService {
   async _chunkedBatchSave(batch, changedRecords = null) {
     if (!batch) return { ok: true, error: null };
     return this._persistBatch(batch, changedRecords === null ? (batch.records || []) : changedRecords);
+  }
+
+  /**
+   * Cancels a batch nobody has approved yet and gives its payslips back, so they can be
+   * paid another way. Once approved, money may already be moving, so it cannot be cancelled.
+   */
+  async cancelDisbursementBatch(batchId, userId, orgId = null) {
+    let batch = this._localBatches.get(batchId);
+    if (!batch) batch = await this._loadBatch(batchId);
+    if (!batch) throw new PayoutValidationError(`Disbursement batch ${batchId} not found.`, 404, { batchId });
+    this._assertBatchAccess(batch, orgId);
+    if (batch.status === 'CANCELLED') return { success: true, batchId, status: 'CANCELLED' };
+    if (batch.status !== 'PENDING_APPROVAL') {
+      throw new PayoutValidationError(`Batch ${batchId} cannot be cancelled: it is ${batch.status}.`, 409, { batchId, status: batch.status });
+    }
+    batch.status = 'CANCELLED';
+    batch.cancelled = { by: userId || null, at: new Date().toISOString() };
+    batch.updatedAt = batch.cancelled.at;
+    this._localBatches.set(batchId, batch);
+    await this._persistBatch(batch, [], { strict: true });
+    if (this.db && typeof this.db.collection === 'function') {
+      const ids = (batch.records || []).map(r => r.payrollDocId).filter(Boolean);
+      await require('./salaryPayRun').release(this.db, ids, batchId, null);
+      await safeDb(this.db.collection('audit_logs').add({
+        action: 'DISBURSEMENT_BATCH_CANCELLED', batchId, orgId: batch.orgId || null, userId: userId || null,
+        timestamp: new Date().toISOString()
+      }));
+    }
+    return { success: true, batchId, status: 'CANCELLED' };
+  }
+
+  /** Payslips follow the gateway. A failure here is logged; the payment record stays the truth. */
+  async _syncPayslips(batch, records) {
+    if (!this.db || typeof this.db.collection !== 'function') return;
+    try {
+      await require('./salaryPayRun').syncPayslips(this.db, batch, records);
+    } catch (err) {
+      console.error(`[DISBURSE] Payslip status update failed for ${batch && batch.batchId}: ${err.message}`);
+    }
   }
 
   /**
