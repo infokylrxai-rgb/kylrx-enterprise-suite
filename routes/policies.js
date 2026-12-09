@@ -7,6 +7,7 @@ const { db, rawCollection } = require('../config/firebase');
 const { firebaseProjectInfo } = require('../config/firebase');
 const { orgDocs, ownerOrgId } = require('../config/tenant');
 const { verifyToken, authorize, ADMIN_HR_ROLES, requireOrg } = require('../middleware/authMiddleware');
+const audience = require('../services/policy-audience');
 
 router.use(verifyToken);
 router.use(requireOrg);
@@ -56,6 +57,49 @@ async function orgPolicies(orgId) {
         .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
 }
 
+// The organization's departments (Company setup and command centres) and its people's job titles,
+// for the Deployment Wizard's department and role pickers
+async function audienceOptions(orgId) {
+    const [depts, centres, users] = await Promise.all([
+        orgDocs(rawCollection, 'departments', orgId),
+        orgDocs(rawCollection, 'command_centers', orgId),
+        orgDocs(rawCollection, 'users', orgId)
+    ]);
+    const departments = [];
+    const seen = new Set();
+    for (const d of depts.concat(centres)) {
+        const name = d.departmentName || d.name;
+        if (!name || seen.has(name.toLowerCase())) continue;
+        seen.add(name.toLowerCase());
+        departments.push({ id: d.id, name });
+    }
+    departments.sort((a, b) => a.name.localeCompare(b.name));
+    const jobTitles = [...new Set(users.filter(audience.isActivePerson).map(u => String(u.designation || '').trim()).filter(Boolean))].sort();
+    return { departments, accessRoles: audience.ACCESS_ROLES, jobTitles, users };
+}
+
+// Signed share of each policy, from real acknowledgements by the people it is meant for
+async function withSignatures(orgId, policies) {
+    if (!policies.length) return policies;
+    const [users, acks] = await Promise.all([
+        orgDocs(rawCollection, 'users', orgId, 2000),
+        orgDocs(rawCollection, 'policy_acknowledgments', orgId, 5000)
+    ]);
+    const people = users.filter(audience.isActivePerson);
+    return policies.map(p => {
+        const target = people.filter(u => audience.appliesTo(p, u));
+        const ids = new Set(target.flatMap(u => [u.id, u.uid, u.linkedAuthUid].filter(Boolean)));
+        const signed = acks.filter(a => a.policyId === p.id && ids.has(a.userId)).length;
+        return {
+            ...p,
+            audienceLabel: audience.audienceLabel(p),
+            audienceCount: target.length,
+            signedCount: signed,
+            signedPercentage: target.length ? Math.round((100 * signed) / target.length) : 0
+        };
+    });
+}
+
 async function orgSettings(orgId) {
     const snap = await rawCollection('policy_settings').doc(orgId).get();
     const data = snap.exists ? snap.data() : {};
@@ -79,7 +123,7 @@ function sendError(res, error, context) {
 // GET /api/policies - This organization's active policies
 router.get('/', async (req, res) => {
     try {
-        const data = await orgPolicies(orgOf(req));
+        const data = await withSignatures(orgOf(req), await orgPolicies(orgOf(req)));
         res.status(200).json({ success: true, count: data.length, data, source: 'firebase-admin', projectId: firebaseProjectInfo().projectId });
     } catch (error) {
         logger.error('[POLICY] Error listing policies:', error);
@@ -87,14 +131,31 @@ router.get('/', async (req, res) => {
     }
 });
 
+// GET /api/policies/audience-options - departments and roles a policy can be aimed at
+router.get('/audience-options', async (req, res) => {
+    try {
+        const { departments, accessRoles, jobTitles } = await audienceOptions(orgOf(req));
+        res.status(200).json({ success: true, departments, accessRoles, jobTitles });
+    } catch (error) {
+        sendError(res, error, 'Error loading audience options');
+    }
+});
+
 // POST /api/policies - Deploy a new policy (policy + audit entry + version archive in one batch)
 router.post('/', async (req, res) => {
     try {
-        const { title, category, scope, version, description } = req.body || {};
+        const { title, category, version, description } = req.body || {};
         if (!title || !String(title).trim()) {
             return res.status(400).json({ success: false, message: 'Policy title is required.' });
         }
+        const text = String(description || '').trim();
+        if (text.length < 20) {
+            return res.status(400).json({ success: false, message: 'Write the policy text (at least 20 characters): employees read it before they acknowledge.' });
+        }
         const orgId = orgOf(req);
+        const options = await audienceOptions(orgId);
+        const target = audience.normalizeAudience(req.body || {}, options);
+        if (target.error) return res.status(400).json({ success: false, message: target.error });
         const actor = actorOf(req);
         const now = new Date().toISOString();
         const id = `pol-${crypto.randomBytes(4).toString('hex')}`;
@@ -103,9 +164,11 @@ router.post('/', async (req, res) => {
             orgId,
             title: String(title).trim().slice(0, 200),
             category: category || 'HR Policies',
-            scope: scope || 'Global',
-            version: version || '1.0',
-            description: description || `Mandatory ${category || 'organizational'} governance mandate.`,
+            scope: target.scope,
+            targetDepartments: target.targetDepartments,
+            targetRoles: target.targetRoles,
+            version: String(version || '1.0').trim().slice(0, 20),
+            description: text.slice(0, 20000),
             deployedBy: actor,
             signedPercentage: 0,
             status: 'active',
@@ -145,7 +208,7 @@ router.post('/', async (req, res) => {
             firebaseSaved: true,
             id,
             message: `Policy "${newPolicy.title}" deployed and saved to Firebase.`,
-            data: newPolicy
+            data: (await withSignatures(orgId, [newPolicy]))[0]
         });
     } catch (error) {
         sendError(res, error, 'Deployment error');
@@ -202,7 +265,7 @@ router.get('/compliance-pulse', async (req, res) => {
     try {
         const orgId = orgOf(req);
         const [policies, users, audits] = await Promise.all([
-            orgPolicies(orgId),
+            orgPolicies(orgId).then(p => withSignatures(orgId, p)),
             orgDocs(rawCollection, 'users', orgId),
             orgDocs(rawCollection, 'policy_audit', orgId)
         ]);
@@ -214,8 +277,7 @@ router.get('/compliance-pulse', async (req, res) => {
         const overdueCount = policies.reduce((sum, p) => {
             const age = Date.now() - Date.parse(p.createdAt);
             if (!(age > OVERDUE_AFTER_MS)) return sum;
-            const unsigned = Math.round(totalEmployees * (100 - (Number(p.signedPercentage) || 0)) / 100);
-            return sum + unsigned;
+            return sum + Math.max(0, (p.audienceCount || 0) - (p.signedCount || 0));
         }, 0);
         const blockedCount = audits.filter(a => auditType(a) === 'violation').length;
         res.status(200).json({ success: true, data: { overallRate, overdueCount, blockedCount, totalEmployees, totalPolicies: policies.length } });

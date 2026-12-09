@@ -154,6 +154,19 @@ test('payroll disbursement: the pay period is picked in the header, this month b
     assert.ok(start < page.indexOf("where(\"wagePeriod\", \"==\", CURRENT_PERIOD)"), 'defined before the listeners use it');
 });
 
+test('payroll bank file and submission use only the records and period sent, never a sample person or fixed month', () => {
+    const src = read('routes/payroll.js');
+    assert.ok(!/Aditi Rao|'September 2026'|'August 2026'/.test(src), 'no sample employee or fixed month left');
+    assert.equal(src.split('const input = batchInput(req.body);').length - 1, 2, 'generate-file and submit both check their input');
+    const { batchInput } = require('../routes/payroll.js');
+    assert.ok(batchInput({ period: 'December 2026' }).error, 'no records is refused');
+    assert.ok(batchInput({ period: 'December 2026', records: [] }).error);
+    assert.ok(batchInput({ records: [{ employee_id: 'E1' }] }).error, 'no period is refused');
+    assert.ok(batchInput({ records: [{ employee_id: 'E1' }], period: '2026-12' }).error);
+    const rec = [{ employee_id: 'E1', net_payable_amount: 100 }];
+    assert.deepEqual(batchInput({ records: rec, period: ' December 2026 ' }), { records: rec, period: 'December 2026' });
+});
+
 test('only admin and HR can take out files with full bank details, whoever can open the page', () => {
     const src = read('routes/privacy.js');
     assert.ok(src.includes("const FULL_DATA_EXPORTS = ['Bank transfer file', 'Bank disbursement file', 'Payout register', 'Statutory filing pack CSV'];"));

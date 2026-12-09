@@ -238,7 +238,7 @@ export const bankFileStore = new Map(); // file_id -> BankFile document
 
 export class BankExportGenerationEngine {
   constructor(options = {}) {
-    this.debitAccountNumber = options.debitAccountNumber || '50200012345678';
+    this.debitAccountNumber = options.debitAccountNumber || '';
     this.companyName = options.companyName || 'KYLRX AI TECHNOLOGIES PRIVATE LIMITED';
     this.lockManager = options.lockManager || globalLockManager;
     this.instructionStore = options.instructionStore || globalInstructionExecutionStore;

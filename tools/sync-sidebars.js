@@ -12,6 +12,7 @@ const ADMIN = [
   ['', 'admin-master-report.html', 'Master Report', 'table-2'],
   ['', 'admin-dashboard.html', 'Super Admin Console', 'shield-check'],
 
+  ['People', 'admin-company-setup.html', 'Company setup', 'building-2'],
   ['People', 'admin-onboarding-upload.html', 'Smart Onboarding', 'user-plus'],
   ['People', 'admin-onboarding-config.html', 'Onboarding Setup', 'sliders-horizontal'],
   ['People', 'admin-role-management.html', 'Roles & Access', 'user-cog'],
@@ -62,6 +63,7 @@ const HR = [
   ['', 'hrms-notification.html', 'Notifications', 'bell'],
   ['', 'hrms-message.html', 'Messages', 'mail'],
 
+  ['People', 'admin-company-setup.html', 'Company setup', 'building-2'],
   ['People', 'admin-onboarding-upload.html', 'Smart Onboarding', 'user-plus'],
   ['People', 'hrms-dashboard.html#bulk-onboarding', 'Onboarding', 'user-round-plus'],
   ['People', 'hrms-dashboard.html#recruitment', 'Recruitment', 'user-search'],

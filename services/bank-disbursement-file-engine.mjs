@@ -53,7 +53,7 @@ export function computeSha256(content) {
  */
 export class BankDisbursementFileEngine {
   constructor(options = {}) {
-    this.debitAccountNumber = options.debitAccountNumber || '50200012345678';
+    this.debitAccountNumber = options.debitAccountNumber || '';
     this.companyName = options.companyName || 'KYLRX AI TECHNOLOGIES PRIVATE LIMITED';
   }
 

@@ -1,7 +1,6 @@
 import { auth, db, onSnapshot, registerListener, tenantReady, getActiveOrgId } from "./firebase-config.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
 import { collection, getDocs, setDoc, doc, getDoc, runTransaction, serverTimestamp, updateDoc, query, where } from "./firebase-config.js";
-import { allocateAtomicEmployeeIds } from "./services/atomic-counter-service.js";
 import { fillEmployeeFormOptions } from "./employee-form-options.js";
 
 /* Aadhaar: admin and HR see and download the full number. It is saved through the server into a
@@ -947,18 +946,18 @@ async function loadDepartments() {
             console.warn('Firestore command_centers notice (using fallback):', ccError?.message || ccError);
         }
         
-        // If empty, try fallback to old departments collection
-        if (commandCenters.length === 0) {
-            try {
-                const { collection, getDocs } = await import("./firebase-config.js");
-                const oldSnap = await getDocs(collection(db, 'departments'));
-                state.departments = (oldSnap?.docs || []).map(d => d.data());
-            } catch (deptError) {
-                console.warn('Firestore departments notice (using fallback):', deptError?.message || deptError);
-            }
-        } else {
-            state.departments = commandCenters;
+        // Departments created on Company setup (or with Configure Departments) are listed
+        // alongside the command centres, not only when there are none
+        let orgDepartments = [];
+        try {
+            const { collection, getDocs } = await import("./firebase-config.js");
+            const deptSnap = await getDocs(collection(db, 'departments'));
+            orgDepartments = (deptSnap?.docs || []).map(d => ({ departmentId: d.id, ...d.data() }));
+        } catch (deptError) {
+            console.warn('Firestore departments notice:', deptError?.message || deptError);
         }
+        const seen = new Set(commandCenters.map(c => String(c.departmentName || c.name || '').toLowerCase()));
+        state.departments = commandCenters.concat(orgDepartments.filter(d => !seen.has(String(d.departmentName || d.name || '').toLowerCase())));
 
             // There used to be a fallback here that invented six departments - Engineering,
             // Cybersecurity, Operations, Human Resources, Finance, Executive - whenever
@@ -2168,16 +2167,23 @@ function setupEventListeners() {
         e.preventDefault();
         const formData = new FormData(e.target);
         const data = Object.fromEntries(formData.entries());
-        data.departmentId = data.departmentName.toLowerCase();
 
         try {
-            await setDoc(doc(db, 'departments', data.departmentId), data);
-            showSuccess('Department Initialized', `The new ${data.departmentName} department has been registered and is now active.`, {});
+            // Saved by the server under an id unique to this company, so two companies can
+            // both have "Engineering"
+            const res = await fetch('/api/org-setup/departments', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: data.departmentName, code: data.departmentCode })
+            });
+            const body = await res.json().catch(() => ({}));
+            if (!res.ok || body.success === false) throw new Error(body.error || `HTTP ${res.status}`);
+            showSuccess('Department added', `${data.departmentName} is ready to use.`, {});
             closeModal('deptModal');
             loadDepartments();
             e.target.reset();
         } catch (err) {
-            showError('Could not create department');
+            showError('Could not create department: ' + err.message);
         }
     });
 
@@ -2545,25 +2551,19 @@ function setupEventListeners() {
                 await tenantReady;
                 const orgId = getActiveOrgId();
                 if (!orgId) throw new Error('Your account has no organization');
-                let allocatedEmployeeId = null;
-
-                try {
-                    const allocResult = await allocateAtomicEmployeeIds(db, runTransaction, doc, serverTimestamp, orgId, 1, { prefix: 'EMP', padLength: 4 });
-                    if (allocResult && allocResult.assignedIds && allocResult.assignedIds.length > 0) {
-                        allocatedEmployeeId = allocResult.assignedIds[0];
-                    }
-                } catch (counterErr) {
-                    console.warn('Atomic counter allocation fallback:', counterErr.message);
-                    // Contiguous sequential calculation fallback
-                    const existingSeqNumbers = (state.employees || [])
-                        .map(e => (e.employeeId || '').match(/EMP(\d+)/i))
-                        .filter(Boolean)
-                        .map(m => parseInt(m[1], 10));
-                    const nextSeq = existingSeqNumbers.length > 0 ? Math.max(...existingSeqNumbers) + 1 : 1;
-                    allocatedEmployeeId = `EMP${String(nextSeq).padStart(4, '0')}`;
+                // The code comes from the server, in the company's own format (Company setup).
+                // There is no guessed fallback: a guessed code could belong to another company.
+                const codeRes = await fetch('/api/org-setup/next-code', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ type: data.employeeType, departmentId: data.departmentId || undefined })
+                });
+                const codeBody = await codeRes.json().catch(() => ({}));
+                if (!codeRes.ok || !codeBody.code) {
+                    throw new Error(codeBody.error || 'Could not create an employee code. Please try again.');
                 }
 
-                const employeeId = allocatedEmployeeId;
+                const employeeId = codeBody.code;
                 const docId = employeeId;
                 const dept = (state.departments || []).find(d => (d.departmentId || d.id || d.unitId) === data.departmentId);
                 const deptName = dept ? (dept.name || dept.departmentName) : (data.departmentId === 'hrms' ? 'HRMS Core' : '');

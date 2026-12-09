@@ -4,7 +4,7 @@
     <script src="kylrx-theme-init.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Policy Center | HRFlow</title>
+    <title>Policies | Kylrx</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="lucide.min.js" crossorigin="anonymous"></script>
     <style>
@@ -149,6 +149,17 @@
         }
 
         /* Compact Layout */
+        .mp-empty { padding: 12px 1rem; font-size: 0.875rem; color: var(--text-muted); }
+        .mp-done { color: var(--k-success-text); font-weight: 700; }
+        .mp-todo { margin-left: 6px; font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; background: var(--k-warning-soft); color: var(--k-warning-text); }
+        .mp-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+        .mp-text { margin-top: 1.25rem; }
+        .mp-text p { margin: 0 0 0.75rem; white-space: pre-wrap; }
+        .mp-ack { margin-top: 2rem; padding: 1.5rem 2rem; border-radius: 16px; background: var(--bg); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .mp-ack-title { font-size: 0.875rem; font-weight: 700; color: var(--text); }
+        .mp-ack-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+        .mp-ack-btn { padding: 12px 28px; border-radius: 12px; background: var(--primary); color: var(--k-on-accent); border: none; font-weight: 700; cursor: pointer; font: inherit; }
+        .mp-ack-btn:disabled { opacity: 0.6; cursor: wait; }
         .policy-content.compact-policy { padding: 2rem; }
     </style>
     <link rel="stylesheet" href="sidebar-lock.css">
@@ -220,11 +231,6 @@
                 <h1 style="font-size: 2.25rem; font-weight: 700; margin-top: 1rem; letter-spacing: -1px;">Policy Center</h1>
             </div>
             <div style="display: flex; align-items: center; gap: 0.75rem;">
-                <div id="backendStatusPill" style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; background: var(--k-success-soft); color: var(--k-success-text); border: 1px solid var(--k-success-border); box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); transition: 0.3s;">
-                    <span id="backendStatusDot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--k-success); display: inline-block; box-shadow: 0 0 8px #10b981;"></span>
-                    <span id="backendStatusText">Firebase Backend Online</span>
-                </div>
-                <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); background: var(--k-surface); padding: 12px 16px; border-radius: 100px; border: 1px solid var(--border);">v2.4 • MAY 2026</div>
                 <div style="display: flex; align-items: center; gap: 0.75rem; background: var(--k-surface); padding: 6px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);">
                     <button class="action-btn-notif" title="Customize Layout" id="btnCustom" style="width: 42px; height: 42px;">
                         <i data-lucide="sliders-horizontal"></i>
@@ -234,40 +240,13 @@
         </header>
 
         <div class="policy-layout">
-            <div class="policy-nav">
-                <div class="nav-item active" onclick="showPolicy('Code of Conduct', this)">Code of Conduct</div>
-                <div class="nav-item" onclick="showPolicy('IT Security Policy', this)">IT Security Policy</div>
-                <div class="nav-item" onclick="showPolicy('Leave & Attendance', this)">Leave & Attendance</div>
-                <div class="nav-item" onclick="showPolicy('Remote Work Policy', this)">Remote Work Policy</div>
-                <div class="nav-item" onclick="showPolicy('Anti-Harassment', this)">Anti-Harassment</div>
-                <div class="nav-item" onclick="showPolicy('Travel & Expenses', this)">Travel & Expenses</div>
+            <div class="policy-nav" id="myPolicyNav">
+                <div class="mp-empty">Loading…</div>
             </div>
 
-            <div class="policy-content">
-                <h2>Code of Conduct</h2>
-                <p>The HRFlow Code of Conduct serves as our guide for professional behavior and ethics. We expect every team member to embody these values in their daily work and interactions.</p>
-                
-                <h3>1. Professional Ethics</h3>
-                <p>We believe in maintaining the highest standards of integrity. This includes:</p>
-                <ul>
-                    <li>Honesty and transparency in all business dealings.</li>
-                    <li>Respect for intellectual property and confidentiality.</li>
-                    <li>Avoiding personal interests that conflict with company goals.</li>
-                </ul>
-
-                <h3>2. Inclusive Culture</h3>
-                <p>HRFlow is a sanctuary for diversity. We strictly prohibit discrimination, bullying, or harassment. Our workplace is built on mutual respect and psychological safety for all employees.</p>
-
-                <h3>3. Resource Stewardship</h3>
-                <p>Employees are responsible for the careful use of company assets, including hardware, software, and intellectual resources. Misuse of company property for personal gain is a violation of this code.</p>
-
-                <div style="margin-top: 2rem; padding: 2rem; border-radius: 16px; background: var(--bg); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
-                    <div>
-                        <div style="font-size: 0.875rem; font-weight: 700; color: var(--text);">Acknowledge Policy</div>
-                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">By clicking, you confirm you've read the <span id="policyTitleConfirm">Code of Conduct</span>.</div>
-                    </div>
-                    <button id="confirmBtn" style="padding: 12px 28px; border-radius: 12px; background: var(--primary); color: var(--k-on-accent); border: none; font-weight: 700; cursor: pointer; transition: 0.3s;" onclick="acknowledgePolicy()">Confirm Receipt</button>
-                </div>
+            <div class="policy-content" id="myPolicyContent">
+                <h2>Your policies</h2>
+                <p>Loading the policies your company has published for you…</p>
             </div>
         </div>
     </div>
@@ -431,7 +410,7 @@
         function hydrateProfileUI(user) {
             if (!user) return;
             const name = user.displayName || user.name || user.fullName || 'Employee';
-            const role = user.designation || user.role || 'Cybersecurity Specialist';
+            const role = user.designation || user.role || 'Employee';
             const parts = name.trim().split(/\s+/).filter(Boolean);
             const initials = parts.length > 1 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : (parts[0] ? parts[0].slice(0, 2).toUpperCase() : 'JD');
             const initialDisplay = document.getElementById('userInitial');
@@ -565,68 +544,92 @@
             document.getElementById('statusModalOverlay').classList.remove('active');
         };
 
-        window.showPolicy = (title, el) => {
-            // Update Navigation
-            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-            el.classList.add('active');
+        // ── Your company's policies: published on the admin Policy Center for everyone, your
+        // department or your role. Acknowledgements are saved by the server; a failed save says so.
+        const MY_POLICIES = `${window.API_BASE || window.location.origin}/api/my-policies`;
+        const escP = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const dateP = (iso) => (iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+        let myPolicies = [];
+        let shownPolicy = -1;
 
-            // Update Content
-            document.querySelector('.policy-content h2').textContent = title;
-            document.getElementById('policyTitleConfirm').textContent = title;
-            
-            // Reset Button
-            const btn = document.getElementById('confirmBtn');
-            btn.innerHTML = 'Confirm Receipt';
-            btn.style.background = 'var(--primary)';
-            btn.disabled = false;
-        };
-
-        window.acknowledgePolicy = async () => {
-            const title = document.querySelector('.policy-content h2').textContent;
-            const btn = document.getElementById('confirmBtn');
-            
-            btn.innerHTML = 'Saving...';
-            btn.disabled = true;
-
-            try {
-                // Save acknowledgment to Firestore
-                const ackKey = title.replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_]/g, '').toLowerCase();
-                await setDoc(doc(db, 'policy_acknowledgments', `${resolvedEmpId}_${ackKey}`), {
-                    employeeId: resolvedEmpId,
-                    policy: title,
-                    acknowledgedAt: serverTimestamp(),
-                    status: 'acknowledged'
-                });
-
-                showStatusModal(
-                    'Policy Synchronized',
-                    `Your acknowledgment of the "${title}" has been successfully recorded in the Enterprise Compliance Vault.`,
-                    'success'
-                );
-                btn.innerHTML = 'Acknowledged ✓';
-                btn.style.background = 'var(--success)';
-            } catch (err) {
-                console.error('Acknowledgment error:', err);
-                // Still show success UX — offline-safe fallback
-                showStatusModal(
-                    'Policy Acknowledged',
-                    `Your acknowledgment of the "${title}" has been recorded locally and will sync when connection is restored.`,
-                    'success'
-                );
-                btn.innerHTML = 'Acknowledged ✓';
-                btn.style.background = 'var(--success)';
-            }
-        };
-
-        // Auto-select policy from URL param
-        if (requestedPolicy) {
-            const navItems = document.querySelectorAll('.nav-item');
-            navItems.forEach(item => {
-                if (item.textContent.trim().toLowerCase() === requestedPolicy.toLowerCase()) {
-                    item.click();
-                }
-            });
+        function renderPolicyNav() {
+            const nav = document.getElementById('myPolicyNav');
+            nav.innerHTML = myPolicies.map((p, i) => `
+                <div class="nav-item ${i === shownPolicy ? 'active' : ''}" data-policy-index="${i}" role="button" tabindex="0">
+                    ${escP(p.title)}${p.acknowledgedAt ? ' <span class="mp-done">✓</span>' : ' <span class="mp-todo">To read</span>'}
+                </div>`).join('');
         }
+
+        function showMyPolicy(i) {
+            const p = myPolicies[i];
+            if (!p) return;
+            shownPolicy = i;
+            renderPolicyNav();
+            const text = escP(p.text).split('\n').map(line => line.trim() ? `<p>${line}</p>` : '').join('');
+            document.getElementById('myPolicyContent').innerHTML = `
+                <h2>${escP(p.title)}</h2>
+                <p class="mp-meta">${escP(p.category || 'Policy')} · Version ${escP(p.version || '1.0')}${p.publishedAt ? ` · Published ${escP(dateP(p.publishedAt))}` : ''}</p>
+                <div class="mp-text">${text || '<p>No text was added to this policy.</p>'}</div>
+                <div class="mp-ack">
+                    ${p.acknowledgedAt
+                        ? `<div><div class="mp-ack-title">Acknowledged</div><div class="mp-ack-sub">You confirmed you read this on ${escP(dateP(p.acknowledgedAt))}.</div></div>`
+                        : `<div><div class="mp-ack-title">Acknowledge policy</div><div class="mp-ack-sub">By clicking, you confirm you have read "${escP(p.title)}".</div></div>
+                           <button type="button" id="mpAckBtn" class="mp-ack-btn">I have read this</button>`}
+                </div>`;
+            const btn = document.getElementById('mpAckBtn');
+            if (btn) btn.addEventListener('click', () => acknowledgeMyPolicy(i, btn));
+        }
+
+        async function acknowledgeMyPolicy(i, btn) {
+            const p = myPolicies[i];
+            btn.disabled = true;
+            btn.textContent = 'Saving…';
+            try {
+                const res = await fetch(`${MY_POLICIES}/${encodeURIComponent(p.id)}/acknowledge`, { method: 'POST' });
+                const body = await res.json().catch(() => ({}));
+                if (!res.ok || body.success === false) throw new Error(body.error || `HTTP ${res.status}`);
+                p.acknowledgedAt = body.acknowledgedAt;
+                showMyPolicy(i);
+                showStatusModal('Policy acknowledged', `Your acknowledgement of "${p.title}" is saved.`, 'success');
+            } catch (err) {
+                btn.disabled = false;
+                btn.textContent = 'I have read this';
+                showStatusModal('Not saved', `Your acknowledgement was not saved: ${err.message}. Please try again.`, 'info');
+            }
+        }
+
+        async function loadMyPolicies() {
+            const content = document.getElementById('myPolicyContent');
+            const nav = document.getElementById('myPolicyNav');
+            try {
+                const res = await fetch(MY_POLICIES);
+                const body = await res.json().catch(() => ({}));
+                if (!res.ok || body.success === false) throw new Error(body.error || `HTTP ${res.status}`);
+                myPolicies = body.policies || [];
+                if (!myPolicies.length) {
+                    nav.innerHTML = '<div class="mp-empty">No policies yet</div>';
+                    content.innerHTML = '<h2>No policies for you yet</h2><p>When your company publishes a policy for you, it appears here to read and acknowledge.</p>';
+                    return;
+                }
+                const wanted = (requestedPolicy || '').toLowerCase();
+                let start = myPolicies.findIndex(p => p.id === requestedPolicy || p.title.toLowerCase() === wanted);
+                if (start < 0) start = myPolicies.findIndex(p => !p.acknowledgedAt);
+                showMyPolicy(start < 0 ? 0 : start);
+            } catch (err) {
+                nav.innerHTML = '';
+                content.innerHTML = `<h2>Could not load your policies</h2><p>${escP(err.message)}. Refresh the page to try again.</p>`;
+            }
+        }
+
+        document.getElementById('myPolicyNav').addEventListener('click', (ev) => {
+            const item = ev.target.closest('[data-policy-index]');
+            if (item) showMyPolicy(Number(item.dataset.policyIndex));
+        });
+        document.getElementById('myPolicyNav').addEventListener('keydown', (ev) => {
+            const item = ev.target.closest('[data-policy-index]');
+            if (item && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); showMyPolicy(Number(item.dataset.policyIndex)); }
+        });
+        loadMyPolicies();
     </script>
     <script src="kylrx-icons.js"></script>
 </body>

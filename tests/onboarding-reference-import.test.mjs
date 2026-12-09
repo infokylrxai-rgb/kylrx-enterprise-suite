@@ -85,8 +85,16 @@ describe('saving', () => {
     assert.deepEqual(writes.map(w => w.path), ['organizations/org_a/designations/SE', 'organizations/org_a/locations/BLR']);
   });
 
-  it('employees continue the ID sequence, resolve departments and managers, and skip people already there', async () => {
-    const { deps, writes } = fakeDb({
+  it('employees get codes from the server in the company format; with none, nothing is saved', async () => {
+    const { deps, writes } = fakeDb({});
+    const rows = parseReferenceRows('employees', [{ 'Official Email': 'a@x.in', 'Employee Name': 'A', Role: 'Employee' }]).records;
+    await assert.rejects(saveReferenceRecords('employees', rows, { ...deps, allocateIds: async () => { throw new Error('Set up your employee code format first, on the Company setup page.'); } }), /Set up your employee code format first/);
+    await assert.rejects(saveReferenceRecords('employees', rows, deps), /could not be created/, 'no allocator: no guessed codes');
+    assert.equal(writes.filter(w => w.path.startsWith('employees/')).length, 0);
+  });
+
+  it('employees resolve departments and managers, and skip people already there', async () => {
+    const { deps: base, writes } = fakeDb({
       employees: { EMP0007: { employeeId: 'EMP0007', email: 'boss@x.in', name: 'Boss' } },
       command_centers: { org_a__OPS: { name: 'Operations', departmentCode: 'OPS' } },
       'organizations/org_a/designations': { SE: { designationCode: 'SE', designationName: 'Software Engineer' } }
@@ -98,15 +106,19 @@ describe('saving', () => {
       { 'Official Email': 'new3@x.in', 'Employee Name': 'Lost', Department: 'Nowhere', Role: 'Employee' },
       { 'Official Email': 'new4@x.in', 'Employee Name': 'Orphan', 'Reporting Manager': 'ghost@x.in', Role: 'Employee' }
     ]);
+    let next = 8;
+    const asked = [];
+    const deps = { ...base, allocateIds: async (rows) => { asked.push(...rows.map(r => r.dept && r.dept.id)); return rows.map(() => `ACME-${String(next++).padStart(4, '0')}`); } };
     const res = await saveReferenceRecords('employees', parsed.records, deps);
     assert.equal(res.saved, 2);
     const emp = writes.filter(w => w.path.startsWith('employees/')).map(w => w.data);
-    assert.deepEqual(emp.map(e => e.employeeId), ['EMP0008', 'EMP0009'], 'IDs continue after the highest in use');
+    assert.deepEqual(emp.map(e => e.employeeId), ['ACME-0008', 'ACME-0009'], 'codes come from the server allocator');
+    assert.deepEqual(asked.slice(0, 2), ['org_a__OPS', 'org_a__OPS'], 'the allocator is told each person\'s department');
     assert.equal(emp[0].departmentId, 'org_a__OPS');
     assert.equal(emp[0].designationCode, 'SE');
     assert.equal(emp[0].reportingManagerId, 'EMP0007');
-    assert.equal(emp[1].reportingManagerId, 'EMP0008', 'a manager in the same file is found');
-    assert.ok(writes.some(w => w.path === 'users/EMP0008'));
+    assert.equal(emp[1].reportingManagerId, 'ACME-0008', 'a manager in the same file is found');
+    assert.ok(writes.some(w => w.path === 'users/ACME-0008'));
     assert.ok(!('password' in emp[0]) && !('tempPassword' in emp[0]), 'no password is invented or stored');
     const errs = res.errors.join('\n');
     assert.match(errs, /boss@x\.in: already an employee/);

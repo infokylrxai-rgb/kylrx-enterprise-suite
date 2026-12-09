@@ -136,7 +136,7 @@ export async function compileGenericBankExport({
     employees,
     periodLabel = 'Current_Period',
     format = 'CSV', // 'CSV' | 'TXT'
-    debitAccountNumber = '50200012345678',
+    debitAccountNumber = '',
     batchId = `BATCH-${Date.now()}`,
     operator = 'Admin_User'
 }) {
@@ -260,7 +260,7 @@ export async function exportBankTransferFile(employees, periodLabel, options = {
         format = 'CSV', 
         skipIncomplete = false, 
         bypassConfirm = false, 
-        debitAccountNumber = '50200012345678',
+        debitAccountNumber = '',
         operator = 'Admin_User'
     } = options;
 

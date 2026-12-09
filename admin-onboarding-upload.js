@@ -2283,7 +2283,8 @@ async function saveReference(kind, btn) {
     try {
         result = await saveReferenceRecords(kind, records, {
             db, doc, setDoc, getDocs, collection, serverTimestamp,
-            orgId: state.orgId || getActiveOrgId() || missingOrg()
+            orgId: state.orgId || getActiveOrgId() || missingOrg(),
+            allocateIds: allocateEmployeeCodes
         });
     } catch (err) {
         console.error('[ONBOARDING] ' + label + ' could not be saved:', err);
@@ -5947,6 +5948,25 @@ async function executeOrganizationSetup(attributes21, sourceMethod, { stay = fal
     setTimeout(() => {
         window.location.href = 'admin-dashboard.html';
     }, 2200);
+}
+
+/**
+ * One employee code per imported person, in the company's own format, from the server
+ * (Company setup). Stops at the first refusal with the server's reason.
+ */
+async function allocateEmployeeCodes(rows) {
+    const codes = [];
+    for (const r of rows) {
+        const res = await fetch('/api/org-setup/next-code', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type: r.employmentType || r.employeeType || r.role, departmentId: r.dept ? r.dept.id : undefined })
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok || !body.code) throw new Error(body.error || 'Employee codes could not be created.');
+        codes.push(body.code);
+    }
+    return codes;
 }
 
 /**

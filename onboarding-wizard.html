@@ -737,8 +737,6 @@
             }
         };
 
-        import { codeEngine } from "./code-engine-service.js";
-
         async function finalize() {
             document.getElementById('btnNext').disabled = true;
             document.getElementById('btnNext').innerText = "Syncing with Enterprise Cloud...";
@@ -747,16 +745,14 @@
                 // 1. Generate Employee Code
                 const empDoc = await getDoc(doc(db, 'users', empId));
                 const empData = empDoc.data();
-                const type = (empData.employmentType || 'full-time').toLowerCase();
-                const dept = empData.department || 'General';
-
-                const generatedId = await codeEngine.generateCode(empId, type, dept);
-                console.log(`🚀 Generated Employee ID: ${generatedId}`);
+                // The employee code was given by HR when this person was added, in the
+                // company's own format (Company setup); onboarding keeps it as it is.
+                const generatedId = empData.employeeId || '';
 
                 // 2. Update Firestore
                 await updateDoc(doc(db, 'users', empId), {
                     ...formData,
-                    employeeId: generatedId,
+                    ...(generatedId ? { employeeId: generatedId } : {}),
                     onboardingStatus: "Completed",
                     status: "Completed",
                     onboardingCompletedAt: serverTimestamp()

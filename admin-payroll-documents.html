@@ -105,32 +105,17 @@
     <link rel="stylesheet" href="kylrx-theme.css">
 </head>
 <body class="admin-dashboard">
-    <!-- Confirm Modal -->
-    <div id="disburseModal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(8px); z-index: 6000; align-items: center; justify-content: center;">
-        <div style="background: var(--k-surface); padding: 2rem; border-radius: 24px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--border);">
-            <div style="width: 64px; height: 64px; background: var(--k-accent-soft); color: var(--k-accent-text); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
-                <i data-lucide="send" size="32"></i>
-            </div>
-            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--k-text);" id="disburseModalTitle">Confirm Disbursement</h2>
-            <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 2rem; line-height: 1.6;" id="disburseModalDesc">...</p>
-            <div style="display: flex; gap: 12px;">
-                <button class="btn btn-outline" style="flex: 1; padding: 14px; border-radius: 12px; justify-content: center;" onclick="document.getElementById('disburseModal').style.display='none'">Cancel</button>
-                <button class="btn btn-primary" style="flex: 1; background: var(--k-success); border: none; padding: 14px; border-radius: 12px; justify-content: center;" id="confirmDisburseBtn">Confirm</button>
-            </div>
-        </div>
-    </div>
-
     <!-- Export Confirm Modal -->
     <div id="exportConfirmModal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(8px); z-index: 6000; align-items: center; justify-content: center;">
         <div style="background: var(--k-surface); padding: 2rem; border-radius: 24px; width: 90%; max-width: 420px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--border);">
             <div style="width: 64px; height: 64px; background: var(--k-danger-soft); color: var(--k-danger-text); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
                 <i data-lucide="alert-triangle" size="32"></i>
             </div>
-            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--k-text);">Missing Bank Details</h2>
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--k-text);">Some people will be left out</h2>
             <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 2rem; line-height: 1.6;" id="exportConfirmModalDesc">...</p>
             <div style="display: flex; gap: 12px;">
                 <button class="btn btn-outline" style="flex: 1; padding: 14px; border-radius: 12px; justify-content: center;" onclick="document.getElementById('exportConfirmModal').style.display='none'">Cancel</button>
-                <button class="btn btn-primary" style="flex: 1; background: var(--k-danger); border: none; padding: 14px; border-radius: 12px; justify-content: center;" id="btnConfirmExportAnyway">Export Anyway</button>
+                <button class="btn btn-primary" style="flex: 1; background: var(--k-accent); color: var(--k-on-accent); border: none; padding: 14px; border-radius: 12px; justify-content: center;" id="btnConfirmExportAnyway">Download for the rest</button>
             </div>
         </div>
     </div>
@@ -187,6 +172,7 @@
                 <div class="nav-item"><a href="admin-dashboard.html" class="nav-link"><i data-lucide="shield-check"></i><span>Super Admin Console</span></a></div>
 
                 <div class="nav-label">People</div>
+                <div class="nav-item"><a href="admin-company-setup.html" class="nav-link"><i data-lucide="building-2"></i><span>Company setup</span></a></div>
                 <div class="nav-item"><a href="admin-onboarding-upload.html" class="nav-link"><i data-lucide="user-plus"></i><span>Smart Onboarding</span></a></div>
                 <div class="nav-item"><a href="admin-onboarding-config.html" class="nav-link"><i data-lucide="sliders-horizontal"></i><span>Onboarding Setup</span></a></div>
                 <div class="nav-item"><a href="admin-role-management.html" class="nav-link"><i data-lucide="user-cog"></i><span>Roles &amp; Access</span></a></div>
@@ -271,11 +257,11 @@
             <header class="header-actions" style="margin-bottom: 1.5rem;">
                 <div class="welcome-text">
                     <h1 id="pageMainHeading">Payroll &amp; Statutory Command Center</h1>
-                    <p id="pageSubHeading">Unified admin management for financial records, multi-rail salary disbursement, and statutory returns.</p>
+                    <p id="pageSubHeading">Payslips, the bank file for salaries, and PF, ESIC, PT and TDS figures.</p>
                 </div>
                 <div class="btn-group" style="gap: 8px; flex-wrap: wrap;">
                     <button class="btn btn-primary" id="tabBtnDocs" onclick="switchPayrollTab('docs')"><i data-lucide="file-text"></i> Document Center</button>
-                    <button class="btn btn-outline" id="tabBtnDisbursement" onclick="switchPayrollTab('disbursement')"><i data-lucide="credit-card"></i> Payroll Disbursement</button>
+                    <button class="btn btn-outline" id="tabBtnDisbursement" onclick="switchPayrollTab('disbursement')"><i data-lucide="credit-card"></i> Pay salaries</button>
                     <button class="btn btn-outline" id="tabBtnCompliance" onclick="switchPayrollTab('compliance')"><i data-lucide="scale"></i> Statutory Compliance</button>
                 </div>
             </header>
@@ -316,31 +302,14 @@
                         </div>
                     </div>
 
-                    <div class="doc-card" style="margin-top: 2rem; border-color: #10b981;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                            <h3 style="font-weight: 700; color: var(--k-success-text);">1-Click Salary Disbursement</h3>
-                            <div class="security-badge" style="background: var(--k-accent-soft); color: var(--k-accent-text);"><i data-lucide="lock" size="12"></i> Admin Controlled</div>
-                        </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
-                            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 0.875rem; font-weight: 700;">
-                                Payment Authority
-                                <select id="paymentAuthority" style="padding: 10px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit;" onchange="document.getElementById('disbursementTargetContainer').style.display = this.value === 'Admin' ? 'flex' : 'none'">
-                                    <option value="HRMS">HRMS (Automated Gateway)</option>
-                                    <option value="Admin">Admin (Direct Bank Transfer)</option>
-                                </select>
-                            </label>
-                            <label id="disbursementTargetContainer" style="display: none; flex-direction: column; gap: 8px; font-size: 0.875rem; font-weight: 700;">
-                                Disbursement Target
-                                <select style="padding: 10px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit;">
-                                    <option>All Employees & Managers</option>
-                                </select>
-                            </label>
-                        </div>
-                        <button class="btn btn-primary" style="width: 100%; justify-content: center; background: var(--k-success); border: none; font-size: 1rem; padding: 14px;" onclick="triggerDisbursement()">
-                            <i data-lucide="send"></i> Pay Salaries Now (1-Click)
-                        </button>
-                        <button class="btn btn-outline" style="width: 100%; justify-content: center; margin-top: 12px; font-size: 0.875rem; padding: 12px;" onclick="exportBankFileFromDocs()">
-                            <i data-lucide="landmark"></i> Export Bank Transfer CSV
+                    <div class="doc-card" style="margin-top: 2rem;">
+                        <h3 style="font-weight: 700; margin-bottom: 0.5rem;">Pay salaries</h3>
+                        <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">
+                            Download the bank file, upload it in your company's net banking and approve it there.
+                            Once the bank has paid, mark each person paid on the Payroll Disbursement tab.
+                        </p>
+                        <button class="btn btn-outline" style="width: 100%; justify-content: center; font-size: 0.875rem; padding: 12px;" onclick="exportBankFileFromDocs()">
+                            <i data-lucide="landmark"></i> Download bank transfer file (CSV)
                         </button>
                     </div>
 
@@ -357,27 +326,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td style="font-weight: 700;">Arjun Mehta</td>
-                                    <td>Payslip (Oct 2026)</td>
-                                    <td>PS-2026-1042</td>
-                                    <td><span class="badge" style="background: var(--k-success-soft); color: var(--k-success-text); font-size: 0.7rem;">Generated</span></td>
-                                    <td><i data-lucide="download" size="16" style="cursor: pointer; color: var(--k-accent-text);"></i></td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight: 700;">Sarah Jenkins</td>
-                                    <td>Invoice (Oct 2026)</td>
-                                    <td>INV-2026-882</td>
-                                    <td><span class="badge" style="background: var(--k-success-soft); color: var(--k-success-text); font-size: 0.7rem;">Generated</span></td>
-                                    <td><i data-lucide="download" size="16" style="cursor: pointer; color: var(--k-accent-text);"></i></td>
-                                </tr>
-                                <tr>
-                                    <td style="font-weight: 700;">Michael Scott</td>
-                                    <td>F&F Settlement</td>
-                                    <td>FF-2026-012</td>
-                                    <td><span class="badge" style="background: var(--k-warning-soft); color: #f97316; font-size: 0.7rem;">Draft</span></td>
-                                    <td><i data-lucide="edit" size="16" style="cursor: pointer; color: var(--text-muted);"></i></td>
-                                </tr>
+                                <tr><td colspan="5" style="text-align:center; padding: 2rem; color: var(--text-muted);">Loading documents...</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -389,11 +338,11 @@
                         <canvas id="payrollChart" height="250"></canvas>
                         <div style="margin-top: 1.5rem; display: grid; gap: 10px;">
                             <div style="display: flex; justify-content: space-between; font-size: 0.875rem;">
-                                <span style="color: var(--text-muted);">Total Disbursed</span>
+                                <span style="color: var(--text-muted);">Total gross pay</span>
                                 <span id="totalDisbursed" style="font-weight: 700;">₹0.00</span>
                             </div>
                             <div style="display: flex; justify-content: space-between; font-size: 0.875rem;">
-                                <span style="color: var(--text-muted);">Tax Deductions (TDS)</span>
+                                <span style="color: var(--text-muted);">Total deductions</span>
                                 <span id="totalTDS" style="font-weight: 700; color: var(--k-danger-text);">₹0.00</span>
                             </div>
                         </div>
@@ -402,21 +351,9 @@
                     <div class="ai-glass-card" style="background: var(--k-surface); border: 1px solid var(--border); padding: 1.5rem; margin-top: 2rem;">
                         <h3 style="font-weight: 700; margin-bottom: 1rem;">Automated Archives</h3>
                         <div class="archive-list">
-                            <div class="archive-item">
-                                <div><p style="font-weight: 700; font-size: 0.8rem;">September 2026</p><p style="font-size: 0.7rem; color: var(--text-muted);">842 Documents</p></div>
-                                <i data-lucide="folder" size="18" style="color: var(--text-muted);"></i>
-                            </div>
-                            <div class="archive-item">
-                                <div><p style="font-weight: 700; font-size: 0.8rem;">August 2026</p><p style="font-size: 0.7rem; color: var(--text-muted);">838 Documents</p></div>
-                                <i data-lucide="folder" size="18" style="color: var(--text-muted);"></i>
-                            </div>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">Loading...</p>
                         </div>
                         <button class="btn btn-outline" onclick="openVaultModal('')" style="width: 100%; margin-top: 1.5rem; font-size: 0.75rem;">Access Vault</button>
-                    </div>
-
-                    <div class="ai-glass-card" style="background: var(--k-accent-soft); border: 1px solid var(--k-accent-border); padding: 1rem; margin-top: 2rem; display: flex; gap: 12px; align-items: center;">
-                        <i data-lucide="info" style="color: var(--k-accent-text);"></i>
-                        <p style="font-size: 0.75rem; color: var(--primary-dark); line-height: 1.4;"><strong>SLA:</strong> Document generation for the current cycle is <strong>98% complete</strong>. 12 invoices pending approval.</p>
                     </div>
                 </div>
             </div>
@@ -445,7 +382,7 @@
                                 <i data-lucide="check-circle" size="22"></i>
                             </div>
                             <div>
-                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Disbursed (Settled)</div>
+                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Marked paid</div>
                                 <div id="kpiDisbursed" style="font-size: 1.25rem; font-weight: 700; color: var(--k-success-text);">₹0.00</div>
                             </div>
                         </div>
@@ -457,7 +394,7 @@
                                 <i data-lucide="clock" size="22"></i>
                             </div>
                             <div>
-                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Pending Authorization</div>
+                                <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: none;">Not paid yet</div>
                                 <div id="kpiPending" style="font-size: 1.25rem; font-weight: 700; color: var(--k-warning-text);">₹0.00</div>
                             </div>
                         </div>
@@ -477,90 +414,29 @@
                     </div>
                 </div>
 
-                <!-- Disbursement Execution Gateway & Controls -->
-                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
-                    <div class="doc-card" style="border-color: #10b981;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-                            <div>
-                                <h3 style="font-weight: 700; color: var(--k-success-text); font-size: 1.125rem;">Super Admin 1-Click Salary Disbursement Hub</h3>
-                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Direct automated bank transfer execution without third-party redirects.</p>
-                            </div>
-                            <span class="badge" style="background: var(--k-success-soft); color: var(--k-success-text); font-weight: 700; padding: 6px 12px; border-radius: 8px;">
-                                <i data-lucide="zap" size="14" style="display:inline; margin-right:4px;"></i> Live Gateway Active
-                            </span>
-                        </div>
-                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
-                            <div style="padding: 12px; background: var(--k-subtle); border-radius: 12px; border: 1px solid var(--border);">
-                                <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">PAYMENT GATEWAY</div>
-                                <div style="font-size: 1rem; font-weight: 700; color: var(--text-main); margin-top: 4px;">HDFC Direct Host-to-Host</div>
-                                <div style="font-size: 0.7rem; color: var(--k-success-text); font-weight: 600;">API Ping: 18ms (Online)</div>
-                            </div>
-                            <div style="padding: 12px; background: var(--k-subtle); border-radius: 12px; border: 1px solid var(--border);">
-                                <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">TRANSFER RAILS</div>
-                                <div style="font-size: 1rem; font-weight: 700; color: var(--text-main); margin-top: 4px;">NEFT / RTGS / IMPS</div>
-                                <div style="font-size: 0.7rem; color: var(--k-success-text); font-weight: 600;">Bank Format: RBI-Standard</div>
-                            </div>
-                            <div style="padding: 12px; background: var(--k-subtle); border-radius: 12px; border: 1px solid var(--border);">
-                                <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">AUDIT &amp; ENCRYPTION</div>
-                                <div style="font-size: 1rem; font-weight: 700; color: var(--text-main); margin-top: 4px;">AES-256 + HMAC-SHA</div>
-                                <div style="font-size: 0.7rem; color: var(--k-success-text); font-weight: 600;">Multi-Sig Verified</div>
-                            </div>
-                        </div>
-                        <div style="display: flex; gap: 12px;">
-                            <button class="btn btn-primary" style="flex: 2; justify-content: center; background: var(--k-success); border: none; font-size: 1rem; padding: 12px;" onclick="triggerDisbursement()">
-                                <i data-lucide="send"></i> Execute Salary Disbursement Now (1-Click)
-                            </button>
-                            <button class="btn btn-outline" style="flex: 1; justify-content: center; font-size: 0.875rem;" onclick="exportBankFileFromDocs()">
-                                <i data-lucide="download"></i> Export Bank CSV
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="doc-card">
-                        <h3 style="font-weight: 700; margin-bottom: 1rem; font-size: 1rem;">Batch Stepper &amp; Signoff</h3>
-                        <div style="display: flex; flex-direction: column; gap: 12px;">
-                            <div style="display: flex; align-items: center; gap: 10px;">
-                                <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--k-success); color: var(--k-on-success); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem;">✓</div>
-                                <div>
-                                    <div style="font-size: 0.875rem; font-weight: 700;">1. Biometric Attendance Sync</div>
-                                    <div style="font-size: 0.7rem; color: var(--text-muted);">92 of 92 Timesheets Approved</div>
-                                </div>
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 10px;">
-                                <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--k-success); color: var(--k-on-success); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem;">✓</div>
-                                <div>
-                                    <div style="font-size: 0.875rem; font-weight: 700;">2. Bank Verification Check</div>
-                                    <div style="font-size: 0.7rem; color: var(--text-muted);">Penny Drop &amp; IFSC Validated</div>
-                                </div>
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 10px;">
-                                <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--k-accent); color: var(--k-on-accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem;">3</div>
-                                <div>
-                                    <div style="font-size: 0.875rem; font-weight: 700; color: var(--k-accent-text);">3. Super Admin Signoff</div>
-                                    <div style="font-size: 0.7rem; color: var(--text-muted);">Ready for Batch Trigger</div>
-                                </div>
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 10px;">
-                                <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--k-border); color: var(--k-muted); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem;">4</div>
-                                <div>
-                                    <div style="font-size: 0.875rem; font-weight: 700; color: var(--k-muted);">4. Gateway Dispatch &amp; UTR</div>
-                                    <div style="font-size: 0.7rem; color: var(--text-muted);">Instant UTR Settlement</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <!-- How salaries are paid -->
+                <div class="doc-card" style="margin-bottom: 2rem;">
+                    <h3 style="font-weight: 700; font-size: 1.125rem; margin-bottom: 0.75rem;">How to pay salaries</h3>
+                    <ol style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; padding-left: 1.25rem; margin-bottom: 1.25rem;">
+                        <li>Check the list below: everyone needs a net pay and approved bank details.</li>
+                        <li>Download the bank file and upload it in your company's net banking. Approve the payment there.</li>
+                        <li>When the bank confirms, click <strong>Mark paid</strong> next to each person. Nothing is marked paid until you do.</li>
+                    </ol>
+                    <button class="btn btn-primary" style="justify-content: center; font-size: 0.875rem; padding: 12px 18px;" onclick="exportBankFileFromDocs()">
+                        <i data-lucide="download"></i> Download bank transfer file (CSV)
+                    </button>
                 </div>
 
                 <!-- Live Employee Salary Disbursement Ledger -->
                 <div class="doc-card">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
                         <div>
-                            <h3 style="font-weight: 700; font-size: 1.125rem;">Disbursement Register &amp; Employee Ledger</h3>
-                            <p style="font-size: 0.8rem; color: var(--text-muted);">Cycle: October 2026 • Verified Banking Channels</p>
+                            <h3 style="font-weight: 700; font-size: 1.125rem;">Who has been paid</h3>
+                            <p id="disbCycleLabel" style="font-size: 0.8rem; color: var(--text-muted);">Salary records</p>
                         </div>
                         <div style="display: flex; gap: 8px;">
                             <input type="text" id="disbSearchInput" placeholder="Filter employee..." style="padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.8rem; outline: none;" oninput="filterDisbTable(this.value)">
-                            <button class="btn btn-outline" style="padding: 8px 12px; font-size: 0.8rem;" onclick="showToast('Refreshing bank verification ledger...')"><i data-lucide="rotate-cw" size="14"></i> Sync Ledger</button>
+                            <button class="btn btn-outline" style="padding: 8px 12px; font-size: 0.8rem;" onclick="loadDisbursementStats()"><i data-lucide="rotate-cw" size="14"></i> Refresh</button>
                         </div>
                     </div>
                     <table class="doc-table" id="disbTable">
@@ -691,13 +567,15 @@
     <script type="module">
         import { auth, db, onSnapshot, registerListener } from "./firebase-config.js";
         import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
-        import { collection, query, orderBy, limit, getDocs, doc, getDoc } from "./firebase-config.js";
-        import { generateMonthlyBatch, disburseSalaries } from "./payroll-doc-service.js";
+        import { collection, query, where, orderBy, limit, getDocs, doc, getDoc, updateDoc, serverTimestamp } from "./firebase-config.js";
+        import { markSalaryPaid } from "./payroll-doc-service.js";
         import { downloadPayslipFromDoc } from "./payslip-pdf-service.js";
         import { exportBankTransferCSV, enrichEmployeeBankDetails } from "./bank-export-service.js";
 
         let cachedPayrollDocs = [];
         let docTypeFilter = null;
+        // Text from Firestore is escaped before it is placed into HTML
+        const escC = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
         window.showToast = (msg, isError = false) => {
             const id = isError ? 'errorToast' : 'successToast';
@@ -709,69 +587,18 @@
             setTimeout(() => toast.classList.remove('active'), 3000);
         };
 
-        window.triggerBatch = async () => {
-            showToast('Initiating Monthly Batch Generation...');
+        // "Mark paid": only after the bank has paid this person. The app does not send money.
+        window.markPayslipPaid = async (docId, name) => {
+            if (!docId) return;
+            if (!confirm(`Has the bank already paid ${name || 'this person'}? They will be told their salary has been paid.`)) return;
             try {
-                const month = new Date().toLocaleString('default', { month: 'long' });
-                const year = new Date().getFullYear();
-                const result = await generateMonthlyBatch(month, year);
-                showToast(`Successfully generated ${result.count} documents.`);
+                const result = await markSalaryPaid(docId);
+                showToast(result.alreadyPaid ? `${name} was already marked paid.` : `${name} marked paid.`);
+                loadDisbursementStats();
                 loadRecentGenerations();
             } catch (err) {
-                showToast("Batch generation failed: " + err.message, true);
+                showToast('Not marked paid: ' + err.message, true);
             }
-        };
-
-        window.triggerDisbursement = () => {
-            const authority = document.getElementById('paymentAuthority').value;
-            const modal = document.getElementById('disburseModal');
-            const title = document.getElementById('disburseModalTitle');
-            const desc = document.getElementById('disburseModalDesc');
-            const total = document.getElementById('totalDisbursed').textContent;
-
-            if (authority === 'HRMS') {
-                title.textContent = 'Transfer to HRMS Gateway';
-                desc.textContent = `You are authorizing a total lump sum transfer of ${total} to the automated HRMS Gateway. HRMS will handle distribution to employees and managers.`;
-            } else {
-                title.textContent = 'Direct Admin Disbursement';
-                desc.textContent = `You are taking manual control. You will directly disburse a total of ${total} to all managers and employees via bank transfer.`;
-            }
-
-            modal.style.display = 'flex';
-            if (typeof window.renderLucideIcons === 'function') window.renderLucideIcons(modal);
-            else if (window.lucide) lucide.createIcons();
-            
-            document.getElementById('confirmDisburseBtn').onclick = async () => {
-                if (authority === 'Admin') {
-                    modal.style.display = 'none';
-                    showToast("Redirecting to Bank Transfer Center...");
-                    setTimeout(() => {
-                        window.location.href = 'admin-bank-transfer.html?type=salary';
-                    }, 1200);
-                    return;
-                }
-                modal.style.display = 'none';
-                showToast(`Processing via ${authority}...`);
-                try {
-                    let result = await disburseSalaries(authority);
-                    if (result.count === 0) {
-                        showToast("No pending records; auto-generating current cycle batch...", false);
-                        const month = new Date().toLocaleString('default', { month: 'long' });
-                        const year = new Date().getFullYear();
-                        await generateMonthlyBatch(month, year);
-                        result = await disburseSalaries(authority);
-                    }
-
-                    if (result.count === 0) {
-                        showToast("No payrolls to disburse.", true);
-                    } else {
-                        showToast(`Successfully authorized payments to ${result.count} personnel via ${authority}.`);
-                        loadRecentGenerations();
-                    }
-                } catch (err) {
-                    showToast("Disbursement failed: " + err.message, true);
-                }
-            };
         };
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -818,14 +645,11 @@
                 document.getElementById('totalTDS').textContent = `₹${(tds / 100000).toFixed(2)}L`;
 
                 // Update Chart with real aggregated data
-                const chartData = total > 0 
-                    ? [breakdown.basic, breakdown.hra, breakdown.variable, breakdown.tax]
-                    : [45, 25, 20, 10]; // Fallback to template ratio if no data
-                
-                initCharts(chartData);
+                // No payroll yet: an empty chart, not a made-up split
+                initCharts([breakdown.basic, breakdown.hra, breakdown.variable, breakdown.tax]);
             } catch (err) {
                 console.error("Failed to load payroll stats:", err);
-                initCharts([45, 25, 20, 10]);
+                initCharts([0, 0, 0, 0]);
             }
         }
 
@@ -860,11 +684,11 @@
             docs.forEach(data => {
                 const row = document.createElement('tr');
                 row.innerHTML = `
-                    <td style="font-weight: 700;">${data.employeeName || 'Unknown'}</td>
-                    <td>${data.docType} (${data.period || 'N/A'})</td>
-                    <td>${data.docId || data.id}</td>
-                    <td><span class="badge" style="background: var(--k-success-soft); color: var(--k-success-text); font-size: 0.7rem;">${data.status}</span></td>
-                    <td><i data-lucide="download" size="16" style="cursor: pointer; color: var(--k-accent-text);" onclick="downloadPayrollDoc('${data.id}')"></i></td>
+                    <td style="font-weight: 700;">${escC(data.employeeName || 'Unknown')}</td>
+                    <td>${escC(data.docType)} (${escC(data.period || 'N/A')})</td>
+                    <td>${escC(data.docId || data.id)}</td>
+                    <td><span class="badge" style="background: var(--k-success-soft); color: var(--k-success-text); font-size: 0.7rem;">${escC(data.status)}</span></td>
+                    <td><i data-lucide="download" size="16" style="cursor: pointer; color: var(--k-accent-text);" data-doc-id="${escC(data.id)}" onclick="downloadPayrollDoc(this.dataset.docId)"></i></td>
                 `;
                 tbody.appendChild(row);
             });
@@ -889,29 +713,19 @@
 
         window.exportBankFileFromDocs = async () => {
             try {
-                let documentsToExport = cachedPayrollDocs.filter(x => x.status === 'Generated' || x.status === 'Paid');
-                
-                // Fallback to active organization directory if no payroll batch has been run yet
+                // Only people with a payslip not yet paid. Never guess an amount: a wrong figure
+                // in a bank file is real money sent.
+                // Read them fresh: the page's list holds only the 50 newest documents.
+                const unpaidSnap = await getDocs(query(collection(db, 'payroll_documents'), where('status', '==', 'Generated')));
+                const documentsToExport = unpaidSnap.docs.map(d => ({ id: d.id, ...d.data() }));
                 if (documentsToExport.length === 0) {
-                    showToast('No active payroll docs; exporting organization directory...', false);
-                    const usersSnap = await getDocs(collection(db, 'users'));
-                    for (const userDoc of usersSnap.docs) {
-                        const userData = userDoc.data();
-                        if ((userData.role || '').toLowerCase() === 'admin') continue;
-                        documentsToExport.push({
-                            employeeId: userDoc.id,
-                            employeeName: userData.name || 'Employee',
-                            employeeCode: userData.employeeCode || userDoc.id.substring(0, 8).toUpperCase(),
-                            designation: userData.designation || 'Specialist',
-                            grossSalary: userData.salary || 50000,
-                            netPay: (userData.salary || 50000) * 0.9
-                        });
-                    }
+                    showToast('No unpaid payslips. Upload this month\'s payroll and generate payslips first.', true);
+                    return;
                 }
 
                 const employees = [];
                 for (const d of documentsToExport) {
-                    const profileSnap = await getDoc(doc(db, 'payroll_profiles', d.employeeId)).catch(() => null);
+                    const profileSnap = d.employeeId ? await getDoc(doc(db, 'payroll_profiles', d.employeeId)).catch(() => null) : null;
                     const profile = profileSnap?.exists() ? profileSnap.data() : {};
                     const net = d.netPay ?? (d.grossSalary - (d.deductions || 0));
                     employees.push(enrichEmployeeBankDetails({
@@ -927,25 +741,34 @@
                     return;
                 }
 
-                const incomplete = employees.filter(e => !e.bankAccount || !e.ifscCode);
-                if (incomplete.length > 0) {
-                    const desc = document.getElementById('exportConfirmModalDesc');
-                    desc.textContent = `${incomplete.length} employee(s) are missing bank account or IFSC information. Do you want to export the transfer file anyway?`;
+                // People with no approved bank account, or nothing to pay, are left out of the file:
+                // the bank would reject those rows, or pay nothing.
+                const payable = employees.filter(e => e.bankComplete && Number(e.net) > 0);
+                const leftOut = employees.filter(e => !payable.includes(e));
+                if (!payable.length) {
+                    showToast('Nobody can be paid yet: no one has approved bank details and a net pay above zero.', true);
+                    return;
+                }
+                const month = new Date().toLocaleString('default', { month: 'long', year: 'numeric' });
+                const download = async () => {
+                    const result = await exportBankTransferCSV(payable, month, { skipIncomplete: true });
+                    if (result.exported) showToast(`Bank file downloaded: ${result.count} people. Upload it in your net banking.`);
+                };
+                if (leftOut.length > 0) {
+                    const names = leftOut.slice(0, 5).map(e => e.name || e.employeeCode || 'Unknown').join(', ');
+                    const more = leftOut.length > 5 ? ` and ${leftOut.length - 5} more` : '';
+                    document.getElementById('exportConfirmModalDesc').textContent =
+                        `${leftOut.length} ${leftOut.length === 1 ? 'person has' : 'people have'} no approved bank details or no net pay, so they are left out: ${names}${more}. Download the file for the other ${payable.length}?`;
                     const modal = document.getElementById('exportConfirmModal');
                     modal.style.display = 'flex';
                     if (typeof window.renderLucideIcons === 'function') window.renderLucideIcons(modal);
                     else if (window.lucide) lucide.createIcons();
-                    
-                    document.getElementById('btnConfirmExportAnyway').onclick = () => {
+                    document.getElementById('btnConfirmExportAnyway').onclick = async () => {
                         modal.style.display = 'none';
-                        const month = new Date().toLocaleString('default', { month: 'long', year: 'numeric' });
-                        const result = exportBankTransferCSV(employees, month, { bypassConfirm: true });
-                        if (result.exported) showToast(`Exported ${result.count} bank transfer rows.`);
+                        await download();
                     };
                 } else {
-                    const month = new Date().toLocaleString('default', { month: 'long', year: 'numeric' });
-                    const result = exportBankTransferCSV(employees, month);
-                    if (result.exported) showToast(`Exported ${result.count} bank transfer rows.`);
+                    await download();
                 }
             } catch (err) {
                 showToast('Bank export failed: ' + err.message, true);
@@ -1043,9 +866,9 @@
             setEl('kpiTotalOutflow', '₹0.00');
             setEl('kpiTotalOutflowSub', '0 Active Personnel • No Data');
             setEl('kpiDisbursed', '₹0.00');
-            setEl('kpiDisbursedSub', '0 Bank Transfers');
+            setEl('kpiDisbursedSub', '0 marked paid');
             setEl('kpiPending', '₹0.00');
-            setEl('kpiPendingSub', '0 Awaiting Admin Execution');
+            setEl('kpiPendingSub', '0 still to pay');
             setEl('kpiStatutory', '₹0.00');
             setEl('kpiStatutorySub', 'PF, ESIC & PT — No Deductions Found');
             const tbody = document.getElementById('disbTableBody');
@@ -1095,7 +918,8 @@
                         gross,
                         deductions,
                         net,
-                        status: data.status || 'Pending'
+                        status: data.status || 'Pending',
+                        paidVia: data.paidVia || ''
                     });
                 });
 
@@ -1105,44 +929,44 @@
                 setEl('kpiTotalOutflow', fmtRs(totalOutflow));
                 setEl('kpiTotalOutflowSub', `${personnelCount} Active Personnel • Cycle ${month} ${year}`);
                 setEl('kpiDisbursed', fmtRs(disbursedAmt));
-                setEl('kpiDisbursedSub', `${disbursedCount} Bank Transfers Settled`);
+                setEl('kpiDisbursedSub', `${disbursedCount} marked paid`);
                 setEl('kpiPending', fmtRs(pendingAmt));
-                setEl('kpiPendingSub', `${pendingCount} Awaiting Admin Execution`);
+                setEl('kpiPendingSub', `${pendingCount} still to pay`);
                 setEl('kpiStatutory', fmtRs(statutoryAmt));
-                setEl('kpiStatutorySub', 'PF, ESIC & PT Withheld & Reconciled');
+                setEl('kpiStatutorySub', 'PF, ESIC & PT withheld');
 
                 // Populate ledger table
                 if (!tbody) return;
                 if (rows.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 2rem; color: var(--text-muted);">No payroll records found in Firebase. Run a Batch Generation first.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 2rem; color: var(--text-muted);">No salary records yet. Upload the payroll for this month and generate payslips first.</td></tr>';
                     return;
                 }
 
                 tbody.innerHTML = rows.map(r => {
-                    const statusColor = (['paid','disbursed','settled'].includes(r.status.toLowerCase()))
-                        ? { bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', label: 'Settled' }
-                        : r.status.toLowerCase() === 'pending'
-                            ? { bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', label: 'Pending Auth' }
-                            : { bg: 'var(--k-info-soft)', color: 'var(--k-info-text)', label: r.status };
-                    const bankDisplay = r.bankName !== '—' ? `${r.bankName} • ${r.bankAccount}` : '—';
-                    const actionBtn = ['paid','disbursed','settled'].includes(r.status.toLowerCase())
-                        ? `<button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.75rem;" onclick="showToast('Already settled: ${r.name}')"><i data-lucide="check" size="12"></i> Done</button>`
-                        : `<button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.75rem;" onclick="showToast('Initiating payment to ${r.name}...')"><i data-lucide="send" size="12"></i> Pay</button>`;
+                    const isPaid = ['paid','disbursed','settled'].includes(r.status.toLowerCase());
+                    const badge = isPaid
+                        ? { bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', label: 'Paid' }
+                        : { bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', label: 'Not paid' };
+                    const bankDisplay = r.bankName !== '—' ? `${escC(r.bankName)} • ${escC(r.bankAccount)}` : '—';
+                    // Only a person marks someone paid, after the bank has actually paid them
+                    const actionBtn = isPaid
+                        ? `<span style="font-size: 0.75rem; color: var(--text-muted);">${r.paidVia ? escC(r.paidVia) : 'Paid'}</span>`
+                        : `<button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.75rem;" data-doc-id="${escC(r.id)}" data-name="${escC(r.name)}" onclick="markPayslipPaid(this.dataset.docId, this.dataset.name)"><i data-lucide="check" size="12"></i> Mark paid</button>`;
                     return `
                         <tr>
                             <td>
-                                <div style="font-weight: 700; color: var(--text-main);">${r.name}</div>
-                                <div style="font-size: 0.7rem; color: var(--text-muted);">${r.code}</div>
+                                <div style="font-weight: 700; color: var(--text-main);">${escC(r.name)}</div>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">${escC(r.code)}</div>
                             </td>
-                            <td>${r.dept}</td>
+                            <td>${escC(r.dept)}</td>
                             <td>
                                 <div style="font-weight: 600;">${bankDisplay}</div>
-                                <div style="font-size: 0.7rem; color: var(--text-muted);">${r.ifsc}</div>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">${escC(r.ifsc)}</div>
                             </td>
-                            <td style="font-weight: 600;">${fmtRs(r.gross)}</td>
-                            <td style="color: var(--k-danger-text); font-weight: 600;">-${fmtRs(r.deductions)}</td>
-                            <td style="font-weight: 700; color: var(--k-success-text);">${fmtRs(r.net)}</td>
-                            <td><span class="badge" style="background: ${statusColor.bg}; color: ${statusColor.color};">${statusColor.label}</span></td>
+                            <td style="font-weight: 600;">${inrExact(r.gross)}</td>
+                            <td style="color: var(--k-danger-text); font-weight: 600;">-${inrExact(r.deductions)}</td>
+                            <td style="font-weight: 700; color: var(--k-success-text);">${inrExact(r.net)}</td>
+                            <td><span class="badge" style="background: ${badge.bg}; color: ${badge.color};">${badge.label}</span></td>
                             <td>${actionBtn}</td>
                         </tr>`;
                 }).join('');
@@ -1162,8 +986,6 @@
 
         /* ━━━━━━━━━━━━ STATUTORY COMPLIANCE (backend: /api/payroll-compliance) ━━━━━━━━━━━━ */
 
-        // Text from Firestore is escaped before it is placed into HTML
-        const escC = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         const inrExact = (n) => `₹${Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
         let complianceData = null;
 

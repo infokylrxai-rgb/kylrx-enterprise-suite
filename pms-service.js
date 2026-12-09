@@ -887,45 +887,37 @@ export async function getDepartmentLeaderboard(deptId) {
 }
 
 export async function getDepartments() {
-    console.log('[PMS] Fetching units...');
+    // The organization's own command centres and departments; an organization that has not
+    // added any gets an empty list, never invented sample departments.
+    const units = [];
     try {
         const snap = await getDocs(collection(db, 'command_centers'));
-        if (!snap.empty) {
-            return snap.docs.map(d => {
-                const data = d.data();
-                let name = data.name || data.departmentName || 'Unnamed';
-                if (data.targetType) {
-                    const targetSuffix = data.targetType === 'Manager Suite' ? 'Manager' : 'Employee';
-                    if (!name.toLowerCase().includes('manager') && !name.toLowerCase().includes('employee')) {
-                        name = `${name} ${targetSuffix}`;
-                    }
+        snap.docs.forEach(d => {
+            const data = d.data();
+            let name = data.name || data.departmentName || 'Unnamed';
+            if (data.targetType) {
+                const targetSuffix = data.targetType === 'Manager Suite' ? 'Manager' : 'Employee';
+                if (!name.toLowerCase().includes('manager') && !name.toLowerCase().includes('employee')) {
+                    name = `${name} ${targetSuffix}`;
                 }
-                return {
-                    id: d.id,
-                    ...data,
-                    name: name,
-                    departmentName: name
-                };
-            });
-        }
-        // Fallback to legacy departments collection
-        const oldSnap = await getDocs(collection(db, 'departments'));
-        if (!oldSnap.empty) {
-            return oldSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-        }
+            }
+            units.push({ id: d.id, ...data, name, departmentName: name });
+        });
     } catch (err) {
-        console.warn('[PMS] Notice fetching departments from Firestore:', err.message);
+        console.warn('[PMS] Notice fetching command centres:', err.message);
     }
-
-    // Standard enterprise business units fallback
-    return [
-        { id: 'dept-eng', name: 'Engineering', departmentName: 'Engineering' },
-        { id: 'dept-hr', name: 'Human Resources', departmentName: 'Human Resources' },
-        { id: 'dept-fin', name: 'Finance & Accounts', departmentName: 'Finance & Accounts' },
-        { id: 'dept-leg', name: 'Legal & Compliance', departmentName: 'Legal & Compliance' },
-        { id: 'dept-ops', name: 'Operations & Logistics', departmentName: 'Operations & Logistics' },
-        { id: 'dept-sales', name: 'Sales & Marketing', departmentName: 'Sales & Marketing' }
-    ];
+    try {
+        const seen = new Set(units.map(u => String(u.departmentName || u.name).toLowerCase()));
+        const deptSnap = await getDocs(collection(db, 'departments'));
+        deptSnap.docs.forEach(d => {
+            const data = d.data();
+            const name = data.departmentName || data.name || d.id;
+            if (!seen.has(String(name).toLowerCase())) units.push({ id: d.id, ...data, name, departmentName: name });
+        });
+    } catch (err) {
+        console.warn('[PMS] Notice fetching departments:', err.message);
+    }
+    return units;
 }
 
 export async function getManagers() {

@@ -53,12 +53,13 @@
     <div class="wrap">
         <div class="head">
             <h1><i data-lucide="binary" style="width:26px;height:26px;color:var(--k-accent-text);"></i> Employee Code Engine</h1>
-            <p>Generate concurrent-safe, unique employee ID codes per employment type and department. <span class="badge" id="connBadge"><span style="width:7px;height:7px;border-radius:50%;background:var(--success);"></span> Backend connected</span></p>
+            <p>Create the next employee code in your company's format, set on the <a href="admin-company-setup.html">Company setup</a> page.</p>
         </div>
         <div class="grid">
             <div class="card">
                 <h2>Generate Employee Code</h2>
-                <div class="sub">Codes are sequenced on the server (collision-safe) and synced to Firestore.</div>
+                <div class="sub" id="formatLine">Loading your code format…</div>
+                <div class="err" id="setupNeeded"></div>
                 <label for="typeSel">Employment Type</label>
                 <select id="typeSel">
                     <option value="full-time">Full-Time (FTE)</option>
@@ -66,8 +67,8 @@
                     <option value="consultant">Consultant (CNS)</option>
                     <option value="contractor">Contractor (CON)</option>
                 </select>
-                <label for="deptInput">Department</label>
-                <input id="deptInput" type="text" placeholder="e.g. Engineering" value="Engineering">
+                <label for="deptSel" id="deptLabel">Department</label>
+                <select id="deptSel"><option value="">Loading…</option></select>
                 <button class="btn" id="genBtn"><i data-lucide="sparkles" style="width:17px;height:17px;"></i> Generate Code</button>
                 <div class="result" id="result"><div class="lbl">New Employee Code</div><div class="code" id="codeVal">—</div></div>
                 <div class="err" id="err"></div>
@@ -113,19 +114,22 @@
 
         function renderHistory() {
             if (!history.length) { historyBody.innerHTML = '<tr><td colspan="4" class="empty">No codes generated yet.</td></tr>'; return; }
-            historyBody.innerHTML = history.map(h => `<tr><td>${h.type}</td><td>${h.dept}</td><td class="mono">${h.code}</td><td>${h.time}</td></tr>`).join('');
+            const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            historyBody.innerHTML = history.map(h => `<tr><td>${esc(h.type)}</td><td>${esc(h.dept)}</td><td class="mono">${esc(h.code)}</td><td>${esc(h.time)}</td></tr>`).join('');
         }
 
         genBtn.addEventListener('click', async () => {
             errEl.classList.remove('show'); result.classList.remove('show');
             const type = document.getElementById('typeSel').value;
-            const department = document.getElementById('deptInput').value.trim() || 'General';
+            const deptSel = document.getElementById('deptSel');
+            const departmentId = deptSel.value;
+            const department = departmentId ? deptSel.options[deptSel.selectedIndex].textContent : '—';
             genBtn.disabled = true; genBtn.innerHTML = 'Generating…';
             try {
                 const res = await fetch('/api/hr-os/generate-code', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
-                    body: JSON.stringify({ type, department })
+                    body: JSON.stringify({ type, departmentId })
                 });
                 const json = await res.json().catch(() => ({}));
                 if (!res.ok || json.success === false || !json.newEmpId) {
@@ -143,6 +147,43 @@
                 if (window.lucide) lucide.createIcons();
             }
         });
+
+        // The company's format and departments decide what can be generated; nothing is
+        // generated before the format is saved on Company setup.
+        async function loadSetup() {
+            const formatLine = document.getElementById('formatLine');
+            const setupNeeded = document.getElementById('setupNeeded');
+            const deptSel = document.getElementById('deptSel');
+            try {
+                const res = await fetch('/api/org-setup', { headers: await authHeader() });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || data.success === false) throw new Error(data.error || `HTTP ${res.status}`);
+                const f = data.codeFormat;
+                deptSel.innerHTML = '<option value="">Choose a department</option>' + (data.departments || [])
+                    .map(d => `<option value="${d.id.replace(/"/g, '&quot;')}">${d.name.replace(/</g, '&lt;')} (${String(d.code).replace(/</g, '&lt;')})</option>`).join('');
+                const needsDept = !!(f && f.includeDepartment);
+                deptSel.style.display = needsDept ? '' : 'none';
+                document.getElementById('deptLabel').style.display = needsDept ? '' : 'none';
+                document.getElementById('typeSel').disabled = !(f && f.includeType);
+                if (!f) {
+                    formatLine.textContent = 'No code format yet.';
+                    setupNeeded.innerHTML = 'Set your employee code format on <a href="admin-company-setup.html">Company setup</a> first. Until then no codes are created.';
+                    setupNeeded.classList.add('show');
+                    genBtn.disabled = true;
+                } else if (needsDept && !(data.departments || []).length) {
+                    formatLine.textContent = `Codes look like ${data.example}.`;
+                    setupNeeded.innerHTML = 'Your codes include the department. Add departments on <a href="admin-company-setup.html">Company setup</a> first.';
+                    setupNeeded.classList.add('show');
+                    genBtn.disabled = true;
+                } else {
+                    formatLine.textContent = `Codes look like ${data.example}. Each number is used once.`;
+                }
+            } catch (e) {
+                formatLine.textContent = 'Could not load your code format: ' + e.message;
+                genBtn.disabled = true;
+            }
+        }
+        loadSetup();
 
         if (window.lucide) lucide.createIcons();
     </script>

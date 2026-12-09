@@ -581,7 +581,7 @@ export class PaymentBatchService {
       status: 'DRAFT',
       scheduled_payment_date: scheduledDate,
       ledger_references: ledgerReferences,
-      debit_account_number: payload.debit_account_number || '50200012345678',
+      debit_account_number: payload.debit_account_number || '',
       maker_id: makerId,
       checker_id: null,
       total_records: records.length,
