@@ -7,9 +7,9 @@ import fs from 'node:fs';
 
 const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-test('no "1-Click" payment that only marks payslips paid', () => {
+test('no fake "1-Click" that only marks payslips paid (the real one goes through Cashfree)', () => {
     const page = read('admin-payroll-documents.html');
-    assert.ok(!/triggerDisbursement|disburseModal|1-Click|Live Gateway Active|HDFC Direct Host-to-Host|API Ping/.test(page));
+    assert.ok(!/triggerDisbursement|disburseModal|paymentAuthority|HRMS \(Automated Gateway\)|Live Gateway Active|HDFC Direct Host-to-Host|API Ping/.test(page));
     assert.ok(!/Initiating payment to/.test(page), 'no per-row "Pay" that only shows a message');
     const svc = read('payroll-doc-service.js');
     assert.ok(!/disburseSalaries|generateMonthlyBatch|Simulated 10% deduction|emp\.salary \|\| 50000/.test(svc));

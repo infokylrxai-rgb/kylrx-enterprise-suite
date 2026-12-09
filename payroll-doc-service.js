@@ -101,6 +101,10 @@ export async function markSalaryPaid(payrollDocId) {
     if (!snap.exists()) throw new Error('This salary record no longer exists.');
     const d = snap.data();
     if (String(d.status || '').toLowerCase() === 'paid') return { alreadyPaid: true };
+    // In a Cashfree payment: marking it by hand as well could pay the person twice.
+    if (d.paymentBatchId || String(d.status || '').toLowerCase().startsWith('payment')) {
+        throw new Error('This salary is being paid through Cashfree. Cancel that payment first if you paid by bank instead.');
+    }
 
     await updateDoc(ref, {
         status: 'Paid',

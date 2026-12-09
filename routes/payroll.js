@@ -95,6 +95,9 @@ router.get('/documents/vault', payrollController.getVaultDocuments);
 // 2. DECOUPLED CASHFREE DISBURSEMENT ROUTES
 // ─────────────────────────────────────────────
 router.post('/disburse/create-batch', payrollController.createDisbursementBatch);
+// One click: a payment built from the organisation's unpaid payslips, awaiting a second admin
+router.post('/disburse/pay-run', payrollController.startSalaryPayRun);
+router.post('/disburse/batch/:batchId/cancel', payrollController.cancelDisbursementBatch);
 router.post('/disburse/batch/:batchId/approve', payrollController.approveDisbursementBatch);
 router.post('/disburse/batch/:batchId/execute', payrollController.executeDisbursementBatch);
 router.get('/disburse/batch/:batchId/status', payrollController.getDisbursementBatchStatus);

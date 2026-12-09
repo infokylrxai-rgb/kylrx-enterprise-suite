@@ -414,9 +414,25 @@
                     </div>
                 </div>
 
+                <!-- 1-Click Salary Disbursement (Cashfree) -->
+                <div class="doc-card" style="margin-bottom: 2rem; border-color: var(--k-success);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                        <div>
+                            <h3 style="font-weight: 700; font-size: 1.125rem; color: var(--k-success-text);">1-Click Salary Disbursement</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Pays every unpaid payslip from your company's Cashfree balance. A second admin approves before any money is sent.</p>
+                        </div>
+                        <span id="cfStatus" class="badge" style="background: var(--k-subtle); color: var(--text-muted); padding: 6px 12px; border-radius: 8px; font-weight: 700;">Checking Cashfree...</span>
+                    </div>
+                    <button id="btnPayAll" class="btn btn-primary" style="width: 100%; justify-content: center; background: var(--k-success); color: var(--k-on-success); border: none; font-size: 1rem; padding: 14px;" disabled onclick="startOneClickPayment()">
+                        <i data-lucide="send"></i> Pay all salaries (1-click)
+                    </button>
+                    <p id="cfHint" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 8px;"></p>
+                    <div id="cfBatches" style="margin-top: 1.25rem;"></div>
+                </div>
+
                 <!-- How salaries are paid -->
                 <div class="doc-card" style="margin-bottom: 2rem;">
-                    <h3 style="font-weight: 700; font-size: 1.125rem; margin-bottom: 0.75rem;">How to pay salaries</h3>
+                    <h3 style="font-weight: 700; font-size: 1.125rem; margin-bottom: 0.75rem;">Or pay from your net banking</h3>
                     <ol style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; padding-left: 1.25rem; margin-bottom: 1.25rem;">
                         <li>Check the list below: everyone needs a net pay and approved bank details.</li>
                         <li>Download the bank file and upload it in your company's net banking. Approve the payment there.</li>
@@ -587,6 +603,204 @@
             setTimeout(() => toast.classList.remove('active'), 3000);
         };
 
+        // ─────────────────────────────────────────────
+        // 1-CLICK SALARY DISBURSEMENT (Cashfree, through the server)
+        // The browser only says "pay": amounts and bank accounts are read on the server
+        // from unpaid payslips and approved bank details. Who clicks is taken from the
+        // sign-in, so the person who starts a payment cannot also approve it.
+        // ─────────────────────────────────────────────
+        const BATCH_LABEL = {
+            PENDING_APPROVAL: ['Waiting for a second admin to approve', 'var(--k-warning-soft)', 'var(--k-warning-text)'],
+            APPROVED: ['Approved, not sent yet', 'var(--k-info-soft)', 'var(--k-info-text)'],
+            DISBURSING: ['Sending: some payments still in progress', 'var(--k-info-soft)', 'var(--k-info-text)'],
+            DISBURSED: ['All paid', 'var(--k-success-soft)', 'var(--k-success-text)'],
+            PARTIALLY_RECONCILED: ['Partly paid: some payments failed', 'var(--k-warning-soft)', 'var(--k-warning-text)'],
+            FAILED: ['Failed: nobody was paid', 'var(--k-danger-soft)', 'var(--k-danger-text)'],
+            CANCELLED: ['Cancelled', 'var(--k-subtle)', 'var(--text-muted)']
+        };
+        let cashfreeReady = false;
+        let cashfreeLive = false;
+        let payBusy = false;
+
+        async function payApi(path, method = 'GET') {
+            const res = await fetch(path, { method, headers: { 'Content-Type': 'application/json' }, body: method === 'POST' ? '{}' : undefined });
+            let body = {};
+            try { body = await res.json(); } catch (_) { /* not JSON */ }
+            if (!res.ok || body.success === false) {
+                const err = new Error(body.message || body.error || `The server answered ${res.status}.`);
+                err.status = res.status; err.body = body;
+                throw err;
+            }
+            return body;
+        }
+
+        function setPayBusy(on) {
+            payBusy = on;
+            document.getElementById('btnPayAll').disabled = on || !cashfreeReady;
+            document.querySelectorAll('#cfBatches button').forEach(b => { b.disabled = on; });
+        }
+
+        window.loadCashfreeStatus = async function () {
+            const badge = document.getElementById('cfStatus');
+            const hint = document.getElementById('cfHint');
+            const btn = document.getElementById('btnPayAll');
+            const show = (text, bg, color) => { badge.textContent = text; badge.style.background = bg; badge.style.color = color; };
+            try {
+                const p = await payApi('/api/payroll/disburse/preflight');
+                cashfreeLive = Boolean(p.isProduction);
+                cashfreeReady = p.authenticated !== false && p.ipWhitelisted !== false;
+                const mode = cashfreeLive ? 'Live' : 'Test mode';
+                const bal = Number.isFinite(Number(p.availableBalance)) && p.availableBalance !== undefined
+                    ? ` · Balance ${inrExact(p.availableBalance)}` : '';
+                if (cashfreeReady) {
+                    show(`Cashfree connected (${mode})${bal}`, 'var(--k-success-soft)', 'var(--k-success-text)');
+                    hint.textContent = cashfreeLive
+                        ? 'Live: approved payments send real money from your Cashfree balance.'
+                        : 'Test mode: payments go to Cashfree\'s sandbox and no real money moves.';
+                } else {
+                    show('Cashfree not ready', 'var(--k-danger-soft)', 'var(--k-danger-text)');
+                    hint.textContent = p.error || (p.ipWhitelisted === false
+                        ? 'Allow-list this server\'s IP in Cashfree (shown on the Payment Account page).'
+                        : 'Your Cashfree keys did not work. Check them on the Payment Account page.');
+                }
+            } catch (err) {
+                cashfreeReady = false;
+                if (err.status === 409) {
+                    show('Cashfree not connected', 'var(--k-subtle)', 'var(--text-muted)');
+                    hint.innerHTML = 'Connect your company\'s Cashfree account on <a href="admin-payout-account.html" style="color: var(--k-accent-text); font-weight: 600;">Payment Account</a> first. Until then, use the bank file below.';
+                } else if (err.status === 403) {
+                    show('Admins only', 'var(--k-subtle)', 'var(--text-muted)');
+                    hint.textContent = 'Only admins can pay salaries.';
+                } else {
+                    show('Could not check Cashfree', 'var(--k-danger-soft)', 'var(--k-danger-text)');
+                    hint.textContent = err.message;
+                }
+            }
+            btn.disabled = payBusy || !cashfreeReady;
+        };
+
+        window.loadPaymentBatches = async function () {
+            const box = document.getElementById('cfBatches');
+            try {
+                const { batches = [] } = await payApi('/api/payroll/batches');
+                const recent = batches.filter(b => b.batchId && b.summary).slice(0, 6);
+                if (!recent.length) { box.innerHTML = ''; return; }
+                box.innerHTML = '<h4 style="font-size: 0.875rem; font-weight: 700; margin-bottom: 0.5rem;">Recent payments</h4>' + recent.map(b => {
+                    const [label, bg, color] = BATCH_LABEL[b.status] || [b.status, 'var(--k-subtle)', 'var(--text-muted)'];
+                    const id = escC(b.batchId);
+                    const people = Number(b.summary.validRecords ?? b.summary.totalRecords ?? 0);
+                    const actions = {
+                        PENDING_APPROVAL: `<button class="btn btn-primary" style="padding: 6px 12px; font-size: 0.8rem; background: var(--k-success); color: var(--k-on-success); border: none;" data-batch="${id}" data-total="${Number(b.summary.totalAmount || 0)}" data-people="${people}" onclick="approveAndPay(this.dataset.batch, Number(this.dataset.total), Number(this.dataset.people))">Approve &amp; pay</button>
+                                           <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;" data-batch="${id}" onclick="cancelPayment(this.dataset.batch)">Cancel</button>`,
+                        APPROVED: `<button class="btn btn-primary" style="padding: 6px 12px; font-size: 0.8rem;" data-batch="${id}" onclick="sendPayment(this.dataset.batch)">Send now</button>`,
+                        DISBURSING: `<button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;" data-batch="${id}" onclick="checkPayment(this.dataset.batch)">Check status</button>`,
+                        PARTIALLY_RECONCILED: `<button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;" data-batch="${id}" onclick="checkPayment(this.dataset.batch)">Check status</button>`
+                    }[b.status] || '';
+                    return `
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px;">
+                            <div>
+                                <div style="font-weight: 700; font-size: 0.875rem;">${escC(b.period || '')} · ${people} ${people === 1 ? 'person' : 'people'} · ${inrExact(b.summary.totalAmount)}</div>
+                                <span class="badge" style="background: ${bg}; color: ${color}; font-size: 0.7rem; margin-top: 4px; display: inline-block;">${escC(label)}</span>
+                            </div>
+                            <div style="display: flex; gap: 8px;">${actions}</div>
+                        </div>`;
+                }).join('');
+                document.querySelectorAll('#cfBatches button').forEach(btn => { btn.disabled = payBusy; });
+            } catch (err) {
+                box.innerHTML = `<p style="font-size: 0.8rem; color: var(--k-danger-text);">Could not load payments: ${escC(err.message)}</p>`;
+            }
+        };
+
+        function refreshPayments() {
+            loadPaymentBatches();
+            loadDisbursementStats();
+            loadRecentGenerations();
+            loadCashfreeStatus();
+        }
+
+        function skippedText(skipped) {
+            if (!skipped || !skipped.length) return '';
+            const list = skipped.slice(0, 5).map(s => `${s.name} (${s.reason})`).join(', ');
+            return ` Left out: ${list}${skipped.length > 5 ? ` and ${skipped.length - 5} more` : ''}.`;
+        }
+
+        window.startOneClickPayment = async function () {
+            if (payBusy || !cashfreeReady) return;
+            const unpaid = window.__unpaidSummary || { count: 0, total: 0 };
+            const lead = unpaid.count
+                ? `Pay ${inrExact(unpaid.total)} to ${unpaid.count} ${unpaid.count === 1 ? 'person' : 'people'} with unpaid payslips?`
+                : 'Pay everyone with an unpaid payslip?';
+            if (!confirm(`${lead}\n\nPeople without approved bank details are left out. Nothing is sent until a second admin clicks "Approve & pay".`)) return;
+            setPayBusy(true);
+            try {
+                const r = await payApi('/api/payroll/disburse/pay-run', 'POST');
+                const people = r.batch.summary.validRecords;
+                showToast(`Payment ready: ${people} ${people === 1 ? 'person' : 'people'}, ${inrExact(r.batch.summary.totalAmount)}. A second admin must approve it.${skippedText(r.skipped)}`);
+            } catch (err) {
+                showToast(`Payment not started: ${err.message}${skippedText(err.body && err.body.skipped)}`, true);
+            } finally {
+                setPayBusy(false);
+                refreshPayments();
+            }
+        };
+
+        async function sendAndReport(batchId) {
+            const r = await payApi(`/api/payroll/disburse/batch/${encodeURIComponent(batchId)}/execute`, 'POST');
+            const parts = [`${r.succeeded} paid`];
+            if (r.pending) parts.push(`${r.pending} still in progress`);
+            if (r.failed) parts.push(`${r.failed} failed and are unpaid again`);
+            showToast(`Sent: ${parts.join(', ')}.`, r.failed > 0 && !r.succeeded);
+        }
+
+        window.approveAndPay = async function (batchId, total, people) {
+            if (payBusy) return;
+            const money = cashfreeLive ? 'This sends real money from your Cashfree balance.' : 'Test mode: no real money moves.';
+            if (!confirm(`Approve and send ${inrExact(total)} to ${people} ${people === 1 ? 'person' : 'people'} now?\n\n${money}`)) return;
+            setPayBusy(true);
+            try {
+                await payApi(`/api/payroll/disburse/batch/${encodeURIComponent(batchId)}/approve`, 'POST');
+                await sendAndReport(batchId);
+            } catch (err) {
+                const msg = err.body && err.body.error === '403_MAKER_CHECKER_VIOLATION'
+                    ? 'You started this payment, so a different admin has to approve it.'
+                    : err.message;
+                showToast(`Not sent: ${msg}`, true);
+            } finally {
+                setPayBusy(false);
+                refreshPayments();
+            }
+        };
+
+        window.sendPayment = async function (batchId) {
+            if (payBusy) return;
+            if (!confirm(cashfreeLive ? 'Send this approved payment now? Real money leaves your Cashfree balance.' : 'Send this approved payment now? (Test mode)')) return;
+            setPayBusy(true);
+            try { await sendAndReport(batchId); }
+            catch (err) { showToast(`Not sent: ${err.message}`, true); }
+            finally { setPayBusy(false); refreshPayments(); }
+        };
+
+        window.cancelPayment = async function (batchId) {
+            if (payBusy) return;
+            if (!confirm('Cancel this payment? Nobody is paid, and the payslips become unpaid again.')) return;
+            setPayBusy(true);
+            try {
+                await payApi(`/api/payroll/disburse/batch/${encodeURIComponent(batchId)}/cancel`, 'POST');
+                showToast('Payment cancelled. The payslips are unpaid again.');
+            } catch (err) { showToast(`Not cancelled: ${err.message}`, true); }
+            finally { setPayBusy(false); refreshPayments(); }
+        };
+
+        window.checkPayment = async function (batchId) {
+            if (payBusy) return;
+            setPayBusy(true);
+            try {
+                const r = await payApi(`/api/payroll/disburse/batch/${encodeURIComponent(batchId)}/reconcile`, 'POST');
+                showToast(r.updated ? `${r.updated} payment(s) updated from Cashfree.` : 'No change yet: Cashfree is still processing.');
+            } catch (err) { showToast(`Could not check: ${err.message}`, true); }
+            finally { setPayBusy(false); refreshPayments(); }
+        };
+
         // "Mark paid": only after the bank has paid this person. The app does not send money.
         window.markPayslipPaid = async (docId, name) => {
             if (!docId) return;
@@ -608,6 +822,8 @@
                     loadPayrollStats();
                     loadDisbursementStats();
                     loadComplianceStats();
+                    loadCashfreeStatus();
+                    loadPaymentBatches();
                 } else {
                     // window.location.href = 'login.html';
                     // Set all disbursement KPIs to zero when not authenticated
@@ -885,6 +1101,7 @@
 
                 let totalOutflow = 0, disbursedAmt = 0, pendingAmt = 0, statutoryAmt = 0;
                 let disbursedCount = 0, pendingCount = 0, personnelCount = 0;
+                let unpaidCount = 0, unpaidTotal = 0;   // payslips the 1-click payment would pick up
                 const rows = [];
 
                 snap.forEach(d => {
@@ -906,6 +1123,7 @@
                         pendingAmt += net;
                         pendingCount++;
                     }
+                    if (status === 'generated') { unpaidCount++; unpaidTotal += net; }
 
                     rows.push({
                         id: d.id,
@@ -919,9 +1137,12 @@
                         deductions,
                         net,
                         status: data.status || 'Pending',
-                        paidVia: data.paidVia || ''
+                        paidVia: data.paidVia || '',
+                        lastPaymentError: data.lastPaymentError || ''
                     });
                 });
+
+                window.__unpaidSummary = { count: unpaidCount, total: unpaidTotal };
 
                 // Update KPI cards
                 const month = new Date().toLocaleString('default', { month: 'long' });
@@ -944,13 +1165,18 @@
 
                 tbody.innerHTML = rows.map(r => {
                     const isPaid = ['paid','disbursed','settled'].includes(r.status.toLowerCase());
+                    // In a Cashfree payment: awaiting approval or being sent. Not markable by hand.
+                    const beingPaid = r.status.toLowerCase().startsWith('payment');
                     const badge = isPaid
                         ? { bg: 'var(--k-success-soft)', color: 'var(--k-success-text)', label: 'Paid' }
-                        : { bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', label: 'Not paid' };
+                        : beingPaid
+                            ? { bg: 'var(--k-info-soft)', color: 'var(--k-info-text)', label: r.status.toLowerCase().includes('approval') ? 'Awaiting approval' : 'Being paid' }
+                            : { bg: 'var(--k-warning-soft)', color: 'var(--k-warning-text)', label: 'Not paid' };
                     const bankDisplay = r.bankName !== '—' ? `${escC(r.bankName)} • ${escC(r.bankAccount)}` : '—';
                     // Only a person marks someone paid, after the bank has actually paid them
                     const actionBtn = isPaid
                         ? `<span style="font-size: 0.75rem; color: var(--text-muted);">${r.paidVia ? escC(r.paidVia) : 'Paid'}</span>`
+                        : beingPaid ? '<span style="font-size: 0.75rem; color: var(--text-muted);">Cashfree</span>'
                         : `<button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.75rem;" data-doc-id="${escC(r.id)}" data-name="${escC(r.name)}" onclick="markPayslipPaid(this.dataset.docId, this.dataset.name)"><i data-lucide="check" size="12"></i> Mark paid</button>`;
                     return `
                         <tr>
@@ -966,7 +1192,7 @@
                             <td style="font-weight: 600;">${inrExact(r.gross)}</td>
                             <td style="color: var(--k-danger-text); font-weight: 600;">-${inrExact(r.deductions)}</td>
                             <td style="font-weight: 700; color: var(--k-success-text);">${inrExact(r.net)}</td>
-                            <td><span class="badge" style="background: ${badge.bg}; color: ${badge.color};">${badge.label}</span></td>
+                            <td><span class="badge" style="background: ${badge.bg}; color: ${badge.color};">${badge.label}</span>${r.lastPaymentError && !isPaid && !beingPaid ? `<div style="font-size: 0.7rem; color: var(--k-danger-text); margin-top: 4px;">Last payment failed: ${escC(r.lastPaymentError)}</div>` : ''}</td>
                             <td>${actionBtn}</td>
                         </tr>`;
                 }).join('');
