@@ -117,7 +117,6 @@ async function initFirebaseConnection() {
         // Update badge UI to show active connection
         if (fbBadge) {
             fbBadge.innerHTML = `
-                <span class="live-pulse-dot" style="width:8px; height:8px; border-radius:50%; background:var(--k-success); box-shadow:0 0 0 2px rgba(16,185,129,0.3); display:inline-block;"></span>
                 <span>Firebase: Connected • ${isZeroed ? 'Slate Zeroed' : 'Telemetry Live'}</span>
             `;
             fbBadge.style.display = 'inline-flex';
@@ -167,7 +166,6 @@ async function initFirebaseConnection() {
         console.warn('[NotificationCenter] Direct Firebase SDK note, using REST/cached fallback:', err.message);
         if (fbBadge) {
             fbBadge.innerHTML = `
-                <span style="width:8px; height:8px; border-radius:50%; background:var(--k-success); box-shadow:0 0 0 2px rgba(16,185,129,0.3); display:inline-block;"></span>
                 <span>Firebase: Connected • ${isZeroed ? 'Slate Zeroed' : 'Synced'}</span>
             `;
             fbBadge.style.display = 'inline-flex';
@@ -913,7 +911,6 @@ async function zeroAllNotices() {
     const fbBadge = document.getElementById('firebase-status-badge');
     if (fbBadge) {
         fbBadge.innerHTML = `
-            <span style="width:8px; height:8px; border-radius:50%; background:var(--k-success); box-shadow:0 0 0 2px rgba(16,185,129,0.3); display:inline-block;"></span>
             <span>Firebase: Connected • Slate Zeroed</span>
         `;
     }
@@ -937,7 +934,6 @@ async function restoreDefaultFeed() {
     const fbBadge = document.getElementById('firebase-status-badge');
     if (fbBadge) {
         fbBadge.innerHTML = `
-            <span style="width:8px; height:8px; border-radius:50%; background:var(--k-success); box-shadow:0 0 0 2px rgba(16,185,129,0.3); display:inline-block;"></span>
             <span>Firebase: Connected • Telemetry Live</span>
         `;
     }
