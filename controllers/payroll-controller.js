@@ -24,6 +24,7 @@ const disbursementService = new PayrollDisbursementService();
 const { getServiceForOrg } = require('../services/payroll/payoutServiceFactory');
 const { resolveOrgFromWebhook } = require('../services/payroll/webhookOrgResolver');
 const { startPayRun } = require('../services/payroll/salaryPayRun');
+const { getApprovalMode, setApprovalMode, canSelfApprove } = require('../services/payroll/payrollApprovalSettings');
 // Used only to read cashfree_transfer_index when resolving which tenant a callback is
 // for. Tolerant of an unconfigured Admin SDK: the resolver treats a missing db as
 // "cannot resolve", which the webhook handler answers with a retryable 503.
@@ -236,7 +237,14 @@ async function approveDisbursementBatch(req, res) {
       });
     }
 
-    const result = await disbursementService.approveDisbursementBatch(batchId, checkerId, notes, req.user?.orgId || null);
+    // Single-admin approval comes from the organisation's stored setting and the caller's
+    // role - never from the request - so a request cannot grant itself the exception.
+    const allowSelfApproval = await selfApprovalAllowed(req);
+    const result = await disbursementService.approveDisbursementBatch(batchId, checkerId, notes, req.user?.orgId || null, {
+      allowSelfApproval,
+      confirmSelfApproval: req.body?.confirmSelfApproval === true,
+      confirmTotal: req.body?.confirmTotal
+    });
     return res.status(200).json(result);
   } catch (error) {
     if (error instanceof MakerCheckerViolationError || error.name === 'MakerCheckerViolationError') {
@@ -244,7 +252,8 @@ async function approveDisbursementBatch(req, res) {
         success: false,
         error: '403_MAKER_CHECKER_VIOLATION',
         message: error.message,
-        details: error.details
+        details: error.details,
+        selfApprovalAllowed: Boolean(error.details && error.details.selfApprovalAllowed)
       });
     }
     console.error('[PAYROLL_CTRL] Batch approval error:', error);
@@ -508,7 +517,7 @@ async function startSalaryPayRun(req, res) {
     const service = await getServiceForOrg(orgId);
     const { batch, skipped } = await startPayRun({ db: webhookDb, service, orgId, makerId: req.user?.id || null });
     const { records, ...meta } = batch;
-    return res.status(201).json({ success: true, batch: meta, skipped });
+    return res.status(201).json({ success: true, batch: meta, skipped, selfApprovalAllowed: await selfApprovalAllowed(req) });
   } catch (error) {
     if (error.code === 'payout_account_not_connected') {
       return res.status(409).json({ success: false, error: error.message, code: error.code });
@@ -518,6 +527,42 @@ async function startSalaryPayRun(req, res) {
     }
     console.error('[PAYROLL_CTRL] Pay run error:', error);
     return res.status(500).json({ success: false, error: error.message });
+  }
+}
+
+/** True when this caller may approve a payment they started: setting on, and an admin role. */
+async function selfApprovalAllowed(req) {
+  if (!canSelfApprove(req.user?.role)) return false;
+  try {
+    return (await getApprovalMode(req.user?.orgId || null)).singleAdmin === true;
+  } catch (_) {
+    return false; // cannot read the setting: keep the safe two-person rule
+  }
+}
+
+/**
+ * GET /api/payroll/disburse/approval-mode
+ * Whether one admin may approve their own payment, and whether the caller may.
+ */
+async function getPaymentApprovalMode(req, res) {
+  try {
+    const mode = await getApprovalMode(req.user?.orgId || null);
+    return res.json({ success: true, ...mode, youCanSelfApprove: mode.singleAdmin && canSelfApprove(req.user?.role) });
+  } catch (error) {
+    return res.status(error.statusCode || 500).json({ success: false, error: error.message });
+  }
+}
+
+/**
+ * POST /api/payroll/payout-account/approval-mode  { singleAdmin: boolean }  (Super Admin)
+ */
+async function setPaymentApprovalMode(req, res) {
+  try {
+    const mode = await setApprovalMode(req.user?.orgId || null, req.body?.singleAdmin,
+      { uid: req.user?.id || req.user?.uid || null, email: req.user?.email || null });
+    return res.json({ success: true, ...mode });
+  } catch (error) {
+    return res.status(error.statusCode || 500).json({ success: false, error: error.message });
   }
 }
 
@@ -540,6 +585,8 @@ async function cancelDisbursementBatch(req, res) {
 
 module.exports = {
   resolveStoredBeneficiaries,
+  getPaymentApprovalMode,
+  setPaymentApprovalMode,
   documentService,
   disbursementService,
   getOutboundIp,

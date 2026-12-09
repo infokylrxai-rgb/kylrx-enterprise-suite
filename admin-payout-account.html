@@ -93,6 +93,16 @@
     <div id="meta" class="meta hidden"></div>
   </div>
 
+  <div class="card">
+    <strong>Who approves salary payments</strong>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;cursor:pointer;margin-top:10px">
+      <input type="checkbox" id="singleAdmin" style="width:auto;margin-top:3px">
+      <span><b>Allow one admin to approve their own payment</b><br>
+        <span class="hint" style="margin:0">Off (safer): the admin who starts a payment cannot approve it, and a second admin must. Turn this on only if your company has one admin. They then confirm by typing the payment total. HR users can never approve their own payment.</span></span>
+    </label>
+    <div id="approvalMeta" class="hint"></div>
+  </div>
+
 </div>
 
 <script type="module">
@@ -213,11 +223,40 @@ $('btnDisconnect').addEventListener('click', async () => {
   } finally { busy(false, 'btnDisconnect'); }
 });
 
+function renderApproval(mode) {
+  $('singleAdmin').checked = Boolean(mode.singleAdmin);
+  $('approvalMeta').textContent = mode.updatedAt
+    ? 'Last changed ' + new Date(mode.updatedAt).toLocaleString() + (mode.updatedBy ? ' by ' + mode.updatedBy : '') + '.'
+    : '';
+}
+
+$('singleAdmin').addEventListener('change', async (e) => {
+  const on = e.target.checked;
+  if (on && !confirm('Allow one admin to approve their own salary payment?\n\nOnly do this if your company has a single admin. Every such approval is recorded in the audit log.')) {
+    e.target.checked = false;
+    return;
+  }
+  e.target.disabled = true;
+  try {
+    const out = await api('/api/payroll/payout-account/approval-mode', { method: 'POST', body: JSON.stringify({ singleAdmin: on }) });
+    renderApproval(out);
+    show('ok', on ? 'One admin can now approve their own salary payment.' : 'Salary payments need a second admin again.');
+  } catch (err) {
+    e.target.checked = !on;
+    show('bad', err.message);
+  } finally { e.target.disabled = false; }
+});
+
 (async function init() {
   try {
     render(await api('/api/payroll/payout-account'));
   } catch (err) {
     show('bad', err.message);
+  }
+  try {
+    renderApproval(await api('/api/payroll/disburse/approval-mode'));
+  } catch (_) {
+    $('approvalMeta').textContent = 'Could not load this setting.';
   }
   // Best effort: the address Cashfree's allow-list needs.
   try {

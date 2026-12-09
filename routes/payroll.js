@@ -113,6 +113,9 @@ router.post('/payout-account', superAdminOnly, payoutAccountController.savePayou
 // Read-only connectivity check; never moves money, so it is safe to call with unsaved keys.
 router.post('/payout-account/test', superAdminOnly, payoutAccountController.testPayoutAccount);
 router.delete('/payout-account', superAdminOnly, payoutAccountController.deletePayoutAccount);
+// Single-admin approval: whether the admin who starts a salary payment may approve it too
+router.post('/payout-account/approval-mode', superAdminOnly, payrollController.setPaymentApprovalMode);
+router.get('/disburse/approval-mode', payrollController.getPaymentApprovalMode);
 
 // Which address this server egresses from - the value Cashfree's IP allow-list needs.
 router.get('/disburse/outbound-ip', payrollController.getOutboundIp);

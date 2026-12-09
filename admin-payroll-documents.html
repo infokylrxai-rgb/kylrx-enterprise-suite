@@ -419,7 +419,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
                         <div>
                             <h3 style="font-weight: 700; font-size: 1.125rem; color: var(--k-success-text);">1-Click Salary Disbursement</h3>
-                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Pays every unpaid payslip from your company's Cashfree balance. A second admin approves before any money is sent.</p>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Pays every unpaid payslip from your company's Cashfree balance. Nothing is sent until the payment is approved.</p>
                         </div>
                         <span id="cfStatus" class="badge" style="background: var(--k-subtle); color: var(--text-muted); padding: 6px 12px; border-radius: 8px; font-weight: 700;">Checking Cashfree...</span>
                     </div>
@@ -610,7 +610,7 @@
         // sign-in, so the person who starts a payment cannot also approve it.
         // ─────────────────────────────────────────────
         const BATCH_LABEL = {
-            PENDING_APPROVAL: ['Waiting for a second admin to approve', 'var(--k-warning-soft)', 'var(--k-warning-text)'],
+            PENDING_APPROVAL: ['Waiting for approval', 'var(--k-warning-soft)', 'var(--k-warning-text)'],
             APPROVED: ['Approved, not sent yet', 'var(--k-info-soft)', 'var(--k-info-text)'],
             DISBURSING: ['Sending: some payments still in progress', 'var(--k-info-soft)', 'var(--k-info-text)'],
             DISBURSED: ['All paid', 'var(--k-success-soft)', 'var(--k-success-text)'],
@@ -622,8 +622,8 @@
         let cashfreeLive = false;
         let payBusy = false;
 
-        async function payApi(path, method = 'GET') {
-            const res = await fetch(path, { method, headers: { 'Content-Type': 'application/json' }, body: method === 'POST' ? '{}' : undefined });
+        async function payApi(path, method = 'GET', payload = {}) {
+            const res = await fetch(path, { method, headers: { 'Content-Type': 'application/json' }, body: method === 'POST' ? JSON.stringify(payload) : undefined });
             let body = {};
             try { body = await res.json(); } catch (_) { /* not JSON */ }
             if (!res.ok || body.success === false) {
@@ -730,12 +730,13 @@
             const lead = unpaid.count
                 ? `Pay ${inrExact(unpaid.total)} to ${unpaid.count} ${unpaid.count === 1 ? 'person' : 'people'} with unpaid payslips?`
                 : 'Pay everyone with an unpaid payslip?';
-            if (!confirm(`${lead}\n\nPeople without approved bank details are left out. Nothing is sent until a second admin clicks "Approve & pay".`)) return;
+            if (!confirm(`${lead}\n\nPeople without approved bank details are left out. Nothing is sent until someone clicks "Approve & pay".`)) return;
             setPayBusy(true);
             try {
                 const r = await payApi('/api/payroll/disburse/pay-run', 'POST');
                 const people = r.batch.summary.validRecords;
-                showToast(`Payment ready: ${people} ${people === 1 ? 'person' : 'people'}, ${inrExact(r.batch.summary.totalAmount)}. A second admin must approve it.${skippedText(r.skipped)}`);
+                const next = r.selfApprovalAllowed ? 'Click "Approve & pay" to send it.' : 'A second admin must approve it.';
+                showToast(`Payment ready: ${people} ${people === 1 ? 'person' : 'people'}, ${inrExact(r.batch.summary.totalAmount)}. ${next}${skippedText(r.skipped)}`);
             } catch (err) {
                 showToast(`Payment not started: ${err.message}${skippedText(err.body && err.body.skipped)}`, true);
             } finally {
@@ -757,12 +758,24 @@
             const money = cashfreeLive ? 'This sends real money from your Cashfree balance.' : 'Test mode: no real money moves.';
             if (!confirm(`Approve and send ${inrExact(total)} to ${people} ${people === 1 ? 'person' : 'people'} now?\n\n${money}`)) return;
             setPayBusy(true);
+            const approveUrl = `/api/payroll/disburse/batch/${encodeURIComponent(batchId)}/approve`;
             try {
-                await payApi(`/api/payroll/disburse/batch/${encodeURIComponent(batchId)}/approve`, 'POST');
+                try {
+                    await payApi(approveUrl, 'POST');
+                } catch (err) {
+                    // You started it, and your company allows one admin to approve their own
+                    // payment: confirm by typing the total. The server checks it again.
+                    if (!(err.body && err.body.error === '403_MAKER_CHECKER_VIOLATION' && err.body.selfApprovalAllowed)) throw err;
+                    const typed = prompt(`You started this payment, so you are approving it alone.
+
+Type the total amount to confirm: ${Math.round(total)}`);
+                    if (typed === null) { showToast('Not sent. Nothing was approved.'); return; }
+                    await payApi(approveUrl, 'POST', { confirmSelfApproval: true, confirmTotal: typed });
+                }
                 await sendAndReport(batchId);
             } catch (err) {
                 const msg = err.body && err.body.error === '403_MAKER_CHECKER_VIOLATION'
-                    ? 'You started this payment, so a different admin has to approve it.'
+                    ? 'You started this payment, so a different admin has to approve it. (A Super Admin can allow one-admin approval on the Payment Account page.)'
                     : err.message;
                 showToast(`Not sent: ${msg}`, true);
             } finally {
