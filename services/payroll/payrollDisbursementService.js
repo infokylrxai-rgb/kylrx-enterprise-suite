@@ -287,7 +287,7 @@ class PayrollDisbursementService {
    * 4-Eyes Maker-Checker Authorization Gate
    * Requires checkerId !== makerId
    */
-  async approveDisbursementBatch(batchId, checkerId, notes = 'Approved for banking transfer', orgId = null) {
+  async approveDisbursementBatch(batchId, checkerId, notes = 'Approved for banking transfer', orgId = null, options = {}) {
     if (!checkerId) {
       throw new MakerCheckerViolationError("Checker ID is required for 4-Eyes authorization.");
     }
@@ -309,19 +309,33 @@ class PayrollDisbursementService {
       throw new PayoutValidationError(`Batch ${batchId} cannot be approved: it is ${batch.status}.`, 409, { batchId, status: batch.status });
     }
 
-    // STRICT 4-EYES RULE: Maker cannot approve their own batch
-    if (batch.maker && batch.maker.makerId === checkerId) {
-      throw new MakerCheckerViolationError(
-        `4-Eyes Violation: Maker (${checkerId}) cannot approve their own disbursement batch. A distinct checker is required.`,
-        { batchId, makerId: batch.maker.makerId, checkerId }
-      );
+    // 4-EYES RULE: the maker cannot approve their own batch - unless the organisation has
+    // switched on single-admin approval (decided by the caller, never by the request), and
+    // the maker has confirmed by typing the payment total.
+    const selfApproval = Boolean(batch.maker && batch.maker.makerId === checkerId);
+    if (selfApproval) {
+      const allowed = options.allowSelfApproval === true;
+      if (!allowed || options.confirmSelfApproval !== true) {
+        throw new MakerCheckerViolationError(
+          `4-Eyes Violation: Maker (${checkerId}) cannot approve their own disbursement batch. A distinct checker is required.`,
+          { batchId, makerId: batch.maker.makerId, checkerId, selfApprovalAllowed: allowed }
+        );
+      }
+      const total = Number(batch.summary && batch.summary.totalAmount) || 0;
+      if (!require('./payrollApprovalSettings').totalMatches(options.confirmTotal, total)) {
+        throw new PayoutValidationError(
+          `The amount you typed does not match this payment's total (${Math.round(total)}). Nothing was approved.`,
+          400, { batchId, code: 'self_approval_total_mismatch' }
+        );
+      }
     }
 
     batch.status = 'APPROVED';
     batch.checker = {
       checkerId,
       approvedAt: new Date().toISOString(),
-      notes
+      notes,
+      selfApproved: selfApproval
     };
     batch.updatedAt = new Date().toISOString();
 
@@ -335,6 +349,7 @@ class PayrollDisbursementService {
           batchId,
           makerId: batch.maker?.makerId,
           checkerId,
+          selfApproved: selfApproval,
           timestamp: new Date().toISOString()
         })
       ]));
