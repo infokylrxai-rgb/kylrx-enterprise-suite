@@ -67,53 +67,6 @@ export async function generateDocument(employeeId, docType, data) {
     }
 }
 
-export async function generateMonthlyBatch(month, year) {
-    console.log(`[PAYROLL] Initiating batch generation for ${month} ${year}...`);
-    const employeesSnap = await getDocs(collection(db, 'users'));
-    
-    let count = 0;
-    for (const empDoc of employeesSnap.docs) {
-        const emp = empDoc.data();
-        if ((emp.role || '').toLowerCase() === 'admin') continue; // Skip admins
-
-        const type = emp.employmentType === 'Full Time' ? 'Payslip' : 'Invoice';
-        
-        let gross = emp.salary || 50000;
-        
-        // Connect to HRMS dynamic session data!
-        try {
-            const dayKey = new Date().toISOString().split('T')[0];
-            const sessionRef = doc(db, 'hrms_sessions', `${empDoc.id}_${dayKey}`);
-            const sessionSnap = await getDoc(sessionRef);
-            if (sessionSnap.exists()) {
-                const sessionData = sessionSnap.data();
-                if (sessionData.finalSalary) {
-                    gross = sessionData.finalSalary;
-                    console.log(`[PAYROLL] Connected to HRMS: Dynamic salary for ${emp.name} is ₹${gross}`);
-                }
-            }
-        } catch (e) {
-            console.warn(`[PAYROLL] HRMS connection failed for ${emp.name}, using static base salary:`, e.message);
-        }
-
-        await generateDocument(empDoc.id, type, {
-            period: `${month} ${year}`,
-            employeeName: emp.name,
-            designation: emp.designation,
-            grossSalary: gross,
-            breakdown: {
-                basic: gross * 0.45,
-                hra: gross * 0.25,
-                variable: gross * 0.2,
-                tax: gross * 0.1
-            },
-            deductions: gross * 0.1 // Simulated 10% deduction
-        });
-        count++;
-    }
-    return { success: true, count };
-}
-
 async function logAccess(userId, docId, action) {
     await addDoc(collection(db, 'document_audit_logs'), {
         userId,
@@ -137,107 +90,42 @@ async function createNotification(target, message, priority, title = 'Notificati
     });
 }
 
-export async function generateFullFinal(employeeId) {
-    console.log(`[PAYROLL] Processing F&F Settlement for ${employeeId}...`);
-    // Logic for settlement calculation
-    return generateDocument(employeeId, 'F&F Settlement', {
-        settlementDate: new Date().toISOString(),
-        gratuity: 0,
-        leaveEncashment: 12000,
-        noticePay: 0
+/**
+ * Records that one person's salary has been paid. Called only when an admin clicks
+ * "Mark paid" after the bank has actually paid them: this app does not move money
+ * itself, so nothing is marked paid on its own.
+ */
+export async function markSalaryPaid(payrollDocId) {
+    const ref = doc(db, 'payroll_documents', payrollDocId);
+    const snap = await getDoc(ref);
+    if (!snap.exists()) throw new Error('This salary record no longer exists.');
+    const d = snap.data();
+    if (String(d.status || '').toLowerCase() === 'paid') return { alreadyPaid: true };
+
+    await updateDoc(ref, {
+        status: 'Paid',
+        paidVia: 'Bank transfer (marked by admin)',
+        paidAt: serverTimestamp(),
+        paidBy: auth.currentUser ? auth.currentUser.uid : '',
+        updatedAt: serverTimestamp()
     });
-}
 
-export async function disburseSalaries(authority) {
-    console.log(`[PAYROLL] Disbursing salaries via ${authority}...`);
-    const docsSnap = await getDocs(query(collection(db, 'payroll_documents'), where('status', '==', 'Generated')));
-    
-    let count = 0;
-
-    for (const d of docsSnap.docs) {
-        const dData = d.data();
-        let payload = {
-            status: 'Paid',
-            paidVia: authority,
-            paidAt: serverTimestamp()
-        };
-
-        // If authorized via HRMS automated gateway, synchronize dynamic session metrics
-        if (authority === 'HRMS') {
-            try {
-                const dayKey = new Date().toISOString().split('T')[0];
-                const sessionRef = doc(db, 'hrms_sessions', `${dData.employeeId}_${dayKey}`);
-                const sessionSnap = await getDoc(sessionRef);
-                if (sessionSnap.exists()) {
-                    const sData = sessionSnap.data();
-                    payload.hrmsScore = sData.productivityScore || 100;
-                    payload.hrmsPenalty = sData.penalty || 0;
-                    payload.hrmsBonus = sData.bonus || 0;
-                    payload.grossSalary = sData.finalSalary || dData.grossSalary;
-                }
-            } catch (e) {
-                console.warn("Could not sync HRMS session on disbursement:", e);
-            }
-        }
-
-        await updateDoc(doc(db, 'payroll_documents', d.id), payload);
-        count++;
-
-        const amount = payload.grossSalary || dData.grossSalary || 50000;
-        
-        // 1. System Notification
+    const net = Number(d.netPay ?? (Number(d.grossSalary || 0) - Number(d.deductions || 0)));
+    const amount = net > 0 ? ` of ₹${net.toLocaleString('en-IN')}` : '';
+    if (d.employeeId) {
         await createNotification(
-            dData.employeeId,
-            `Your monthly salary of ₹${amount} has been disbursed via ${authority}.`,
+            d.employeeId,
+            `Your salary${amount}${d.period ? ` for ${d.period}` : ''} has been paid to your bank account.`,
             'normal',
-            'Salary Disbursed'
-        );
-
-        // 2. Dashboard Chat Message
-        const chatId = [dData.employeeId, 'hr_support'].sort().join('_');
-        await addDoc(collection(db, 'messages'), {
-            chatId,
-            senderId: 'hr_support',
-            senderName: 'HR Support Hub',
-            receiverId: dData.employeeId,
-            chatType: 'hr',
-            text: `Dear ${dData.employeeName || 'Employee'},\n\nWe are pleased to inform you that your monthly salary payout of ₹${amount} has been successfully disbursed via the ${authority} gateway.\n\nYour detailed payslip is now available in your My Documents Portal.`,
-            timestamp: serverTimestamp(),
-            read: false
-        });
-
-        // 3. Email Notification via Web3Forms
-        try {
-            const userSnap = await getDoc(doc(db, 'users', dData.employeeId));
-            if (userSnap.exists()) {
-                const uData = userSnap.data();
-                const employeeEmail = uData.email;
-                if (employeeEmail) {
-                    const emailBody = `Dear ${uData.name || 'Employee'},\n\nWe are pleased to inform you that your monthly salary payout has been successfully disbursed via the automated ${authority} gateway.\n\nPayout Details:\n- Net Amount: ₹${amount}\n- Disbursement Method: ${authority} Gate\n- Status: Completed\n\nYour detailed payslip is now available in your Employee Documents Portal.\n\nBest regards,\nPayroll Operations Team`;
-                    
-                    console.log(`[EMAIL] Sending salary disbursement email to ${employeeEmail}...`);
-                    await (async () => {
-                        const idToken = auth.currentUser ? await auth.currentUser.getIdToken() : '';
-                        return fetch('/api/email/send', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${idToken}` },
-                            body: JSON.stringify({ to: employeeEmail, subject: "Kylrx AI - Salary Disbursed", text: emailBody })
-                        });
-                    })();
-                }
-            }
-        } catch (emailErr) {
-            console.error("Error sending salary disbursement email:", emailErr);
-        }
+            'Salary paid'
+        ).catch(err => console.warn('[PAYROLL] Paid, but the notification failed:', err));
     }
-    
     await addDoc(collection(db, 'document_audit_logs'), {
-        action: 'Mass Salary Disbursement',
-        authority,
-        count,
-        timestamp: serverTimestamp(),
-        ip: '192.168.1.1'
-    });
-    
-    return { success: true, count };
+        action: 'Salary marked paid',
+        docId: payrollDocId,
+        employeeId: d.employeeId || '',
+        userId: auth.currentUser ? auth.currentUser.uid : '',
+        timestamp: serverTimestamp()
+    }).catch(err => console.warn('[PAYROLL] Audit entry failed:', err));
+    return { alreadyPaid: false };
 }

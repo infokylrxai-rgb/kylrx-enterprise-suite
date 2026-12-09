@@ -88,79 +88,21 @@ export async function processBankApproval(employeeId, action, adminId, reason = 
         if (action === 'approve') {
             await syncToPayroll(employeeId);
 
-            // Process associated payroll document (if any exists in 'Generated' state)
-            const payrollQuery = query(
-                collection(db, 'payroll_documents'),
-                where('employeeId', '==', employeeId),
-                where('status', '==', 'Generated')
-            );
-            const payrollSnap = await getDocs(payrollQuery);
-            for (const docObj of payrollSnap.docs) {
-                await updateDoc(doc(db, 'payroll_documents', docObj.id), {
-                    status: 'Paid',
-                    paidVia: 'Admin (Direct)',
-                    paidAt: serverTimestamp(),
-                    bankTransferDetails: {
-                        bankName: vData.bankName || '',
-                        accountNum: vData.accountNum || '',
-                        ifsc: vData.ifsc || ''
-                    }
-                });
-            }
-
-            const amount = vData.amount || 50000;
-
-            // 1. System Notification
+            // Approving bank details pays nobody; salaries are marked paid only on the
+            // Pay salaries tab, after the bank has paid.
             await createNotification(
                 employeeId,
-                `Your payout of ₹${amount} has been approved and processed.`,
+                'Your bank details have been approved. Your salary will be paid to this account.',
                 'normal',
-                'Salary Disbursed'
+                'Bank details approved'
             );
-
-            // 2. Dashboard Chat Message
-            const chatId = [employeeId, 'hr_support'].sort().join('_');
-            await addDoc(collection(db, 'messages'), {
-                chatId,
-                senderId: 'hr_support',
-                senderName: 'HR Support Hub',
-                receiverId: employeeId,
-                chatType: 'hr',
-                text: vData.emailMessage || `Dear Employee,\n\nWe are pleased to inform you that your payout of ₹${amount} has been successfully processed to your bank account.\n\nBest regards,\nPayroll Operations`,
-                timestamp: serverTimestamp(),
-                read: false
-            });
-
-            // 3. Email Notification via Web3Forms
-            try {
-                const userSnap = await getDoc(doc(db, 'users', employeeId));
-                if (userSnap.exists()) {
-                    const uData = userSnap.data();
-                    const employeeEmail = uData.email;
-                    if (employeeEmail) {
-                        const emailBody = `Dear ${uData.name || 'Employee'},\n\nWe are pleased to inform you that your bank transfer payout has been approved and processed successfully.\n\nPayout Details:\n- Amount: ₹${amount}\n- Status: Completed\n\nYour detailed payslip/invoice is now available in your Employee Documents Portal.\n\nBest regards,\nPayroll Operations Team`;
-                        
-                        console.log(`[EMAIL] Sending payment approval email to ${employeeEmail}...`);
-                        await (async () => {
-                            const idToken = auth.currentUser ? await auth.currentUser.getIdToken() : '';
-                            return fetch('/api/email/send', {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${idToken}` },
-                                body: JSON.stringify({ to: employeeEmail, subject: "Kylrx AI - Payout Processed", text: vData.emailMessage || emailBody })
-                            });
-                        })();
-                    }
-                }
-            } catch (emailErr) {
-                console.error("Error sending salary disbursement email:", emailErr);
-            }
         } else {
             // If rejected, notify employee
             await createNotification(
                 employeeId,
-                `Your bank verification/payout request was rejected. Reason: ${reason}`,
+                `Your bank details were not approved. Reason: ${reason}`,
                 'normal',
-                'Payout Rejected'
+                'Bank details not approved'
             );
         }
 
