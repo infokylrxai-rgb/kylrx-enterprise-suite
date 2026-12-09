@@ -291,6 +291,7 @@
                 <div class="nav-item"><a href="admin-dashboard.html" class="nav-link"><i data-lucide="shield-check"></i><span>Super Admin Console</span></a></div>
 
                 <div class="nav-label">People</div>
+                <div class="nav-item"><a href="admin-company-setup.html" class="nav-link"><i data-lucide="building-2"></i><span>Company setup</span></a></div>
                 <div class="nav-item"><a href="admin-onboarding-upload.html" class="nav-link"><i data-lucide="user-plus"></i><span>Smart Onboarding</span></a></div>
                 <div class="nav-item"><a href="admin-onboarding-config.html" class="nav-link"><i data-lucide="sliders-horizontal"></i><span>Onboarding Setup</span></a></div>
                 <div class="nav-item"><a href="admin-role-management.html" class="nav-link"><i data-lucide="user-cog"></i><span>Roles &amp; Access</span></a></div>
@@ -796,6 +797,7 @@
             try {
                 let newEmpId = '';
                 let convertedViaBackend = false;
+                let backendRefusal = '';
                 let auditRecord = null;
 
                 // Tier 1: Execute through Backend Admin API (Uses Firebase Admin SDK - immune to client 429 rate limits)
@@ -826,10 +828,16 @@
                             auditRecord = apiData.auditData;
                             convertedViaBackend = true;
                         }
+                    } else {
+                        // The server answered and refused (no code format yet, not in your company…):
+                        // say why instead of making the change another way
+                        const refusal = await apiRes.json().catch(() => ({}));
+                        backendRefusal = refusal.error || `The server refused the conversion (HTTP ${apiRes.status}).`;
                     }
                 } catch (apiErr) {
                     console.warn("Backend API route bypassed, executing through client Firestore/Cache pipeline:", apiErr);
                 }
+                if (backendRefusal) throw new Error(backendRefusal);
 
                 // Tier 2: Client Firestore / Cache Fallback Pipeline
                 if (!convertedViaBackend) {
@@ -921,10 +929,8 @@
                 loadEmployees();
 
             } catch (err) {
-                console.warn("Conversion completed via local recovery:", err);
-                const fallbackId = `EMP-${Date.now().toString().slice(-4)}`;
-                showToast(`Conversion Recorded Successfully. ID: ${fallbackId}`);
-                document.getElementById('dispOldType').innerText = targetType.toUpperCase();
+                console.error("Conversion not saved:", err);
+                showToast(`Conversion not saved: ${err.message}`, true);
             } finally {
                 btn.disabled = false;
                 btn.style.opacity = '1';

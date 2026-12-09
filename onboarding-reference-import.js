@@ -133,7 +133,8 @@ export function parseReferenceRows(kind, rows) {
 
 /**
  * Save parsed records. deps: { db, doc, setDoc, getDocs, collection, serverTimestamp,
- * orgId, allocateIds?(count) }. Returns { saved, errors, ids }.
+ * orgId, allocateIds(rows) } - allocateIds returns one employee code per row, from the
+ * server. Returns { saved, errors, ids }.
  */
 export async function saveReferenceRecords(kind, records, deps) {
   const { db, doc, setDoc, getDocs, collection, serverTimestamp, orgId } = deps;
@@ -200,14 +201,14 @@ export async function saveReferenceRecords(kind, records, deps) {
     ok.push({ ...r, dept, des: r.designation ? findDesignation(r.designation) : null });
   });
 
-  // 2. IDs. The organisation's counter can only be moved by the server, so this
-  // continues from the highest ID in use - the same rule Add Employee falls back to.
-  let ids = null;
-  if (deps.allocateIds && ok.length) { try { ids = await deps.allocateIds(ok.length); } catch (_) { ids = null; } }
-  if (!ids || ids.length !== ok.length) {
-    let max = 0;
-    existing.forEach(e => { const m = String(e.employeeId || e.id || '').match(/^EMP(\d+)$/i); if (m) max = Math.max(max, Number(m[1])); });
-    ids = ok.map((_, i) => 'EMP' + String(max + i + 1).padStart(4, '0'));
+  // 2. Employee codes, in the company's own format (Company setup), from the server: one per
+  // person. Never guessed - a guessed code could belong to another company. If codes cannot be
+  // created (no format saved yet, …) nothing is saved and the reason is shown.
+  let ids = [];
+  if (ok.length) {
+    if (!deps.allocateIds) throw new Error('Employee codes could not be created.');
+    ids = await deps.allocateIds(ok);
+    if (!Array.isArray(ids) || ids.length !== ok.length) throw new Error('Employee codes could not be created for everyone in the file.');
   }
   ok.forEach((r, i) => { r.employeeId = ids[i]; byEmail.set(r.email, ids[i]); });
 

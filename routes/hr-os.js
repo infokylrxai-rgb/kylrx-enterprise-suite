@@ -170,52 +170,16 @@ router.get('/audit-events', authorize(ADMIN_HR_ROLES), async (req, res) => {
  * Generates an employee code via resilient sequence engine (immune to 429 quota limits)
  */
 router.post('/generate-code', authorize(ADMIN_HR_ROLES), async (req, res) => {
+    // Codes follow the organization's own format (Company setup); none is made before it is saved.
     try {
-        const { type, department } = req.body;
-        const normalizedType = String(type || 'full-time').toLowerCase().trim();
-        const cleanDept = department ? department.replace(/[^a-zA-Z]/g, '').substring(0, 3).toUpperCase() : 'GEN';
-        const year = new Date().getFullYear();
-
-        const DEFAULT_CONFIGS = {
-            'full-time': { prefix: 'FTE', seqStart: 1050, deptEnabled: true, entity: 'CORP' },
-            'intern': { prefix: 'INT', seqStart: 205, deptEnabled: true, entity: 'CORP' },
-            'consultant': { prefix: 'CNS', seqStart: 500, deptEnabled: true, entity: 'CORP' },
-            'contractor': { prefix: 'CON', seqStart: 8000, deptEnabled: true, entity: 'CORP' },
-            'contracting': { prefix: 'CON', seqStart: 8000, deptEnabled: true, entity: 'CORP' }
-        };
-
-        const engineConfig = DEFAULT_CONFIGS[normalizedType] || DEFAULT_CONFIGS['full-time'];
-        const counterKey = `emp_code_${normalizedType.replace(/[^a-z0-9]/g, '_')}`;
-
-        const store = readStore();
-        store.counters = store.counters || {};
-        let currentSeq = typeof store.counters[counterKey] === 'number' ? store.counters[counterKey] : (engineConfig.seqStart || 1000);
-
-        const prefix = engineConfig.prefix || 'EMP';
-        const deptCode = engineConfig.deptEnabled !== false ? (cleanDept || 'GEN') : '';
-        const entity = engineConfig.entity ? `-${engineConfig.entity}` : '';
-        const paddedSeq = String(currentSeq).padStart(4, '0');
-
-        const newEmpId = `${prefix}${deptCode ? '-' + deptCode : ''}${entity}-${year}-${paddedSeq}`;
-
-        store.counters[counterKey] = currentSeq + 1;
-        writeStore(store);
-
-        // Non-blocking Firestore background sync
-        try {
-            const { db, admin } = require('../config/firebase');
-            const seqRef = db.collection('system_counters').doc(counterKey);
-            withTimeout(seqRef.set({
-                current: currentSeq + 1,
-                lastAssigned: newEmpId,
-                updatedAt: admin.firestore.FieldValue.serverTimestamp()
-            }, { merge: true }), 1200).catch(() => {});
-        } catch (_) {}
-
+        const { allocateCode } = require('./org-setup');
+        const { type, departmentId } = req.body || {};
+        const newEmpId = await allocateCode(req.user && req.user.orgId, { type, departmentId });
         res.json({ success: true, newEmpId });
     } catch (error) {
+        if (error.status) return res.status(error.status).json({ success: false, error: error.message });
         logger.error('[HR-OS API] Error in generate-code:', error);
-        res.status(500).json({ success: false, error: error.message });
+        res.status(500).json({ success: false, error: 'Could not generate a code. Please try again.' });
     }
 });
 
@@ -231,32 +195,29 @@ router.post('/convert-employee', authorize(ADMIN_HR_ROLES), async (req, res) => 
             return res.status(400).json({ success: false, error: 'employeeId and targetType are required' });
         }
 
-        const normalizedType = String(targetType).toLowerCase().trim();
-        const cleanDept = targetDept ? targetDept.replace(/[^a-zA-Z]/g, '').substring(0, 3).toUpperCase() : 'GEN';
-        const year = new Date().getFullYear();
-
-        const DEFAULT_CONFIGS = {
-            'full-time': { prefix: 'FTE', seqStart: 1050, deptEnabled: true, entity: 'CORP' },
-            'intern': { prefix: 'INT', seqStart: 205, deptEnabled: true, entity: 'CORP' },
-            'consultant': { prefix: 'CNS', seqStart: 500, deptEnabled: true, entity: 'CORP' },
-            'contractor': { prefix: 'CON', seqStart: 8000, deptEnabled: true, entity: 'CORP' },
-            'contracting': { prefix: 'CON', seqStart: 8000, deptEnabled: true, entity: 'CORP' }
-        };
-
-        const engineConfig = DEFAULT_CONFIGS[normalizedType] || DEFAULT_CONFIGS['full-time'];
-        const counterKey = `emp_code_${normalizedType.replace(/[^a-z0-9]/g, '_')}`;
+        // The employee must be in the caller's organization. A new code is given only when the
+        // organization's code format shows the employment type (otherwise the code stays the same).
+        const orgId = req.user && req.user.orgId;
+        const { rawCollection } = require('../config/firebase');
+        const { allocateCode, readFormat } = require('./org-setup');
+        const subject = await rawCollection('users').doc(String(employeeId)).get();
+        if (!orgId || !subject.exists || subject.data().orgId !== orgId) {
+            return res.status(404).json({ success: false, error: 'Employee not found in your organization.' });
+        }
+        const format = await readFormat(orgId);
+        if (!format) {
+            return res.status(409).json({ success: false, error: 'Set up your employee code format first, on the Company setup page.' });
+        }
+        let newEmpId = subject.data().employeeId || employeeId;
+        if (format.includeType) {
+            try {
+                newEmpId = await allocateCode(orgId, { type: targetType, departmentId: subject.data().departmentId || undefined });
+            } catch (e) {
+                return res.status(e.status || 500).json({ success: false, error: e.message });
+            }
+        }
 
         const store = readStore();
-        store.counters = store.counters || {};
-        let currentSeq = typeof store.counters[counterKey] === 'number' ? store.counters[counterKey] : (engineConfig.seqStart || 1000);
-
-        const prefix = engineConfig.prefix || 'EMP';
-        const deptCode = engineConfig.deptEnabled !== false ? (cleanDept || 'GEN') : '';
-        const entity = engineConfig.entity ? `-${engineConfig.entity}` : '';
-        const paddedSeq = String(currentSeq).padStart(4, '0');
-
-        const newEmpId = `${prefix}${deptCode ? '-' + deptCode : ''}${entity}-${year}-${paddedSeq}`;
-        store.counters[counterKey] = currentSeq + 1;
 
         // Retrieve existing user data with timeout protection
         let userData = {

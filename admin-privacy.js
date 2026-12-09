@@ -3,6 +3,9 @@
  * register with its 72-hour clock, and the grievance officer / retention settings.
  * Everything goes through /api/privacy, which checks the role and writes the audit log.
  */
+// Loaded first: it adds the signed-in user's token to /api calls
+import './firebase-config.js';
+
 const API = `${window.API_BASE || window.location.origin}/api/privacy`;
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

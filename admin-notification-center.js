@@ -16,233 +16,10 @@ const API_BASE = `${API_HOST}/api/notification-center`;
 // Default to live active feed connected to Firebase
 let isZeroed = localStorage.getItem('kylrx_zero_notification_center') === 'true';
 
-// Baseline Seed Items for offline & standalone static preview
+// Nothing is invented: when the server cannot be reached the page shows an empty queue,
+// never sample people or sample alerts.
 function getSeedData() {
-    const now = new Date();
-    const addHours = (h) => new Date(now.getTime() + h * 3600 * 1000).toISOString();
-    const endOfToday = new Date();
-    endOfToday.setHours(23, 59, 59, 999);
-
-    const actionable = [
-        {
-            id: 'ACT-ATT-001',
-            title: '3 Consecutive Absences Breach (Priya Sharma)',
-            description: 'Employee EMP-882 recorded 3 unexcused consecutive absences. Requires manager investigation or formal HR sanction.',
-            type: 'actionable',
-            category: 'attendance',
-            severity: 'critical',
-            dueTime: addHours(2),
-            reminderTime: addHours(-1),
-            reminderCount: 1,
-            escalationTime: addHours(4),
-            assignee: { id: 'USR-MGR-101', name: 'Kavita Krishnamurthy', role: 'Engineering Director' },
-            status: 'pending',
-            urgency: 'critical',
-            module: 'Attendance',
-            actionOptions: ['approve', 'reject', 'resolve', 'remind', 'escalate']
-        },
-        {
-            id: 'ACT-PAY-002',
-            title: 'Payroll Variance > 10% Pre-Disbursement Hold',
-            description: 'MoM Gross Variance calculated at 12.4% (Threshold: 10%). Review variance report and authorize disbursement release.',
-            type: 'actionable',
-            category: 'payroll',
-            severity: 'critical',
-            dueTime: addHours(3),
-            reminderTime: addHours(-0.5),
-            reminderCount: 0,
-            escalationTime: addHours(6),
-            assignee: { id: 'USR-PAY-201', name: 'Vikram Sengupta', role: 'Chief Financial Controller' },
-            status: 'pending',
-            urgency: 'critical',
-            module: 'Payroll',
-            actionOptions: ['approve', 'reject', 'resolve', 'escalate']
-        },
-        {
-            id: 'ACT-EXIT-003',
-            title: 'Exit Department Clearance SLA Breach (> 48h Delayed)',
-            description: 'Department clearance for resigning Lead Architect Ananya Rao stalled for 52 hours. Departmental signoff mandatory for F&F.',
-            type: 'actionable',
-            category: 'exit',
-            severity: 'critical',
-            dueTime: addHours(-4),
-            reminderTime: addHours(-24),
-            reminderCount: 2,
-            escalationTime: addHours(1),
-            assignee: { id: 'USR-OPS-301', name: 'Swati Khandelwal', role: 'Chief People Officer' },
-            status: 'escalated',
-            urgency: 'critical',
-            module: 'Exit',
-            actionOptions: ['approve', 'resolve', 'escalate']
-        },
-        {
-            id: 'ACT-PMS-004',
-            title: 'Annual Performance Appraisal Rating Sign-Off',
-            description: 'Final appraisal rating calibration pending for Q3 cycle. 18 team evaluations awaiting manager sign-off.',
-            type: 'actionable',
-            category: 'pms',
-            severity: 'high',
-            dueTime: endOfToday.toISOString(),
-            reminderTime: addHours(-2),
-            reminderCount: 1,
-            escalationTime: addHours(12),
-            assignee: { id: 'USR-MGR-402', name: 'Sunil Manchanda', role: 'VP of Commercial Sales' },
-            status: 'pending',
-            urgency: 'due_today',
-            module: 'PMS',
-            actionOptions: ['approve', 'reject', 'resolve', 'remind']
-        },
-        {
-            id: 'ACT-DOC-005',
-            title: 'Candidate PAN & Aadhaar Document Re-verification',
-            description: '3 newly hired engineers uploaded blurry KYC documents requiring manual compliance officer verification before day 1.',
-            type: 'actionable',
-            category: 'documents',
-            severity: 'medium',
-            dueTime: endOfToday.toISOString(),
-            reminderTime: addHours(-3),
-            reminderCount: 0,
-            escalationTime: addHours(8),
-            assignee: { id: 'USR-CMP-501', name: 'Naveen Jindal', role: 'Onboarding Specialist' },
-            status: 'in_progress',
-            urgency: 'due_today',
-            module: 'Documents',
-            actionOptions: ['resolve', 'remind', 'escalate']
-        },
-        {
-            id: 'ACT-APP-006',
-            title: 'Senior Staff Promotion & Compensation Revision Approval',
-            description: 'Maker-Checker compensation adjustment gate: Grade L5 revision for Lead Cloud Architect with +18% CTC increase.',
-            type: 'actionable',
-            category: 'approvals',
-            severity: 'high',
-            dueTime: endOfToday.toISOString(),
-            reminderTime: addHours(-4),
-            reminderCount: 1,
-            escalationTime: addHours(14),
-            assignee: { id: 'USR-HR-601', name: 'Rajesh Subramanian', role: 'Head of People Operations' },
-            status: 'pending',
-            urgency: 'due_today',
-            module: 'Approvals',
-            actionOptions: ['approve', 'reject', 'escalate']
-        },
-        {
-            id: 'ACT-POL-007',
-            title: 'Annual Prevention of Sexual Harassment (POSH) Acknowledgment',
-            description: 'Annual mandatory company-wide POSH policy attestation and digital signature campaign for 45 pending employees.',
-            type: 'actionable',
-            category: 'policy',
-            severity: 'medium',
-            dueTime: addHours(72),
-            reminderTime: addHours(24),
-            reminderCount: 0,
-            escalationTime: addHours(96),
-            assignee: { id: 'USR-CMP-701', name: 'Pooja Agarwal', role: 'Statutory Compliance Lead' },
-            status: 'pending',
-            urgency: 'upcoming',
-            module: 'Policy',
-            actionOptions: ['remind', 'resolve']
-        },
-        {
-            id: 'ACT-EXIT-008',
-            title: 'Full & Final (F&F) Settlement Signoff & Gratuity Disbursement',
-            description: 'Final clearance approved. F&F calculation voucher ₹1,42,500 requires checker signoff prior to bank disbursement.',
-            type: 'actionable',
-            category: 'exit',
-            severity: 'high',
-            dueTime: addHours(48),
-            reminderTime: addHours(12),
-            reminderCount: 0,
-            escalationTime: addHours(72),
-            assignee: { id: 'USR-FIN-801', name: 'Deepa Narang', role: 'Finance Disbursement Officer' },
-            status: 'pending',
-            urgency: 'upcoming',
-            module: 'Exit',
-            actionOptions: ['approve', 'reject', 'resolve']
-        },
-        {
-            id: 'ACT-SYS-009',
-            title: 'Monthly EPFO ECR Electronic Return Reconciliation & Upload',
-            description: 'Pre-submission validation gate: verify UAN coverage and ECR #~# hash match before official portal upload.',
-            type: 'actionable',
-            category: 'system',
-            severity: 'medium',
-            dueTime: addHours(96),
-            reminderTime: addHours(48),
-            reminderCount: 0,
-            escalationTime: addHours(120),
-            assignee: { id: 'USR-PF-901', name: 'Manish Malhotra', role: 'PF Statutory Custodian' },
-            status: 'pending',
-            urgency: 'upcoming',
-            module: 'System',
-            actionOptions: ['resolve', 'remind']
-        }
-    ];
-
-    const informational = [
-        {
-            id: 'INF-NOTIF-101',
-            title: 'Automated Daily Attendance Sync Completed',
-            description: 'Biometric and geo-fenced mobile punches for 1,734 employees synchronized with zero sync errors.',
-            type: 'information',
-            category: 'attendance',
-            severity: 'info',
-            createdAt: addHours(-0.5),
-            isRead: false,
-            sender: 'Attendance Ingestion Gateway',
-            module: 'Attendance'
-        },
-        {
-            id: 'INF-NOTIF-102',
-            title: 'Statutory ESIC Contribution Return Generated',
-            description: 'ESIC monthly Form 5 contribution report for 238 covered employees generated and archived into statutory vault.',
-            type: 'information',
-            category: 'payroll',
-            severity: 'success',
-            createdAt: addHours(-2),
-            isRead: false,
-            sender: 'ESIC Automation Engine',
-            module: 'Payroll'
-        },
-        {
-            id: 'INF-NOTIF-103',
-            title: 'New Information Security Policy Published',
-            description: 'Version 3.4 of the Corporate Information Security Policy has been published to the self-service employee portal.',
-            type: 'information',
-            category: 'policy',
-            severity: 'info',
-            createdAt: addHours(-6),
-            isRead: true,
-            sender: 'Policy Compliance Orchestrator',
-            module: 'Policy'
-        },
-        {
-            id: 'INF-NOTIF-104',
-            title: 'Quarterly Automated Backup Verification Passed',
-            description: 'Encrypted document vault snapshot and employee record hashes verified with SHA-256 zero-loss integrity.',
-            type: 'information',
-            category: 'system',
-            severity: 'success',
-            createdAt: addHours(-14),
-            isRead: true,
-            sender: 'System Reliability Engine',
-            module: 'System'
-        },
-        {
-            id: 'INF-NOTIF-105',
-            title: '5 Candidates Provisioned in Active Directory',
-            description: 'Corporate email addresses and SSO groups provisioned automatically following background verification clearance.',
-            type: 'information',
-            category: 'documents',
-            severity: 'info',
-            createdAt: addHours(-20),
-            isRead: true,
-            sender: 'Onboarding Module Adapter',
-            module: 'Documents'
-        }
-    ];
-
-    return { actionable, informational };
+    return { actionable: [], informational: [] };
 }
 
 let localStore = null;
@@ -250,7 +27,7 @@ let localStore = null;
 function getOrInitLocalStore() {
     if (!localStore) {
         try {
-            const saved = localStorage.getItem('kylrx_notif_local_store');
+            const saved = localStorage.getItem('kylrx_notif_local_store_v2');
             if (saved) {
                 localStore = JSON.parse(saved);
             }
@@ -266,7 +43,7 @@ function getOrInitLocalStore() {
 function saveLocalStore() {
     try {
         if (localStore) {
-            localStorage.setItem('kylrx_notif_local_store', JSON.stringify(localStore));
+            localStorage.setItem('kylrx_notif_local_store_v2', JSON.stringify(localStore));
         }
     } catch (e) {}
 }
@@ -1145,12 +922,12 @@ async function zeroAllNotices() {
 }
 
 /**
- * Restore Seed Demo Feed
+ * Show the live queue again (after clearing the view)
  */
 async function restoreDefaultFeed() {
     isZeroed = false;
     localStorage.setItem('kylrx_zero_notification_center', 'false');
-    localStorage.removeItem('kylrx_notif_local_store');
+    localStorage.removeItem('kylrx_notif_local_store_v2');
     localStore = getSeedData();
     saveLocalStore();
 
@@ -1165,7 +942,7 @@ async function restoreDefaultFeed() {
         `;
     }
 
-    showToast('Restored default demo work queue and synced to Firebase.');
+    showToast('Showing the live queue again.');
 }
 
 window.zeroAllNotices = zeroAllNotices;

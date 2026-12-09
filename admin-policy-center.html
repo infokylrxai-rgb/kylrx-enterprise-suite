@@ -74,8 +74,13 @@
             opacity: 0; transition: 0.3s;
         }
         .modal-overlay.active { display: flex; opacity: 1; }
+        .audience-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; max-height: 180px; overflow-y: auto; }
+        .audience-options label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+        .audience-options label:has(input:checked) { background: var(--k-accent-soft); border-color: var(--k-accent); color: var(--k-accent-text); }
+        .audience-options .group { width: 100%; font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
         .modal-card {
-            background: var(--k-surface); width: 100%; max-width: 500px; border-radius: 32px; padding: 2rem;
+            max-height: 92vh; overflow-y: auto;
+            background: var(--k-surface); width: 100%; max-width: 560px; border-radius: 32px; padding: 2rem;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
             transform: translateY(20px); transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -114,6 +119,7 @@
                 <div class="nav-item"><a href="admin-dashboard.html" class="nav-link"><i data-lucide="shield-check"></i><span>Super Admin Console</span></a></div>
 
                 <div class="nav-label">People</div>
+                <div class="nav-item"><a href="admin-company-setup.html" class="nav-link"><i data-lucide="building-2"></i><span>Company setup</span></a></div>
                 <div class="nav-item"><a href="admin-onboarding-upload.html" class="nav-link"><i data-lucide="user-plus"></i><span>Smart Onboarding</span></a></div>
                 <div class="nav-item"><a href="admin-onboarding-config.html" class="nav-link"><i data-lucide="sliders-horizontal"></i><span>Onboarding Setup</span></a></div>
                 <div class="nav-item"><a href="admin-role-management.html" class="nav-link"><i data-lucide="user-cog"></i><span>Roles &amp; Access</span></a></div>
@@ -435,17 +441,25 @@
                         </select>
                     </div>
                     <div>
-                        <label class="nav-label">SCOPE</label>
+                        <label class="nav-label" for="policyScope">WHO IT IS FOR</label>
                         <select id="policyScope" class="input-box" style="width: 100%; margin-top: 8px;">
-                            <option>Global</option>
-                            <option>Departmental</option>
-                            <option>Specific Role</option>
-                            <option>Hybrid Only</option>
+                            <option value="Global">Everyone</option>
+                            <option value="Departmental">Chosen departments</option>
+                            <option value="Specific Role">Chosen roles</option>
                         </select>
                     </div>
                 </div>
+                <div id="audiencePicker" hidden>
+                    <label class="nav-label" id="audienceLabel">CHOOSE</label>
+                    <div id="audienceOptions" class="audience-options"></div>
+                    <p id="audienceHint" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;"></p>
+                </div>
                 <div>
-                    <label class="nav-label">VERSION</label>
+                    <label class="nav-label" for="policyText">POLICY TEXT</label>
+                    <textarea id="policyText" class="input-box" rows="6" placeholder="What employees read before they acknowledge" style="width: 100%; margin-top: 8px; resize: vertical; font: inherit;"></textarea>
+                </div>
+                <div>
+                    <label class="nav-label" for="policyVersion">VERSION</label>
                     <input type="text" id="policyVersion" class="input-box" value="1.0" style="width: 100%; margin-top: 8px;">
                 </div>
                 <button class="btn btn-primary" id="btnDeployNow" style="width: 100%; justify-content: center; padding: 1rem;">
@@ -469,9 +483,50 @@
         // Global Modals
         window.toggleModal = (show) => {
             const modal = document.getElementById('policyModal');
-            if (show) modal.classList.add('active');
+            if (show) { modal.classList.add('active'); loadAudienceOptions(); }
             else modal.classList.remove('active');
         };
+
+        // ── Who a policy is for: the organization's real departments and roles ──
+        let audienceOptions = null;
+        const escAttr = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        async function loadAudienceOptions() {
+            try {
+                const res = await fetch('/api/policies/audience-options');
+                const body = await res.json().catch(() => ({}));
+                if (!res.ok || body.success === false) throw new Error(body.error || body.message || `HTTP ${res.status}`);
+                audienceOptions = body;
+            } catch (e) {
+                audienceOptions = { departments: [], accessRoles: [], jobTitles: [], error: e.message };
+            }
+            renderAudiencePicker();
+        }
+        function chip(name, value, label) {
+            return `<label><input type="checkbox" name="${name}" value="${escAttr(value)}"> ${escAttr(label)}</label>`;
+        }
+        function renderAudiencePicker() {
+            const scope = document.getElementById('policyScope').value;
+            const picker = document.getElementById('audiencePicker');
+            const box = document.getElementById('audienceOptions');
+            const hint = document.getElementById('audienceHint');
+            picker.hidden = scope === 'Global';
+            if (scope === 'Global') return;
+            const o = audienceOptions || { departments: [], accessRoles: [], jobTitles: [] };
+            if (!audienceOptions) { box.innerHTML = ''; hint.textContent = 'Loading…'; return; }
+            if (scope === 'Departmental') {
+                document.getElementById('audienceLabel').textContent = 'DEPARTMENTS';
+                box.innerHTML = o.departments.map(d => chip('aud', d.id, d.name)).join('');
+                hint.innerHTML = o.departments.length ? 'People in any chosen department will see this policy.'
+                    : 'No departments yet. Add them on <a href="admin-company-setup.html">Company setup</a>.';
+            } else {
+                document.getElementById('audienceLabel').textContent = 'ROLES';
+                box.innerHTML = '<div class="group">Access roles</div>' + o.accessRoles.map(r => chip('aud', r.value, r.label)).join('')
+                    + (o.jobTitles.length ? '<div class="group">Job titles</div>' + o.jobTitles.map(t => chip('aud', t, t)).join('') : '');
+                hint.textContent = 'People with any chosen role or job title will see this policy.';
+            }
+            if (o.error) hint.textContent = 'Could not load the choices: ' + o.error;
+        }
+        document.getElementById('policyScope')?.addEventListener('change', renderAudiencePicker);
 
         window.toggleDeptModal = (show) => {
             const modal = document.getElementById('deptModal');
@@ -762,9 +817,19 @@
                     const category = document.getElementById('policyCategory').value;
                     const scope = document.getElementById('policyScope').value;
                     const version = document.getElementById('policyVersion').value?.trim() || '1.0';
+                    const description = document.getElementById('policyText').value.trim();
+                    const chosen = [...document.querySelectorAll('#audienceOptions input[name="aud"]:checked')].map(i => i.value);
 
                     if (!title) {
                         alert("Please enter a policy title.");
+                        return;
+                    }
+                    if (description.length < 20) {
+                        alert("Write the policy text (at least 20 characters). Employees read it before they acknowledge.");
+                        return;
+                    }
+                    if (scope !== 'Global' && !chosen.length) {
+                        alert(scope === 'Departmental' ? "Choose at least one department." : "Choose at least one role.");
                         return;
                     }
 
@@ -775,20 +840,24 @@
                     try {
                         const author = auth?.currentUser?.email || auth?.currentUser?.uid || 'HR Super Admin';
                         await createPolicy({
-                            title, category, scope, version,
+                            title, category, scope, version, description,
+                            targetDepartments: scope === 'Departmental' ? chosen : [],
+                            targetRoles: scope === 'Specific Role' ? chosen : [],
                             deployedBy: author
                         });
-                        
+
                         // Show Success Toast
                         const toast = document.getElementById('successToast');
                         if (toast) {
-                            toast.querySelector('span').textContent = `Policy "${title}" deployed live to Firebase!`;
+                            toast.querySelector('span').textContent = `Policy "${title}" published.`;
                             toast.classList.add('active');
                             setTimeout(() => toast.classList.remove('active'), 3500);
                         }
 
                         toggleModal(false);
                         document.getElementById('policyTitle').value = '';
+                        document.getElementById('policyText').value = '';
+                        document.querySelectorAll('#audienceOptions input[name="aud"]').forEach(i => { i.checked = false; });
                         await loadActivePolicies();
                         await loadCompliancePulse();
                     } catch (err) {
@@ -884,7 +953,7 @@
                         <p style="font-size: 0.7rem; font-weight: 700; color: ${color};">${pct}% ${pct === 100 ? 'Final' : 'Signed'}</p>
                         <div class="progress-bar"><div class="progress-fill" style="width: ${pct}%; background: ${color};"></div></div>
                     </div>
-                    <span class="assignment-badge">${escapeText(policy.scope || 'Global')}</span>
+                    <span class="assignment-badge" title="${escapeText((policy.signedCount || 0) + ' of ' + (policy.audienceCount || 0) + ' people have acknowledged')}">${escapeText(policy.audienceLabel || 'Everyone')}</span>
                     <button class="action-icon" style="color: var(--k-danger-text); border: 1px solid var(--k-danger-border); background: var(--k-subtle); display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;" data-policy-id="${escapeText(policy.id)}" title="Delete Policy"><i data-lucide="trash-2" size="14"></i></button>
                 `;
                 item.querySelector('[data-policy-id]').addEventListener('click', () => deletePolicyConfirm(policy.id, policy.title || ''));
