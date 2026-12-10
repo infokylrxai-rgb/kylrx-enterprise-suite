@@ -50,6 +50,7 @@ const attendanceAdminRoutes = require("./routes/attendance-admin");
 const leaveAdminRoutes = require("./routes/leave-admin");
 const managerGoalsRoutes = require("./routes/manager-goals");
 const employeeGoalsRoutes = require("./routes/employee-goals");
+const platformRoutes = require("./routes/platform");
 const customTemplatesRoutes = require("./routes/custom-templates");
 const bulkTriggerRoutes = require("./routes/bulk-trigger");
 const payrollSettingsRoutes = require("./routes/payroll-settings");
@@ -372,6 +373,8 @@ app.use("/api/attendance-admin", attendanceAdminRoutes);
 app.use("/api/leave-admin", leaveAdminRoutes);
 app.use("/api/manager-goals", managerGoalsRoutes);
 app.use("/api/employee-goals", employeeGoalsRoutes);
+// Platform owner only (KYLRX_PLATFORM_OWNER_UIDS): create companies
+app.use("/api/platform", platformRoutes);
 app.use("/api/custom-templates", customTemplatesRoutes);
 app.use("/api/bulk-trigger", bulkTriggerRoutes);
 app.use("/api/payroll-settings", payrollSettingsRoutes);

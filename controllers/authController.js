@@ -2,8 +2,8 @@ const { admin, db } = require('../config/firebase');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const logger = require('../utils/logger');
-const { RESERVED_ORG_IDS } = require('../config/tenant');
 const otpVerificationService = require('../services/otp-verification-service');
+const { provisionOrganization, ProvisionError } = require('../services/organization-provisioning');
 
 // Security Configurations
 const SALT_ROUNDS = 12;
@@ -83,181 +83,13 @@ exports.register = async (req, res, next) => {
 // employee ID counter with the Admin SDK, since Firestore rules block these client writes.
 exports.registerOrganization = async (req, res, next) => {
     const { fullName, email, password, organization = {} } = req.body || {};
-    const officialEmail = String(email || '').trim().toLowerCase();
-    const name = String(fullName || '').trim();
-    const legalName = String(organization.legalName || '').trim();
-    const displayName = String(organization.displayName || '').trim();
-
-    if (!name || !officialEmail || !password || !(legalName || displayName)) {
-        return res.status(400).json({ success: false, error: 'Name, email, password and company name are required' });
-    }
-    if (String(password).length < 8) {
-        return res.status(400).json({ success: false, error: 'Password must be at least 8 characters long' });
-    }
-
-    const orgSlug = (displayName || legalName).replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
-    const orgId = `org_${orgSlug}`;
-
-    // Default/fallback tenants own legacy data and dev defaults; nobody may register as one
-    if (RESERVED_ORG_IDS.has(orgId)) {
-        return res.status(409).json({ success: false, error: `The organization name "${displayName || legalName}" is reserved. Please choose another name.` });
-    }
-    if (!admin.apps.length) {
-        return res.status(503).json({ success: false, error: 'Firebase Admin SDK is not configured on the server' });
-    }
-    const orgRef = db.collection('organizations').doc(orgId);
-
-    let uid;
     try {
-        // Refuse to take over an organization that another account already owns
-        const existingOrg = await orgRef.get();
-        if (existingOrg.exists) {
-            return res.status(409).json({ success: false, error: `An organization named "${displayName || legalName}" is already registered` });
-        }
-
-        try {
-            const userRecord = await admin.auth().createUser({ email: officialEmail, password: String(password), displayName: name });
-            uid = userRecord.uid;
-        } catch (authErr) {
-            if (authErr.code === 'auth/email-already-exists') {
-                return res.status(409).json({ success: false, code: 'auth/email-already-in-use', error: 'An account with this official email already exists. Please log in.' });
-            }
-            if (authErr.code === 'auth/invalid-email' || authErr.code === 'auth/invalid-password') {
-                return res.status(400).json({ success: false, error: authErr.message });
-            }
-            throw authErr;
-        }
-
-        // Set claims straight away so the onUserCreated Cloud Function sees them and skips
-        await admin.auth().setCustomUserClaims(uid, { role: 'super_admin', super_admin: true, orgId });
-
-        const ts = admin.firestore.FieldValue.serverTimestamp();
-        const o = organization;
-        const field = (v) => String(v || '').trim();
-        const corpAddress = field(o.corporateAddress) || field(o.registeredAddress);
-        const logoUrl = field(o.logoUrl) || 'https://kylrx.ai/logo.jpg';
-
-        // Firestore retries silently when the project quota is exhausted, so cap the wait
-        // and fail cleanly (rolling back the Auth user below) instead of hanging the request
-        let timer;
-        const timeout = new Promise((_, reject) => {
-            timer = setTimeout(() => {
-                const err = new Error('FIRESTORE_TIMEOUT');
-                err.code = 'firestore-timeout';
-                reject(err);
-            }, 20000);
-        });
-
-        await Promise.race([timeout, db.runTransaction(async (tx) => {
-            const orgSnap = await tx.get(orgRef);
-            // Only an org doc created for this same user (e.g. by the Cloud Function) may be merged into
-            if (orgSnap.exists && orgSnap.data().creatorUid !== uid && orgSnap.data().createdBy !== uid) {
-                const conflict = new Error('ORG_EXISTS');
-                conflict.code = 'org-exists';
-                throw conflict;
-            }
-
-            tx.set(db.collection('users').doc(uid), {
-                uid,
-                name,
-                displayName: name,
-                email: officialEmail,
-                company: displayName || legalName,
-                role: 'super_admin',
-                superAdmin: true,
-                orgId,
-                departmentId: 'executive',
-                department: 'Executive Leadership',
-                designation: 'CEO & Founder',
-                status: 'active',
-                createdAt: ts,
-                updatedAt: ts
-            }, { merge: true });
-
-            tx.set(orgRef, {
-                // Exact 21 attributes matching PRD and Templates.xlsx
-                Legal_Name: legalName,
-                Display_Name: displayName,
-                Organization_Type: field(o.organizationType),
-                Industry: field(o.industry),
-                Website: field(o.website),
-                Official_Email: officialEmail,
-                Official_Phone: field(o.officialPhone),
-                Country: field(o.country) || 'India',
-                State: field(o.state),
-                City: field(o.city),
-                PIN_Code: field(o.pinCode),
-                Registered_Address: field(o.registeredAddress),
-                Corporate_Address: corpAddress,
-                Time_Zone: field(o.timezone) || 'Asia/Kolkata',
-                Currency: field(o.currency) || 'INR',
-                Financial_Year_Start: field(o.financialYearStart) || '04-01',
-                PAN: field(o.pan).toUpperCase(),
-                TAN: field(o.tan).toUpperCase(),
-                CIN_or_LLPIN: field(o.cinOrLlpin).toUpperCase(),
-                GSTIN: field(o.gstin).toUpperCase(),
-                Logo_URL: logoUrl,
-
-                // Normalized camelCase mirrors for client interoperability
-                legalName,
-                displayName,
-                organizationType: field(o.organizationType),
-                industry: field(o.industry),
-                website: field(o.website),
-                officialEmail,
-                officialPhone: field(o.officialPhone),
-                country: field(o.country) || 'India',
-                state: field(o.state),
-                city: field(o.city),
-                pinCode: field(o.pinCode),
-                registeredAddress: field(o.registeredAddress),
-                corporateAddress: corpAddress,
-                timezone: field(o.timezone) || 'Asia/Kolkata',
-                currency: field(o.currency) || 'INR',
-                financialYearStart: field(o.financialYearStart) || '04-01',
-                pan: field(o.pan).toUpperCase(),
-                tan: field(o.tan).toUpperCase(),
-                cinOrLlpin: field(o.cinOrLlpin).toUpperCase(),
-                gstin: field(o.gstin).toUpperCase(),
-                logoUrl,
-
-                // PRD Governance & Setup State
-                orgId,
-                orgConfigured: true,
-                initialEmployeeIdProvisioned: true,
-                createdBy: uid,
-                creatorUid: uid,
-                creatorEmail: officialEmail,
-                createdAt: ts,
-                configuredAt: ts,
-                updatedAt: ts
-            }, { merge: true });
-
-            tx.set(orgRef.collection('counters').doc('employees'), {
-                currentSequence: 0,
-                prefix: 'EMP',
-                padLength: 4,
-                nextIdPreview: 'EMP0001',
-                initialProvisioned: true,
-                orgId,
-                initializedAt: ts,
-                updatedAt: ts
-            }, { merge: true });
-        })]).finally(() => clearTimeout(timer));
-
-        logger.info(`Organization signup completed: ${orgId} by ${uid}`);
+        // The same code the platform owner's Add company page uses (services/organization-provisioning.js)
+        const { uid, orgId } = await provisionOrganization({ fullName, email, password, organization });
         res.status(201).json({ success: true, uid, orgId });
     } catch (error) {
-        // Roll back the Auth user so the person can retry with the same email
-        if (uid) {
-            await admin.auth().deleteUser(uid).catch((e) => logger.error(`Signup rollback failed for ${uid}: ${e.message}`));
-        }
-        if (error.code === 'org-exists') {
-            return res.status(409).json({ success: false, error: 'This organization is already registered' });
-        }
-        if (error.code === 'firestore-timeout' || error.code === 8 || /quota|RESOURCE_EXHAUSTED/i.test(error.message)) {
-            logger.error(`Organization signup failed for ${orgId}: Firestore unavailable (${error.message})`);
-            return res.status(503).json({ success: false, error: 'The database is temporarily unavailable (Firestore quota exceeded or not responding). No account was created - please try again later.' });
+        if (error instanceof ProvisionError) {
+            return res.status(error.status).json({ success: false, ...(error.code ? { code: error.code } : {}), error: error.message });
         }
         next(error);
     }
