@@ -495,8 +495,24 @@
                 <div style="display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 1.5rem; margin-bottom: 2rem;">
                     <!-- Message Details -->
                     <div style="background: var(--k-surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem;">
-                        <h4 style="font-size: 1rem; font-weight: 700; color: var(--k-text); margin: 0 0 12px 0;">2. Message & Parameters</h4>
+                        <h4 id="messageSectionTitle" style="font-size: 1rem; font-weight: 700; color: var(--k-text); margin: 0 0 12px 0;">2. Message & Parameters</h4>
 
+                        <!-- Invite Employees: the email is a fixed welcome email, so no message to write -->
+                        <div id="inviteHelp" style="display: none; background: var(--k-accent-soft, var(--k-subtle)); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; font-size: 0.8rem; color: var(--k-text); line-height: 1.5;">
+                            <strong style="display: block; margin-bottom: 6px;">How invites work</strong>
+                            <ol style="margin: 0 0 8px; padding-left: 18px;">
+                                <li>Add people first in <a href="admin-onboarding-upload.html">Smart Onboarding</a>. Only people added as employees can be invited.</li>
+                                <li>Click <strong>Load Your People</strong>, then remove anyone you don't want to invite.</li>
+                                <li>Click <strong>Start Bulk Triggering</strong>. Each person gets a welcome email at their official email with the sign-in link, their employee ID and a temporary password.</li>
+                            </ol>
+                            <div style="color: var(--k-muted); font-size: 0.75rem;">You don't need to write a message: the welcome email is the same for everyone. Each invite gives the person a new password, so anyone who has already signed in is skipped unless you tick the box below.</div>
+                            <label style="display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">
+                                <input type="checkbox" id="reinviteSignedIn" style="margin-top: 3px;">
+                                <span>Also re-invite people who have already signed in. Their current password will stop working.</span>
+                            </label>
+                        </div>
+
+                        <div id="messageFields">
                         <!-- AI Compose -->
                         <div class="ai-assist-box">
                             <div class="ai-assist-title"><i data-lucide="sparkles" style="width: 15px; height: 15px;"></i> AI Compose <span id="aiAssistMode" class="ai-assist-mode"></span></div>
@@ -525,6 +541,7 @@
                             <i data-lucide="shield-check" style="width: 15px; height: 15px;"></i> AI Pre-send Check
                         </button>
                         <div id="aiReviewResult" style="margin-bottom: 12px;"></div>
+                        </div>
 
                         <button id="btnStartBulkTrigger" onclick="startBulkTriggerExecution()" class="btn-primary-trigger" style="width: 100%; justify-content: center;">
                             <i data-lucide="play" style="width: 16px; height: 16px;"></i>

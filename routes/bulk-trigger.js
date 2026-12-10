@@ -7,7 +7,7 @@ const TenantEngineStore = require('../services/tenant-engine-store');
 const bulkMessageAi = require('../services/bulk-message-ai-service');
 const logger = require('../utils/logger');
 const { rawCollection } = require('../config/firebase');
-const { firebaseProjectInfo } = require('../config/firebase');
+const { firebaseProjectInfo, admin } = require('../config/firebase');
 const { orgDocs } = require('../config/tenant');
 const { verifyToken, authorize, ADMIN_HR_ROLES, requireOrg } = require('../middleware/authMiddleware');
 
@@ -84,7 +84,49 @@ function sendError(res, err, context, status = 400) {
 async function withMembers(engine, req) {
     const users = await orgDocs(rawCollection, 'users', orgOf(req), MAX_RECIPIENTS);
     engine.memberIds = new Set(users.map(u => String(u.id)));
+    return users;
 }
+
+// Firebase Authentication (tests swap in a fake)
+let authFor = () => (admin && admin.apps && admin.apps.length ? admin.auth() : null);
+
+/**
+ * Invites: which of the selected people have already signed in. An invite gives a new
+ * password, so these are left out unless the admin ticks "also re-invite". Returns the
+ * recipient ids as sent (account id or employee number); null when there is no
+ * Firebase Authentication to ask (local and test runs). A failed lookup stops the invite
+ * rather than risk resetting the password of someone who is using the app.
+ */
+async function signedInAmong(users, recipients) {
+    const auth = authFor();
+    if (!auth) return null;
+    const uidOf = new Map();
+    users.forEach(u => {
+        uidOf.set(String(u.id), String(u.id));
+        if (u.employeeId) uidOf.set(String(u.employeeId), String(u.id));
+    });
+    const pairs = [];
+    (recipients || []).forEach(r => {
+        const ref = String((r && (r.id || r.employeeId || r.userId)) || '');
+        if (uidOf.has(ref)) pairs.push([ref, uidOf.get(ref)]);
+    });
+    const uids = [...new Set(pairs.map(([, uid]) => uid))];
+    const active = new Set();
+    try {
+        for (let i = 0; i < uids.length; i += 100) {
+            const { users: found } = await auth.getUsers(uids.slice(i, i + 100).map(uid => ({ uid })));
+            found.forEach(u => { if (u.metadata && u.metadata.lastSignInTime) active.add(u.uid); });
+        }
+    } catch (err) {
+        logger.error(`[BulkTriggerAPI] Sign-in lookup failed: ${err.message}`);
+        const e = new Error('Could not check who has already signed in, so no invites were sent. Please try again.');
+        e.status = 503;
+        throw e;
+    }
+    return new Set(pairs.filter(([, uid]) => active.has(uid)).map(([ref]) => ref));
+}
+
+const isInvite = (action) => String(action || '').toUpperCase().trim() === 'INVITE_EMPLOYEES';
 
 function checkRecipients(recipients) {
     if (!Array.isArray(recipients)) return [];
@@ -101,12 +143,14 @@ router.post('/validate', async (req, res) => {
     try {
         const { action, recipients, payload } = req.body || {};
         const engine = await engineFor(req);
-        await withMembers(engine, req);
+        const users = await withMembers(engine, req);
+        const list = checkRecipients(recipients);
         const validation = engine.validateSelection({
             action,
-            recipients: checkRecipients(recipients),
+            recipients: list,
             payload: payload || {},
-            actor: actorOf(req)
+            actor: actorOf(req),
+            signedInIds: isInvite(action) ? await signedInAmong(users, list) : null
         });
 
         res.status(200).json({
@@ -124,12 +168,14 @@ router.post('/execute', async (req, res) => {
     try {
         const { action, recipients, payload, options } = req.body || {};
         const engine = await engineFor(req);
-        await withMembers(engine, req);
+        const users = await withMembers(engine, req);
+        const list = checkRecipients(recipients);
         const jobResult = await engine.executeBulkTrigger({
             action,
-            recipients: checkRecipients(recipients),
+            recipients: list,
             payload: payload || {},
             actor: actorOf(req),
+            signedInIds: isInvite(action) ? await signedInAmong(users, list) : null,
             // Batch size comes from the saved settings; test-only failure simulation is not accepted
             options: { skipDelay: Boolean(options && options.skipDelay) }
         });
@@ -491,3 +537,5 @@ router.get('/ai-builder/drafts/:draftId', async (req, res) => {
 });
 
 module.exports = router;
+/** Tests: use a fake Firebase Authentication */
+module.exports._setAuthForTests = (fn) => { authFor = fn; };

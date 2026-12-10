@@ -594,7 +594,7 @@ class BulkTriggerEngine {
      * @param {Object} params.actor - Initiator { id, name, role }
      * @returns {Object} Validation summary
      */
-    validateSelection({ action, recipients = [], payload = {}, actor = {} }) {
+    validateSelection({ action, recipients = [], payload = {}, actor = {}, signedInIds = null }) {
         if (!action || typeof action !== 'string') {
             throw new Error('Action type is required (e.g. EMAIL_NOTIFICATION, OTP_VERIFICATION, TEMPLATE_SETUP_DISPATCH).');
         }
@@ -614,6 +614,10 @@ class BulkTriggerEngine {
 
         const validItems = [];
         const invalidItems = [];
+        // Invites: people who have already signed in (the route looks them up). Inviting them
+        // again gives them a new password, so they are left out unless the admin asks.
+        const reinvite = Boolean(payload && payload.reinviteSignedIn);
+        let signedInCount = 0;
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         const phoneRegex = /^\+?[0-9\s\-]{7,16}$/;
 
@@ -654,6 +658,10 @@ class BulkTriggerEngine {
                 else if (!emailRegex.test(email)) errors.push('Invalid email format');
             } else if (normAction === 'INVITE_EMPLOYEES') {
                 if (!item.id) errors.push('Not an employee record (no id) - add the person as an employee first');
+                if (signedInIds && signedInIds.has(String(id))) {
+                    if (!reinvite) errors.push('Already signed in - inviting again would reset their password');
+                    else signedInCount += 1;
+                }
                 if (!email) errors.push('Missing email address');
                 else if (!emailRegex.test(email)) errors.push('Invalid email format');
             } else if (normAction === 'OTP_VERIFICATION') {
@@ -710,6 +718,7 @@ class BulkTriggerEngine {
             totalSelected,
             validCount,
             invalidCount,
+            signedInCount,
             batchSize,
             estimatedBatches,
             validItems,
@@ -734,9 +743,9 @@ class BulkTriggerEngine {
      * @param {Object} [params.options] - Options (e.g. customBatchSize, mockFailureRate)
      * @returns {Promise<Object>} Completed job record
      */
-    async executeBulkTrigger({ action, recipients = [], payload = {}, actor = {}, options = {} }) {
+    async executeBulkTrigger({ action, recipients = [], payload = {}, actor = {}, options = {}, signedInIds = null }) {
         // Step 1 & 2: Validate selection
-        const validation = this.validateSelection({ action, recipients, payload, actor });
+        const validation = this.validateSelection({ action, recipients, payload, actor, signedInIds });
 
         if (validation.validCount === 0) {
             throw new Error(`Bulk Trigger Aborted: All ${validation.totalSelected} selected items failed validation. Check recipient data and consent rules.`);
