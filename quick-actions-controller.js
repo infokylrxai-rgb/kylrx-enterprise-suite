@@ -2078,7 +2078,6 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
                     <div style="background: linear-gradient(135deg, #090d16 0%, #0f172a 100%); color: white; padding: 1.25rem 1.5rem; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                         <div>
                             <div style="display: flex; align-items: center; gap: 8px;">
-                                <span style="width: 10px; height: 10px; background: var(--k-success); border-radius: 50%; box-shadow: 0 0 10px #10b981; display: inline-block;"></span>
                                 <span style="font-size: 0.95rem; font-weight: 700; letter-spacing: normal;">Kylrx AI TVC Node // ONLINE</span>
                             </div>
                             <div style="font-size: 0.75rem; color: var(--k-muted); margin-top: 4px;">Node Cluster: TVC-PROD-01 • Latency: 12ms • Protocol: WSS/AES-256 Telemetry</div>

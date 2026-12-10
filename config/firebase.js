@@ -199,7 +199,13 @@ if (serviceAccount) {
         };
       },
       doc: function(docId) {
+        // Like Firestore, doc() with no id makes a new unique id (it used to be undefined, so
+        // every new document in a batch overwrote the one before)
+        if (docId === undefined || docId === null || docId === '') {
+          docId = `doc_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        }
         return {
+          id: docId,
           collection: (sub) => createQuery(`${collectionName}/${docId}/${sub}`),
           get: async function() {
             const colMap = getCollectionData(collectionName);

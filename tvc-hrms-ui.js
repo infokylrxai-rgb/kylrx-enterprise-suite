@@ -39,7 +39,7 @@ function injectStatusBar() {
     const pill = document.createElement('div');
     pill.id = 'hrmsStatusPill';
     pill.style.cssText = 'display:flex;align-items:center;gap:8px;background:rgba(16,185,129,0.1);padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:700;color:var(--k-success-text);border:1px solid rgba(16,185,129,0.2);';
-    pill.innerHTML = `<span style="width:6px;height:6px;border-radius:50%;background:var(--k-success);box-shadow:0 0 6px #10b981;"></span><span id="hrmsScorePill">SCORE: --</span>`;
+    pill.innerHTML = `<span id="hrmsScorePill">SCORE: --</span>`;
     topControls.insertBefore(pill, topControls.firstChild);
 }
 

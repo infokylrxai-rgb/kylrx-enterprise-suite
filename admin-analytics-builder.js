@@ -397,7 +397,7 @@ function renderPreviewResults(raw) {
             liveBadge.style.background = 'var(--k-success-soft)';
             liveBadge.style.color = 'var(--k-success-text)';
             liveBadge.style.borderColor = 'var(--k-success-border)';
-            liveBadge.innerHTML = `<span style="width: 6px; height: 6px; border-radius: 50%; background: var(--k-success); display: inline-block;"></span> Firebase Cloud Live (${data.collection || window.FIREBASE_PROJECT_ID || ''})`;
+            liveBadge.innerHTML = `Firebase Cloud Live (${data.collection || window.FIREBASE_PROJECT_ID || ''})`;
         } else {
             liveBadge.style.background = 'var(--k-subtle)';
             liveBadge.style.color = 'var(--k-muted)';

@@ -297,6 +297,8 @@ class EmployeeGoalsEngine {
 
         const newGoal = {
             id,
+            // The company the goal belongs to (routes/goal-scope.js keeps requests inside it)
+            orgId: goalData.orgId || null,
             title: goalData.title.trim(),
             description: (goalData.description || '').trim(),
             outcome: (goalData.outcome || goalData.description || '').trim(),
@@ -359,8 +361,12 @@ class EmployeeGoalsEngine {
     /**
      * List all goals with optional filters
      */
-    listGoals({ ownerId, status, category, search } = {}) {
+    listGoals({ orgId, ownerId, status, category, search } = {}) {
         let results = Array.from(this.goals.values());
+
+        if (orgId) {
+            results = results.filter(g => g.orgId === orgId);
+        }
 
         if (ownerId) {
             results = results.filter(g => g.owner?.id === ownerId || g.owner?.email === ownerId || g.owner?.name === ownerId);
@@ -630,8 +636,8 @@ class EmployeeGoalsEngine {
     /**
      * Compute employee goal KPI summary statistics
      */
-    getGoalStatistics(ownerId = null) {
-        const allGoals = this.listGoals(ownerId ? { ownerId } : {});
+    getGoalStatistics(ownerId = null, orgId = null) {
+        const allGoals = this.listGoals({ ...(ownerId ? { ownerId } : {}), ...(orgId ? { orgId } : {}) });
         const total = allGoals.length;
         const active = allGoals.filter(g => g.status === 'active' || g.status === 'in_progress').length;
         const paused = allGoals.filter(g => g.status === 'paused').length;
