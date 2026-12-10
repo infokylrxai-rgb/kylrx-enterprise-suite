@@ -3,8 +3,11 @@ const router = express.Router();
 const employeeGoalsEngine = require('../services/employee-goals-engine');
 const logger = require('../utils/logger');
 const { verifyToken } = require('../middleware/authMiddleware');
+const { scopeGoals } = require('./goal-scope');
 
 router.use(verifyToken);
+// One company's goals only; the acting person comes from the token (routes/goal-scope.js)
+scopeGoals(router, employeeGoalsEngine);
 
 /**
  * Employee Goals REST API Router
@@ -15,7 +18,7 @@ router.use(verifyToken);
 router.get('/stats/summary', (req, res) => {
     try {
         const { ownerId } = req.query;
-        const stats = employeeGoalsEngine.getGoalStatistics(ownerId);
+        const stats = employeeGoalsEngine.getGoalStatistics(ownerId, req.user.orgId);
         res.status(200).json({ success: true, data: stats });
     } catch (error) {
         logger.error('[EmployeeGoalsAPI] Error fetching stats:', error);
@@ -27,7 +30,7 @@ router.get('/stats/summary', (req, res) => {
 router.get('/', (req, res) => {
     try {
         const { ownerId, status, category, search } = req.query;
-        const goals = employeeGoalsEngine.listGoals({ ownerId, status, category, search });
+        const goals = employeeGoalsEngine.listGoals({ orgId: req.user.orgId, ownerId, status, category, search });
         res.status(200).json({ success: true, data: goals, total: goals.length });
     } catch (error) {
         logger.error('[EmployeeGoalsAPI] Error listing goals:', error);
@@ -66,7 +69,7 @@ router.post('/', (req, res) => {
         }
 
         const newGoal = employeeGoalsEngine.createGoal(
-            { title, description, outcome, category, measurement, schedule, status, progress, templateId, owner },
+            { title, description, outcome, category, measurement, schedule, status, progress, templateId, owner, orgId: req.user.orgId },
             actor || { name: 'Employee', role: 'Software Engineer' }
         );
 
