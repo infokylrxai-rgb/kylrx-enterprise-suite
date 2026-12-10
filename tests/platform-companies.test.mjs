@@ -32,8 +32,21 @@ const call = async (method, p, headers, body) => {
     return { status: res.status, body: await res.json().catch(() => ({})) };
 };
 
+// Firebase Authentication as the owner check sees it: the owner login, plus a look-alike
+let ownerLogin;
+const platform = require('../routes/platform');
+const useOwnerLogin = (login) => {
+    ownerLogin = login;
+    platform._setOwnerAuthForTests(() => ({
+        async getUserByEmail(email) {
+            if (ownerLogin && email === ownerLogin.email) return ownerLogin;
+            throw Object.assign(new Error('no user'), { code: 'auth/user-not-found' });
+        }
+    }));
+};
+
 before(async () => {
-    process.env.KYLRX_PLATFORM_OWNER_UIDS = ` ${OWNER} , other-owner `;
+    useOwnerLogin({ uid: OWNER, email: platform.PLATFORM_OWNER_EMAIL, emailVerified: true, disabled: false });
     const { default: serverModule } = await import('../server.js');
     await serverModule.dynamicRoutesLoaded;
     server = http.createServer(serverModule.app);
@@ -51,10 +64,19 @@ describe('who can use the platform console', () => {
         assert.equal((await call('GET', '/platform/companies', {})).status, 401);
     });
 
-    it('tells a signed-in person whether they are an owner, with their account id', async () => {
-        const me = (await call('GET', '/platform/me', as('someone'))).body;
-        assert.deepEqual([me.isOwner, me.uid, me.configured], [false, 'someone', true]);
+    it('the owner is info.kylrxai@gmail.com', () => {
+        assert.equal(platform.PLATFORM_OWNER_EMAIL, 'info.kylrxai@gmail.com');
+    });
+
+    it('only the owner login is told it is the owner', async () => {
+        assert.equal((await call('GET', '/platform/me', as('someone'))).body.isOwner, false);
         assert.equal((await call('GET', '/platform/me', as(OWNER))).body.isOwner, true);
+    });
+
+    it('putting the owner email in a token or profile grants nothing; only the login itself counts', async () => {
+        const impostor = { Authorization: `Bearer ${token({ id: 'impostor', uid: OWNER, role: 'Super Admin', email: 'info.kylrxai@gmail.com', orgId: 'org_x' })}` };
+        assert.equal((await call('GET', '/platform/me', impostor)).body.isOwner, false);
+        assert.equal((await call('GET', '/platform/companies', impostor)).status, 403);
     });
 
     it("a company's Super Admin cannot list or create companies", async () => {
@@ -65,15 +87,16 @@ describe('who can use the platform console', () => {
         assert.equal(res.body.error, 'Only the platform owner can do this.');
     });
 
-    it('with no owner configured, nobody is an owner', async () => {
-        const saved = process.env.KYLRX_PLATFORM_OWNER_UIDS;
-        process.env.KYLRX_PLATFORM_OWNER_UIDS = '';
+    it('nobody is the owner if the owner login is missing, unverified or disabled', async () => {
+        const good = ownerLogin;
         try {
-            const me = (await call('GET', '/platform/me', as(OWNER))).body;
-            assert.deepEqual([me.isOwner, me.configured], [false, false]);
-            assert.equal((await call('GET', '/platform/companies', as(OWNER))).status, 403);
+            for (const login of [null, { ...good, emailVerified: false }, { ...good, disabled: true }]) {
+                useOwnerLogin(login);
+                assert.equal((await call('GET', '/platform/me', as(OWNER))).body.isOwner, false);
+                assert.equal((await call('GET', '/platform/companies', as(OWNER))).status, 403);
+            }
         } finally {
-            process.env.KYLRX_PLATFORM_OWNER_UIDS = saved;
+            useOwnerLogin(good);
         }
     });
 

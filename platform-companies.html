@@ -212,9 +212,7 @@ $('btnCopy').addEventListener('click', async () => {
   try {
     const me = await api('/api/platform/me');
     if (!me.isOwner) {
-      show('bad', me.configured
-        ? 'This page is only for the platform owner.'
-        : 'No platform owner is set up yet. To make this account the owner, add its ID to KYLRX_PLATFORM_OWNER_UIDS in Render: ' + me.uid);
+      show('bad', 'This page is only for the platform owner. Sign in with the Kylrx owner account to use it.');
       return;
     }
     show('ok', 'Signed in as the platform owner.');

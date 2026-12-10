@@ -1,37 +1,65 @@
 /**
  * Platform owner console: create companies (tenants) and see which exist.
  *
- * Who is a platform owner: only the account ids listed in the server setting
- * KYLRX_PLATFORM_OWNER_UIDS (comma separated, set in Render). Nothing stored in Firestore
- * grants it, so no company Super Admin - whatever their role or claims - can make
- * themselves an owner or create another company. With the setting empty, nobody is.
+ * Who is the platform owner: only the login whose email is PLATFORM_OWNER_EMAIL
+ * (info.kylrxai@gmail.com). The check looks that login up in Firebase Authentication and
+ * compares its account id with the verified token's: an email typed into a profile, a role or
+ * a claim grants nothing, so no company Super Admin can make themselves the owner. The login
+ * must have a verified email and not be disabled; if it cannot be found, nobody is the owner.
  *
- *   GET  /api/platform/me          is the caller an owner (and their account id, to set it up)
+ *   GET  /api/platform/me          is the caller the owner
  *   GET  /api/platform/companies   every company, with its admin and number of people
  *   POST /api/platform/companies   { companyName, adminName, adminEmail } -> new company + Super Admin
  */
 const express = require('express');
 const router = express.Router();
 const { verifyToken } = require('../middleware/authMiddleware');
+const { admin } = require('../config/firebase');
 const { tenantStorage } = require('../config/tenant');
 const { provisionOrganization, generatePassword, orgIdFor, ProvisionError } = require('../services/organization-provisioning');
 const logger = require('../utils/logger');
 
+const PLATFORM_OWNER_EMAIL = 'info.kylrxai@gmail.com';
+
 router.use(verifyToken);
 
-const uidOf = (req) => String((req.user && (req.user.uid || req.user.id)) || '');
+// The verified token's account id only. req.user also carries the profile document's fields,
+// and a profile's `uid` or `email` can be edited by a company admin, so neither is used.
+const uidOf = (req) => String((req.user && req.user.id) || '');
 
-function ownerUids() {
-    return new Set(String(process.env.KYLRX_PLATFORM_OWNER_UIDS || '').split(',').map(s => s.trim()).filter(Boolean));
+// Firebase Authentication (tests swap in a fake)
+let ownerAuth = () => (admin.apps.length ? admin.auth() : null);
+let cached = { uid: null, at: 0 };
+const CACHE_MS = 5 * 60 * 1000;
+
+/** The owner login's account id, or null when it cannot be confirmed */
+async function ownerUid() {
+    if (cached.at && Date.now() - cached.at < CACHE_MS) return cached.uid;
+    let uid = null;
+    try {
+        const auth = ownerAuth();
+        if (auth) {
+            const user = await auth.getUserByEmail(PLATFORM_OWNER_EMAIL);
+            if (user && user.emailVerified && !user.disabled) uid = user.uid;
+        }
+    } catch (err) {
+        if (err.code !== 'auth/user-not-found') {
+            logger.warn(`[PLATFORM] Could not look up the platform owner: ${err.message}`);
+            return null; // not cached: try again on the next request
+        }
+    }
+    cached = { uid, at: Date.now() };
+    return uid;
 }
 
-function isPlatformOwner(req) {
+async function isPlatformOwner(req) {
     const uid = uidOf(req);
-    return Boolean(uid) && ownerUids().has(uid);
+    if (!uid) return false;
+    return uid === await ownerUid();
 }
 
-function requirePlatformOwner(req, res, next) {
-    if (isPlatformOwner(req)) return next();
+async function requirePlatformOwner(req, res, next) {
+    if (await isPlatformOwner(req)) return next();
     return res.status(403).json({ success: false, error: 'Only the platform owner can do this.' });
 }
 
@@ -41,8 +69,8 @@ function platformDb() {
 }
 const outsideTenant = (fn) => tenantStorage.exit(fn);
 
-router.get('/me', (req, res) => {
-    res.json({ success: true, isOwner: isPlatformOwner(req), uid: uidOf(req), configured: ownerUids().size > 0 });
+router.get('/me', async (req, res) => {
+    res.json({ success: true, isOwner: await isPlatformOwner(req) });
 });
 
 router.get('/companies', requirePlatformOwner, async (req, res) => {
@@ -116,3 +144,6 @@ router.post('/companies', requirePlatformOwner, async (req, res) => {
 
 module.exports = router;
 module.exports.isPlatformOwner = isPlatformOwner;
+module.exports.PLATFORM_OWNER_EMAIL = PLATFORM_OWNER_EMAIL;
+/** Tests: use a fake Firebase Authentication and forget the cached owner */
+module.exports._setOwnerAuthForTests = (fn) => { ownerAuth = fn; cached = { uid: null, at: 0 }; };
