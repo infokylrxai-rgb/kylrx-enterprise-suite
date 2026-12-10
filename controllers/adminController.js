@@ -189,11 +189,11 @@ exports.createEmployee = async (req, res, next) => {
                 
                 await sendEmail({
                     to: email,
-                    subject: `Welcome to HRFlow - Your ${roleTitle} Account & Credentials`,
+                    subject: `Welcome to Kylrx AI - Your ${roleTitle} Account & Credentials`,
                     html: `
                         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff; color: #1e293b;">
                             <div style="background: linear-gradient(135deg, #1e40af, #3b82f6); padding: 20px; border-radius: 12px; text-align: center; color: #ffffff; margin-bottom: 24px;">
-                                <h1 style="margin: 0; font-size: 24px; font-weight: 700;">Kylrx HRFlow Enterprise</h1>
+                                <h1 style="margin: 0; font-size: 24px; font-weight: 700;">Kylrx AI</h1>
                                 <p style="margin: 6px 0 0 0; opacity: 0.9; font-size: 14px;">${roleTitle} Access Credentials</p>
                             </div>
 

@@ -222,6 +222,7 @@
         showAiMode();
         loadConfig();
         bindEventListeners();
+        applyActionMode();
         loadAuditLogs();
         loadAiConfigurations('all');
         await loadRecipientsFromFirebase(); // This organization's people
@@ -245,6 +246,7 @@
             document.querySelectorAll('.action-select-card').forEach(c => {
                 c.classList.toggle('active', c.getAttribute('data-action') === 'TEMPLATE_SETUP_DISPATCH');
             });
+            applyActionMode();
             const subjectInput = document.getElementById('triggerSubjectInput');
             if (subjectInput) subjectInput.value = `Template Setup: ${templateName || templateId}`;
             const messageInput = document.getElementById('triggerMessageInput');
@@ -391,6 +393,24 @@
        3. SELECTION VALIDATION (PRD §2.1: System validates the selection & displays total count)
     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
+    const isInvite = () => state.activeAction === 'INVITE_EMPLOYEES';
+    const reinviteSignedIn = () => Boolean(document.getElementById('reinviteSignedIn')?.checked);
+
+    /**
+     * Invites send a fixed welcome email, so the subject, message and AI writing tools are
+     * hidden for them and the "How invites work" steps are shown instead.
+     */
+    function applyActionMode() {
+        const invite = isInvite();
+        const help = document.getElementById('inviteHelp');
+        const fields = document.getElementById('messageFields');
+        const title = document.getElementById('messageSectionTitle');
+        if (help) help.style.display = invite ? 'block' : 'none';
+        if (fields) fields.style.display = invite ? 'none' : '';
+        if (title) title.textContent = invite ? '2. Invite' : '2. Message & Parameters';
+    }
+    window.applyActionMode = applyActionMode;
+
     async function validateSelection() {
         if (state.recipientsList.length === 0) {
             updateValidationUI({
@@ -407,7 +427,11 @@
             const res = await fetch(`${API_BASE}/bulk-trigger/validate`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ action: state.activeAction, recipients: state.recipientsList })
+                body: JSON.stringify({
+                    action: state.activeAction,
+                    recipients: state.recipientsList,
+                    payload: isInvite() ? { reinviteSignedIn: reinviteSignedIn() } : {}
+                })
             });
             const json = await res.json().catch(() => ({}));
             if (res.ok && json.data) {
@@ -569,22 +593,37 @@
             return;
         }
 
-        // Pre-send check: critical problems (e.g. asking for passwords or bank details) need confirmation
-        try {
-            const review = await runAiReview();
-            const critical = review.issues.filter(i => i.severity === 'critical');
-            if (critical.length && !window.confirm(`The pre-send check found a critical problem:\n\n${critical.map(i => '• ' + i.message).join('\n')}\n\nSend anyway?`)) {
+        let payload;
+        if (isInvite()) {
+            // No message to check: the welcome email is fixed. Re-inviting resets passwords,
+            // so say how many people that affects before going ahead.
+            const count = state.validationSummary.validCount;
+            const again = state.validationSummary.signedInCount || 0;
+            const note = again
+                ? `\n\n${again} of them ${again === 1 ? 'has' : 'have'} already signed in. Their current password will stop working.`
+                : '';
+            if (!window.confirm(`Send a welcome email with a new temporary password to ${count} ${count === 1 ? 'person' : 'people'}?${note}`)) {
                 return;
             }
-        } catch (_) { /* the check is advisory; sending still validates on the server */ }
+            payload = { reinviteSignedIn: reinviteSignedIn() };
+        } else {
+            // Pre-send check: critical problems (e.g. asking for passwords or bank details) need confirmation
+            try {
+                const review = await runAiReview();
+                const critical = review.issues.filter(i => i.severity === 'critical');
+                if (critical.length && !window.confirm(`The pre-send check found a critical problem:\n\n${critical.map(i => '• ' + i.message).join('\n')}\n\nSend anyway?`)) {
+                    return;
+                }
+            } catch (_) { /* the check is advisory; sending still validates on the server */ }
 
-        const subjectInput = document.getElementById('triggerSubjectInput');
-        const messageInput = document.getElementById('triggerMessageInput');
-        const payload = {
-            subject: subjectInput ? subjectInput.value.trim() : 'Enterprise Update',
-            message: messageInput ? messageInput.value.trim() : 'Mandatory enterprise communication.',
-            purpose: 'template_setup_verification'
-        };
+            const subjectInput = document.getElementById('triggerSubjectInput');
+            const messageInput = document.getElementById('triggerMessageInput');
+            payload = {
+                subject: subjectInput ? subjectInput.value.trim() : 'Enterprise Update',
+                message: messageInput ? messageInput.value.trim() : 'Mandatory enterprise communication.',
+                purpose: 'template_setup_verification'
+            };
+        }
 
         const btnTrigger = document.getElementById('btnStartBulkTrigger');
         if (btnTrigger) {
@@ -1472,9 +1511,13 @@
                 document.querySelectorAll('.action-select-card').forEach(c => c.classList.remove('active'));
                 card.classList.add('active');
                 state.activeAction = card.getAttribute('data-action') || 'INVITE_EMPLOYEES';
+                applyActionMode();
                 validateSelection();
             });
         });
+
+        // Ticking "also re-invite people who have signed in" changes who is eligible
+        document.getElementById('reinviteSignedIn')?.addEventListener('change', () => validateSelection());
     }
 
     const TAB_ALIASES = {

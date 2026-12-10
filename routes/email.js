@@ -82,7 +82,7 @@ router.post('/trigger-bulk-reminders', authorize(ADMIN_HR_ROLES), async (req, re
                     <div style="font-family: 'Outfit', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff;">
                         <h2 style="color: #6366f1; font-weight: 700;">Pending Document Reminder</h2>
                         <p>Dear <strong>${candidateName}</strong>,</p>
-                        <p>We are writing to remind you that your onboarding documents are still pending verification in the HRFlow portal.</p>
+                        <p>We are writing to remind you that your onboarding documents are still pending verification in the Kylrx AI portal.</p>
                         <blockquote style="background-color: #f8fafc; border-left: 4px solid #6366f1; padding: 12px; margin: 16px 0; font-style: italic;">
                             ${reminderMessage || 'Please upload the pending mandatory documents as soon as possible to complete your onboarding process.'}
                         </blockquote>
