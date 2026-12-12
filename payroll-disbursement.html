@@ -1348,7 +1348,7 @@
                 <div class="nav-label">Time &amp; Pay</div>
                 <div class="nav-item"><a href="hrms-calendar.html" class="nav-link"><i data-lucide="calendar-check"></i><span>Leave &amp; Attendance</span></a></div>
                 <div class="nav-item"><a href="hrms-dashboard.html#payroll" class="nav-link"><i data-lucide="banknote"></i><span>Payroll</span></a></div>
-                <div class="nav-item"><a href="payroll-disbursement.html" class="nav-link active"><i data-lucide="credit-card"></i><span>Disbursement</span></a></div>
+                <div class="nav-item"><a href="admin-payroll-documents.html#disbursement" class="nav-link active"><i data-lucide="credit-card"></i><span>Disbursement</span></a></div>
                 <div class="nav-item"><a href="hrms-dashboard.html#expenses" class="nav-link"><i data-lucide="receipt"></i><span>Expenses</span></a></div>
                 <div class="nav-item"><a href="statutory-compliance.html" class="nav-link"><i data-lucide="scale"></i><span>Statutory</span></a></div>
                 <div class="nav-item"><a href="hrms-dashboard.html#compliance" class="nav-link"><i data-lucide="shield-check"></i><span>Compliance</span></a></div>
@@ -1449,7 +1449,7 @@
                 </div>
             </div>
 
-            <!-- ── KYLRX SUPER ADMIN QA & BYPASS TOOLBAR ── -->
+            <!-- ── KYLRX SUPER ADMIN TOOLBAR ── -->
             <section class="admin-qa-toolbar" id="adminQaToolbar">
                 <div class="admin-qa-header">
                     <div class="admin-qa-title-wrap">
@@ -1479,37 +1479,6 @@
                     </div>
                 </div>
 
-                <div class="admin-qa-controls-grid">
-                    <!-- 1. Maker-Checker Bypass Toggle -->
-                    <div class="qa-toggle-item" title="Bypasses self-approval restrictions for single-operator QA testing">
-                        <div class="qa-toggle-info">
-                            <span class="qa-toggle-label">
-                                <i data-lucide="check-check" size="14" style="color: var(--k-violet-text);"></i>
-                                Maker-Checker Bypass
-                            </span>
-                            <span class="qa-toggle-sub">Single-user batch approvals</span>
-                        </div>
-                        <label class="qa-switch">
-                            <input type="checkbox" id="toggleMakerCheckerBypass" checked onchange="window.handleMakerCheckerToggle(this.checked)">
-                            <span class="qa-slider"></span>
-                        </label>
-                    </div>
-
-                    <!-- 2. Force-Resolve Validation Locks -->
-                    <div class="qa-toggle-item" style="cursor: default;" title="Overrides 8-point pre-disbursement validation gate">
-                        <div class="qa-toggle-info">
-                            <span class="qa-toggle-label">
-                                <i data-lucide="zap" size="14" style="color: var(--k-warning-text);"></i>
-                                Force-Resolve 8-Point Gate
-                            </span>
-                            <span class="qa-toggle-sub">Unlock export immediately</span>
-                        </div>
-                        <button class="btn-qa-action" style="padding: 4px 10px; font-size: 0.7rem; border-color: #f59e0b; color: #fef3c7;" onclick="window.forceResolveValidationLocks()">
-                            <i data-lucide="unlock" size="13"></i> Override
-                        </button>
-                    </div>
-
-                </div>
             </section>
 
             <!-- ── TOP 4 FINANCIAL KPI CARDS (ZERO STATE DEFAULTS) ── -->
@@ -1637,9 +1606,6 @@
                         <div class="panel-header">
                             <div class="panel-title" id="currentBatchTitle">Salary Disbursement Details</div>
                             <div style="display: flex; align-items: center; gap: 8px;">
-                                <button id="btnApproveBatch" class="btn btn-outline" style="padding: 4px 10px; font-size: 0.7rem; border-color: #10b981; color: var(--k-success-text); font-weight: 700; display: inline-flex; align-items: center; gap: 5px;" onclick="window.handleMakerCheckerApproval()" title="Authorize batch via Maker-Checker gate">
-                                    <i data-lucide="check-check" size="13"></i> Maker-Checker Approve
-                                </button>
                                 <span class="status-badge pending" id="batchStatusBadge"><i data-lucide="clock" size="12"></i> PENDING</span>
                             </div>
                         </div>
@@ -2041,7 +2007,7 @@
 
                 <!-- Custom Claims Permissions List -->
                 <div>
-                    <div style="font-weight: 700; font-size: 0.75rem; color: var(--k-text-2); text-transform: none; letter-spacing: normal; margin-bottom: 6px;">Pipeline Bypass Claims (Verified):</div>
+                    <div style="font-weight: 700; font-size: 0.75rem; color: var(--k-text-2); text-transform: none; letter-spacing: normal; margin-bottom: 6px;">Permissions on this sign-in:</div>
                     <div id="modalClaimsList" style="display: flex; flex-wrap: wrap; gap: 6px;">
                         <span style="background: var(--k-accent-soft); color: var(--k-accent-text); padding: 3px 8px; border-radius: 6px; font-family: monospace; font-size: 0.7rem; font-weight: 700;">all</span>
                         <span style="background: var(--k-accent-soft); color: var(--k-accent-text); padding: 3px 8px; border-radius: 6px; font-family: monospace; font-size: 0.7rem; font-weight: 700;">manage_payroll</span>
@@ -2069,38 +2035,6 @@
         </div>
     </div>
 
-    <!-- ── MAKER-CHECKER CONFLICT MODAL (403 FORBIDDEN) ── -->
-    <div id="makerCheckerModal" class="modal-backdrop">
-        <div class="modal-window" style="max-width: 520px; width: 95%;">
-            <div class="modal-header">
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <span style="width: 32px; height: 32px; border-radius: 10px; background: var(--k-danger-soft); color: var(--k-danger-text); display: flex; align-items: center; justify-content: center;">
-                        <i data-lucide="shield-alert" size="18"></i>
-                    </span>
-                    <div>
-                        <h3 style="margin: 0; font-size: 1rem; color: var(--k-danger-text);">403 Forbidden: Maker-Checker Conflict</h3>
-                        <p style="margin: 0; font-size: 0.75rem; color: var(--text-muted);">Segregation of Duties Violation (SOX 4-Eyes Rule)</p>
-                    </div>
-                </div>
-                <button class="close-modal-btn" onclick="window.closeMakerCheckerModal()"><i data-lucide="x" size="18"></i></button>
-            </div>
-
-            <div style="display: flex; flex-direction: column; gap: 1rem; font-size: 0.8rem;">
-                <div style="background: var(--k-danger-soft); border: 1px solid var(--k-danger-border); border-radius: 12px; padding: 1rem; color: var(--k-danger-text); line-height: 1.45;">
-                    <strong>Self-Approval Blocked:</strong> The requesting checker <strong id="conflictCheckerId">—</strong> matches the batch creator (<strong id="conflictMakerId">—</strong>). Under statutory compliance rules, batch approval requires independent secondary review.
-                </div>
-
-                <div style="background: var(--k-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; font-size: 0.75rem; color: var(--k-text-2);">
-                    💡 <strong>Single-User QA Testing Note:</strong> To proceed with single-user end-to-end verification, switch your active role to <strong>Super Admin</strong> or activate the <strong>Maker-Checker Bypass</strong> toggle in the Super Admin QA toolbar.
-                </div>
-
-                <div style="display: flex; gap: 8px; justify-content: flex-end;">
-                    <button class="btn btn-outline" onclick="window.closeMakerCheckerModal()">Dismiss</button>
-                    <button class="btn btn-primary" onclick="window.enableBypassAndApprove()"><i data-lucide="unlock" size="14"></i> Enable Bypass & Approve</button>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <script type="module">
         import { auth, db, onSnapshot, registerListener } from "./firebase-config.js";
@@ -2123,7 +2057,6 @@
         let currentAuthUser = null;
         let currentTokenResult = null;
         let activeRole = 'SUPER_ADMIN'; // 'SUPER_ADMIN' | 'HR_ADMIN'
-        let isMakerCheckerBypassChecked = true;
         let isUnmaskPiiChecked = false;
         let cachedEmployeeRecords = [];
 
@@ -2223,13 +2156,8 @@
                 switchBtn.style.borderColor = 'rgba(110, 231, 183, 0.35)';
             }
 
-            // 3. Enable Bypasses
-            const mcToggle = document.getElementById('toggleMakerCheckerBypass');
+            // 3. PII unmask toggle
             const piiToggle = document.getElementById('toggleUnmaskPii');
-            if (mcToggle) {
-                mcToggle.disabled = false;
-                mcToggle.checked = isMakerCheckerBypassChecked;
-            }
             if (piiToggle) {
                 piiToggle.disabled = false;
                 piiToggle.checked = isUnmaskPiiChecked;
@@ -2281,13 +2209,8 @@
                 switchBtn.style.borderColor = 'rgba(165, 180, 252, 0.35)';
             }
 
-            // 3. Enforce Standard Security (Disable Bypasses)
-            const mcToggle = document.getElementById('toggleMakerCheckerBypass');
+            // 3. Enforce standard security
             const piiToggle = document.getElementById('toggleUnmaskPii');
-            if (mcToggle) {
-                mcToggle.checked = false;
-                isMakerCheckerBypassChecked = false;
-            }
             if (piiToggle) {
                 piiToggle.checked = false;
                 isUnmaskPiiChecked = false;
@@ -2397,21 +2320,10 @@
                 window.showToast("Switched to Standard HR Admin. Maker-Checker & PII masking strictly enforced.");
             } else {
                 applySuperAdminUiState(currentAuthUser, currentTokenResult?.claims || { role: 'SUPER_ADMIN' });
-                window.showToast("Restored Super Admin privileges. Pipeline bypass available.");
+                window.showToast("Restored Super Admin privileges.");
             }
         };
 
-        window.handleMakerCheckerToggle = function(checked) {
-            if (activeRole !== 'SUPER_ADMIN') {
-                const toggle = document.getElementById('toggleMakerCheckerBypass');
-                if (toggle) toggle.checked = false;
-                isMakerCheckerBypassChecked = false;
-                window.showToast("Permission Denied: Only Super Admin can toggle Maker-Checker bypass.");
-                return;
-            }
-            isMakerCheckerBypassChecked = checked;
-            window.showToast(checked ? "Maker-Checker Bypass Enabled for single-operator testing." : "Maker-Checker strictly enforced.");
-        };
 
         window.togglePiiUnmask = function(checked) {
             if (activeRole !== 'SUPER_ADMIN') {
@@ -2426,116 +2338,9 @@
             window.showToast(checked ? "Raw account numbers & UANs revealed (Super Admin Privilege)." : "Account numbers masked.");
         };
 
-        window.forceResolveValidationLocks = function() {
-            if (activeRole !== 'SUPER_ADMIN') {
-                window.showToast("Permission Denied: Requires SUPER_ADMIN 'override_validations' claim.");
-                return;
-            }
 
-            activeIssues = [];
-            
-            // Mark all 8 checklist gates as passed
-            const gridEl = document.getElementById('validationChecklistGrid');
-            if (gridEl) {
-                gridEl.innerHTML = EIGHT_POINT_GATES.map(g => `
-                    <div class="check-item passed">
-                        <i data-lucide="check-circle-2"></i>
-                        <span>${g.label}</span>
-                    </div>
-                `).join('');
-            }
 
-            // Update status banner
-            const bannerEl = document.querySelector('.validation-passed-banner');
-            if (bannerEl) {
-                bannerEl.className = 'validation-passed-banner passed-state';
-                bannerEl.innerHTML = `<i data-lucide="check-circle" size="16" style="color: var(--k-success-text);"></i> <span>VALIDATION STATUS: OVERRIDDEN / PASSED (Super Admin Force-Resolve)</span>`;
-            }
 
-            // Update issues count box
-            const countEl = document.getElementById('issuesCount');
-            const listEl = document.getElementById('issuesList');
-            if (countEl) {
-                countEl.textContent = '0';
-                countEl.style.background = '#059669';
-            }
-            if (listEl) {
-                listEl.innerHTML = '<li style="display:flex; align-items:center; gap:6px; font-size: 0.75rem; color:var(--k-success-text);"><i data-lucide="check-circle" size="13"></i> All validation gates force-resolved by Super Admin.</li>';
-            }
-
-            // Unlock export buttons
-            const exportBtns = document.querySelectorAll('button[onclick="generateBankFile()"], button[onclick*="downloadExport"], .generic-export-header button, .action-export-row button');
-            exportBtns.forEach(btn => {
-                btn.disabled = false;
-                btn.classList.remove('btn-disabled', 'opacity-50', 'cursor-not-allowed', 'pointer-events-none');
-                btn.title = 'Super Admin override active. Export unlocked.';
-            });
-
-            renderLucideIcons();
-            window.showToast("⚡ 8-Point validation gate overridden by Super Admin! Export unlocked.");
-        };
-
-        window.handleMakerCheckerApproval = function() {
-            const batch = currentSelectedBatch || { name: 'Salary Disbursement', status: 'PENDING' };
-            if (batch.status === 'APPROVED') {
-                window.showToast(`Batch '${batch.name}' is already in APPROVED state.`);
-                return;
-            }
-
-            const isAllowed = isMakerCheckerBypassChecked && activeRole === 'SUPER_ADMIN';
-
-            if (!isAllowed) {
-                // Trigger 403 Maker-Checker Segregation conflict
-                const cBatch = document.getElementById('conflictBatchName');
-                const cChecker = document.getElementById('conflictCheckerId');
-                const cMaker = document.getElementById('conflictMakerId');
-                if (cBatch) cBatch.textContent = batch.name;
-                if (cChecker) cChecker.textContent = '—';
-                if (cMaker) cMaker.textContent = BATCH_CREATOR_MAKER_ID;
-
-                const modal = document.getElementById('makerCheckerModal');
-                if (modal) modal.classList.add('active');
-                window.showToast("❌ 403 Forbidden: Maker and Checker cannot be the same user!");
-                renderLucideIcons();
-                return;
-            }
-
-            // Approved via Super Admin QA Bypass
-            batch.status = 'APPROVED';
-            batch.stageNumber = 4;
-            if (batchStateStore[batch.name]) {
-                batchStateStore[batch.name].status = 'APPROVED';
-                batchStateStore[batch.name].stageNumber = 4;
-            }
-
-            const statusEl = document.getElementById('dispPayrollStatus');
-            const badgeEl = document.getElementById('batchStatusBadge');
-            if (statusEl) {
-                statusEl.textContent = 'APPROVED';
-                statusEl.style.color = 'var(--k-success-text)';
-            }
-            if (badgeEl) {
-                badgeEl.className = 'status-badge approved';
-                badgeEl.innerHTML = '<i data-lucide="check" size="12"></i> APPROVED';
-            }
-
-            updateProcessFlowStepper(4);
-            renderLucideIcons();
-            window.showToast(`✅ Batch '${batch.name}' Approved! Super Admin single-operator QA bypass permitted authorization.`);
-        };
-
-        window.closeMakerCheckerModal = function() {
-            const modal = document.getElementById('makerCheckerModal');
-            if (modal) modal.classList.remove('active');
-        };
-
-        window.enableBypassAndApprove = function() {
-            window.closeMakerCheckerModal();
-            activeRole = 'SUPER_ADMIN';
-            isMakerCheckerBypassChecked = true;
-            applySuperAdminUiState(currentAuthUser, currentTokenResult?.claims || { role: 'SUPER_ADMIN' });
-            window.handleMakerCheckerApproval();
-        };
 
         window.renderExportPreviewTable = function() {
             const exportBody = document.getElementById('exportPreviewBody');
