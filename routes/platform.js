@@ -10,6 +10,7 @@
  *   GET  /api/platform/me          is the caller the owner
  *   GET  /api/platform/companies   every company, with its admin and number of people
  *   POST /api/platform/companies   { companyName, adminName, adminEmail } -> new company + Super Admin
+ *   POST /api/platform/companies/:orgId/password-reset   checks and records a reset email for that company's admin
  */
 const express = require('express');
 const router = express.Router();
@@ -139,6 +140,57 @@ router.post('/companies', requirePlatformOwner, async (req, res) => {
         if (err instanceof ProvisionError) return res.status(err.status).json({ success: false, error: err.message, code: err.code });
         logger.error(`[PLATFORM] Creating ${orgIdFor(companyName)} failed: ${err.message}`);
         res.status(500).json({ success: false, error: 'The company could not be created. Nothing was saved.' });
+    }
+});
+
+/**
+ * Before the owner page sends a company admin a password reset email. The email address comes
+ * from the company record, never from the request, so the owner console cannot be used to send
+ * reset emails to anyone else. The email itself is sent by Firebase Authentication from the page,
+ * the same way "Forgot Password?" on the sign-in page does; this records who asked, and when.
+ */
+router.post('/companies/:orgId/password-reset', requirePlatformOwner, async (req, res) => {
+    const orgId = String(req.params.orgId || '');
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(orgId)) {
+        return res.status(400).json({ success: false, error: 'That is not a company ID.' });
+    }
+    try {
+        const org = await outsideTenant(async () => {
+            const snap = await platformDb().collection('organizations').doc(orgId).get();
+            return snap.exists ? (snap.data() || {}) : null;
+        });
+        if (!org) return res.status(404).json({ success: false, error: 'No company has that ID.' });
+        const adminEmail = String(org.creatorEmail || org.officialEmail || org.Official_Email || '').trim().toLowerCase();
+        if (!adminEmail) {
+            return res.status(409).json({ success: false, error: 'This company has no admin email on record, so there is nobody to send it to.' });
+        }
+
+        const auth = ownerAuth();
+        if (!auth) return res.status(503).json({ success: false, error: 'Sign-in accounts cannot be reached right now. Try again later.' });
+        try {
+            const login = await auth.getUserByEmail(adminEmail);
+            if (login && login.disabled) {
+                return res.status(409).json({ success: false, error: `The login for ${adminEmail} is switched off, so a reset email would not help.` });
+            }
+        } catch (err) {
+            if (err.code === 'auth/user-not-found') {
+                return res.status(404).json({ success: false, error: `${adminEmail} has no login, so there is no password to reset.` });
+            }
+            throw err;
+        }
+
+        await outsideTenant(() => platformDb().collection('platform_audit').add({
+            action: 'PASSWORD_RESET_REQUESTED',
+            orgId,
+            adminEmail,
+            by: uidOf(req),
+            at: new Date().toISOString()
+        })).catch((e) => logger.error(`[PLATFORM] Audit write failed for reset on ${orgId}: ${e.message}`));
+        logger.info(`[PLATFORM] Password reset for the admin of ${orgId} requested by owner ${uidOf(req)}`);
+        res.json({ success: true, orgId, adminEmail });
+    } catch (err) {
+        logger.error(`[PLATFORM] Password reset for ${orgId} failed: ${err.message}`);
+        res.status(500).json({ success: false, error: 'Could not prepare the reset email. Nothing was sent.' });
     }
 });
 

@@ -131,6 +131,66 @@ describe('adding a company: request checks', () => {
     });
 });
 
+describe('sending a company admin a password reset email', () => {
+    const { tenantStorage } = require('../config/tenant');
+    const outside = (fn) => tenantStorage.exit(fn);
+    const db = () => require('../config/firebase').db;
+    const reset = (orgId, headers = as(OWNER), body) => call('POST', `/platform/companies/${orgId}/password-reset`, headers, body);
+    let logins;
+
+    before(async () => {
+        await outside(async () => {
+            await db().collection('organizations').doc('org_reset_co').set({ displayName: 'Reset Co', creatorEmail: 'Boss@ResetCo.test' });
+            await db().collection('organizations').doc('org_no_admin').set({ displayName: 'No Admin Co' });
+            await db().collection('organizations').doc('org_no_login').set({ displayName: 'No Login Co', creatorEmail: 'ghost@nologin.test' });
+            await db().collection('organizations').doc('org_switched_off').set({ displayName: 'Off Co', creatorEmail: 'off@offco.test' });
+        });
+        logins = {
+            [platform.PLATFORM_OWNER_EMAIL]: { uid: OWNER, email: platform.PLATFORM_OWNER_EMAIL, emailVerified: true, disabled: false },
+            'boss@resetco.test': { uid: 'boss-1', email: 'boss@resetco.test', disabled: false },
+            'off@offco.test': { uid: 'off-1', email: 'off@offco.test', disabled: true }
+        };
+        platform._setOwnerAuthForTests(() => ({
+            async getUserByEmail(email) {
+                if (logins[email]) return logins[email];
+                throw Object.assign(new Error('no user'), { code: 'auth/user-not-found' });
+            }
+        }));
+    });
+    after(() => useOwnerLogin({ uid: OWNER, email: platform.PLATFORM_OWNER_EMAIL, emailVerified: true, disabled: false }));
+
+    it("only the owner can ask; a company's Super Admin cannot", async () => {
+        assert.equal((await reset('org_reset_co', {})).status, 401);
+        assert.equal((await reset('org_reset_co', as('boss-1', 'Super Admin', 'org_reset_co'))).status, 403);
+    });
+
+    it('takes the email from the company record, never from the request', async () => {
+        const res = await reset('org_reset_co', as(OWNER), { adminEmail: 'attacker@evil.test' });
+        assert.equal(res.status, 200, JSON.stringify(res.body));
+        assert.equal(res.body.adminEmail, 'boss@resetco.test');
+        assert.equal(res.body.orgId, 'org_reset_co');
+    });
+
+    it('records who asked, in the platform audit log', async () => {
+        await reset('org_reset_co');
+        const rows = await outside(async () => (await db().collection('platform_audit').get()).docs.map(d => d.data()));
+        const row = rows.find(r => r.action === 'PASSWORD_RESET_REQUESTED' && r.orgId === 'org_reset_co');
+        assert.ok(row, 'audit row written');
+        assert.equal(row.by, OWNER);
+        assert.equal(row.adminEmail, 'boss@resetco.test');
+    });
+
+    it('refuses a bad id, an unknown company, a company with no admin email, no login, or a switched-off login', async () => {
+        assert.equal((await reset('bad%20id')).status, 400);
+        assert.equal((await reset('org_does_not_exist')).status, 404);
+        assert.equal((await reset('org_no_admin')).status, 409);
+        const ghost = await reset('org_no_login');
+        assert.equal(ghost.status, 404);
+        assert.match(ghost.body.error, /no login/);
+        assert.equal((await reset('org_switched_off')).status, 409);
+    });
+});
+
 // ---- provisioning service, with fake auth and database ----
 
 function fakeDb(seed = {}) {
@@ -289,6 +349,16 @@ describe('the page', () => {
     it('writes server values as text, never as HTML', () => {
         const script = html.slice(html.indexOf('<script type="module">'));
         assert.doesNotMatch(script, /innerHTML/);
+    });
+
+    it('each company has a Send reset email button that asks the server first, then Firebase sends the email', () => {
+        assert.match(html, /<th>Password<\/th>/);
+        assert.match(html, /'Send reset email'/);
+        assert.match(html, /\/password-reset'/);
+        assert.match(html, /sendPasswordResetEmail\(auth, out\.adminEmail/);
+        // the email the page sends to is the one the server returned, not the one in the list
+        assert.doesNotMatch(html, /sendPasswordResetEmail\(auth, c\.adminEmail/);
+        assert.match(html, /confirm\('Send a password reset email to /);
     });
 
     it('is not indexed by search engines', () => {

@@ -31,6 +31,7 @@
            border: 1px solid var(--line); background: var(--k-surface); color: var(--ink); cursor: pointer; font-family: inherit; }
   button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
   button:disabled { opacity: .55; cursor: not-allowed; }
+  button.small { padding: 6px 12px; font-size: 13px; }
   .status { padding: 13px 15px; border-radius: 10px; font-size: 14px; margin-bottom: 18px; }
   .status.ok   { background: var(--okbg);   color: var(--ok);   border: 1px solid var(--k-success-border); }
   .status.warn { background: var(--warnbg); color: var(--warn); border: 1px solid var(--k-warning-border); }
@@ -83,15 +84,15 @@
       <div class="secret" id="tempPassword"></div>
       <div class="row" style="margin-top:12px">
         <button id="btnCopy">Copy password</button>
-        <span class="hint" style="margin:0">Shown only once. Send it to the admin privately; they should change it after their first sign-in at app.kylrxai.com.</span>
+        <span class="hint" style="margin:0">Shown only once. Send it to the admin privately; they should change it after their first sign-in at app.kylrxai.com. Lost it? Use <b>Send reset email</b> in the list below.</span>
       </div>
     </div>
 
     <div class="card">
       <h2>All companies</h2>
       <table>
-        <thead><tr><th>Company</th><th>Company ID</th><th>Admin</th><th class="num">People</th></tr></thead>
-        <tbody id="companyRows"><tr><td colspan="4" class="hint">Loading…</td></tr></tbody>
+        <thead><tr><th>Company</th><th>Company ID</th><th>Admin</th><th class="num">People</th><th>Password</th></tr></thead>
+        <tbody id="companyRows"><tr><td colspan="5" class="hint">Loading…</td></tr></tbody>
       </table>
     </div>
   </div>
@@ -139,6 +140,50 @@ function cell(text, cls) {
   return td;
 }
 
+// Firebase's own reasons a reset email could not be sent, in plain words
+const RESET_ERRORS = {
+  'auth/user-not-found': 'that email has no login',
+  'auth/invalid-email': 'that email address is not valid',
+  'auth/too-many-requests': 'too many emails were asked for just now; wait a few minutes and try again',
+  'auth/network-request-failed': 'there is no connection; check the internet and try again'
+};
+
+// One button per company: emails its admin a link to choose a new password.
+// The server checks the owner, takes the email from the company record and logs the request;
+// Firebase then sends the email, the same way "Forgot Password?" on the sign-in page does.
+function resetCell(c) {
+  const td = document.createElement('td');
+  if (!c.adminEmail) { td.textContent = '—'; td.className = 'hint'; return td; }
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'small';
+  btn.textContent = 'Send reset email';
+  btn.addEventListener('click', () => sendReset(c, btn));
+  td.appendChild(btn);
+  return td;
+}
+
+async function sendReset(c, btn) {
+  if (!confirm('Send a password reset email to ' + c.adminEmail + ' (admin of ' + c.name + ')?\n\nThey get a link to choose a new password. Their current password keeps working until they do.')) return;
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  try {
+    const out = await api('/api/platform/companies/' + encodeURIComponent(c.orgId) + '/password-reset', { method: 'POST', body: '{}' });
+    const [{ auth }, { sendPasswordResetEmail }] = await Promise.all([
+      import('./firebase-config.js'),
+      import('https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js')
+    ]);
+    await sendPasswordResetEmail(auth, out.adminEmail, { url: window.location.origin + '/login.html', handleCodeInApp: false });
+    show('ok', 'Reset email sent to ' + out.adminEmail + '. Ask them to check their inbox and spam folder. The link works for 1 hour.');
+    btn.textContent = 'Sent';
+  } catch (err) {
+    const why = (err && err.code && RESET_ERRORS[err.code]) || (err && err.message) || 'unknown error';
+    show('bad', 'The reset email to ' + c.adminEmail + ' was not sent: ' + why);
+    btn.disabled = false;
+    btn.textContent = 'Send reset email';
+  }
+}
+
 async function loadCompanies() {
   const rows = $('companyRows');
   try {
@@ -146,19 +191,19 @@ async function loadCompanies() {
     rows.textContent = '';
     if (!companies.length) {
       const tr = document.createElement('tr');
-      tr.appendChild(cell('No companies yet.', 'hint')).colSpan = 4;
+      tr.appendChild(cell('No companies yet.', 'hint')).colSpan = 5;
       rows.appendChild(tr);
       return;
     }
     for (const c of companies) {
       const tr = document.createElement('tr');
-      tr.append(cell(c.name), cell(c.orgId), cell(c.adminEmail || '—'), cell(String(c.people), 'num'));
+      tr.append(cell(c.name), cell(c.orgId), cell(c.adminEmail || '—'), cell(String(c.people), 'num'), resetCell(c));
       rows.appendChild(tr);
     }
   } catch (err) {
     rows.textContent = '';
     const tr = document.createElement('tr');
-    tr.appendChild(cell('Could not load companies: ' + err.message, 'hint')).colSpan = 4;
+    tr.appendChild(cell('Could not load companies: ' + err.message, 'hint')).colSpan = 5;
     rows.appendChild(tr);
   }
 }
