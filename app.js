@@ -28,7 +28,7 @@ window.onerror = function (msg, url, lineNo, columnNo, error) {
                 <div style="font-size: 3rem; color: var(--k-danger-text); margin-bottom: 20px;">⚠️</div>
                 <h2 style="margin: 0 0 10px 0; font-size: 1.5rem; font-weight: 600;">System Recovering</h2>
                 <p style="color: var(--k-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px;">
-                    HRFlow encountered an unexpected issue but our Zero-Crash architecture protected your data. We are resetting the current view.
+                    Kylrx AI encountered an unexpected issue but our Zero-Crash architecture protected your data. We are resetting the current view.
                 </p>
                 <button onclick="window.location.reload()" style="background: var(--k-accent); color: var(--k-on-accent); border: none; padding: 12px 24px; border-radius: 8px; font-weight: 500; cursor: pointer; transition: background 0.2s;">
                     Reload Dashboard
@@ -774,11 +774,11 @@ if (btnExport) {
     
     setTimeout(() => {
       // Trigger actual dummy download
-      const blob = new Blob([`HRFlow Export Data for ${document.getElementById('reportWeek').value}`], { type: 'text/plain' });
+      const blob = new Blob([`Kylrx AI Export Data for ${document.getElementById('reportWeek').value}`], { type: 'text/plain' });
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `HRFlow_Export_${document.getElementById('reportWeek').value}.txt`;
+      a.download = `KylrxAI_Export_${document.getElementById('reportWeek').value}.txt`;
       document.body.appendChild(a);
       a.click();
       window.URL.revokeObjectURL(url);
@@ -976,7 +976,7 @@ function simulateAIGeneration(draft, dept, manager) {
     
     `Attention: <b>${deptName}</b> Department,<br><br>This is a formal update regarding: <i>"${draft ? draft : 'General Policy Update'}"</i>.<br><br>As discussed with <b>${managerName}</b>, we are implementing these changes effective immediately. Thank you for your cooperation.<br><br>Regards,<br>Human Resources`,
     
-    `Hi everyone,<br><br>Quick update for <b>${deptName}</b>: ${draft ? draft : 'Please check your portal for the latest updates.'}<br><br>This message was coordinated with <b>${managerName}</b> to ensure alignment. Have a great day!<br><br>Best,<br>HRFlow Team`
+    `Hi everyone,<br><br>Quick update for <b>${deptName}</b>: ${draft ? draft : 'Please check your portal for the latest updates.'}<br><br>This message was coordinated with <b>${managerName}</b> to ensure alignment. Have a great day!<br><br>Best,<br>Kylrx AI Team`
   ];
   
   return templates[Math.floor(Math.random() * templates.length)];
@@ -1462,7 +1462,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-console.log('HRFlow JavaScript functionality initialized.');
+console.log('Kylrx AI JavaScript functionality initialized.');
 
 
 // ===== NOTIFICATIONS SYSTEM =====
@@ -1822,7 +1822,7 @@ document.querySelector('#page-integration .stats-grid')?.addEventListener('click
       btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Connected';
       btn.style.background = 'var(--success)';
       btn.style.color = '#fff';
-      showToast('Integration Successful', `${title} is now connected to HRFlow.`, 'success');
+      showToast('Integration Successful', `${title} is now connected to Kylrx AI.`, 'success');
     }, 1500);
   } else if (btn.classList.contains('connected')) {
     if (confirm(`Are you sure you want to disconnect ${title}?`)) {
@@ -1835,7 +1835,7 @@ document.querySelector('#page-integration .stats-grid')?.addEventListener('click
   } else if (btn.textContent === 'View Docs') {
     openModal('API Documentation', `
       <div style="font-size:.9rem; color:var(--text-2);">
-        <p style="margin-bottom:1rem;">Welcome to the HRFlow REST API docs. Use these endpoints to automate your workforce management.</p>
+        <p style="margin-bottom:1rem;">Welcome to the Kylrx AI REST API docs. Use these endpoints to automate your workforce management.</p>
         <div style="background:var(--bg); padding:1rem; border-radius:8px; font-family:monospace; margin-bottom:1rem;">
           <div style="margin-bottom:.5rem; color:var(--k-accent-text);">GET /api/v1/employees</div>
           <div style="color:var(--text-muted); font-size:.8rem;">Returns a list of all active employees.</div>
@@ -2034,6 +2034,6 @@ document.addEventListener('click', () => {
     }
 }, { once: true });
 
-console.log('HRFlow Dashboard fully connected to Firestore Cloud.');
+console.log('Kylrx AI Dashboard fully connected to Firestore Cloud.');
 
 

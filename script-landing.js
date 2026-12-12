@@ -88,7 +88,7 @@ if (mobileToggle && navLinksContainer) {
   });
 }
 
-console.log('HRFlow Landing Page Initialized');
+console.log('Kylrx AI Landing Page Initialized');
 
 // --- Real-time Backend Telemetry ---
 function initBackendTelemetry() {

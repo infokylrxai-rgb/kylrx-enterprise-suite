@@ -16,11 +16,11 @@ async function sendManagerCredentials() {
 
     const emailPayload = {
         to: 'nb6233712@gmail.com',
-        subject: 'Welcome to HRFlow - Manager Account & Credentials (John Doe)',
+        subject: 'Welcome to Kylrx AI - Manager Account & Credentials (John Doe)',
         html: `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff; color: #1e293b;">
                 <div style="background: linear-gradient(135deg, #1e40af, #3b82f6); padding: 20px; border-radius: 12px; text-align: center; color: #ffffff; margin-bottom: 24px;">
-                    <h1 style="margin: 0; font-size: 24px; font-weight: 700;">Kylrx HRFlow Enterprise</h1>
+                    <h1 style="margin: 0; font-size: 24px; font-weight: 700;">Kylrx Kylrx AI Enterprise</h1>
                     <p style="margin: 6px 0 0 0; opacity: 0.9; font-size: 14px;">Manager Provisioning & Access Notice</p>
                 </div>
 

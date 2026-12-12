@@ -8,10 +8,10 @@ async function sendLiveTest() {
     try {
         const result = await sendEmail({
             to: 'nandanb449@gmail.com',
-            subject: `Kylrx HRFlow - Immediate Test for Nandan (${timestamp})`,
+            subject: `Kylrx Kylrx AI - Immediate Test for Nandan (${timestamp})`,
             html: `
                 <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff;">
-                    <h2 style="color: #2563eb; margin-top: 0;">Kylrx HRFlow Enterprise</h2>
+                    <h2 style="color: #2563eb; margin-top: 0;">Kylrx Kylrx AI Enterprise</h2>
                     <p>Hello <strong>Nandan</strong>,</p>
                     <p>This is a live test email sent directly from your system to <strong>nandanb449@gmail.com</strong>.</p>
                     

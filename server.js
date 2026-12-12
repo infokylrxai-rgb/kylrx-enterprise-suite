@@ -231,7 +231,7 @@ app.get("/", (req, res) => {
     }
     res.json({
         status: "success",
-        service: "HRFlow Backend API",
+        service: "Kylrx AI Backend API",
         version: "3.0.0 (Enterprise)",
         message: "All services are securely operational",
         timestamp: new Date().toISOString()
@@ -515,8 +515,8 @@ async function startServer() {
 
   // Start Server
   app.listen(PORT, () => {
-    logger.info(`🚀 Secure HRFlow Enterprise Backend running on http://localhost:${PORT}`);
-    console.log(`🚀 Secure HRFlow Enterprise Backend running on http://localhost:${PORT}`);
+    logger.info(`🚀 Secure Kylrx AI Enterprise Backend running on http://localhost:${PORT}`);
+    console.log(`🚀 Secure Kylrx AI Enterprise Backend running on http://localhost:${PORT}`);
     
     // Register HR Module Adapters into Central Automation Engine
     const moduleRegistry = require('./services/automation-module-registry');
