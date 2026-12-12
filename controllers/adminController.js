@@ -7,6 +7,54 @@ const buRulesService = require('../services/bu-employee-type-rules-service');
 const employeeProfileService = require('../services/employee-profile-service');
 const managerAssignmentService = require('../services/manager-assignment-service');
 const { sendLoginInvite } = require('../services/login-invite');
+const { ownerOrgId, tenantStorage } = require('../config/tenant');
+
+/** A refusal with its HTTP status, answered by the route rather than passed to next() */
+class EmployeeAccessError extends Error {
+    constructor(status, message, code) {
+        super(message);
+        this.status = status;
+        if (code) this.code = code;
+    }
+}
+const sendAccessError = (res, err) =>
+    res.status(err.status).json({ status: 'error', success: false, message: err.message, error: err.message, ...(err.code ? { code: err.code } : {}) });
+
+/**
+ * The company a login belongs to: its claim, else its profile. A profile with no orgId is an
+ * older record of the original company (ownerOrgId), so it counts. null = no company at all.
+ * Read outside the caller's company scope, where another company's profile would look missing.
+ */
+async function companyOfLogin(uid, authUser) {
+    const claimed = authUser && authUser.customClaims && authUser.customClaims.orgId;
+    if (claimed) return claimed;
+    const snap = await tenantStorage.exit(() => db.collection('users').doc(uid).get());
+    return snap.exists ? ownerOrgId(snap.data() || {}) : null;
+}
+
+/**
+ * Edit and delete act on an id from the URL, and Firebase Authentication answers for every
+ * company. Without this check an admin could change the password of, or delete, any login in
+ * any company by its id. Someone outside the caller's company is reported as not found.
+ */
+async function assertInCallersCompany(req, id) {
+    const orgId = req.user && req.user.orgId;
+    if (!orgId) throw new EmployeeAccessError(403, 'No organization on your account.');
+    let authUser = null;
+    if (admin.apps.length) {
+        try {
+            authUser = await admin.auth().getUser(id);
+        } catch (err) {
+            if (err.code !== 'auth/user-not-found') throw err;
+        }
+    }
+    if (await companyOfLogin(id, authUser) !== orgId) throw new EmployeeAccessError(404, 'Employee not found');
+    return { authUser };
+}
+
+// Fields an employee edit may not set: company and privileges change only through their own
+// guarded paths (Roles: PATCH /api/admin/org-members/:uid/role), and passwords are never stored.
+const PROTECTED_EMPLOYEE_FIELDS = ['orgId', 'role', 'superAdmin', 'super_admin', 'permissions', 'customClaims', 'claims', 'tempPassword', 'password', 'uid', 'employeeId', 'createdAt'];
 
 const buDocId = (code) => String(code).trim().toUpperCase().replace(/s+/g, '_');
 const buCollection = (orgId) => db.collection('organizations').doc(orgId).collection('business_units');
@@ -131,11 +179,24 @@ exports.createEmployee = async (req, res, next) => {
                         displayName: name
                     });
                 } catch (authError) {
-                    const isEmailInUse = authError.code === 'auth/email-already-in-use' || 
-                                         (authError.errorInfo && authError.errorInfo.code === 'auth/email-already-in-use') ||
-                                         authError.message?.includes('already in use');
+                    // The Admin SDK says auth/email-already-exists (the client SDK's
+                    // email-already-in-use is kept for safety)
+                    const code = authError.code || (authError.errorInfo && authError.errorInfo.code);
+                    const isEmailInUse = code === 'auth/email-already-exists' || code === 'auth/email-already-in-use' ||
+                                         /already in use|already exists/i.test(authError.message || '');
                     if (isEmailInUse) {
                         const existingUser = await admin.auth().getUserByEmail(email);
+                        // This used to reset the existing login's password and rewrite its role and
+                        // company, whoever it belonged to: adding yourself as an employee cost you your
+                        // password and Super Admin, and typing another company's admin's email moved
+                        // them into yours. Only a login that belongs to no company may be taken on.
+                        const company = await companyOfLogin(existingUser.uid, existingUser);
+                        if (company === (req.user && req.user.orgId)) {
+                            throw new EmployeeAccessError(409, `${email} already has a login in your company. To send them a new password, use Send invite on their record.`, 'email-in-your-company');
+                        }
+                        if (company) {
+                            throw new EmployeeAccessError(409, 'This email is already used by an account outside your company. Use a different email.', 'email-in-other-company');
+                        }
                         await admin.auth().updateUser(existingUser.uid, {
                             password: finalPassword,
                             displayName: name
@@ -169,6 +230,7 @@ exports.createEmployee = async (req, res, next) => {
                 console.warn('[AdminController] Custom claims notice:', claimErr.message);
             }
         } catch (authError) {
+            if (authError instanceof EmployeeAccessError) throw authError; // refused: save nothing
             console.warn('[AdminController] Auth provisioning warning:', authError.message);
             // Fallback user record so saving to dashboard never fails
             userRecord = {
@@ -312,6 +374,7 @@ exports.createEmployee = async (req, res, next) => {
             }
         });
     } catch (error) {
+        if (error instanceof EmployeeAccessError) return sendAccessError(res, error);
         next(error);
     }
 };
@@ -362,30 +425,32 @@ exports.updateEmployee = async (req, res, next) => {
             }
         }
         
+        // Only someone in the caller's own company (any other id answers 404)
+        const { authUser } = await assertInCallersCompany(req, id);
+
         // 1. Update Firebase Authentication if email or password is changed
         const authUpdates = {};
         if (updateData.email) authUpdates.email = updateData.email;
         if (updateData.password) authUpdates.password = updateData.password;
-        
-        if (Object.keys(authUpdates).length > 0) {
+
+        if (authUser && Object.keys(authUpdates).length > 0) {
             await admin.auth().updateUser(id, authUpdates);
         }
 
-        // 2. Clean up data for Firestore
-        const tempPassword = updateData.password; // Keep track for visibility
-        delete updateData.employeeId;
-        delete updateData.uid;
-        delete updateData.createdAt;
-        delete updateData.password; // Don't store plain password, store in tempPassword field
+        // 2. Clean up data for Firestore. The password is never stored (it used to be kept in
+        // plain text as tempPassword, readable by everyone in the company), and the company and
+        // privileges cannot be changed from here.
+        const profileUpdate = { ...updateData };
+        PROTECTED_EMPLOYEE_FIELDS.forEach((f) => { delete profileUpdate[f]; });
 
         await db.collection('users').doc(id).update({
-            ...updateData,
-            ...(tempPassword ? { tempPassword } : {}),
+            ...profileUpdate,
             updatedAt: admin.firestore.FieldValue.serverTimestamp()
         });
 
         res.json({ status: 'success', message: 'Employee and Auth records updated successfully' });
     } catch (error) {
+        if (error instanceof EmployeeAccessError) return sendAccessError(res, error);
         next(error);
     }
 };
@@ -417,12 +482,19 @@ exports.getAllEmployees = async (req, res, next) => {
 exports.deleteEmployee = async (req, res, next) => {
     try {
         const { id } = req.params;
-        
+        if (req.user && id === req.user.id) {
+            return res.status(400).json({ status: 'error', success: false, message: 'You cannot delete your own account.', error: 'You cannot delete your own account.' });
+        }
+        // Only someone in the caller's own company (any other id answers 404)
+        const { authUser } = await assertInCallersCompany(req, id);
+
         // 1. Delete from Firebase Authentication
-        try {
-            await admin.auth().deleteUser(id);
-        } catch (authError) {
-            console.warn(`Auth user not found or already deleted: ${id}`);
+        if (authUser) {
+            try {
+                await admin.auth().deleteUser(id);
+            } catch (authError) {
+                console.warn(`Auth user not found or already deleted: ${id}`);
+            }
         }
 
         // 2. Delete from Firestore
@@ -430,6 +502,7 @@ exports.deleteEmployee = async (req, res, next) => {
 
         res.json({ status: 'success', message: 'Employee deleted successfully' });
     } catch (error) {
+        if (error instanceof EmployeeAccessError) return sendAccessError(res, error);
         next(error);
     }
 };
