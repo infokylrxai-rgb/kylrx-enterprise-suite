@@ -1,5 +1,5 @@
 /**
- * HRFlow Enterprise Messaging Engine v2.0
+ * Kylrx AI Enterprise Messaging Engine v2.0
  * Supports: 1:1, 1:Many (Broadcast), Many:Many (Groups)
  * Firebase Firestore Free Tier Optimized
  * Role-Based Access Control (Employee | Manager | HRMS | Admin)
