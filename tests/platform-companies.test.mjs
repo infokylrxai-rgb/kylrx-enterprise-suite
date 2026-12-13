@@ -506,7 +506,7 @@ describe('permanently deleting a company (service)', () => {
         }
         assert.deepEqual(prefixes, ['orgs/org_gone/']);
         assert.equal(out.logins, 3);
-        assert.equal(out.files, true);
+        assert.equal(out.files, 'deleted');
         assert.equal(out.collections.leave_requests, 1);
     });
 
@@ -515,6 +515,30 @@ describe('permanently deleting a company (service)', () => {
         const failing = { async deleteUsers(uids) { return { successCount: 0, failureCount: uids.length, errors: uids.map((u, index) => ({ index, error: { code: 'auth/internal-error' } })) }; } };
         await assert.rejects(deleteOrganizationData('org_gone', { db, auth: failing }), /could not be deleted/);
         assert.ok(db.docs.has('leave_requests/l1') && db.docs.has('organizations/org_gone'));
+    });
+
+    it('a project with no Storage bucket (Spark plan) still finishes: there are no files', async () => {
+        const db = treeDb(seed());
+        const noBucket = { async deleteFiles() { throw Object.assign(new Error('The specified bucket does not exist.'), { code: 404 }); } };
+        const out = await deleteOrganizationData('org_gone', { db, auth: auth(), bucket: noBucket });
+        assert.equal(out.files, 'none');
+        assert.ok(!db.docs.has('organizations/org_gone'), 'company record deleted');
+    });
+
+    it('any other Storage error does not stop the delete, and is reported', async () => {
+        const db = treeDb(seed());
+        const denied = { async deleteFiles() { throw Object.assign(new Error('Permission denied'), { code: 403 }); } };
+        const out = await deleteOrganizationData('org_gone', { db, auth: auth(), bucket: denied });
+        assert.equal(out.files, 'failed');
+        assert.match(out.filesError, /Permission denied/);
+        assert.ok(!db.docs.has('organizations/org_gone'));
+    });
+
+    it('a step that fails says which step, and leaves the company record for a retry', async () => {
+        const db = treeDb(seed());
+        const broken = { ...db, batch() { return { delete() {}, async commit() { throw new Error('quota exceeded'); } }; } };
+        await assert.rejects(deleteOrganizationData('org_gone', { db: broken, auth: auth() }), /stopped at "deleting records": quota exceeded/);
+        assert.ok(db.docs.has('organizations/org_gone'), 'still listed as removed');
     });
 
     it('a login that is already gone does not stop it', async () => {

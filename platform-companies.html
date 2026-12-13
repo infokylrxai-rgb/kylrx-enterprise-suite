@@ -315,7 +315,9 @@ async function deleteForever(c) {
   show('warn', 'Deleting ' + c.name + ' for good… keep this page open.');
   try {
     const out = await api('/api/platform/companies/' + encodeURIComponent(c.orgId) + '/delete', { method: 'POST', body: JSON.stringify({ confirm: phrase }) });
-    show('ok', c.name + ' is deleted for good: ' + out.logins + (out.logins === 1 ? ' login, ' : ' logins, ') + out.documents + ' records' + (out.files ? ' and its files.' : '.'));
+    const done = c.name + ' is deleted for good: ' + out.logins + (out.logins === 1 ? ' login, ' : ' logins, ') + out.documents + ' records' + (out.files === 'deleted' ? ' and its files.' : '.');
+    if (out.files === 'failed') show('warn', done + ' Its stored files could not be deleted (' + (out.filesError || 'storage error') + '); nobody can open them now, and you can remove the orgs/' + c.orgId + '/ folder in Firebase Storage.');
+    else show('ok', done);
   } catch (err) {
     show('bad', c.name + ' was not fully deleted: ' + err.message);
   }
