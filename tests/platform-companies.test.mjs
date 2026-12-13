@@ -191,6 +191,113 @@ describe('sending a company admin a password reset email', () => {
     });
 });
 
+describe('disabling, removing and restoring a company', () => {
+    const { tenantStorage } = require('../config/tenant');
+    const outside = (fn) => tenantStorage.exit(fn);
+    const db = () => require('../config/firebase').db;
+    const setStatus = (orgId, body, headers = as(OWNER)) => call('POST', `/platform/companies/${orgId}/status`, headers, body);
+    let logins;
+    let calls;
+
+    before(async () => {
+        await outside(async () => {
+            await db().collection('organizations').doc('org_shut_co').set({ displayName: 'Shut Co', creatorEmail: 'boss@shutco.test' });
+            await db().collection('organizations').doc('org_owner_home').set({ displayName: 'Owner Home' });
+            await db().collection('users').doc('shut-boss').set({ orgId: 'org_shut_co', role: 'Super Admin', email: 'boss@shutco.test' });
+            await db().collection('users').doc('shut-staff').set({ orgId: 'org_shut_co', role: 'Employee', email: 'staff@shutco.test' });
+            await db().collection('users').doc('shut-left').set({ orgId: 'org_shut_co', role: 'Employee', email: 'left@shutco.test' });
+            await db().collection('users').doc(OWNER).set({ orgId: 'org_owner_home', role: 'Super Admin', email: platform.PLATFORM_OWNER_EMAIL });
+        });
+        // shut-left was already switched off by its own company
+        logins = {
+            [OWNER]: { uid: OWNER, email: platform.PLATFORM_OWNER_EMAIL, emailVerified: true, disabled: false },
+            'shut-boss': { uid: 'shut-boss', disabled: false },
+            'shut-staff': { uid: 'shut-staff', disabled: false },
+            'shut-left': { uid: 'shut-left', disabled: true }
+        };
+        calls = [];
+        platform._setOwnerAuthForTests(() => ({
+            async getUserByEmail(email) {
+                const u = Object.values(logins).find((l) => l.email === email);
+                if (u) return u;
+                throw Object.assign(new Error('no user'), { code: 'auth/user-not-found' });
+            },
+            async getUser(uid) {
+                if (logins[uid]) return logins[uid];
+                throw Object.assign(new Error('no user'), { code: 'auth/user-not-found' });
+            },
+            async updateUser(uid, patch) { calls.push(['update', uid, patch.disabled]); logins[uid].disabled = patch.disabled; },
+            async revokeRefreshTokens(uid) { calls.push(['revoke', uid]); }
+        }));
+    });
+    after(async () => {
+        await outside(() => db().collection('users').doc(OWNER).delete());
+        useOwnerLogin({ uid: OWNER, email: platform.PLATFORM_OWNER_EMAIL, emailVerified: true, disabled: false });
+    });
+
+    it("only the owner can do it; a company's Super Admin cannot", async () => {
+        assert.equal((await setStatus('org_shut_co', { status: 'disabled' }, {})).status, 401);
+        assert.equal((await setStatus('org_shut_co', { status: 'disabled' }, as('shut-boss', 'Super Admin', 'org_shut_co'))).status, 403);
+    });
+
+    it('refuses a bad id, an unknown company, an unknown status, and the owner\'s own company', async () => {
+        assert.equal((await setStatus('bad%20id', { status: 'disabled' })).status, 400);
+        assert.equal((await setStatus('org_shut_co', { status: 'deleted' })).status, 400);
+        assert.equal((await setStatus('org_does_not_exist', { status: 'disabled' })).status, 404);
+        const own = await setStatus('org_owner_home', { status: 'disabled' });
+        assert.equal(own.status, 409);
+        assert.match(own.body.error, /your own company/);
+    });
+
+    it('removing needs the company ID typed exactly', async () => {
+        assert.equal((await setStatus('org_shut_co', { status: 'removed' })).status, 400);
+        assert.equal((await setStatus('org_shut_co', { status: 'removed', confirm: 'org_shut' })).status, 400);
+        assert.equal(calls.length, 0, 'nothing switched off');
+    });
+
+    it('disabling switches off and signs out every login, and the API then refuses the company', async () => {
+        assert.equal((await call('GET', '/tours', as('shut-staff', 'Employee', 'org_shut_co'))).status, 200);
+        const res = await setStatus('org_shut_co', { status: 'disabled' });
+        assert.equal(res.status, 200, JSON.stringify(res.body));
+        assert.equal(res.body.loginsChanged, 2);
+        assert.equal(logins['shut-boss'].disabled, true);
+        assert.equal(logins['shut-staff'].disabled, true);
+        assert.ok(calls.some((c) => c[0] === 'revoke' && c[1] === 'shut-staff'));
+        const blocked = await call('GET', '/tours', as('shut-staff', 'Employee', 'org_shut_co'));
+        assert.equal(blocked.status, 403);
+        assert.equal(blocked.body.code, 'org_disabled');
+        const list = await call('GET', '/platform/companies', as(OWNER));
+        assert.equal(list.body.companies.find((c) => c.orgId === 'org_shut_co').status, 'disabled');
+    });
+
+    it('turning it back on restores only the logins it switched off', async () => {
+        const res = await setStatus('org_shut_co', { status: 'active' });
+        assert.equal(res.status, 200);
+        assert.equal(res.body.loginsChanged, 2);
+        assert.equal(logins['shut-boss'].disabled, false);
+        assert.equal(logins['shut-left'].disabled, true, 'the company switched this one off itself');
+        assert.equal((await call('GET', '/tours', as('shut-staff', 'Employee', 'org_shut_co'))).status, 200);
+    });
+
+    it('removing keeps the records, blocks the company, and can be restored', async () => {
+        const res = await setStatus('org_shut_co', { status: 'removed', confirm: 'org_shut_co' });
+        assert.equal(res.status, 200);
+        const org = await outside(async () => (await db().collection('organizations').doc('org_shut_co').get()).data());
+        assert.equal(org.platformStatus, 'removed');
+        assert.equal(org.displayName, 'Shut Co', 'nothing erased');
+        assert.equal((await call('GET', '/tours', as('shut-boss', 'Super Admin', 'org_shut_co'))).status, 403);
+        assert.equal((await setStatus('org_shut_co', { status: 'active' })).status, 200);
+        assert.equal(logins['shut-boss'].disabled, false);
+    });
+
+    it('every change is in the platform audit log', async () => {
+        const rows = await outside(async () => (await db().collection('platform_audit').get()).docs.map(d => d.data()));
+        for (const action of ['COMPANY_DISABLED', 'COMPANY_ENABLED', 'COMPANY_REMOVED']) {
+            assert.ok(rows.some((r) => r.action === action && r.orgId === 'org_shut_co' && r.by === OWNER), action);
+        }
+    });
+});
+
 // ---- provisioning service, with fake auth and database ----
 
 function fakeDb(seed = {}) {
@@ -351,9 +458,20 @@ describe('the page', () => {
         assert.doesNotMatch(script, /innerHTML/);
     });
 
-    it('each company has a Send reset email button that asks the server first, then Firebase sends the email', () => {
-        assert.match(html, /<th>Password<\/th>/);
-        assert.match(html, /'Send reset email'/);
+    it('each company has a ⋮ menu: reset email, disable (or turn back on), remove (or restore)', () => {
+        assert.match(html, /<th>Status<\/th>/);
+        assert.match(html, /aria-haspopup', 'menu'/);
+        for (const label of ['Send password reset email', 'Disable company', 'Turn company back on', 'Remove company', 'Restore company']) {
+            assert.match(html, new RegExp(`'${label}'`), label);
+        }
+        assert.match(html, /\/status'/);
+        // removing asks for the company ID to be typed, and sends it to the server
+        assert.match(html, /prompt\('Remove /);
+        assert.match(html, /body\.confirm = c\.orgId/);
+        assert.match(html, /id="removedBox"/);
+    });
+
+    it('the reset email asks the server first, then Firebase sends it', () => {
         assert.match(html, /\/password-reset'/);
         assert.match(html, /sendPasswordResetEmail\(auth, out\.adminEmail/);
         // the email the page sends to is the one the server returned, not the one in the list

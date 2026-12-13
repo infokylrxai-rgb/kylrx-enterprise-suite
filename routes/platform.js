@@ -11,10 +11,11 @@
  *   GET  /api/platform/companies   every company, with its admin and number of people
  *   POST /api/platform/companies   { companyName, adminName, adminEmail } -> new company + Super Admin
  *   POST /api/platform/companies/:orgId/password-reset   checks and records a reset email for that company's admin
+ *   POST /api/platform/companies/:orgId/status   { status: active | disabled | removed } switch a company off or on
  */
 const express = require('express');
 const router = express.Router();
-const { verifyToken } = require('../middleware/authMiddleware');
+const { verifyToken, clearOrgStatusCache } = require('../middleware/authMiddleware');
 const { admin } = require('../config/firebase');
 const { tenantStorage } = require('../config/tenant');
 const { provisionOrganization, generatePassword, orgIdFor, ProvisionError } = require('../services/organization-provisioning');
@@ -88,6 +89,7 @@ router.get('/companies', requirePlatformOwner, async (req, res) => {
                     name: o.displayName || o.Display_Name || o.legalName || o.name || o.organizationName || d.id,
                     adminEmail: o.creatorEmail || o.officialEmail || o.Official_Email || '',
                     people: people.size,
+                    status: ORG_STATUSES.includes(o.platformStatus) ? o.platformStatus : 'active',
                     createdAt: typeof created === 'string' ? created : null
                 };
             }));
@@ -191,6 +193,110 @@ router.post('/companies/:orgId/password-reset', requirePlatformOwner, async (req
     } catch (err) {
         logger.error(`[PLATFORM] Password reset for ${orgId} failed: ${err.message}`);
         res.status(500).json({ success: false, error: 'Could not prepare the reset email. Nothing was sent.' });
+    }
+});
+
+/**
+ * Switch a company off, remove it, or turn it back on.
+ *
+ *   disabled  every login in the company is switched off and signed out, and the API refuses
+ *             the company's people (middleware/authMiddleware.js) until it is turned back on
+ *   removed   the same, and the owner page moves it to "Removed companies". Nothing is erased:
+ *             the company's records stay, so it can be restored. Needs { confirm: <company ID> }.
+ *   active    turns back on exactly the logins this switched off; a login the company's own
+ *             admin had switched off stays off
+ *
+ * The owner's own company cannot be switched off or removed from here, so the owner cannot
+ * lock themselves out.
+ */
+const ORG_STATUSES = ['active', 'disabled', 'removed'];
+
+router.post('/companies/:orgId/status', requirePlatformOwner, async (req, res) => {
+    const orgId = String(req.params.orgId || '');
+    const status = String((req.body && req.body.status) || '');
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(orgId)) {
+        return res.status(400).json({ success: false, error: 'That is not a company ID.' });
+    }
+    if (!ORG_STATUSES.includes(status)) {
+        return res.status(400).json({ success: false, error: 'Choose active, disabled or removed.' });
+    }
+    if (status === 'removed' && String((req.body && req.body.confirm) || '') !== orgId) {
+        return res.status(400).json({ success: false, error: `To remove this company, type its company ID (${orgId}) exactly.` });
+    }
+    const auth = ownerAuth();
+    if (!auth) return res.status(503).json({ success: false, error: 'Sign-in accounts cannot be reached right now. Try again later.' });
+
+    try {
+        const db = platformDb();
+        const owner = uidOf(req);
+        const found = await outsideTenant(async () => {
+            const snap = await db.collection('organizations').doc(orgId).get();
+            if (!snap.exists) return null;
+            const ownerDoc = await db.collection('users').doc(owner).get();
+            const people = await db.collection('users').where('orgId', '==', orgId).get();
+            return {
+                org: snap.data() || {},
+                ownerOrg: ownerDoc.exists ? (ownerDoc.data() || {}).orgId : null,
+                uids: people.docs.map((d) => d.id)
+            };
+        });
+        if (!found) return res.status(404).json({ success: false, error: 'No company has that ID.' });
+        if (status !== 'active' && found.ownerOrg === orgId) {
+            return res.status(409).json({ success: false, error: 'This is your own company. Switching it off would lock you out of this page.' });
+        }
+
+        const current = found.org.platformStatus || 'active';
+        const switchedOff = Array.isArray(found.org.platformDisabledUids) ? found.org.platformDisabledUids.map(String) : [];
+        const now = new Date().toISOString();
+        let changed = 0;
+        let failed = 0;
+        let stillOff = switchedOff;
+
+        // The status first, so the API refuses the company's people at once
+        await outsideTenant(() => db.collection('organizations').doc(orgId).set(
+            { platformStatus: status, platformStatusAt: now, platformStatusBy: owner }, { merge: true }));
+        clearOrgStatusCache(orgId);
+
+        if (status === 'active') {
+            const left = [];
+            for (const uid of switchedOff) {
+                try { await auth.updateUser(uid, { disabled: false }); changed++; } catch (err) {
+                    if (err.code === 'auth/user-not-found') continue;
+                    failed++; left.push(uid);
+                    logger.error(`[PLATFORM] Could not turn login ${uid} of ${orgId} back on: ${err.message}`);
+                }
+            }
+            stillOff = left;
+        } else if (current === 'active' || !switchedOff.length) {
+            const off = new Set(switchedOff);
+            for (const uid of found.uids) {
+                if (uid === owner || off.has(uid)) continue;
+                try {
+                    const login = await auth.getUser(uid);
+                    if (login.disabled) continue; // switched off by the company itself: leave it to them
+                    await auth.updateUser(uid, { disabled: true });
+                    await auth.revokeRefreshTokens(uid).catch(() => {});
+                    off.add(uid); changed++;
+                } catch (err) {
+                    if (err.code === 'auth/user-not-found') continue;
+                    failed++;
+                    logger.error(`[PLATFORM] Could not switch off login ${uid} of ${orgId}: ${err.message}`);
+                }
+            }
+            stillOff = [...off];
+        }
+
+        await outsideTenant(() => db.collection('organizations').doc(orgId).set(
+            { platformDisabledUids: stillOff }, { merge: true }));
+        await outsideTenant(() => db.collection('platform_audit').add({
+            action: status === 'active' ? 'COMPANY_ENABLED' : (status === 'removed' ? 'COMPANY_REMOVED' : 'COMPANY_DISABLED'),
+            orgId, from: current, to: status, loginsChanged: changed, loginsFailed: failed, by: owner, at: now
+        })).catch((e) => logger.error(`[PLATFORM] Audit write failed for status of ${orgId}: ${e.message}`));
+        logger.info(`[PLATFORM] Company ${orgId} set to ${status} by owner ${owner} (${changed} logins changed, ${failed} failed)`);
+        res.json({ success: true, orgId, status, loginsChanged: changed, loginsFailed: failed });
+    } catch (err) {
+        logger.error(`[PLATFORM] Changing status of ${orgId} failed: ${err.message}`);
+        res.status(500).json({ success: false, error: 'The company could not be changed. Try again.' });
     }
 });
 

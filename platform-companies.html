@@ -44,6 +44,23 @@
   th { color: var(--muted); font-weight: 600; font-size: 13px; }
   td.num { text-align: right; }
   .hidden { display: none; }
+  td.actions { position: relative; width: 44px; text-align: right; }
+  button.kebab { padding: 2px 10px; font-size: 20px; line-height: 1; border-color: transparent; background: transparent; }
+  button.kebab:hover, button.kebab[aria-expanded="true"] { background: var(--k-subtle); border-color: var(--line); }
+  button.kebab:focus-visible, .menu button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .menu { position: absolute; right: 8px; top: 100%; z-index: 10; min-width: 240px; padding: 6px;
+          background: var(--k-surface); border: 1px solid var(--line); border-radius: 10px;
+          box-shadow: 0 8px 24px rgba(15, 23, 42, .16); }
+  .menu button { display: block; width: 100%; text-align: left; border: 0; border-radius: 7px;
+                 padding: 9px 12px; font-size: 14px; font-weight: 500; background: transparent; }
+  .menu button:hover { background: var(--k-subtle); }
+  .menu button.danger { color: var(--bad); }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill.active { background: var(--okbg); color: var(--ok); }
+  .pill.disabled { background: var(--warnbg); color: var(--warn); }
+  .pill.removed { background: var(--badbg); color: var(--bad); }
+  details.removed { margin-top: 18px; }
+  details.removed summary { cursor: pointer; color: var(--muted); font-weight: 600; font-size: 14px; }
 </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,16 +101,25 @@
       <div class="secret" id="tempPassword"></div>
       <div class="row" style="margin-top:12px">
         <button id="btnCopy">Copy password</button>
-        <span class="hint" style="margin:0">Shown only once. Send it to the admin privately; they should change it after their first sign-in at app.kylrxai.com. Lost it? Use <b>Send reset email</b> in the list below.</span>
+        <span class="hint" style="margin:0">Shown only once. Send it to the admin privately; they should change it after their first sign-in at app.kylrxai.com. Lost it? Click <b>⋮</b> next to the company below and choose <b>Send password reset email</b>.</span>
       </div>
     </div>
 
     <div class="card">
       <h2>All companies</h2>
+      <p class="hint" style="margin:0 0 10px">Click <b>⋮</b> next to a company to send its admin a password reset email, switch the company off, or remove it.</p>
       <table>
-        <thead><tr><th>Company</th><th>Company ID</th><th>Admin</th><th class="num">People</th><th>Password</th></tr></thead>
-        <tbody id="companyRows"><tr><td colspan="5" class="hint">Loading…</td></tr></tbody>
+        <thead><tr><th>Company</th><th>Company ID</th><th>Admin</th><th class="num">People</th><th>Status</th><th><span class="hidden">Actions</span></th></tr></thead>
+        <tbody id="companyRows"><tr><td colspan="6" class="hint">Loading…</td></tr></tbody>
       </table>
+      <details id="removedBox" class="removed hidden">
+        <summary id="removedTitle">Removed companies</summary>
+        <p class="hint">Their people cannot sign in. Nothing was erased: choose <b>Restore company</b> from <b>⋮</b> to turn one back on.</p>
+        <table>
+          <thead><tr><th>Company</th><th>Company ID</th><th>Admin</th><th class="num">People</th><th>Status</th><th><span class="hidden">Actions</span></th></tr></thead>
+          <tbody id="removedRows"></tbody>
+        </table>
+      </details>
     </div>
   </div>
 
@@ -148,25 +174,94 @@ const RESET_ERRORS = {
   'auth/network-request-failed': 'there is no connection; check the internet and try again'
 };
 
-// One button per company: emails its admin a link to choose a new password.
-// The server checks the owner, takes the email from the company record and logs the request;
-// Firebase then sends the email, the same way "Forgot Password?" on the sign-in page does.
-function resetCell(c) {
+const STATUS_TEXT = { active: 'Active', disabled: 'Switched off', removed: 'Removed' };
+
+function statusCell(c) {
   const td = document.createElement('td');
-  if (!c.adminEmail) { td.textContent = '—'; td.className = 'hint'; return td; }
+  const pill = document.createElement('span');
+  const s = STATUS_TEXT[c.status] ? c.status : 'active';
+  pill.className = 'pill ' + s;
+  pill.textContent = STATUS_TEXT[s];
+  td.appendChild(pill);
+  return td;
+}
+
+// The ⋮ menu next to each company. Only one is open at a time; Esc or a click elsewhere closes it.
+let openMenu = null;
+function closeMenu(focusButton) {
+  if (!openMenu) return;
+  openMenu.menu.remove();
+  openMenu.button.setAttribute('aria-expanded', 'false');
+  if (focusButton) openMenu.button.focus();
+  openMenu = null;
+}
+document.addEventListener('click', (e) => {
+  if (openMenu && !openMenu.menu.contains(e.target) && e.target !== openMenu.button) closeMenu(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (!openMenu) return;
+  const items = [...openMenu.menu.querySelectorAll('button')];
+  const i = items.indexOf(document.activeElement);
+  if (e.key === 'Escape') { e.preventDefault(); closeMenu(true); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  else if (e.key === 'Tab') closeMenu(false);
+});
+
+function menuItems(c) {
+  const items = [];
+  if (c.status === 'removed') {
+    items.push(['Restore company', '', () => setStatus(c, 'active')]);
+    return items;
+  }
+  if (c.adminEmail && c.status !== 'disabled') items.push(['Send password reset email', '', () => sendReset(c)]);
+  if (c.status === 'disabled') items.push(['Turn company back on', '', () => setStatus(c, 'active')]);
+  else items.push(['Disable company', 'danger', () => setStatus(c, 'disabled')]);
+  items.push(['Remove company', 'danger', () => setStatus(c, 'removed')]);
+  return items;
+}
+
+function actionsCell(c) {
+  const td = document.createElement('td');
+  td.className = 'actions';
   const btn = document.createElement('button');
   btn.type = 'button';
-  btn.className = 'small';
-  btn.textContent = 'Send reset email';
-  btn.addEventListener('click', () => sendReset(c, btn));
+  btn.className = 'kebab';
+  btn.textContent = '⋮';
+  btn.setAttribute('aria-label', 'Actions for ' + c.name);
+  btn.setAttribute('aria-haspopup', 'menu');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', () => {
+    const wasMine = openMenu && openMenu.button === btn;
+    closeMenu(false);
+    if (wasMine) return;
+    const menu = document.createElement('div');
+    menu.className = 'menu';
+    menu.setAttribute('role', 'menu');
+    for (const [label, cls, run] of menuItems(c)) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.setAttribute('role', 'menuitem');
+      if (cls) item.className = cls;
+      item.textContent = label;
+      item.addEventListener('click', () => { closeMenu(true); run(); });
+      menu.appendChild(item);
+    }
+    td.appendChild(menu);
+    btn.setAttribute('aria-expanded', 'true');
+    openMenu = { menu, button: btn };
+    menu.querySelector('button').focus();
+  });
   td.appendChild(btn);
   return td;
 }
 
-async function sendReset(c, btn) {
+// Emails the company's admin a link to choose a new password.
+// The server checks the owner, takes the email from the company record and logs the request;
+// Firebase then sends the email, the same way "Forgot Password?" on the sign-in page does.
+async function sendReset(c) {
   if (!confirm('Send a password reset email to ' + c.adminEmail + ' (admin of ' + c.name + ')?\n\nThey get a link to choose a new password. Their current password keeps working until they do.')) return;
-  btn.disabled = true;
-  btn.textContent = 'Sending…';
+  show('warn', 'Sending the reset email to ' + c.adminEmail + '…');
   try {
     const out = await api('/api/platform/companies/' + encodeURIComponent(c.orgId) + '/password-reset', { method: 'POST', body: '{}' });
     const [{ auth }, { sendPasswordResetEmail }] = await Promise.all([
@@ -175,36 +270,70 @@ async function sendReset(c, btn) {
     ]);
     await sendPasswordResetEmail(auth, out.adminEmail, { url: window.location.origin + '/login.html', handleCodeInApp: false });
     show('ok', 'Reset email sent to ' + out.adminEmail + '. Ask them to check their inbox and spam folder. The link works for 1 hour.');
-    btn.textContent = 'Sent';
   } catch (err) {
     const why = (err && err.code && RESET_ERRORS[err.code]) || (err && err.message) || 'unknown error';
     show('bad', 'The reset email to ' + c.adminEmail + ' was not sent: ' + why);
-    btn.disabled = false;
-    btn.textContent = 'Send reset email';
   }
+}
+
+// Switch a company off, remove it, or turn it back on. The server switches the company's
+// logins off (or back on) and the API refuses its people while it is off. Nothing is erased.
+async function setStatus(c, status) {
+  const body = { status };
+  if (status === 'disabled') {
+    if (!confirm('Disable ' + c.name + ' (' + c.orgId + ')?\n\nAll ' + c.people + ' people in it are signed out and cannot sign in until you turn it back on. Nothing is deleted.')) return;
+  } else if (status === 'removed') {
+    const typed = prompt('Remove ' + c.name + '?\n\nIts ' + c.people + ' people are signed out and cannot sign in, and it moves to "Removed companies". Its records are kept, so you can restore it later.\n\nType the company ID to confirm: ' + c.orgId);
+    if (typed === null) return;
+    if (typed.trim() !== c.orgId) return show('bad', 'Not removed: the company ID you typed did not match ' + c.orgId + '.');
+    body.confirm = c.orgId;
+  } else if (!confirm('Turn ' + c.name + ' (' + c.orgId + ') back on?\n\nIts people can sign in again with their usual passwords.')) {
+    return;
+  }
+  show('warn', 'Working on ' + c.name + '…');
+  try {
+    const out = await api('/api/platform/companies/' + encodeURIComponent(c.orgId) + '/status', { method: 'POST', body: JSON.stringify(body) });
+    const done = { disabled: ' is switched off.', removed: ' is removed.', active: ' is back on.' }[out.status];
+    const logins = out.loginsChanged + (out.loginsChanged === 1 ? ' login' : ' logins') + (out.status === 'active' ? ' turned back on.' : ' switched off.');
+    const failed = out.loginsFailed ? ' ' + out.loginsFailed + ' could not be changed; try again.' : '';
+    show(out.loginsFailed ? 'warn' : 'ok', c.name + done + ' ' + logins + failed);
+  } catch (err) {
+    show('bad', c.name + ' was not changed: ' + err.message);
+  }
+  loadCompanies();
+}
+
+function emptyRow(tbody, text) {
+  const tr = document.createElement('tr');
+  tr.appendChild(cell(text, 'hint')).colSpan = 6;
+  tbody.appendChild(tr);
 }
 
 async function loadCompanies() {
   const rows = $('companyRows');
+  const removedRows = $('removedRows');
   try {
     const { companies } = await api('/api/platform/companies');
     rows.textContent = '';
-    if (!companies.length) {
+    removedRows.textContent = '';
+    const removed = companies.filter((c) => c.status === 'removed');
+    const current = companies.filter((c) => c.status !== 'removed');
+    if (!current.length) emptyRow(rows, 'No companies yet.');
+    for (const c of current) {
       const tr = document.createElement('tr');
-      tr.appendChild(cell('No companies yet.', 'hint')).colSpan = 5;
-      rows.appendChild(tr);
-      return;
-    }
-    for (const c of companies) {
-      const tr = document.createElement('tr');
-      tr.append(cell(c.name), cell(c.orgId), cell(c.adminEmail || '—'), cell(String(c.people), 'num'), resetCell(c));
+      tr.append(cell(c.name), cell(c.orgId), cell(c.adminEmail || '—'), cell(String(c.people), 'num'), statusCell(c), actionsCell(c));
       rows.appendChild(tr);
     }
+    for (const c of removed) {
+      const tr = document.createElement('tr');
+      tr.append(cell(c.name), cell(c.orgId), cell(c.adminEmail || '—'), cell(String(c.people), 'num'), statusCell(c), actionsCell(c));
+      removedRows.appendChild(tr);
+    }
+    $('removedTitle').textContent = 'Removed companies (' + removed.length + ')';
+    $('removedBox').classList.toggle('hidden', !removed.length);
   } catch (err) {
     rows.textContent = '';
-    const tr = document.createElement('tr');
-    tr.appendChild(cell('Could not load companies: ' + err.message, 'hint')).colSpan = 5;
-    rows.appendChild(tr);
+    emptyRow(rows, 'Could not load companies: ' + err.message);
   }
 }
 
