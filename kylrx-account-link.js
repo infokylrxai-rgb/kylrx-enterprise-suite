@@ -63,3 +63,83 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/*
+ * The platform owner (info.kylrxai@gmail.com) also gets a "Companies" link, to platform-companies.html.
+ *
+ * Nobody else sees it: the link is added only after the server says this sign-in is the owner
+ * (GET /api/platform/me, which checks the login itself, not an email typed anywhere). The answer is
+ * kept for this tab while the sign-in token stays the same, so pages do not ask on every click.
+ * Hiding the link is only tidiness; the Companies page and its API check the owner again.
+ */
+(function () {
+  'use strict';
+  const CACHE = 'kylrxPlatformOwner';
+
+  function token() {
+    try { return localStorage.getItem('hr_access_token') || ''; } catch (_) { return ''; }
+  }
+  async function isOwner() {
+    const t = token();
+    if (!t) return false;
+    const tag = t.slice(-24);
+    try {
+      const hit = JSON.parse(sessionStorage.getItem(CACHE) || 'null');
+      if (hit && hit.tag === tag) return hit.owner === true;
+    } catch (_) {}
+    try {
+      const res = await fetch('/api/platform/me', { headers: { Authorization: 'Bearer ' + t } });
+      if (!res.ok) return false;
+      const body = await res.json();
+      const owner = !!(body && body.isOwner === true);
+      try { sessionStorage.setItem(CACHE, JSON.stringify({ tag, owner })); } catch (_) {}
+      return owner;
+    } catch (_) { return false; }
+  }
+
+  function addLink() {
+    if (document.querySelector('[data-kylrx-platform-companies]')) return true;
+    const anchor = document.querySelector('[data-kylrx-change-password]') || document.getElementById('logoutBtn') ||
+      document.querySelector('.btn-logout-mini');
+    if (!anchor) return false;
+    const link = document.createElement('a');
+    link.href = 'platform-companies.html';
+    link.dataset.kylrxPlatformCompanies = '1';
+    const icon = document.createElement('i');
+    icon.setAttribute('data-lucide', 'building-2');
+    if (anchor.classList.contains('nav-link')) {
+      link.className = 'nav-link';
+      const text = document.createElement('span');
+      text.textContent = 'Companies';
+      link.append(icon, text);
+      const row = anchor.parentElement;
+      if (row && row.classList.contains('nav-item')) {
+        const item = document.createElement('div');
+        item.className = row.className;
+        item.appendChild(link);
+        row.before(item);
+      } else {
+        anchor.before(link);
+      }
+    } else {
+      link.className = anchor.className;
+      link.title = 'Companies (platform owner)';
+      link.setAttribute('aria-label', 'Companies (platform owner)');
+      link.style.cssText = (anchor.getAttribute('style') || '') + ';display:inline-flex;align-items:center;justify-content:center;text-decoration:none;';
+      link.appendChild(icon);
+      anchor.before(link);
+    }
+    if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    return true;
+  }
+
+  async function start() {
+    if (/platform-companies\.html$/.test(location.pathname)) return;
+    if (!(await isOwner())) return;
+    if (addLink()) return;
+    let tries = 0;
+    const timer = setInterval(() => { if (addLink() || ++tries > 20) clearInterval(timer); }, 250);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();

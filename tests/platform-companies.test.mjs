@@ -444,6 +444,144 @@ describe('provisioning service', () => {
     });
 });
 
+// A database with collections, where-queries, batches and sub-collections, for the delete
+function treeDb(seed) {
+    const docs = new Map(Object.entries(seed)); // 'col/id' or 'organizations/x/sub/id' -> data
+    const ref = (p) => ({
+        path: p, id: p.split('/').pop(),
+        async delete() { docs.delete(p); },
+        collection: (name) => col(`${p}/${name}`),
+        async listCollections() {
+            const subs = new Set([...docs.keys()].filter((k) => k.startsWith(p + '/')).map((k) => k.slice(p.length + 1).split('/')[0]));
+            return [...subs].map((name) => col(`${p}/${name}`));
+        }
+    });
+    const col = (cp) => {
+        const direct = () => [...docs.keys()].filter((k) => k.startsWith(cp + '/') && k.slice(cp.length + 1).split('/').length === 1);
+        const query = (pred, lim = Infinity) => ({
+            where: (f, op, v) => query((d) => pred(d) && d[f] === v, lim),
+            limit: (n) => query(pred, n),
+            async get() {
+                const out = direct().filter((k) => pred(docs.get(k))).slice(0, lim).map((k) => ({ id: k.split('/').pop(), ref: ref(k), data: () => docs.get(k) }));
+                return { empty: !out.length, docs: out };
+            }
+        });
+        return { id: cp.split('/').pop(), doc: (id) => ref(`${cp}/${id}`), ...query(() => true) };
+    };
+    return {
+        docs,
+        collection: col,
+        async listCollections() { return [...new Set([...docs.keys()].map((k) => k.split('/')[0]))].map(col); },
+        batch() { const ops = []; return { delete: (r) => ops.push(r), async commit() { for (const r of ops) await r.delete(); } }; }
+    };
+}
+
+describe('permanently deleting a company (service)', () => {
+    const { deleteOrganizationData } = require('../services/organization-deletion');
+    const seed = () => ({
+        'organizations/org_gone': { displayName: 'Gone Ltd', platformStatus: 'removed' },
+        'organizations/org_gone/employee_finance/e1': { pan: 'X' },
+        'organizations/org_keep': { displayName: 'Keep Co' },
+        'users/u1': { orgId: 'org_gone' }, 'users/u2': { orgId: 'org_gone' }, 'users/owner': { orgId: 'org_gone' },
+        'users/k1': { orgId: 'org_keep' },
+        'leave_requests/l1': { orgId: 'org_gone' }, 'leave_requests/l2': { orgId: 'org_keep' },
+        'payroll_runs/p1': { orgId: 'org_gone' },
+        'platform_audit/a1': { orgId: 'org_gone', action: 'COMPANY_REMOVED' },
+        'system_config/s1': { orgId: 'org_gone' }
+    });
+    const auth = () => {
+        const deleted = [];
+        return { deleted, async deleteUsers(uids) { deleted.push(...uids); return { successCount: uids.length, failureCount: 0, errors: [] }; } };
+    };
+
+    it("erases the company's logins, records, files and company record, and nothing else", async () => {
+        const db = treeDb(seed()); const a = auth(); const prefixes = [];
+        const out = await deleteOrganizationData('org_gone', { db, auth: a, bucket: { async deleteFiles(o) { prefixes.push(o.prefix); } }, keep: ['owner'], extraUids: ['u-extra'] });
+        assert.deepEqual(a.deleted.sort(), ['u-extra', 'u1', 'u2']);
+        for (const k of ['organizations/org_gone', 'organizations/org_gone/employee_finance/e1', 'users/u1', 'leave_requests/l1', 'payroll_runs/p1']) {
+            assert.ok(!db.docs.has(k), k + ' deleted');
+        }
+        for (const k of ['organizations/org_keep', 'users/k1', 'leave_requests/l2', 'platform_audit/a1', 'system_config/s1']) {
+            assert.ok(db.docs.has(k), k + ' kept');
+        }
+        assert.deepEqual(prefixes, ['orgs/org_gone/']);
+        assert.equal(out.logins, 3);
+        assert.equal(out.files, true);
+        assert.equal(out.collections.leave_requests, 1);
+    });
+
+    it('if a login cannot be deleted, no record is touched', async () => {
+        const db = treeDb(seed());
+        const failing = { async deleteUsers(uids) { return { successCount: 0, failureCount: uids.length, errors: uids.map((u, index) => ({ index, error: { code: 'auth/internal-error' } })) }; } };
+        await assert.rejects(deleteOrganizationData('org_gone', { db, auth: failing }), /could not be deleted/);
+        assert.ok(db.docs.has('leave_requests/l1') && db.docs.has('organizations/org_gone'));
+    });
+
+    it('a login that is already gone does not stop it', async () => {
+        const db = treeDb(seed());
+        const gone = { async deleteUsers(uids) { return { successCount: 0, failureCount: uids.length, errors: uids.map((u, index) => ({ index, error: { code: 'auth/user-not-found' } })) }; } };
+        await deleteOrganizationData('org_gone', { db, auth: gone });
+        assert.ok(!db.docs.has('organizations/org_gone'));
+    });
+});
+
+describe('permanently deleting a company (route)', () => {
+    const { tenantStorage } = require('../config/tenant');
+    const outside = (fn) => tenantStorage.exit(fn);
+    const db = () => require('../config/firebase').db;
+    const del = (orgId, body, headers = as(OWNER)) => call('POST', `/platform/companies/${orgId}/delete`, headers, body);
+    let ran;
+
+    before(async () => {
+        await outside(async () => {
+            await db().collection('organizations').doc('org_del_removed').set({ displayName: 'Del Removed', platformStatus: 'removed', creatorEmail: 'a@del.test' });
+            await db().collection('organizations').doc('org_del_active').set({ displayName: 'Del Active' });
+            await db().collection('organizations').doc('org_owner_house').set({ displayName: 'Owner House' });
+            await db().collection('users').doc(OWNER).set({ orgId: 'org_owner_house', role: 'Super Admin' });
+        });
+        ran = [];
+        const fakeDb = treeDb({ 'organizations/org_del_removed': {}, 'users/x': { orgId: 'org_del_removed' } });
+        platform._setDeletionDepsForTests(() => ({
+            db: { ...fakeDb, listCollections: async () => { ran.push('db'); return fakeDb.listCollections(); } },
+            auth: { async deleteUsers(u) { ran.push('auth'); return { successCount: u.length, failureCount: 0, errors: [] }; } },
+            bucket: null
+        }));
+    });
+    after(async () => { await outside(() => db().collection('users').doc(OWNER).delete()); });
+
+    it("only the owner can delete; a company's Super Admin cannot", async () => {
+        assert.equal((await del('org_del_removed', { confirm: 'DELETE org_del_removed' }, {})).status, 401);
+        assert.equal((await del('org_del_removed', { confirm: 'DELETE org_del_removed' }, as('x', 'Super Admin', 'org_del_removed'))).status, 403);
+    });
+
+    it('needs "DELETE <company ID>" typed exactly', async () => {
+        for (const confirm of [undefined, 'org_del_removed', 'delete org_del_removed', 'DELETE org_del']) {
+            assert.equal((await del('org_del_removed', { confirm })).status, 400, String(confirm));
+        }
+        assert.deepEqual(ran, [], 'nothing ran');
+    });
+
+    it('refuses a company that is not removed first, the original Kylrx companies, the owner\'s own, and unknown ids', async () => {
+        assert.equal((await del('org_del_active', { confirm: 'DELETE org_del_active' })).status, 409);
+        assert.equal((await del('org_kylrx', { confirm: 'DELETE org_kylrx' })).status, 409);
+        assert.equal((await del('org_kylrx_ai', { confirm: 'DELETE org_kylrx_ai' })).status, 409);
+        assert.equal((await del('org_owner_house', { confirm: 'DELETE org_owner_house' })).status, 409);
+        assert.equal((await del('org_nope', { confirm: 'DELETE org_nope' })).status, 404);
+        assert.deepEqual(ran, [], 'nothing ran');
+    });
+
+    it('deletes a removed company and records it in the platform audit log', async () => {
+        const res = await del('org_del_removed', { confirm: 'DELETE org_del_removed' });
+        assert.equal(res.status, 200, JSON.stringify(res.body));
+        assert.deepEqual(ran, ['auth', 'db']);
+        const rows = await outside(async () => (await db().collection('platform_audit').get()).docs.map(d => d.data()));
+        const row = rows.find((r) => r.action === 'COMPANY_DELETED' && r.orgId === 'org_del_removed');
+        assert.ok(row, 'audit row');
+        assert.equal(row.by, OWNER);
+        assert.equal(row.companyName, 'Del Removed');
+    });
+});
+
 describe('the page', () => {
     const html = fs.readFileSync(path.join(root, 'platform-companies.html'), 'utf8');
 
@@ -461,7 +599,7 @@ describe('the page', () => {
     it('each company has a ⋮ menu: reset email, disable (or turn back on), remove (or restore)', () => {
         assert.match(html, /<th>Status<\/th>/);
         assert.match(html, /aria-haspopup', 'menu'/);
-        for (const label of ['Send password reset email', 'Disable company', 'Turn company back on', 'Remove company', 'Restore company']) {
+        for (const label of ['Send password reset email', 'Disable company', 'Turn company back on', 'Remove company', 'Restore company', 'Permanently delete']) {
             assert.match(html, new RegExp(`'${label}'`), label);
         }
         assert.match(html, /\/status'/);
@@ -469,6 +607,10 @@ describe('the page', () => {
         assert.match(html, /prompt\('Remove /);
         assert.match(html, /body\.confirm = c\.orgId/);
         assert.match(html, /id="removedBox"/);
+        // permanent delete asks twice and sends the typed phrase for the server to check again
+        assert.match(html, /confirm\('Permanently delete /);
+        assert.match(html, /const phrase = 'DELETE ' \+ c\.orgId/);
+        assert.match(html, /\/delete', \{ method: 'POST', body: JSON\.stringify\(\{ confirm: phrase \}\)/);
     });
 
     it('the reset email asks the server first, then Firebase sends it', () => {
@@ -477,6 +619,17 @@ describe('the page', () => {
         // the email the page sends to is the one the server returned, not the one in the list
         assert.doesNotMatch(html, /sendPasswordResetEmail\(auth, c\.adminEmail/);
         assert.match(html, /confirm\('Send a password reset email to /);
+    });
+
+    it('the Companies link in the sidebar appears only when the server says this is the owner', () => {
+        const link = fs.readFileSync(path.join(root, 'kylrx-account-link.js'), 'utf8');
+        assert.match(link, /fetch\('\/api\/platform\/me'/);
+        assert.match(link, /body\.isOwner === true/);
+        assert.match(link, /if \(!\(await isOwner\(\)\)\) return;/);
+        assert.match(link, /link\.href = 'platform-companies\.html'/);
+        // the owner is never decided in the browser from an email address
+        assert.doesNotMatch(link, /info\.kylrxai@gmail\.com['"]\s*[=!]==/);
+        assert.doesNotMatch(link, /innerHTML/);
     });
 
     it('is not indexed by search engines', () => {
