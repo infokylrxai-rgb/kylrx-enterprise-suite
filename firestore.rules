@@ -706,6 +706,8 @@ service cloud.firestore {
     // (routes/privacy.js), which checks the role and keeps the history; no client access.
     match /privacy_requests/{id} { allow read, write: if false; }
     match /privacy_incidents/{id} { allow read, write: if false; }
+    // Who finished the first-time walkthrough: read and written only by the server (routes/tours.js)
+    match /user_tours/{id} { allow read, write: if false; }
 
     // Every other top-level collection (messages, holidays, ...): same organization only. Collections with
     // an explicit rule above are excluded so this fallback never loosens them.
@@ -724,7 +726,7 @@ service cloud.firestore {
         'disbursement_logs', 'candidates', 'recruitment_events', 'users',
         'bu_employee_type_rules', 'alert_trigger_registry', 'workflows', 'employees', 'audit_logs', 'notifications',
         'bank_transfers', 'bank_verifications', 'leave_requests', 'attendance', 'employee_eods',
-        'payroll_profiles', 'privacy_requests', 'privacy_incidents'
+        'payroll_profiles', 'privacy_requests', 'privacy_incidents', 'user_tours'
       ];
     }
   }

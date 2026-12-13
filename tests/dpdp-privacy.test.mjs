@@ -37,7 +37,7 @@ test('rules: colleagues cannot read profiles, finance, pay structures or payroll
     assert.match(rules, /match \/privacy_requests\/\{id\} \{ allow read, write: if false; \}/);
     assert.match(rules, /match \/privacy_incidents\/\{id\} \{ allow read, write: if false; \}/);
     assert.match(rules, /'employee_finance', 'salary_structures'\s*\]/);
-    assert.match(rules, /'payroll_profiles', 'privacy_requests', 'privacy_incidents'\s*\]/);
+    assert.match(rules, /'payroll_profiles', 'privacy_requests', 'privacy_incidents'(, 'user_tours')?\s*\]/);
 });
 
 test('server logs are scrubbed of Aadhaar, PAN, account and phone numbers, emails and tokens', () => {

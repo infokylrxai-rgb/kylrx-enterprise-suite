@@ -988,40 +988,7 @@
         }
         hydrateProfile();
 
-        // 2. Default Seed Deliverables if Firestore has none
-        const DEFAULT_SEED_DELIVERABLES = [
-            {
-                id: 'task_seed_1',
-                title: 'Implement OAuth2 / SSO Verification Gate',
-                description: 'Integrated MFA email OTP gates and hardened 15-minute token lifecycle',
-                status: 'completed',
-                reviewStatus: 'accepted',
-                completionNotes: 'PR #108 merged with 100% test coverage.'
-            },
-            {
-                id: 'task_seed_2',
-                title: 'Cashfree Payouts Banking Integration',
-                description: 'Decouple payroll document service from bank disbursement pipeline with 4-Eyes Maker-Checker authorization.',
-                status: 'completed',
-                reviewStatus: 'under_review',
-                completionNotes: 'Staging endpoint active, webhook listener reconciled.'
-            },
-            {
-                id: 'task_seed_3',
-                title: 'Automated 400-Operation Firestore Batch Chunking',
-                description: 'Prevent transaction overflows and UI lockups during bulk employee recalculations.',
-                status: 'pending',
-                reviewStatus: 'active'
-            },
-            {
-                id: 'task_seed_4',
-                title: 'Security Hardening & Storage Access Rules Audit',
-                description: 'Audit document storage perimeters and enforce download authorization gates.',
-                status: 'pending',
-                reviewStatus: 'rejected',
-                feedback: 'Please ensure test fixtures verify SHA-256 digital fingerprint signatures before final review.'
-            }
-        ];
+        // 2. The work log shows only real, saved deliverables: no sample entries for a new employee
 
         let currentTasks = [];
 
@@ -1039,11 +1006,7 @@
                     if (badge) badge.textContent = `${activeCycle.cycleName || 'Q2 2026'} • Review Cycle`;
                 }
 
-                let tasks = await getPMSTasks(cycle, empId);
-                if (!tasks || tasks.length === 0) {
-                    // Fallback to sample deliverables for demonstration
-                    tasks = DEFAULT_SEED_DELIVERABLES;
-                }
+                const tasks = (await getPMSTasks(cycle, empId)) || [];
                 currentTasks = tasks;
 
                 // Real-time progress computation strictly: (completedTasks / totalTasks) * 100
@@ -1058,6 +1021,14 @@
                 document.getElementById('tasksProgressFill').style.width = `${progress.completionPercentage}%`;
                 document.getElementById('tasksProgressLabel').textContent = `${progress.completionPercentage}%`;
 
+                if (tasks.length === 0) {
+                    container.textContent = '';
+                    const empty = document.createElement('div');
+                    empty.style.cssText = 'text-align: center; color: var(--text-muted); padding: 1.5rem;';
+                    empty.textContent = 'No work logged yet. Click Log Deliverable / Add Task to add the first one.';
+                    container.appendChild(empty);
+                    return;
+                }
                 container.innerHTML = tasks.map(task => {
                     const isCompleted = task.status === 'completed';
                     const isAccepted = task.reviewStatus === 'accepted';
@@ -1108,7 +1079,7 @@
                 lucide.createIcons();
             } catch (err) {
                 console.error('[Employee PMS] Error loading tasks:', err);
-                container.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 1.5rem;">Deliverables updated.</div>`;
+                container.innerHTML = `<div style="text-align: center; color: var(--k-danger-text); padding: 1.5rem;">Your work log could not be loaded. Refresh the page to try again.</div>`;
             }
         }
         window.loadEmployeePmsTasks = loadEmployeePmsTasks;
@@ -1127,7 +1098,8 @@
             const desc = document.getElementById('taskDescInput').value.trim();
 
             try {
-                if (typeof createPMSTask === 'function') {
+                if (typeof createPMSTask !== 'function') throw new Error('The work log is not available right now.');
+                {
                     await createPMSTask({
                         cycleId: cycle,
                         employeeId: empId,
@@ -1139,17 +1111,11 @@
                     });
                 }
             } catch (err) {
-                console.warn("PMS task save fallback:", err.message);
+                // Say so: the entry was not saved, and the form keeps what was typed
+                console.warn('[Employee PMS] task not saved:', err && err.message);
+                showStatusModal('Not saved', 'Your deliverable was not saved. Check your connection and try again.', 'error');
+                return;
             }
-
-            // Local push to maintain immediate responsive feedback
-            DEFAULT_SEED_DELIVERABLES.unshift({
-                id: `task_${Date.now()}`,
-                title,
-                description: desc,
-                status: 'pending',
-                reviewStatus: 'active'
-            });
 
             closeAddTaskModal();
             document.getElementById('createTaskForm').reset();
@@ -1374,5 +1340,7 @@
     <script src="employee-goals-controller.js"></script>
     <script src="kylrx-icons.js"></script>
     <script src="kylrx-account-link.js" defer></script>
+    <script src="kylrx-tour-steps.js" defer></script>
+    <script src="kylrx-tour.js" defer></script>
 </body>
 </html>

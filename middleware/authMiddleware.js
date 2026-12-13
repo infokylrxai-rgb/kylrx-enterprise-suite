@@ -21,6 +21,31 @@ const ALLOWED_ROLES = [
     'client_executive'
 ];
 
+// Companies the platform owner switched off or removed (routes/platform.js sets platformStatus).
+// Looked up outside any tenant scope and kept for 30 seconds; a failed lookup lets the request
+// through, so a database hiccup never locks every company out.
+const ORG_STATUS_MS = 30 * 1000;
+const orgStatusCache = new Map();
+async function orgIsSwitchedOff(orgId) {
+    const hit = orgStatusCache.get(orgId);
+    if (hit && Date.now() - hit.at < ORG_STATUS_MS) return hit.off;
+    try {
+        if (!db || typeof db.collection !== 'function') return false;
+        const { tenantStorage } = require('../config/tenant');
+        const snap = await tenantStorage.exit(() => db.collection('organizations').doc(String(orgId)).get());
+        const exists = typeof snap.exists === 'function' ? snap.exists() : snap.exists;
+        const status = exists ? ((snap.data() || {}).platformStatus || 'active') : 'active';
+        const off = status === 'disabled' || status === 'removed';
+        orgStatusCache.set(orgId, { off, at: Date.now() });
+        return off;
+    } catch (err) {
+        logger.warn('Company status lookup failed for ' + orgId + ': ' + err.message);
+        return false;
+    }
+}
+/** Forget a company's cached status (after the platform owner changes it), or all of them */
+const clearOrgStatusCache = (orgId) => { if (orgId) orgStatusCache.delete(orgId); else orgStatusCache.clear(); };
+
 const verifyToken = async (req, res, next) => {
     try {
         let token;
@@ -122,6 +147,15 @@ const verifyToken = async (req, res, next) => {
             role: effectiveRole
         };
 
+        // A company the platform owner switched off or removed (routes/platform.js) gets nothing
+        if (userData.orgId && await orgIsSwitchedOff(userData.orgId)) {
+            return res.status(403).json({
+                success: false,
+                code: 'org_disabled',
+                error: 'Your company’s access to Kylrx AI is switched off. Contact your company admin or Kylrx support.'
+            });
+        }
+
         req.user = userData;
         next();
     } catch (error) {
@@ -192,4 +226,4 @@ const requireOrg = (req, res, next) => {
 // downloads - because they verify them with employees. Everyone else (auditors included) gets them masked.
 const seesFullIdentifiers = (user) => ADMIN_HR_ROLES.map(normalizeRole).includes(normalizeRole(user && user.role));
 
-module.exports = { verifyToken, authorize, requireOrg, ALLOWED_ROLES, ADMIN_HR_ROLES, READ_ONLY_ROLES, isReadOnlyRole, seesFullIdentifiers };
+module.exports = { verifyToken, clearOrgStatusCache, authorize, requireOrg, ALLOWED_ROLES, ADMIN_HR_ROLES, READ_ONLY_ROLES, isReadOnlyRole, seesFullIdentifiers };

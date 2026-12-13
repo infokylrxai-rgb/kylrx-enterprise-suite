@@ -46,6 +46,7 @@ const privacyRoutes = require("./routes/privacy");
 const identityRoutes = require("./routes/identity");
 const orgSetupRoutes = require("./routes/org-setup");
 const myPoliciesRoutes = require("./routes/my-policies");
+const toursRoutes = require("./routes/tours");
 const attendanceAdminRoutes = require("./routes/attendance-admin");
 const leaveAdminRoutes = require("./routes/leave-admin");
 const managerGoalsRoutes = require("./routes/manager-goals");
@@ -369,6 +370,8 @@ app.use("/api/privacy", privacyRoutes);
 app.use("/api/identity", identityRoutes);
 app.use("/api/org-setup", orgSetupRoutes);
 app.use("/api/my-policies", myPoliciesRoutes);
+// First-time walkthrough: which portal tours the signed-in person has finished
+app.use("/api/tours", toursRoutes);
 app.use("/api/attendance-admin", attendanceAdminRoutes);
 app.use("/api/leave-admin", leaveAdminRoutes);
 app.use("/api/manager-goals", managerGoalsRoutes);
