@@ -12,12 +12,14 @@
  *   POST /api/platform/companies   { companyName, adminName, adminEmail } -> new company + Super Admin
  *   POST /api/platform/companies/:orgId/password-reset   checks and records a reset email for that company's admin
  *   POST /api/platform/companies/:orgId/status   { status: active | disabled | removed } switch a company off or on
+ *   POST /api/platform/companies/:orgId/delete   { confirm: "DELETE <id>" } erase a removed company for good
  */
 const express = require('express');
 const router = express.Router();
 const { verifyToken, clearOrgStatusCache } = require('../middleware/authMiddleware');
 const { admin } = require('../config/firebase');
-const { tenantStorage } = require('../config/tenant');
+const { tenantStorage, RESERVED_ORG_IDS } = require('../config/tenant');
+const { deleteOrganizationData, DeletionError } = require('../services/organization-deletion');
 const { provisionOrganization, generatePassword, orgIdFor, ProvisionError } = require('../services/organization-provisioning');
 const logger = require('../utils/logger');
 
@@ -300,7 +302,70 @@ router.post('/companies/:orgId/status', requirePlatformOwner, async (req, res) =
     }
 });
 
+/**
+ * Permanently delete a removed company: its logins, every record stamped with it, its files and
+ * the company record (services/organization-deletion.js). It cannot be undone, so it needs the
+ * company removed first and { confirm: "DELETE <company ID>" }. The original Kylrx companies and
+ * the owner's own company are refused. The platform audit log keeps the record that it happened.
+ */
+let deletionDeps = () => ({
+    db: platformDb(),
+    auth: ownerAuth(),
+    bucket: (() => { try { return admin.apps.length ? admin.storage().bucket() : null; } catch (_) { return null; } })()
+});
+
+router.post('/companies/:orgId/delete', requirePlatformOwner, async (req, res) => {
+    const orgId = String(req.params.orgId || '');
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(orgId)) {
+        return res.status(400).json({ success: false, error: 'That is not a company ID.' });
+    }
+    if (String((req.body && req.body.confirm) || '') !== `DELETE ${orgId}`) {
+        return res.status(400).json({ success: false, error: `To delete this company for good, type DELETE ${orgId} exactly.` });
+    }
+    if (RESERVED_ORG_IDS.has(orgId)) {
+        return res.status(409).json({ success: false, error: 'This is one of the original Kylrx companies and cannot be deleted.' });
+    }
+    try {
+        const owner = uidOf(req);
+        const found = await outsideTenant(async () => {
+            const db = platformDb();
+            const snap = await db.collection('organizations').doc(orgId).get();
+            if (!snap.exists) return null;
+            const ownerDoc = await db.collection('users').doc(owner).get();
+            return { org: snap.data() || {}, ownerOrg: ownerDoc.exists ? (ownerDoc.data() || {}).orgId : null };
+        });
+        if (!found) return res.status(404).json({ success: false, error: 'No company has that ID.' });
+        if (found.ownerOrg === orgId) {
+            return res.status(409).json({ success: false, error: 'This is your own company. It cannot be deleted from here.' });
+        }
+        if (found.org.platformStatus !== 'removed') {
+            return res.status(409).json({ success: false, error: 'Remove the company first. Only a removed company can be deleted for good.' });
+        }
+        const deps = deletionDeps();
+        if (!deps.auth) return res.status(503).json({ success: false, error: 'Sign-in accounts cannot be reached right now. Nothing was deleted.' });
+
+        const companyName = found.org.displayName || found.org.legalName || orgId;
+        const adminEmail = found.org.creatorEmail || found.org.officialEmail || '';
+        const extraUids = Array.isArray(found.org.platformDisabledUids) ? found.org.platformDisabledUids : [];
+        const result = await outsideTenant(() => deleteOrganizationData(orgId, { ...deps, keep: [owner], extraUids }));
+        clearOrgStatusCache(orgId);
+
+        await outsideTenant(() => platformDb().collection('platform_audit').add({
+            action: 'COMPANY_DELETED', orgId, companyName, adminEmail,
+            loginsDeleted: result.logins, documentsDeleted: result.documents, collections: result.collections,
+            filesDeleted: result.files, by: owner, at: new Date().toISOString()
+        })).catch((e) => logger.error(`[PLATFORM] Audit write failed for deleting ${orgId}: ${e.message}`));
+        logger.info(`[PLATFORM] Company ${orgId} deleted for good by owner ${owner}: ${result.logins} logins, ${result.documents} documents`);
+        res.json({ success: true, orgId, ...result });
+    } catch (err) {
+        if (err instanceof DeletionError) return res.status(err.status).json({ success: false, error: err.message });
+        logger.error(`[PLATFORM] Deleting ${orgId} failed: ${err.message}`);
+        res.status(500).json({ success: false, error: 'The delete stopped part-way. The company is still listed as removed; try again to finish it.' });
+    }
+});
+
 module.exports = router;
+module.exports._setDeletionDepsForTests = (fn) => { deletionDeps = fn; };
 module.exports.isPlatformOwner = isPlatformOwner;
 module.exports.PLATFORM_OWNER_EMAIL = PLATFORM_OWNER_EMAIL;
 /** Tests: use a fake Firebase Authentication and forget the cached owner */

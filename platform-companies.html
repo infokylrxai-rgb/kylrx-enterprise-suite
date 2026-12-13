@@ -114,7 +114,7 @@
       </table>
       <details id="removedBox" class="removed hidden">
         <summary id="removedTitle">Removed companies</summary>
-        <p class="hint">Their people cannot sign in. Nothing was erased: choose <b>Restore company</b> from <b>⋮</b> to turn one back on.</p>
+        <p class="hint">Their people cannot sign in. Nothing was erased yet: from <b>⋮</b>, choose <b>Restore company</b> to turn one back on, or <b>Permanently delete</b> to erase it for good.</p>
         <table>
           <thead><tr><th>Company</th><th>Company ID</th><th>Admin</th><th class="num">People</th><th>Status</th><th><span class="hidden">Actions</span></th></tr></thead>
           <tbody id="removedRows"></tbody>
@@ -212,6 +212,7 @@ function menuItems(c) {
   const items = [];
   if (c.status === 'removed') {
     items.push(['Restore company', '', () => setStatus(c, 'active')]);
+    items.push(['Permanently delete', 'danger', () => deleteForever(c)]);
     return items;
   }
   if (c.adminEmail && c.status !== 'disabled') items.push(['Send password reset email', '', () => sendReset(c)]);
@@ -299,6 +300,24 @@ async function setStatus(c, status) {
     show(out.loginsFailed ? 'warn' : 'ok', c.name + done + ' ' + logins + failed);
   } catch (err) {
     show('bad', c.name + ' was not changed: ' + err.message);
+  }
+  loadCompanies();
+}
+
+// Erase a removed company for good: its logins, records and files. Asks twice, the second time
+// for "DELETE <company ID>" typed exactly, which the server checks again.
+async function deleteForever(c) {
+  if (!confirm('Permanently delete ' + c.name + ' (' + c.orgId + ')?\n\nThis erases its ' + c.people + ' logins, all its people, leave, attendance, payroll and documents, and its files. It cannot be undone and cannot be restored.\n\nDownload anything you need to keep first.')) return;
+  const phrase = 'DELETE ' + c.orgId;
+  const typed = prompt('Last check. Type exactly:\n\n' + phrase);
+  if (typed === null) return;
+  if (typed.trim() !== phrase) return show('bad', 'Nothing was deleted: what you typed did not match ' + phrase + '.');
+  show('warn', 'Deleting ' + c.name + ' for good… keep this page open.');
+  try {
+    const out = await api('/api/platform/companies/' + encodeURIComponent(c.orgId) + '/delete', { method: 'POST', body: JSON.stringify({ confirm: phrase }) });
+    show('ok', c.name + ' is deleted for good: ' + out.logins + (out.logins === 1 ? ' login, ' : ' logins, ') + out.documents + ' records' + (out.files ? ' and its files.' : '.'));
+  } catch (err) {
+    show('bad', c.name + ' was not fully deleted: ' + err.message);
   }
   loadCompanies();
 }
