@@ -1,9 +1,9 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - UNIFIED STATUTORY ORCHESTRATION SCHEMA
+ * ONN HR ENTERPRISE HRMS - UNIFIED STATUTORY ORCHESTRATION SCHEMA
  * ============================================================================
  * Defines typed contracts for the Unified Statutory Orchestration Service
- * connecting ESIC, Gratuity, and NPS to the Kylrx AI HRMS Firebase backend.
+ * connecting ESIC, Gratuity, and NPS to the Onn HR Firebase backend.
  *
  * Staging Collections:
  *  - `/payroll_runs/{payroll_run_id}` (Trigger Document, status: 'FINALIZED')
@@ -13,7 +13,7 @@
  *  - `/statutory_exceptions/{exception_id}`
  *
  * @version 4.0.0
- * @author Kylrx AI Lead Backend Compliance Engineer
+ * @author Onn HR Lead Backend Compliance Engineer
  */
 
 export type StatutoryScheme = 'ESIC' | 'GRATUITY' | 'NPS';

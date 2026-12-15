@@ -2,7 +2,7 @@ const crypto = require('crypto');
 const logger = require('../utils/logger');
 
 /**
- * Manager Goals Engine (Kylrx Enterprise Suite)
+ * Manager Goals Engine (Onn HR Enterprise Suite)
  * 
  * Requirement 1.1 Manager Goal Management:
  * Managers should be able to create and manage their own goals.

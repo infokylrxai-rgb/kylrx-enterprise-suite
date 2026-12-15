@@ -2,7 +2,7 @@ const { db } = require('../config/firebase');
 
 async function seedPayrollBackend() {
     console.log("==================================================");
-    console.log("🔥 SEEDING KYLRX AI PAYROLL DISBURSEMENT FIREBASE");
+    console.log("🔥 SEEDING ONN HR PAYROLL DISBURSEMENT FIREBASE");
     console.log("==================================================");
 
     try {

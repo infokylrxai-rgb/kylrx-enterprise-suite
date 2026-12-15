@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - RUNTIME WORKFLOW ORCHESTRATION ENGINE
+ * ONN HR ENTERPRISE HRMS - RUNTIME WORKFLOW ORCHESTRATION ENGINE
  * ============================================================================
  * 
  * Dynamic multi-step routing, approver entity resolution, anti-cycle self-approval

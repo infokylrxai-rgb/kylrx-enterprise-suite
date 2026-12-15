@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - LABOUR WELFARE FUND (LWF) UI CONTROLLER
+ * ONN HR ENTERPRISE HRMS - LABOUR WELFARE FUND (LWF) UI CONTROLLER
  * ============================================================================
  * 
  * Renders the "Labour Welfare Fund (LWF)" status card inside the Employee Profile drawer

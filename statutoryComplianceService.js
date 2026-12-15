@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - STATUTORY COMPLIANCE SERVICE ENGINE
+ * ONN HR ENTERPRISE HRMS - STATUTORY COMPLIANCE SERVICE ENGINE
  * ============================================================================
  * 
  * Manages Statutory Policy Ledger, Firestore Ingestion, Dynamic Payroll Deductions,

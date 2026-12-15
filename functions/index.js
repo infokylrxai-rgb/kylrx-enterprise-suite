@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - FIREBASE CLOUD FUNCTIONS
+ * ONN HR ENTERPRISE HRMS - FIREBASE CLOUD FUNCTIONS
  * ============================================================================
  * 
  * Architectural Deliverables:

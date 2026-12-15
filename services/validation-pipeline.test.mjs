@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI HRMS - PRE-DISBURSEMENT VALIDATION PIPELINE INTEGRATION TESTS
+ * ONN HR - PRE-DISBURSEMENT VALIDATION PIPELINE INTEGRATION TESTS
  * ============================================================================
  */
 
@@ -13,7 +13,7 @@ import {
 
 async function runValidationTestSuite() {
   console.log('\n===============================================================');
-  console.log('🧪 RUNNING KYLRX AI PRE-DISBURSEMENT VALIDATION PIPELINE TESTS');
+  console.log('🧪 RUNNING ONN HR PRE-DISBURSEMENT VALIDATION PIPELINE TESTS');
   console.log('===============================================================\n');
 
   const pipeline = new PreDisbursementValidationPipeline();

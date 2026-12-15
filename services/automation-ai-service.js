@@ -147,7 +147,7 @@ async function generateWorkflow(prompt) {
     const out = await callOpenAI([
         {
             role: 'system',
-            content: `You design HR automation workflows for the Kylrx HRMS Automation Builder.
+            content: `You design HR automation workflows for the Onn HR Automation Builder.
 Return JSON: { "name": string, "description": string, "module": string, "explanation": string, "steps": [step, ...] }.
 ${STEP_SHAPE}
 Rules: the first step is exactly one trigger; the last step is an end step; use only trigger and action names from this catalog; keep it to the steps the user described (typically 4-12).
@@ -189,7 +189,7 @@ async function suggestNextStep(workflow) {
     const out = await callOpenAI([
         {
             role: 'system',
-            content: `You help build HR automation workflows in the Kylrx Automation Builder.
+            content: `You help build HR automation workflows in the Onn HR Automation Builder.
 Given the current steps, propose the single most useful next step to insert before the final end step.
 Return JSON: { "step": step, "reason": one sentence explaining why }.
 ${STEP_SHAPE}

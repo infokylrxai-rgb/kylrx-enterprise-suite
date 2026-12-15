@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - DETERMINISTIC VALIDATION PIPELINE SERVICE
+ * ONN HR ENTERPRISE HRMS - DETERMINISTIC VALIDATION PIPELINE SERVICE
  * ============================================================================
  * Standardized Canonical Error Catalog and 9-Step Sequential Validation Pipeline:
  *
@@ -25,7 +25,7 @@
  *  Step 9: Transition batch state to VALIDATED if and only if zero blocking issues exist.
  *
  * @version 2.0.0
- * @author Kylrx AI Principal Backend Engineering Team
+ * @author Onn HR Principal Backend Engineering Team
  */
 
 import crypto from 'node:crypto';

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - EXTERNAL BANK RECONCILIATION PROCESSING ENGINE
+ * ONN HR ENTERPRISE HRMS - EXTERNAL BANK RECONCILIATION PROCESSING ENGINE
  * ============================================================================
  * Module: Bank Settlement Ingestion (CSV / JSON / TXT / XML), 3-Point
  *         Reconciliation Guards, UTR Duplicate Prevention, and Batch State Resolution.
@@ -19,7 +19,7 @@
  *  4. Generates discrete remediation tasks for uncredited employees.
  *
  * @version 1.0.0
- * @author Kylrx AI Senior Backend Systems Team
+ * @author Onn HR Senior Backend Systems Team
  */
 
 import crypto from 'node:crypto';

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - PAYROLL CALCULATION ENGINE
+ * ONN HR ENTERPRISE HRMS - PAYROLL CALCULATION ENGINE
  * ============================================================================
  * 
  * Centralized dynamic payroll computation pipeline matching PRD Section 4:

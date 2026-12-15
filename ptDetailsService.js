@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - PROFESSIONAL TAX (PT) STATUTORY SERVICE MODULE
+ * ONN HR ENTERPRISE HRMS - PROFESSIONAL TAX (PT) STATUTORY SERVICE MODULE
  * ============================================================================
  * 
  * Manages Cloud Firestore CRUD, dynamic multi-state PT slab resolution,

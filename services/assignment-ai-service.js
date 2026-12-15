@@ -86,7 +86,7 @@ async function answerScenario({ question, current, options }) {
         const out = await openai.chatJson([
             {
                 role: 'system',
-                content: `You map HR "what if" questions to employee assignment attributes for the Kylrx Assignment Hub.
+                content: `You map HR "what if" questions to employee assignment attributes for the Onn HR Assignment Hub.
 Return JSON: { "prospective": { ${DIMENSIONS.map(d => `"${d}": string`).join(', ')} } }.
 Start from the current attributes and change only what the question asks for. Every value MUST be one of the allowed values for that dimension.
 Allowed values: ${JSON.stringify(allowed)}`

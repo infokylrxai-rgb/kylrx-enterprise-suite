@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - AUTHORIZATION & VERIFICATION SERVICE
+ * ONN HR ENTERPRISE HRMS - AUTHORIZATION & VERIFICATION SERVICE
  * ============================================================================
  * Module: Role Boundary Enforcement, 4-Eyes Maker-Checker Security, and
  *         Pre-Approval Verification Gates.
@@ -17,7 +17,7 @@
  *     - Rejects approval if the upstream PayrollRun is not completely closed and frozen.
  *
  * @version 1.0.0
- * @author Kylrx AI Senior Backend Systems Team
+ * @author Onn HR Senior Backend Systems Team
  */
 
 export const UserRole = Object.freeze({

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - ORGANIZATION ONBOARDING & SETUP CONTROLLER
+ * ONN HR ENTERPRISE HRMS - ORGANIZATION ONBOARDING & SETUP CONTROLLER
  * ============================================================================
  * 
  * Handles Organization Setup matching PRD requirements and exact 21 columns

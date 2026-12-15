@@ -1,10 +1,10 @@
 -- ============================================================================
--- KYLRX AI ENTERPRISE HRMS - DATABASE MIGRATION 001
+-- ONN HR ENTERPRISE HRMS - DATABASE MIGRATION 001
 -- Employee PF Profile Subsystem Schema & Staging Rejections
 -- ============================================================================
 -- Version: 6.1.0
 -- Dialect: PostgreSQL / ANSI SQL Standard
--- Engine: Kylrx Statutory Compliance Subsystem
+-- Engine: Onn HR Statutory Compliance Subsystem
 -- ============================================================================
 
 -- 1. Create table: employee_pf_profiles

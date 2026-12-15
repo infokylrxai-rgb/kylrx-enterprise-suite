@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - ECR GENERATION & SUBMISSION LIFECYCLE TEST SUITE
+ * ONN HR ENTERPRISE HRMS - ECR GENERATION & SUBMISSION LIFECYCLE TEST SUITE
  * ============================================================================
  * Validates:
  * 1. Deterministic File Generation:
@@ -22,7 +22,7 @@
  * 5. REST API Endpoints Integration
  *
  * @version 6.2.0
- * @author Kylrx AI Principal Backend Architect
+ * @author Onn HR Principal Backend Architect
  */
 
 import { describe, it, before, after, beforeEach } from 'node:test';

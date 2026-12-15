@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI HRMS - BANK DISBURSEMENT FILE GENERATION ENGINE INTEGRATION TESTS
+ * ONN HR - BANK DISBURSEMENT FILE GENERATION ENGINE INTEGRATION TESTS
  * ============================================================================
  */
 
@@ -14,12 +14,12 @@ import {
 
 async function runBankEngineTestSuite() {
   console.log('\n===============================================================');
-  console.log('🧪 RUNNING KYLRX AI BANK DISBURSEMENT FILE GENERATION TESTS');
+  console.log('🧪 RUNNING ONN HR BANK DISBURSEMENT FILE GENERATION TESTS');
   console.log('===============================================================\n');
 
   const engine = new BankDisbursementFileEngine({
     debitAccountNumber: '50200088997766',
-    companyName: 'KYLRX AI ENTERPRISE PRIVATE LIMITED',
+    companyName: 'ONN HR ENTERPRISE PRIVATE LIMITED',
   });
 
   let passedTests = 0;

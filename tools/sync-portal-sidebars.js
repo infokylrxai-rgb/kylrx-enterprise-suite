@@ -102,8 +102,8 @@ for (const f of fs.readdirSync(root).filter(n => /^(employee|manager)-.*\.html$/
   out += ind.slice(4);
   let next = html.slice(0, openEnd) + out + html.slice(close);
   if (!next.includes('kylrx-sidebar.css')) next = next.replace(/(\s*)(<link[^>]*href="kylrx-theme\.css[^"]*"[^>]*>)/, '$1<link rel="stylesheet" href="kylrx-sidebar.css">$1$2');
-  // every portal shows the same "Kylrx" title next to the logo
-  next = next.replace(/(<a [^>]*class="logo"[^>]*>\s*<img [^>]*>)(\s*)(<\/a>)/, '$1$2    <span class="logo-text">Kylrx</span>$2$3');
+  // every portal shows the same "Onn HR" title next to the logo
+  next = next.replace(/(<a [^>]*class="logo"[^>]*>\s*<img [^>]*>)(\s*)(<\/a>)/, '$1$2    <span class="logo-text">Onn HR</span>$2$3');
   report.push(f + ' links=' + placed.length + (unknown.length ? ' UNKNOWN=' + unknown.join(',') : '') + ' tail=' + tail.length);
   if (!dry) fs.writeFileSync(file, next);
 }

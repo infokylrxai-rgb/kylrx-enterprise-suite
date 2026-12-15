@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - PAYROLL CONTROLLER
+ * ONN HR ENTERPRISE HRMS - PAYROLL CONTROLLER
  * ============================================================================
  * Strict Separation of Concerns (PRD Section 4):
  * Separates Document Operations (/api/payroll/documents/*)

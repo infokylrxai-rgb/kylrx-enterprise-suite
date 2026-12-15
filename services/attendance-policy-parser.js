@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - ATTENDANCE RULES & POLICIES PARSER & VALIDATOR
+ * ONN HR ENTERPRISE HRMS - ATTENDANCE RULES & POLICIES PARSER & VALIDATOR
  * ============================================================================
  * 
  * Ingests, validates, and normalizes Attendance Policy rules from the

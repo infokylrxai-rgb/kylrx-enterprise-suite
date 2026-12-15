@@ -18,7 +18,7 @@ router.use(requireOrg);
  * Enterprise Alert Builder Route Handler
  * 
  * Alert Builder is the streamlined threshold monitoring and notification configuration interface
- * powered directly by Kylrx's Common Automation Engine (services/automation-engine.js).
+ * powered directly by Onn HR's Common Automation Engine (services/automation-engine.js).
  * 
  * Core Prompt Specifications:
  * 1. Attendance: 3 consecutive absences → Manager + HR
@@ -269,7 +269,7 @@ syncAlertRulesWithFirestore().catch(() => {});
  * Each organization's rules live in Firestore 'alert_rules' with its orgId. Standard rules
  * an organization has not saved yet are listed as templates (isTemplate: true); toggling or
  * editing one saves the organization's own copy. Document ids are namespaced per
- * organization (the original Kylrx AI organization keeps the plain rule id).
+ * organization (the original Onn HR organization keeps the plain rule id).
  */
 
 function orgOf(req) {
@@ -719,7 +719,7 @@ router.post('/test-fire', authorize(ADMIN_HR_ROLES), async (req, res) => {
             recipientsNotified: conditionMet ? rule.recipients.map(r => r.role) : [],
             escalationTriggered: conditionMet && rule.escalation ? rule.escalation.escalateTo : null,
             executionAuditTrail: generatedAuditLogs,
-            engineStatus: 'Processed by Kylrx Unified Automation Engine',
+            engineStatus: 'Processed by Onn HR Unified Automation Engine',
             breachSaved,
             breachError
         });

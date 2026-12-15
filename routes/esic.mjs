@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - ESIC AUTOMATION REST API ROUTES
+ * ONN HR ENTERPRISE HRMS - ESIC AUTOMATION REST API ROUTES
  * ============================================================================
  * Implements Column 1 of the Visual Compliance Blueprint:
  *
@@ -27,7 +27,7 @@
  *    - GET  /export/:batch_id: Download official ESIC_CONTRIBUTION_MONTH_YEAR.txt / .xls
  *
  * @version 4.0.0
- * @author Kylrx AI Lead Backend Compliance Engineer
+ * @author Onn HR Lead Backend Compliance Engineer
  */
 
 import { Router } from 'express';

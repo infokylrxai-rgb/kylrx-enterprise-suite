@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - CRITERIA 8, 9 & 10 TEST SUITE
+ * ONN HR ENTERPRISE HRMS - CRITERIA 8, 9 & 10 TEST SUITE
  * ============================================================================
  * Modular Statutory Calculation and File Preparation Workflows:
  *  - Criterion 8: ESIC Multi-Stage Pipeline (6 sequential stages & CSV/Excel export)
@@ -319,7 +319,7 @@ test('⚖️ CRITERIA 8, 9 & 10: MODULAR STATUTORY WORKFLOWS TEST SUITE', async 
         period: 'September 2026',
         corporate_registration_number: 'CHO99887',
         pao_or_pop_sp_code: 'POP12345',
-        entity_name: 'KYLRX ENTERPRISE SUITE',
+        entity_name: 'ONN HR ENTERPRISE SUITE',
       });
 
       assert.equal(result.all_data_checks_passed, true);

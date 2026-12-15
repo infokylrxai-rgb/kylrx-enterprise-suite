@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - NPS SUBMISSION & ACKNOWLEDGEMENT TRACKING ENGINE
+ * ONN HR ENTERPRISE HRMS - NPS SUBMISSION & ACKNOWLEDGEMENT TRACKING ENGINE
  * ============================================================================
  * Features:
  *  1. State Machine:
@@ -18,7 +18,7 @@
  *     - Dispatches actionable HR compliance tasks and preserves immutable prior audit logs
  *
  * @version 3.5.0
- * @author Kylrx AI Principal Systems Architect & Lead Backend Engineer
+ * @author Onn HR Principal Systems Architect & Lead Backend Engineer
  */
 
 import crypto from 'node:crypto';

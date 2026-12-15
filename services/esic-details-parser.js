@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - ESIC STATUTORY MASTER PARSER & VALIDATOR
+ * ONN HR ENTERPRISE HRMS - ESIC STATUTORY MASTER PARSER & VALIDATOR
  * (Services Directory Proxy / Mirror)
  * ============================================================================
  */

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - AUTOMATED BANK RECONCILIATION SERVICE
+ * ONN HR ENTERPRISE HRMS - AUTOMATED BANK RECONCILIATION SERVICE
  * ============================================================================
  * Module: Bank Settlement Response Ingestion (CSV / XML / TXT), Transactional
  *         Matching, UTR Binding, Reprocessing Queue Dispatch, and State Terminalization.
@@ -11,7 +11,7 @@
  *  3. Tab/Pipe/Caret Delimited TXT
  *
  * @version 2.4.0
- * @author Kylrx AI Lead Backend Architecture Team
+ * @author Onn HR Lead Backend Architecture Team
  */
 
 export const TransactionStatus = Object.freeze({

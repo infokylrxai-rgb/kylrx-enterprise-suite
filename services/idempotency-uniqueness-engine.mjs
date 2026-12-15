@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - IDEMPOTENCY & UNIQUENESS ENFORCEMENT ENGINE
+ * ONN HR ENTERPRISE HRMS - IDEMPOTENCY & UNIQUENESS ENFORCEMENT ENGINE
  * ============================================================================
  * Module: Deterministic Key Generation, Double-Disbursement Prevention,
  *         API-Level Pre-Execution Middleware, 409 Conflict Guardrails,
@@ -17,7 +17,7 @@
  *     - Verifies administrator cryptographic signatures before creating a new, auditable instruction record.
  *
  * @version 2.0.0
- * @author Kylrx AI Principal Backend Engineering Team
+ * @author Onn HR Principal Backend Engineering Team
  */
 
 import crypto from 'node:crypto';

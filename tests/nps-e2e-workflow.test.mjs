@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - CORPORATE NPS END-TO-END WORKFLOW TEST
+ * ONN HR ENTERPRISE HRMS - CORPORATE NPS END-TO-END WORKFLOW TEST
  * ============================================================================
  * Validates Column 3 of the Visual Compliance Blueprint across the full HTTP & Event API:
  *  1. Profile Master:
@@ -32,7 +32,7 @@
  *       Exact 5 columns: PRAN#Employee Name#Employee Amt#Employer Amt#Total Amount
  *
  * @version 4.0.0
- * @author Kylrx AI Lead Backend Compliance Engineer
+ * @author Onn HR Lead Backend Compliance Engineer
  */
 
 import { describe, it, before, after } from 'node:test';

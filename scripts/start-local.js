@@ -1,5 +1,5 @@
 /**
- * Runs Kylrx against a LOCAL TEST DATABASE (Firestore emulator) instead of live Firestore.
+ * Runs Onn HR against a LOCAL TEST DATABASE (Firestore emulator) instead of live Firestore.
  *
  *   npm run start:local            first run copies live data into the local database
  *   npm run start:local -- --fresh discard local changes and copy live data again

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - PROFESSIONAL TAX STATUTORY SERVICE MODULE
+ * ONN HR ENTERPRISE HRMS - PROFESSIONAL TAX STATUTORY SERVICE MODULE
  * (Services Directory Proxy / Mirror)
  * ============================================================================
  */

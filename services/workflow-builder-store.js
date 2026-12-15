@@ -67,7 +67,7 @@ async function loadContext(orgId) {
 
     if (workflowDocs.length || orgId !== LEGACY_ORG_ID) {
         // Stored workflows replace the built-in samples. Other organizations start empty;
-        // the samples remain only for the original (Kylrx AI) organization until it saves.
+        // the samples remain only for the original (Onn HR) organization until it saves.
         service.workflows.clear();
         service.executionLogs.clear();
         service.auditTrail = [];

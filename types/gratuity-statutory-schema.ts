@@ -1,12 +1,12 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - GRATUITY STATUTORY POLICY & PROFILE SCHEMA
+ * ONN HR ENTERPRISE HRMS - GRATUITY STATUTORY POLICY & PROFILE SCHEMA
  * ============================================================================
  * Versioned, policy-driven Gratuity Configuration and Employee Master Models.
  * Eliminates all hardcoded statutory limits, multipliers, and formulas.
  *
  * @version 3.1.0
- * @author Kylrx AI Lead Systems Architect
+ * @author Onn HR Lead Systems Architect
  */
 
 export type GratuityServiceRoundingRule =

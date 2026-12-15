@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PRE-DISBURSEMENT VALIDATION PIPELINE
+ * ONN HR ENTERPRISE HRMS - PRE-DISBURSEMENT VALIDATION PIPELINE
  * ============================================================================
  * Module: Pre-Disbursement Automated Regulatory & Integrity Validation Gate
  *
@@ -17,7 +17,7 @@
  *  7. Automated HR Task & Incident Alert Dispatcher Payload
  *
  * @version 2.4.0
- * @author Kylrx AI Lead Backend Architecture Team
+ * @author Onn HR Lead Backend Architecture Team
  */
 
 export const IssueSeverity = Object.freeze({

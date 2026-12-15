@@ -4,7 +4,7 @@ const automationEngine = require('./automation-engine');
 const aiWorkflowCreator = require('./ai-workflow-creator-service');
 
 /**
- * WorkflowBuilderService (Kylrx Enterprise Suite — Features 12, 13 & 14)
+ * WorkflowBuilderService (Onn HR Enterprise Suite — Features 12, 13 & 14)
  *
  * Core Workflow Engine supporting:
  * - 11 Visual No-Code Node Types
@@ -417,7 +417,7 @@ class WorkflowBuilderService {
     createWorkflowFromPrompt(prompt, options = {}) {
         const generated = aiWorkflowCreator.generateWorkflowFromPrompt(prompt, options);
         const saved = this.saveWorkflow(generated.workflow, null, {
-            actor: options.actor || 'Kylrx AI Automation Assistant',
+            actor: options.actor || 'Onn HR Automation Assistant',
             changeSummary: `AI generated workflow from prompt: "${prompt.substring(0, 60)}..."`
         });
         return {
@@ -1085,7 +1085,7 @@ class WorkflowBuilderService {
                     { id: 'n2', type: 'condition', label: 'Is Engineering?', x: 320, y: 160, config: { field: 'department', operator: '==', value: 'Engineering' } },
                     { id: 'n3', type: 'document', label: 'Generate Offer Letter', x: 560, y: 100, config: { templateKey: 'offer_letter' } },
                     { id: 'n4', type: 'approval', label: 'HR Director Sign-off', x: 800, y: 100, config: { assigneeRole: 'super_admin', dueHours: 24, onReject: 'terminate' } },
-                    { id: 'n5', type: 'notification', label: 'Send Welcome Packet', x: 1040, y: 100, config: { recipient: 'employee', channel: 'email', template: 'Welcome to Kylrx! Your offer letter is attached.' } },
+                    { id: 'n5', type: 'notification', label: 'Send Welcome Packet', x: 1040, y: 100, config: { recipient: 'employee', channel: 'email', template: 'Welcome to Onn HR! Your offer letter is attached.' } },
                     { id: 'n6', type: 'end', label: 'Onboarding Ready', x: 1280, y: 160, config: { outcomeStatus: 'COMPLETED' } }
                 ],
                 connections: [

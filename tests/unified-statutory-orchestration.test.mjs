@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - UNIFIED STATUTORY ORCHESTRATION TEST SUITE
+ * ONN HR ENTERPRISE HRMS - UNIFIED STATUTORY ORCHESTRATION TEST SUITE
  * ============================================================================
  * Validates the Unified Statutory Orchestration Service connecting ESIC,
  * Gratuity, and NPS to the Firebase Firestore backend:
@@ -30,7 +30,7 @@
  * 5. Full REST API & EventBus Integration
  *
  * @version 4.0.0
- * @author Kylrx AI Lead Compliance Architect
+ * @author Onn HR Lead Compliance Architect
  */
 
 import { describe, it, before, after, beforeEach } from 'node:test';

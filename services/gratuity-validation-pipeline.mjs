@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - GRATUITY VALIDATION PIPELINE & EXCEPTION INTERCEPTOR
+ * ONN HR ENTERPRISE HRMS - GRATUITY VALIDATION PIPELINE & EXCEPTION INTERCEPTOR
  * ============================================================================
  * Features:
  *  1. Pre-Flight Validation:
@@ -14,7 +14,7 @@
  *  5. Disbursement workflow blocking guardrail
  *
  * @version 3.3.0
- * @author Kylrx AI Lead Systems Architect & Principal Backend Engineer
+ * @author Onn HR Lead Systems Architect & Principal Backend Engineer
  */
 
 import crypto from 'node:crypto';

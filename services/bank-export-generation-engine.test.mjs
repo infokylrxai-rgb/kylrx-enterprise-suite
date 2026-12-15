@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - CRITERIA 5 & 6 BANK EXPORT TEST SUITE
+ * ONN HR ENTERPRISE HRMS - CRITERIA 5 & 6 BANK EXPORT TEST SUITE
  * ============================================================================
  * Tests verifying:
  *   Criteria 5: Metadata & SHA-256 Checksumming (BankFile document persistence:
@@ -33,7 +33,7 @@ import {
   createDisbursementApiRouter,
 } from './payroll-disbursement-api.mjs';
 
-test('🏦 KYLRX AI CRITERIA 5 & 6: BANK EXPORT GENERATION & IDEMPOTENCY SUITE', async (t) => {
+test('🏦 ONN HR CRITERIA 5 & 6: BANK EXPORT GENERATION & IDEMPOTENCY SUITE', async (t) => {
 
   t.beforeEach(() => {
     resetDisbursementMicroserviceStores();

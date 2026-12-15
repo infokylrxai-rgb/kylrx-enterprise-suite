@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - CRITERION 7 TEST SUITE
+ * ONN HR ENTERPRISE HRMS - CRITERION 7 TEST SUITE
  * ============================================================================
  * Bank Response Ingestion and Transaction Reconciliation Service:
  *  - 1:1 Matching Engine (CSV, XML, TXT feeds & fan-in collision detection)

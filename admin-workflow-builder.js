@@ -65,7 +65,7 @@ const DEFAULT_WORKFLOWS = [
                 { id: "n2", type: "condition", label: "Is Engineering?", x: 320, y: 160, position: { x: 320, y: 160 }, config: { field: "department", operator: "==", value: "Engineering", label: "Is Engineering?", outcomeStatus: "COMPLETED" } },
                 { id: "n3", type: "document", label: "Generate Offer Letter", x: 560, y: 100, position: { x: 560, y: 100 }, config: { templateKey: "offer_letter", label: "Generate Offer Letter", outcomeStatus: "COMPLETED" } },
                 { id: "n4", type: "approval", label: "HR Director Sign-off", x: 800, y: 100, position: { x: 800, y: 100 }, config: { assigneeRole: "super_admin", dueHours: 24, onReject: "terminate", label: "HR Director Sign-off", outcomeStatus: "COMPLETED" } },
-                { id: "n5", type: "notification", label: "Send Welcome Packet", x: 1040, y: 100, position: { x: 1040, y: 100 }, config: { recipient: "employee", channel: "email", template: "Welcome to Kylrx! Your offer letter is attached.", label: "Send Welcome Packet", outcomeStatus: "COMPLETED" } },
+                { id: "n5", type: "notification", label: "Send Welcome Packet", x: 1040, y: 100, position: { x: 1040, y: 100 }, config: { recipient: "employee", channel: "email", template: "Welcome to Onn HR! Your offer letter is attached.", label: "Send Welcome Packet", outcomeStatus: "COMPLETED" } },
                 { id: "n6", type: "end", label: "Onboarding Ready", x: 1280, y: 160, position: { x: 1280, y: 160 }, config: { outcomeStatus: "COMPLETED", label: "Onboarding Ready" } }
             ],
             connections: [

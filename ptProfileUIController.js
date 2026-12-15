@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - PROFESSIONAL TAX (PT) UI CONTROLLER
+ * ONN HR ENTERPRISE HRMS - PROFESSIONAL TAX (PT) UI CONTROLLER
  * ============================================================================
  * 
  * Renders the "Professional Tax Profile" status card inside the Employee Profile drawer

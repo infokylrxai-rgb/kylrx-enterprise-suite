@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - GRATUITY POLICY RESOLVER & STATUTORY ENGINE
+ * ONN HR ENTERPRISE HRMS - GRATUITY POLICY RESOLVER & STATUTORY ENGINE
  * ============================================================================
  * Features:
  *  1. Versioned Effective-Dated Gratuity Policy Registry (Payment of Gratuity Act)
@@ -10,7 +10,7 @@
  *  5. Complete Gratuity Settlement & Nominee Allocation Engine
  *
  * @version 3.2.0
- * @author Kylrx AI Lead Systems Architect
+ * @author Onn HR Lead Systems Architect
  */
 
 /**

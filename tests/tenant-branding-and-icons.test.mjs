@@ -1,9 +1,9 @@
 /**
  * Two things a customer's employees see.
  *
- * 1. Whose name is on a payout notice. Kylrx is the software; the employer is the
- *    customer. Bank-transfer notices were signed "Kylrx AI Team" and sent from the
- *    "Kylrx AI finance gateway", so an employee of another company received a message
+ * 1. Whose name is on a payout notice. Onn HR is the software; the employer is the
+ *    customer. Bank-transfer notices were signed "Onn HR Team" and sent from the
+ *    "Onn HR finance gateway", so an employee of another company received a message
  *    about their salary from a vendor they have never heard of - which reads as a
  *    phishing attempt.
  *
@@ -26,7 +26,7 @@ describe('messages to employees carry the employer\'s name', () => {
 
   it('no payout message is signed by the vendor', () => {
     const body = transfer.replace(/\/\*[\s\S]*?\*\//g, '');     // the comment explains the history
-    for (const phrase of ['Kylrx AI Team', 'Kylrx AI finance gateway', 'Kylrx AI - Payout']) {
+    for (const phrase of ['Onn HR Team', 'Onn HR finance gateway', 'Onn HR - Payout']) {
       assert.ok(!body.includes(phrase), 'still signed by the vendor: ' + phrase);
     }
   });

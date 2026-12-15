@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - STATUTORY PF & EPFO ECR AUTOMATION ENGINE
+ * ONN HR ENTERPRISE HRMS - STATUTORY PF & EPFO ECR AUTOMATION ENGINE
  * ============================================================================
  * Satisfies Section 4 of the Visual Compliance Blueprint:
  *
@@ -32,7 +32,7 @@
  *      UAN#~#MEMBER_NAME#~#GROSS#~#EPF_WAGES#~#EPS_WAGES#~#EDLI_WAGES#~#EE_SHARE#~#EPS_SHARE#~#ER_EPF_SHARE#~#NCP_DAYS#~#ADV_REFUND
  *
  * @version 4.0.0
- * @author Kylrx AI Lead Compliance Architect
+ * @author Onn HR Lead Compliance Architect
  */
 
 import crypto from 'node:crypto';

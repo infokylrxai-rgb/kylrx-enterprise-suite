@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - NPS SUBMISSION TRACKING ENGINE TEST SUITE
+ * ONN HR ENTERPRISE HRMS - NPS SUBMISSION TRACKING ENGINE TEST SUITE
  * ============================================================================
  * Tests for:
  *  1. State Machine: FILE_GENERATED -> SUBMITTED -> ACK_RECEIVED -> COMPLETED
@@ -29,7 +29,7 @@ import {
   inMemoryNpsTransitionLogs,
 } from './nps-submission-tracking-engine.mjs';
 
-test('⚡ KYLRX AI NPS SUBMISSION & ACKNOWLEDGEMENT TRACKING ENGINE TEST SUITE', async (t) => {
+test('⚡ ONN HR NPS SUBMISSION & ACKNOWLEDGEMENT TRACKING ENGINE TEST SUITE', async (t) => {
 
   t.beforeEach(() => {
     resetNpsSubmissionStores();

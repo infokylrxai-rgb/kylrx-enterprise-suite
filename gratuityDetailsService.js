@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - GRATUITY STATUTORY SERVICE & SETTLEMENT ENGINE
+ * ONN HR ENTERPRISE HRMS - GRATUITY STATUTORY SERVICE & SETTLEMENT ENGINE
  * ============================================================================
  * 
  * Manages Payment of Gratuity Act, 1972 statutory computations, tenure rounding,
@@ -468,7 +468,7 @@
     </div>
 
     <div class="seal-box">
-      Verification &amp; Statutory Discharge Acknowledgment • Generated via Kylrx.ai Enterprise HRMS Compliance Gateway
+      Verification &amp; Statutory Discharge Acknowledgment • Generated via Onn HR Enterprise HRMS Compliance Gateway
     </div>
   </div>
 </body>

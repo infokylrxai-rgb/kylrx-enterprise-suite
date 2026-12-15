@@ -8,9 +8,9 @@ const elements = [
     ['condition', 'When should it continue?'],
     ['branch', 'What if different cases exist?'],
     ['approval', 'Who must approve?'],
-    ['wait', 'How long should Kylrx wait?'],
+    ['wait', 'How long should Onn HR wait?'],
     ['escalation', 'What happens if nobody acts?'],
-    ['action', 'What should Kylrx do?'],
+    ['action', 'What should Onn HR do?'],
     ['notification', 'Who should be informed?'],
     ['end', 'When is it complete?']
 ];

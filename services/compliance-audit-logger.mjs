@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS — CENTRALIZED COMPLIANCE AUDIT LOGGER
+ * ONN HR ENTERPRISE HRMS — CENTRALIZED COMPLIANCE AUDIT LOGGER
  * Criterion 11: Centralized Compliance Audit Logger & Immutable Event Stream
  * ============================================================================
  *

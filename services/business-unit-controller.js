@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - BUSINESS UNIT CRUD CONTROLLER & RULES ENGINE
+ * ONN HR ENTERPRISE HRMS - BUSINESS UNIT CRUD CONTROLLER & RULES ENGINE
  * ============================================================================
  * 
  * Cloud Firestore Data Architecture:

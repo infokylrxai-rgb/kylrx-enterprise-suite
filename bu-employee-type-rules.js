@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - BUSINESS UNIT SCHEMA & RULES ENGINE (PRD §1 & §10)
+ * ONN HR ENTERPRISE HRMS - BUSINESS UNIT SCHEMA & RULES ENGINE (PRD §1 & §10)
  * ============================================================================
  * 
  * Exact Schema & Field Mapping (Strict 4 Attributes):

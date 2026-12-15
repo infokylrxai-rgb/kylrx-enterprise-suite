@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - NSDL / CRA SUBSCRIBER CONTRIBUTION FILE (SCF) SERVICE
+ * ONN HR ENTERPRISE HRMS - NSDL / CRA SUBSCRIBER CONTRIBUTION FILE (SCF) SERVICE
  * ============================================================================
  * Features:
  *  1. Structural Record Mapping (Caret ^ delimiter):
@@ -15,7 +15,7 @@
  *     - Emits downloadable file asset with MIME metadata and payload
  *
  * @version 3.4.0
- * @author Kylrx AI Principal Systems Architect & Lead Statutory Compliance Engineer
+ * @author Onn HR Principal Systems Architect & Lead Statutory Compliance Engineer
  */
 
 import crypto from 'node:crypto';
@@ -118,7 +118,7 @@ export function sanitizeNsdlField(val) {
  * @param {Object} params
  * @param {string} [params.corporateRegistrationNumber='CHO12345'] - Corporate Registration Number (CHO / CVO)
  * @param {string} [params.paoOrPopSpCode='POP00987'] - PAO / POP-SP entity code
- * @param {string} [params.entityName='KYLRX ENTERPRISE AI HRMS'] - Registered corporate entity name
+ * @param {string} [params.entityName='ONN HR ENTERPRISE AI HRMS'] - Registered corporate entity name
  * @param {string} [params.period='September 2026'] - Payroll period description
  * @param {string} [params.monthYear] - MMYYYY string override
  * @param {string} [params.sourceRunId='RUN_PAYROLL_DEFAULT'] - Associated finalized payroll run ID
@@ -130,7 +130,7 @@ export function sanitizeNsdlField(val) {
 export function generateNsdlCraScfFile({
   corporateRegistrationNumber = 'CHO12345',
   paoOrPopSpCode = 'POP00987',
-  entityName = 'KYLRX ENTERPRISE AI HRMS',
+  entityName = 'ONN HR ENTERPRISE AI HRMS',
   period = 'September 2026',
   monthYear,
   sourceRunId = 'RUN_PAYROLL_DEFAULT',

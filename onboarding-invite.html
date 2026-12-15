@@ -5,9 +5,9 @@
     <script src="config.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Secure onboarding portal for new team members at Kylrx AI Enterprise. Start your activation process and complete profile verification.">
+    <meta name="description" content="Secure onboarding portal for new team members at Onn HR Enterprise. Start your activation process and complete profile verification.">
     <meta name="robots" content="noindex, nofollow">
-    <title>Welcome to Kylrx AI | Employee Onboarding</title>
+    <title>Welcome to Onn HR | Employee Onboarding</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="lucide.min.js" crossorigin="anonymous"></script>
     <style>
@@ -157,7 +157,7 @@
             background: var(--primary-dark);
         }
 
-        /* ── Kylrx AI Toast Notification ── */
+        /* ── Onn HR Toast Notification ── */
         #kylrx-toast {
             position: fixed;
             top: 24px;
@@ -288,6 +288,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="kylrx-theme.css">
+  <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
 
@@ -296,7 +297,7 @@
             <i data-lucide="shield-check" style="color: white; width: 40px; height: 40px;"></i>
         </div>
         <h1>Welcome to the Team</h1>
-        <p>Your digital identity at Kylrx AI has been provisioned. Please complete your secure onboarding to activate your enterprise accounts.</p>
+        <p>Your digital identity at Onn HR has been provisioned. Please complete your secure onboarding to activate your enterprise accounts.</p>
 
         <div class="feature-grid">
             <div class="feature-item"><i data-lucide="file-text"></i> NDA & Policies</div>
@@ -352,7 +353,7 @@
 
                 showKylrxToast({
                     title: "Activation Successful!",
-                    message: "Welcome to Kylrx AI. Launching your onboarding wizard…"
+                    message: "Welcome to Onn HR. Launching your onboarding wizard…"
                 });
                 setTimeout(() => {
                     window.location.href = `onboarding-wizard.html?id=${empId}`;
@@ -474,12 +475,12 @@
                         const emailBody = `
                             <div style="font-family: 'Outfit', sans-serif; max-width: 600px; margin: 0 auto; padding: 25px; border: 1px solid #e5e7eb; border-radius: 20px; background-color: #ffffff;">
                                 <div style="text-align: center; margin-bottom: 20px;">
-                                    <h2 style="color: #4f46e5; font-weight: 700; font-size: 1.5rem; margin-bottom: 5px;">Kylrx AI Enterprise</h2>
+                                    <h2 style="color: #4f46e5; font-weight: 700; font-size: 1.5rem; margin-bottom: 5px;">Onn HR Enterprise</h2>
                                     <p style="color: #10b981; font-size: 0.875rem; font-weight: 700; text-transform: none; letter-spacing: normal; margin: 0;">New Onboarding Invitation</p>
                                 </div>
                                 <hr style="border: 0; border-top: 1px solid #e5e7eb; margin-bottom: 25px;" />
                                 <p>Dear <strong>${data.fullName || data.name || 'Team Member'}</strong>,</p>
-                                <p>As requested, we have generated a new secure onboarding link for you to activate your profile and complete your setup at Kylrx AI Enterprise.</p>
+                                <p>As requested, we have generated a new secure onboarding link for you to activate your profile and complete your setup at Onn HR Enterprise.</p>
                                 
                                 <div style="background-color: #f9fafb; border-radius: 12px; padding: 15px; margin: 20px 0; border-left: 4px solid #10b981;">
                                     <h4 style="margin: 0 0 5px; color: #1f2937;">Instructions:</h4>
@@ -500,7 +501,7 @@
 
                                 <p style="font-size: 0.875rem; color: #6b7280; line-height: 1.5;">If you have any questions or require support, please reply to this email or contact human resources.</p>
                                 <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 25px 0 15px;" />
-                                <p style="font-size: 0.7rem; color: #9ca3af; text-align: center;">Kylrx AI HR Administration • Private and Confidential</p>
+                                <p style="font-size: 0.7rem; color: #9ca3af; text-align: center;">Onn HR Administration • Private and Confidential</p>
                             </div>
                         `;
 
@@ -513,7 +514,7 @@
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({
                                 to: targetEmail,
-                                subject: `New Onboarding Link | Kylrx AI Enterprise`,
+                                subject: `New Onboarding Link | Onn HR Enterprise`,
                                 html: emailBody
                             })
                         });
@@ -549,7 +550,7 @@
             }
         }
 
-        // ── Kylrx AI Toast Helper ──
+        // ── Onn HR Toast Helper ──
         function showKylrxToast({ title = '', message = '' } = {}) {
             // Remove any existing toast first
             const existing = document.getElementById('kylrx-toast');
@@ -569,7 +570,7 @@
                         </svg>
                     </div>
                     <div class="toast-content">
-                        <div class="toast-brand">Kylrx AI</div>
+                        <div class="toast-brand">Onn HR</div>
                         <div class="toast-title">${title}</div>
                         <div class="toast-message">${message}</div>
                     </div>

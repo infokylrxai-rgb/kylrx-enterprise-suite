@@ -3,7 +3,7 @@ const logger = require('../utils/logger');
 const automationEngine = require('./automation-engine');
 
 /**
- * Recruitment Integration Service (Kylrx Enterprise Suite — Feature 19)
+ * Recruitment Integration Service (Onn HR Enterprise Suite — Feature 19)
  * 
  * Rules:
  * 1. Keep the recruitment flow built earlier as it is, but maintain it as an integration.
@@ -30,7 +30,7 @@ class RecruitmentIntegrationService {
             features: [
                 'Full Multi-Stage Candidate Pipeline (Applied, Screening, Interview, Offer, Hired, Rejected)',
                 'Interview Rounds Management & Scoring (Phone, Technical, HR, Final)',
-                'Kylrx AI - Recruitment Copilot & Departmental Talent Analytics',
+                'Onn HR - Recruitment Copilot & Departmental Talent Analytics',
                 'Automatic Offer-to-Onboarding Token & Account Bridge',
                 'Resume Vault & Secure File Storage',
                 'Recruitment Event Telemetry wired to EventBus'

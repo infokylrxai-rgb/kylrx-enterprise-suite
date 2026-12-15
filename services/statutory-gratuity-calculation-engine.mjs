@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - STATUTORY GRATUITY CALCULATION & VESTING ENGINE
+ * ONN HR ENTERPRISE HRMS - STATUTORY GRATUITY CALCULATION & VESTING ENGINE
  * ============================================================================
  * Features:
  *  1. Service Duration Calculator with policy-driven rounding rules
@@ -10,7 +10,7 @@
  *  5. Complete Execution Trace capturing intermediate variables and policy metadata
  *
  * @version 3.3.0
- * @author Kylrx AI Lead Systems Architect & Principal Backend Engineer
+ * @author Onn HR Lead Systems Architect & Principal Backend Engineer
  */
 
 import {

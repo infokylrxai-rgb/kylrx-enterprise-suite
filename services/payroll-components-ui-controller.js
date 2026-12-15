@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - PAYROLL COMPONENTS UI CONTROLLER
+ * ONN HR ENTERPRISE HRMS - PAYROLL COMPONENTS UI CONTROLLER
  * ============================================================================
  * 
  * Interactive Admin Console Controller for:

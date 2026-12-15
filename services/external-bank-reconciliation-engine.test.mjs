@@ -6,7 +6,7 @@ import {
   ReconciliationExceptionCode,
 } from './external-bank-reconciliation-engine.mjs';
 
-test('🏦 KYLRX AI EXTERNAL BANK RECONCILIATION PROCESSING ENGINE TEST SUITE', async (t) => {
+test('🏦 ONN HR EXTERNAL BANK RECONCILIATION PROCESSING ENGINE TEST SUITE', async (t) => {
 
   await t.test('1. 100% Success Reconciliation: All Rows Settle -> Batch Advances to PAID', async () => {
     const engine = new ExternalBankReconciliationEngine();

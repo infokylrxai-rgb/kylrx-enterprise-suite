@@ -13,7 +13,7 @@ import {
 } from "./firebase-config.js";
 
 /**
- * Kylrx AI Attendance & Productivity Automation
+ * Onn HR Attendance & Productivity Automation
  * Handles 8-hour deficit rules and manager notifications.
  */
 class AttendanceAutomation {

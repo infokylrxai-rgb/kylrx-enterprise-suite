@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - PAYROLL COMPONENTS PARSER & VALIDATOR ENGINE
+ * ONN HR ENTERPRISE HRMS - PAYROLL COMPONENTS PARSER & VALIDATOR ENGINE
  * ============================================================================
  * 
  * Ingests, validates, deduplicates, and normalizes Payroll Component definitions

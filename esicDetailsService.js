@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - ESIC STATUTORY MASTER SERVICE MODULE
+ * ONN HR ENTERPRISE HRMS - ESIC STATUTORY MASTER SERVICE MODULE
  * ============================================================================
  * 
  * Manages Cloud Firestore CRUD, Decentro/ESIC IP verification handshakes,

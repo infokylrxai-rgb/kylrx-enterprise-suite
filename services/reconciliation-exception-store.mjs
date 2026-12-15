@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS — RECONCILIATION EXCEPTION STORE
+ * ONN HR ENTERPRISE HRMS — RECONCILIATION EXCEPTION STORE
  * ============================================================================
  * Module: Exception Queue Persistence + Finance Operations Desk Review Items
  *
@@ -19,7 +19,7 @@
  *  • Resolved / Waived exceptions are retained for the immutable audit trail.
  *
  * @version 1.0.0
- * @author  Kylrx AI Lead Backend Architecture Team
+ * @author  Onn HR Lead Backend Architecture Team
  */
 
 import crypto from 'node:crypto';

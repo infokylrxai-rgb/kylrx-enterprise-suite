@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const eventBus = require('./event-bus');
 
 /**
- * Kylrx Central Configuration + Assignment Engine (Layer 3)
+ * Onn HR Central Configuration + Assignment Engine (Layer 3)
  * 
  * 5. Employee Type + Business Unit Assignment Engine
  * 

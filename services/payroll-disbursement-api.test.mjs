@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PAYROLL DISBURSEMENT API CONTRACTS TEST SUITE
+ * ONN HR ENTERPRISE HRMS - PAYROLL DISBURSEMENT API CONTRACTS TEST SUITE
  * ============================================================================
  * Comprehensive unit and integration test coverage for all 8 microservices,
  * controllers, typed response envelopes, error handling, and state immutability.
@@ -26,7 +26,7 @@ import {
   recordStateTransition,
 } from './payroll-disbursement-api.mjs';
 
-test('⚡ KYLRX AI PAYROLL DISBURSEMENT MICROSERVICES & API ROUTE CONTRACTS TEST SUITE', async (t) => {
+test('⚡ ONN HR PAYROLL DISBURSEMENT MICROSERVICES & API ROUTE CONTRACTS TEST SUITE', async (t) => {
 
   t.beforeEach(() => {
     resetDisbursementMicroserviceStores();
@@ -379,7 +379,7 @@ test('⚡ KYLRX AI PAYROLL DISBURSEMENT MICROSERVICES & API ROUTE CONTRACTS TEST
 
       assert.ok(file.format_code.startsWith('STATUTORY_ESIC'), 'format_code must be STATUTORY_ESIC_RETURN_CSV');
       assert.ok(file.file_name.includes('ESIC'),               'file_name must include ESIC');
-      assert.ok(file.content.includes('KYLRX STATUTORY RETURN'), 'content must include statutory header');
+      assert.ok(file.content.includes('ONN HR STATUTORY RETURN'), 'content must include statutory header');
       assert.ok(file.content.includes('Challan Amount'),        'content must include ESIC-specific column');
     });
 

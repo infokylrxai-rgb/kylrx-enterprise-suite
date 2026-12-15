@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - HYBRID RBAC & PERMISSION OVERRIDE ENGINE
+ * ONN HR ENTERPRISE HRMS - HYBRID RBAC & PERMISSION OVERRIDE ENGINE
  * ============================================================================
  * 
  * Manages Role-Based Access Control (RBAC), Cascading Precedence Resolution,

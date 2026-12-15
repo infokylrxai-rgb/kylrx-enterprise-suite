@@ -3,7 +3,7 @@ const logger = require('../utils/logger');
 const automationEngine = require('./automation-engine');
 
 /**
- * Enterprise Document & Template Engine (Kylrx Enterprise Suite)
+ * Enterprise Document & Template Engine (Onn HR Enterprise Suite)
  * 
  * Centralizes document generation across the entire automation platform.
  * Full Automation delegates to this engine rather than embedding document logic.

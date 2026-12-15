@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - BUSINESS UNIT SCHEMA & SHEETJS PARSER
+ * ONN HR ENTERPRISE HRMS - BUSINESS UNIT SCHEMA & SHEETJS PARSER
  * ============================================================================
  * 
  * Implements Business Unit schema parsing and validation matching the official

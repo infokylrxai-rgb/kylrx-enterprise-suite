@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - ESIC STATUTORY MASTER PARSER & VALIDATOR ENGINE
+ * ONN HR ENTERPRISE HRMS - ESIC STATUTORY MASTER PARSER & VALIDATOR ENGINE
  * ============================================================================
  * 
  * Ingests, validates, deduplicates, and normalizes employee ESIC statutory profiles

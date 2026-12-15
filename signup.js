@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - CUSTOMER & CEO SIGNUP CONTROLLER
+ * ONN HR ENTERPRISE HRMS - CUSTOMER & CEO SIGNUP CONTROLLER
  * ============================================================================
  * 
  * Captures the full Organization Setup directly during Customer / CEO Registration:
@@ -641,7 +641,7 @@ async function executeRegistrationAndOrganizationSetup() {
             // Error handlers may return `error` as a string or as { message }
             const detail = typeof result.error === 'string' ? result.error : (result.error?.message || result.message);
             const apiError = new Error(response.status === 404
-                ? 'Signup service is unavailable. Please restart the Kylrx server (npm start) and try again.'
+                ? 'Signup service is unavailable. Please restart the Onn HR server (npm start) and try again.'
                 : (detail || `Registration failed (HTTP ${response.status})`));
             apiError.code = result.code;
             throw apiError;
@@ -689,7 +689,7 @@ async function executeRegistrationAndOrganizationSetup() {
 
         if (window.showAlert) {
             window.showAlert(
-                "Welcome to Kylrx AI!",
+                "Welcome to Onn HR!",
                 `Account for "${fullName}" and Organization "${displayName}" successfully provisioned!\n\nSuper Admin role assigned and continuous sequential Employee ID provisioning (EMP0001) is active.\n\nRedirecting to Command Center...`,
                 "check"
             );

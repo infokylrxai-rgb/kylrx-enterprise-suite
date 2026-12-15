@@ -1,12 +1,12 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - ESIC STATUTORY POLICY & PROFILE SCHEMA
+ * ONN HR ENTERPRISE HRMS - ESIC STATUTORY POLICY & PROFILE SCHEMA
  * ============================================================================
  * Effective-Dated Statutory Configuration Engine Models for ESIC Compliance.
  * Eliminates all hardcoded statutory rates and wage ceilings.
  *
  * @version 3.1.0
- * @author Kylrx AI Lead Systems Architect
+ * @author Onn HR Lead Systems Architect
  */
 
 export type ESICRoundingRule = 'NEAREST_RUPEE' | 'ROUND_UP' | 'ROUND_DOWN' | 'NO_ROUNDING';

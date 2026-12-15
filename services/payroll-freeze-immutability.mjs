@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PAYROLL FREEZE & BATCH STATE ISOLATION ENGINE
+ * ONN HR ENTERPRISE HRMS - PAYROLL FREEZE & BATCH STATE ISOLATION ENGINE
  * ============================================================================
  * Architecture Layer: Data Layer Immutability Guards & Transactional Boundaries
  * Satisfying:
@@ -8,7 +8,7 @@
  *   Criteria 4: Batch State Isolation (Independent Domain Lifecycles & Non-Cascading Settlement)
  *
  * @version 1.0.0
- * @author Kylrx AI Principal Backend Systems Architect
+ * @author Onn HR Principal Backend Systems Architect
  */
 
 import crypto from 'node:crypto';

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - COMPANY POLICIES & COMPLIANCE UI CONTROLLER
+ * ONN HR ENTERPRISE HRMS - COMPANY POLICIES & COMPLIANCE UI CONTROLLER
  * ============================================================================
  * Powers the Admin Settings & Dashboard "Company Policies & Compliance" Console
  * (PRD Sections 1, 10, 13, 17, & 18).

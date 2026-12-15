@@ -2,7 +2,7 @@ const crypto = require('crypto');
 const logger = require('../utils/logger');
 
 /**
- * AI Workflow Creator Service (Kylrx Enterprise Suite — Feature 13)
+ * AI Workflow Creator Service (Onn HR Enterprise Suite — Feature 13)
  *
  * Converts natural-language requests into structured, visually connected
  * multi-stage draft workflows.
@@ -222,7 +222,7 @@ class AiWorkflowCreatorService {
                 id: 'n_notif',
                 type: 'notification',
                 label: 'Send Welcome Packet',
-                config: { recipient: 'employee', channel: 'email', template: 'Welcome to Kylrx! Your onboarding pack is ready.' }
+                config: { recipient: 'employee', channel: 'email', template: 'Welcome to Onn HR! Your onboarding pack is ready.' }
             });
 
             rawNodes.push({

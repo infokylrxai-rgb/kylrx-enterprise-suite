@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - HOLIDAY CALENDAR & EVALUATION SERVICE
+ * ONN HR ENTERPRISE HRMS - HOLIDAY CALENDAR & EVALUATION SERVICE
  * ============================================================================
  * 
  * Manages Holiday Calendar Configurations, Cloud Firestore Persistence,

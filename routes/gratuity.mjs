@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - STATUTORY GRATUITY REST API ROUTES
+ * ONN HR ENTERPRISE HRMS - STATUTORY GRATUITY REST API ROUTES
  * ============================================================================
  * Satisfies Column 2 of the Visual Compliance Blueprint:
  *
@@ -25,7 +25,7 @@
  *      Layout: [Employee ID, Employee Name, DOJ, Exit Date, Completed Years, Last Salary, Gratuity Amount]
  *
  * @version 4.0.0
- * @author Kylrx AI Lead Backend Compliance Engineer
+ * @author Onn HR Lead Backend Compliance Engineer
  */
 
 import { Router } from 'express';

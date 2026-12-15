@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - SALARY STRUCTURE & COMPENSATION SERVICE
+ * ONN HR ENTERPRISE HRMS - SALARY STRUCTURE & COMPENSATION SERVICE
  * ============================================================================
  * 
  * Manages Employee Salary Breakdown, Dynamic Formula Evaluation, Revision Timeline,

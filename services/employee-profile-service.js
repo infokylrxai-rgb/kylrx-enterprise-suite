@@ -1,5 +1,5 @@
 /**
- * Kylrx.ai - Employee Profile & Official Documents Service (PRD Section 13)
+ * Onn HR - Employee Profile & Official Documents Service (PRD Section 13)
  * Implements comprehensive job information, managerial hierarchy resolution,
  * statutory compliance data (PF & ESI), and official document storage repository.
  */

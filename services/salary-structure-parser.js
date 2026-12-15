@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - SALARY STRUCTURE PARSER & CALCULATION ENGINE
+ * ONN HR ENTERPRISE HRMS - SALARY STRUCTURE PARSER & CALCULATION ENGINE
  * ============================================================================
  * 
  * Ingests, validates, and evaluates Employee Salary Structures from the

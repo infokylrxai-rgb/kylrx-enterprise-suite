@@ -82,7 +82,7 @@ router.post('/trigger-bulk-reminders', authorize(ADMIN_HR_ROLES), async (req, re
                     <div style="font-family: 'Outfit', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff;">
                         <h2 style="color: #6366f1; font-weight: 700;">Pending Document Reminder</h2>
                         <p>Dear <strong>${candidateName}</strong>,</p>
-                        <p>We are writing to remind you that your onboarding documents are still pending verification in the Kylrx AI portal.</p>
+                        <p>We are writing to remind you that your onboarding documents are still pending verification in the Onn HR portal.</p>
                         <blockquote style="background-color: #f8fafc; border-left: 4px solid #6366f1; padding: 12px; margin: 16px 0; font-style: italic;">
                             ${reminderMessage || 'Please upload the pending mandatory documents as soon as possible to complete your onboarding process.'}
                         </blockquote>
@@ -94,7 +94,7 @@ router.post('/trigger-bulk-reminders', authorize(ADMIN_HR_ROLES), async (req, re
                             </a>
                         </div>
                         <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
-                        <p style="font-size: 0.75rem; color: #94a3b8;">This is an automated reminder from the Kylrx AI HRMS Gateway. Please do not reply directly to this email.</p>
+                        <p style="font-size: 0.75rem; color: #94a3b8;">This is an automated reminder from the Onn HR Gateway. Please do not reply directly to this email.</p>
                     </div>
                 `;
 
@@ -137,7 +137,7 @@ router.post('/test', authorize('Super Admin'), async (req, res) => {
             return res.status(400).json({ success: false, error: 'Recipient email address (to) is required.' });
         }
 
-        const senderName = process.env.EMAIL_SENDER_NAME || 'Kylrx AI HRMS';
+        const senderName = process.env.EMAIL_SENDER_NAME || 'Onn HR';
         const fromEmail = process.env.EMAIL_FROM || process.env.SMTP_USER;
         if (!fromEmail) {
             return res.status(503).json({ success: false, error: 'Email sender is not configured: set EMAIL_FROM (or SMTP_USER).' });
@@ -155,7 +155,7 @@ router.post('/test', authorize('Super Admin'), async (req, res) => {
                     <div style="font-size: 0.8rem; color: #15803d; margin-top: 4px;">Emails to your employees will appear with this sender address.</div>
                 </div>
                 <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;">
-                <p style="font-size: 0.75rem; color: #94a3b8; text-align: center;">This is an automated test from the Kylrx AI HRMS Admin Settings panel. No action required.</p>
+                <p style="font-size: 0.75rem; color: #94a3b8; text-align: center;">This is an automated test from the Onn HR Admin Settings panel. No action required.</p>
             </div>
         `;
 

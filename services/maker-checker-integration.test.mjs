@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI HRMS - MAKER-CHECKER APPROVAL SERVICE INTEGRATION TESTS
+ * ONN HR - MAKER-CHECKER APPROVAL SERVICE INTEGRATION TESTS
  * ============================================================================
  * Test Suite:
  *  1. Happy-path state machine progression
@@ -23,7 +23,7 @@ import {
 
 async function runTestSuite() {
   console.log('\n===============================================================');
-  console.log('🧪 RUNNING KYLRX AI MAKER-CHECKER SERVICE INTEGRATION TESTS');
+  console.log('🧪 RUNNING ONN HR MAKER-CHECKER SERVICE INTEGRATION TESTS');
   console.log('===============================================================\n');
 
   const repo = new PaymentBatchRepository();

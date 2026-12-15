@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - SHIFTS & WEEK-OFFS PARSER & VALIDATOR
+ * ONN HR ENTERPRISE HRMS - SHIFTS & WEEK-OFFS PARSER & VALIDATOR
  * ============================================================================
  * 
  * Ingests, validates, and normalizes Shift and Week-off policies from the

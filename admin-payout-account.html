@@ -4,7 +4,7 @@
     <script src="kylrx-theme-init.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Payment Account | Kylrx AI Admin</title>
+<title>Payment Account | Onn HR Admin</title>
 <style>
   :root {
     --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #64748b;
@@ -46,13 +46,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="kylrx-theme.css">
+  <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
 <div class="wrap">
 
   <a href="admin-dashboard.html" style="display:inline-block;margin-bottom:18px;color:var(--muted);text-decoration:none;font-size:14px">&larr; Back to admin</a>
   <h1>Payment account</h1>
-  <p class="sub">Connect your company's own Cashfree Payouts account. Salaries are paid from your balance, and Kylrx never holds your money.</p>
+  <p class="sub">Connect your company's own Cashfree Payouts account. Salaries are paid from your balance, and Onn HR never holds your money.</p>
 
   <div id="banner" class="status warn">Loading…</div>
 
@@ -147,7 +148,7 @@ function render(status) {
   $('meta').classList.toggle('hidden', !connected);
 
   if (!status.vaultReady) {
-    show('bad', 'This server cannot store credentials securely yet. Ask your Kylrx administrator to set KYLRX_ENCRYPTION_KEY.');
+    show('bad', 'This server cannot store credentials securely yet. Ask your Onn HR administrator to set KYLRX_ENCRYPTION_KEY.');
     for (const id of ['btnTest', 'btnSave']) $(id).disabled = true;
     return;
   }
@@ -262,9 +263,9 @@ $('singleAdmin').addEventListener('change', async (e) => {
   try {
     const res = await api('/api/payroll/disburse/outbound-ip');
     const ip = res && (res.outboundIp || res.ip);
-    $('egress').innerHTML = ip ? '<code>' + ip + '</code>' : 'ask your Kylrx administrator for the server IP.';
+    $('egress').innerHTML = ip ? '<code>' + ip + '</code>' : 'ask your Onn HR administrator for the server IP.';
   } catch (_) {
-    $('egress').textContent = 'ask your Kylrx administrator for the server IP.';
+    $('egress').textContent = 'ask your Onn HR administrator for the server IP.';
   }
 })();
 </script>

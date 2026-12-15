@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - EMPLOYEE TYPE / CATEGORY SERVICE
+ * ONN HR ENTERPRISE HRMS - EMPLOYEE TYPE / CATEGORY SERVICE
  * ============================================================================
  * 
  * Manages Employee Types & Categories, Firestore persistence, dynamic tenure

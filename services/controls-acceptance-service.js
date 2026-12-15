@@ -195,14 +195,14 @@ class ControlsAcceptanceService {
                 questionNumber: 10,
                 question: 'Which payroll provider and approval rules apply?',
                 context: 'Section 3.4 Payroll safeguards and approval policy.',
-                recommendedOption: 'Internal Kylrx Ledger with Maker-Checker Segregation (Creator cannot self-approve) + Standard NACH / Direct Deposit Export',
+                recommendedOption: 'Internal Onn HR Ledger with Maker-Checker Segregation (Creator cannot self-approve) + Standard NACH / Direct Deposit Export',
                 options: [
-                    'Internal Kylrx Ledger with Maker-Checker Segregation (Creator cannot self-approve) + Standard NACH / Direct Deposit Export',
+                    'Internal Onn HR Ledger with Maker-Checker Segregation (Creator cannot self-approve) + Standard NACH / Direct Deposit Export',
                     'RazorpayX / Stripe Payroll API Live Webhooks',
                     'External ERP Sync (Workday / SAP SuccessFactors)'
                 ],
                 status: 'pending_confirmation',
-                selectedOption: 'Internal Kylrx Ledger with Maker-Checker Segregation (Creator cannot self-approve) + Standard NACH / Direct Deposit Export',
+                selectedOption: 'Internal Onn HR Ledger with Maker-Checker Segregation (Creator cannot self-approve) + Standard NACH / Direct Deposit Export',
                 notes: 'AI is hard-blocked from deciding deduction amounts or calendar dates.',
                 confirmedBy: null,
                 confirmedAt: null

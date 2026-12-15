@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - NPS BATCH STAGING VALIDATION PIPELINE TESTS
+ * ONN HR ENTERPRISE HRMS - NPS BATCH STAGING VALIDATION PIPELINE TESTS
  * ============================================================================
  * Test coverage for:
  *  1. PRAN format integrity (/^[0-9]{12}$/)
@@ -24,7 +24,7 @@ import {
   createNPSHRTask,
 } from './nps-batch-validation-pipeline.mjs';
 
-test('⚡ KYLRX AI NPS BATCH STAGING VALIDATION & EXCEPTION INTERCEPTOR TEST SUITE', async (t) => {
+test('⚡ ONN HR NPS BATCH STAGING VALIDATION & EXCEPTION INTERCEPTOR TEST SUITE', async (t) => {
 
   await t.test('1. PRAN Format Integrity Guard', async (t2) => {
     await t2.test('Should validate standard 12-digit numeric PRAN', () => {

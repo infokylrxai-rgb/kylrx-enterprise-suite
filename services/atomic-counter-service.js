@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - ATOMIC SEQUENTIAL EMPLOYEE ID SERVICE
+ * ONN HR ENTERPRISE HRMS - ATOMIC SEQUENTIAL EMPLOYEE ID SERVICE
  * ============================================================================
  * 
  * Enforces strict, gapless, contiguous Employee ID generation (e.g. EMP0001, EMP0002)

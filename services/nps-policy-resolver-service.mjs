@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - CORPORATE NPS POLICY RESOLVER & STATUTORY SERVICE
+ * ONN HR ENTERPRISE HRMS - CORPORATE NPS POLICY RESOLVER & STATUTORY SERVICE
  * ============================================================================
  * Features:
  *  1. Versioned Effective-Dated Corporate NPS Policy Registry (PFRDA / NSDL CRA)
@@ -10,7 +10,7 @@
  *  5. Voluntary Excess & Section 80CCD(1B) additional tax benefit handling
  *
  * @version 3.1.0
- * @author Kylrx AI Principal Systems Architect
+ * @author Onn HR Principal Systems Architect
  */
 
 /**

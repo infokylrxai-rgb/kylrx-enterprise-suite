@@ -452,7 +452,7 @@ exports.linkGoogleAccount = async (req, res) => {
         await deleteUnprovisionedGoogleUser(uid);
         return res.status(403).json({
             success: false,
-            error: `No Kylrx account exists for ${email}. Sign in with the email your company registered, or ask your administrator to add you.`
+            error: `No Onn HR account exists for ${email}. Sign in with the email your company registered, or ask your administrator to add you.`
         });
     }
 
@@ -525,7 +525,7 @@ exports.linkGoogleAccount = async (req, res) => {
 };
 
 /**
- * Removes a Google account that has no Kylrx record, so clicking "Sign in with Google" does not
+ * Removes a Google account that has no Onn HR record, so clicking "Sign in with Google" does not
  * leave an Auth user behind. Narrow on purpose - it will not touch an account that looks
  * established, because the cost of deleting a real person's login far exceeds the cost of leaving
  * one stray record.

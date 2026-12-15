@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - LABOUR WELFARE FUND (LWF) STATUTORY SERVICE
+ * ONN HR ENTERPRISE HRMS - LABOUR WELFARE FUND (LWF) STATUTORY SERVICE
  * (Services Directory Proxy / Mirror)
  * ============================================================================
  */

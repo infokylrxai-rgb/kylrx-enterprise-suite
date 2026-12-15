@@ -7,7 +7,7 @@ import {
   ValidationIssueRepository,
 } from './deterministic-validation-pipeline.mjs';
 
-test('⚙️ KYLRX AI DETERMINISTIC VALIDATION PIPELINE TEST SUITE (9-STEP SEQUENTIAL PIPELINE)', async (t) => {
+test('⚙️ ONN HR DETERMINISTIC VALIDATION PIPELINE TEST SUITE (9-STEP SEQUENTIAL PIPELINE)', async (t) => {
 
   await t.test('1. 100% Clean Records: All 9 Sequential Steps Execute & Batch Status Advances to VALIDATED', async () => {
     const pipeline = new DeterministicValidationPipeline();

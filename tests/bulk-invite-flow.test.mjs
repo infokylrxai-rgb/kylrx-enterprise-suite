@@ -5,7 +5,7 @@
  *    the admin ticks "also re-invite", and the server enforces it (not only the page);
  *  - the page hides the subject, message and AI writing tools for invites (the welcome email
  *    is fixed) and shows how invites work instead;
- *  - the welcome email says Kylrx AI, not HRFlow.
+ *  - the welcome email says Onn HR, not HRFlow.
  */
 import './helpers/isolate-firebase.mjs';
 import { describe, it, before, after } from 'node:test';
@@ -152,11 +152,11 @@ describe('the page', () => {
 });
 
 describe('the welcome email', () => {
-    it('says Kylrx AI, not HRFlow', () => {
+    it('says Onn HR, not HRFlow', () => {
         for (const file of ['services/login-invite.js', 'controllers/adminController.js', 'utils/email.js', 'routes/email.js']) {
             const src = read(file);
             assert.doesNotMatch(src, /HRFlow/, `${file} still says HRFlow`);
         }
-        assert.match(read('services/login-invite.js'), /Welcome to Kylrx AI - Your/);
+        assert.match(read('services/login-invite.js'), /Welcome to Onn HR - Your/);
     });
 });

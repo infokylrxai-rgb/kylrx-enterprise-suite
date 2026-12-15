@@ -1,12 +1,12 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - ESIC BULK INGESTION & VALIDATION PROCESSOR
+ * ONN HR ENTERPRISE HRMS - ESIC BULK INGESTION & VALIDATION PROCESSOR
  * ============================================================================
  * High-Throughput CSV Parser, Format & Duplication Guardrails, and Exception
  * Staging Pipeline for Employee ESIC Master Data.
  *
  * @version 3.1.0
- * @author Kylrx AI Lead Systems Architect
+ * @author Onn HR Lead Systems Architect
  */
 
 import crypto from 'node:crypto';

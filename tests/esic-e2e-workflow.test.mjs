@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - ESIC AUTOMATION END-TO-END INTEGRATION TEST
+ * ONN HR ENTERPRISE HRMS - ESIC AUTOMATION END-TO-END INTEGRATION TEST
  * ============================================================================
  * Validates Column 1 of the visual compliance blueprint across the full HTTP & Event API:
  *  1. Profile Master & Bulk Upload (Excel / CSV ingestion, template download)

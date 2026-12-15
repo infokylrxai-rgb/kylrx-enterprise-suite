@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - UNIFIED COMPLIANCE REST API ROUTES
+ * ONN HR ENTERPRISE HRMS - UNIFIED COMPLIANCE REST API ROUTES
  * ============================================================================
  * Provides unified management across ESIC, Gratuity, and NPS schemes:
  *
@@ -21,7 +21,7 @@
  *    Cross-scheme exception resolver that syncs across Firebase and engines.
  *
  * @version 4.0.0
- * @author Kylrx AI Lead Backend Compliance Engineer
+ * @author Onn HR Lead Backend Compliance Engineer
  */
 
 import { Router } from 'express';

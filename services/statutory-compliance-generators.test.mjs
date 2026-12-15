@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI HRMS - STATUTORY GENERATORS INTEGRATION TESTS
+ * ONN HR - STATUTORY GENERATORS INTEGRATION TESTS
  * ============================================================================
  */
 
@@ -13,7 +13,7 @@ import {
 
 async function runGeneratorsTestSuite() {
   console.log('\n===============================================================');
-  console.log('🧪 RUNNING KYLRX AI STATUTORY COMPLIANCE GENERATOR TESTS');
+  console.log('🧪 RUNNING ONN HR STATUTORY COMPLIANCE GENERATOR TESTS');
   console.log('===============================================================\n');
 
   let passedTests = 0;

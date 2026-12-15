@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - FILE GENERATION & PRE-SUBMISSION PIPELINE
+ * ONN HR ENTERPRISE HRMS - FILE GENERATION & PRE-SUBMISSION PIPELINE
  * ============================================================================
  * Module: Pre-Condition Checks, Financial Drift Guard, Scheme Format Compilers,
  *         Cryptographic SHA-256 Checksumming, and Duplicate Submission Guard.
@@ -19,7 +19,7 @@
  *  - Submission Guard against format discrepancies, missing hashes, or duplicate signatures
  *
  * @version 1.0.0
- * @author Kylrx AI Senior Backend Systems Team
+ * @author Onn HR Senior Backend Systems Team
  */
 
 import crypto from 'node:crypto';

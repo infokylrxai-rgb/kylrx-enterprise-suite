@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - PAYROLL DISBURSEMENT SERVICE
+ * ONN HR ENTERPRISE HRMS - PAYROLL DISBURSEMENT SERVICE
  * ============================================================================
  * Strict Separation of Concerns (PRD Section 4):
  * Manages payout calculations, Cashfree payment batches, maker-checker

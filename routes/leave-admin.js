@@ -18,7 +18,7 @@ router.use(authorize(ADMIN_HR_ROLES));
  *   leave_types/{id}          leave types (built-in set until the organization saves its own)
  *   holidays/{id}             organizational calendar
  *   command_centers/{id}      departments, with week-offs in dept_week_offs/{deptId}
- *   system_config/weekly_off_{orgId}  company weekly off (Kylrx AI also keeps the shared
+ *   system_config/weekly_off_{orgId}  company weekly off (Onn HR also keeps the shared
  *                             system_config/weekly_off that the employee and HR calendars read)
  *
  * Everything is limited to the caller's organization. Writes respond only after Firestore
@@ -100,7 +100,7 @@ async function companyWeeklyOff(orgId) {
         rawCollection('system_config').doc(`weekly_off_${orgId}`).get(),
         rawCollection('system_config').doc('weekly_off').get()
     ]);
-    // The shared document is Kylrx AI's: the Settings page and the calendars use it too
+    // The shared document is Onn HR's: the Settings page and the calendars use it too
     if (orgId === LEGACY_ORG_ID && shared.exists && shared.data().value) return shared.data().value;
     if (own.exists && own.data().value) return own.data().value;
     return 'sat-sun';

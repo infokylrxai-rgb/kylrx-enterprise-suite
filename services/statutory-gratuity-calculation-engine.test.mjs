@@ -21,7 +21,7 @@ import {
 } from './statutory-gratuity-calculation-engine.mjs';
 import { DEFAULT_GRATUITY_POLICIES } from './gratuity-policy-resolver-service.mjs';
 
-describe('⚡ KYLRX AI STATUTORY GRATUITY CALCULATION & VESTING ENGINE TEST SUITE', () => {
+describe('⚡ ONN HR STATUTORY GRATUITY CALCULATION & VESTING ENGINE TEST SUITE', () => {
 
   const active2018Policy = DEFAULT_GRATUITY_POLICIES[1]; // 2018 Policy: ₹20L cap, 1825 min days, 15/26 factor
 

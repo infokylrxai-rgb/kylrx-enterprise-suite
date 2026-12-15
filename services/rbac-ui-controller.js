@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - RBAC & PERMISSION OVERRIDES UI CONTROLLER
+ * ONN HR ENTERPRISE HRMS - RBAC & PERMISSION OVERRIDES UI CONTROLLER
  * ============================================================================
  * 
  * Renders the two-tabbed Admin Permissions Console:

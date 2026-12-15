@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PF ACCESS CONTROL, DATA MASKING & AUDIT TEST SUITE
+ * ONN HR ENTERPRISE HRMS - PF ACCESS CONTROL, DATA MASKING & AUDIT TEST SUITE
  * ============================================================================
  * Validates:
  * 1. UI & Log Masking Serialization Transforms:
@@ -19,7 +19,7 @@
  *    - POST /audit/record & GET /audit/trace/:correlation_id lifecycle verification
  *
  * @version 6.4.0
- * @author Kylrx AI Lead Security & Compliance Architect
+ * @author Onn HR Lead Security & Compliance Architect
  */
 
 import { describe, it, before, after, beforeEach } from 'node:test';

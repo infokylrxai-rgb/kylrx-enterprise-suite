@@ -11,7 +11,7 @@ import {
 } from "./firebase-config.js";
 
 /**
- * Kylrx AI Onboarding Automation Engine
+ * Onn HR Onboarding Automation Engine
  * Handles expiry, reminders, and profile trashing.
  */
 class OnboardingAutomation {

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - PAYROLL COMPONENTS & CALCULATION ENGINE TEST SUITE
+ * ONN HR ENTERPRISE HRMS - PAYROLL COMPONENTS & CALCULATION ENGINE TEST SUITE
  * ============================================================================
  * 
  * Comprehensive automated test suite validating:
@@ -342,7 +342,7 @@ test('6. Decoupled Pipeline Integration with payrollDocumentService & payrollDis
     assert.ok(generatedDoc.docId.startsWith('PAY-EMP0099-'), 'Generated payslip docId should encode employee ID');
     assert.equal(generatedDoc.documentRecord.docType, 'Payslip');
     assert.equal(generatedDoc.documentRecord.employeeName, 'Pooja Iyer');
-    assert.equal(generatedDoc.documentRecord.security.watermark, 'Kylrx AI Enterprise Confidential');
+    assert.equal(generatedDoc.documentRecord.security.watermark, 'Onn HR Enterprise Confidential');
     assert.ok(generatedDoc.documentRecord.security.sha256Fingerprint, 'Payslip must contain SHA-256 fingerprint');
 
     // B. Feed into payrollDisbursementService.js (Decentro Fabric payout batch)

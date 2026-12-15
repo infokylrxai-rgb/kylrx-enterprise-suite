@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - ECR FORMATTING & FILE GENERATOR
+ * ONN HR ENTERPRISE HRMS - ECR FORMATTING & FILE GENERATOR
  * ============================================================================
  * Implements Section 5 of the Visual Compliance Blueprint:
  *
@@ -31,7 +31,7 @@
  *    - Persists metadata conforming to ComplianceReturn schema (scheme: 'EPF_ECR')
  *
  * @version 5.0.0
- * @author Kylrx AI Lead Compliance Architect
+ * @author Onn HR Lead Compliance Architect
  */
 
 import crypto from 'node:crypto';

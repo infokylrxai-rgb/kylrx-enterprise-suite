@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - ESIC AUTOMATION ENGINE (COLUMN 1 COMPLIANCE BLUEPRINT)
+ * ONN HR ENTERPRISE HRMS - ESIC AUTOMATION ENGINE (COLUMN 1 COMPLIANCE BLUEPRINT)
  * ============================================================================
  * Full ESIC automation engine satisfying Column 1 of the visual compliance blueprint:
  *
@@ -39,7 +39,7 @@
  *      -> Uploaded to ESIC Portal -> Payment Done -> Compliance Completed.
  *
  * @version 4.0.0
- * @author Kylrx AI Lead Backend Compliance Engineer
+ * @author Onn HR Lead Backend Compliance Engineer
  */
 
 import crypto from 'node:crypto';

@@ -1,5 +1,5 @@
 /**
- * Kylrx.ai - Manager Assignment & Hierarchy Governance Service (PRD Section 14)
+ * Onn HR - Manager Assignment & Hierarchy Governance Service (PRD Section 14)
  * Implements manual L1 & L2 manager assignment, cycle prevention algorithm,
  * audit logging, and organizational tree resolution.
  */

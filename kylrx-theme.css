@@ -1,5 +1,5 @@
 /*
- * Kylrx design tokens: a dark command-centre theme and a light theme.
+ * Onn HR design tokens: a dark command-centre theme and a light theme.
  *
  * Dark is the default for a first visit; the choice is remembered and applied before
  * the first paint by kylrx-theme-init.js, so the wrong theme never flashes.

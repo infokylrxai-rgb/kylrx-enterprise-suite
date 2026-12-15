@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - WORKFLOW RULES PARSER & CHAIN VALIDATOR ENGINE
+ * ONN HR ENTERPRISE HRMS - WORKFLOW RULES PARSER & CHAIN VALIDATOR ENGINE
  * ============================================================================
  * 
  * Ingests, validates, deduplicates, and groups multi-step approval workflow rules

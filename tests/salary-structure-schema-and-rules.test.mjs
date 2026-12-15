@@ -1,5 +1,5 @@
 /**
- * KYLRX.AI ENTERPRISE HRMS - SALARY STRUCTURE & COMPENSATION TEST SUITE
+ * ONN HR ENTERPRISE HRMS - SALARY STRUCTURE & COMPENSATION TEST SUITE
  * 
  * Verifies Salary Structure configuration, sheet parsing, dynamic compensation
  * calculations, revision timeline versioning, and Cloud Firestore persistence

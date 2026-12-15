@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - EPFO / PF & UAN STATUTORY MASTER SERVICE MODULE
+ * ONN HR ENTERPRISE HRMS - EPFO / PF & UAN STATUTORY MASTER SERVICE MODULE
  * (Services Directory Proxy / Mirror)
  * ============================================================================
  */

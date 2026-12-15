@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - COST CENTER SERVICE & CRUD CONTROLLER
+ * ONN HR ENTERPRISE HRMS - COST CENTER SERVICE & CRUD CONTROLLER
  * ============================================================================
  * 
  * Cloud Firestore Data Architecture:

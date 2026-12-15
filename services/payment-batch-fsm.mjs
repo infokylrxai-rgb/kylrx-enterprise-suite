@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PAYMENT BATCH FINITE STATE MACHINE (FSM)
+ * ONN HR ENTERPRISE HRMS - PAYMENT BATCH FINITE STATE MACHINE (FSM)
  * ============================================================================
  * Transition-Controlled Finite State Machine (FSM) for PaymentBatch Entities.
  *
@@ -17,7 +17,7 @@
  *   4. Segregation of Duties (4-Eyes Rule) on approval transitions.
  *
  * @version 1.0.0
- * @author Kylrx AI Senior Backend Systems Team
+ * @author Onn HR Senior Backend Systems Team
  */
 
 import crypto from 'node:crypto';

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - GRATUITY STATUTORY MASTER PARSER
+ * ONN HR ENTERPRISE HRMS - GRATUITY STATUTORY MASTER PARSER
  * (Services Directory Proxy / Mirror)
  * ============================================================================
  */

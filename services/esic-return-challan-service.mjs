@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - MONTHLY ESIC RETURN & CHALLAN GENERATION SERVICE
+ * ONN HR ENTERPRISE HRMS - MONTHLY ESIC RETURN & CHALLAN GENERATION SERVICE
  * ============================================================================
  * Features:
  *  1. Versioned Template Mapping Engine (Official ESIC Portal Layout V1.0)
@@ -9,7 +9,7 @@
  *  4. Immutable Compliance Audit Trail Logging to `compliance_audit_logs`
  *
  * @version 3.2.0
- * @author Kylrx AI Lead Systems Architect & Principal Backend Engineer
+ * @author Onn HR Lead Systems Architect & Principal Backend Engineer
  */
 
 import crypto from 'node:crypto';

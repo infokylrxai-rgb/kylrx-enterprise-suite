@@ -1,7 +1,7 @@
 /**
  * The question this file exists to answer: once an organisation has saved its own Client
  * ID and Secret, does a payout actually go out on THEIR gateway, or does it still go out
- * on Kylrx's?
+ * on Onn HR's?
  *
  * It is answered without any Cashfree account, real or sandbox, by inspecting which
  * credentials the gateway was constructed with. What must hold: an organisation with

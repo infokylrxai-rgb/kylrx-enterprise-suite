@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - CRITERIA 2, 3 & 12 SECURITY TEST SUITE
+ * ONN HR ENTERPRISE HRMS - CRITERIA 2, 3 & 12 SECURITY TEST SUITE
  * ============================================================================
  * Tests verifying:
  *   Criteria 2: Pre-State-Change Validation Gatekeeper (422 + blocking error count)
@@ -31,7 +31,7 @@ import {
   createDisbursementApiRouter,
 } from './payroll-disbursement-api.mjs';
 
-test('🔒 KYLRX AI CRITERIA 2, 3 & 12: SECURITY, GATEKEEPER & MASKING SUITE', async (t) => {
+test('🔒 ONN HR CRITERIA 2, 3 & 12: SECURITY, GATEKEEPER & MASKING SUITE', async (t) => {
 
   t.beforeEach(() => {
     resetDisbursementMicroserviceStores();

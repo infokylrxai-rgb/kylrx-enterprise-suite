@@ -23,7 +23,7 @@ const organizationHeaders = [
         "Financial_Year_Start", "PAN", "TAN", "CIN_or_LLPIN", "GSTIN", "Logo_URL"
     ],
     [
-        "Kylrx Technologies Pvt. Ltd.", "Kylrx AI", "Private Limited", "Technology & HR Automation", "https://kylrx.ai",
+        "Kylrx Technologies Pvt. Ltd.", "Onn HR", "Private Limited", "Technology & HR Automation", "https://kylrx.ai",
         "info@kylrx.ai", "+91 80 4123 4567", "India", "Karnataka", "Bengaluru",
         "560103", "Outer Ring Road, Bellandur, Bengaluru, Karnataka 560103", "Outer Ring Road, Bellandur, Bengaluru, Karnataka 560103", "Asia/Kolkata", "INR",
         "04-01", "AAACK1234F", "BLRK12345D", "U72200KA2026PTC123456", "29AAACK1234F1Z5", "https://kylrx.ai/logo.jpg"

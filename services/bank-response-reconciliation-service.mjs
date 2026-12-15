@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - BANK RESPONSE RECONCILIATION SERVICE
+ * ONN HR ENTERPRISE HRMS - BANK RESPONSE RECONCILIATION SERVICE
  * ============================================================================
  * Module: Bank Settlement Response Ingestion (CSV / XML / TXT), 1:1 Transaction
  *         Matching Engine, Settlement Verification (Anti-Assumption Guard),
@@ -28,7 +28,7 @@
  *     - Re-evaluates parent batch and advances to PAID only after all exceptions are resolved.
  *
  * @version 1.0.0
- * @author Kylrx AI Lead Backend Architecture Team
+ * @author Onn HR Lead Backend Architecture Team
  */
 
 import crypto from 'node:crypto';

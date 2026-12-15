@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - ATTENDANCE RULES & POLICIES SERVICE
+ * ONN HR ENTERPRISE HRMS - ATTENDANCE RULES & POLICIES SERVICE
  * ============================================================================
  * 
  * Manages Attendance Rules, Firestore persistence, and Policy Evaluation
