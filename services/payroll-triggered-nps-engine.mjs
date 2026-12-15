@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PAYROLL-TRIGGERED NPS CALCULATION ENGINE
+ * ONN HR ENTERPRISE HRMS - PAYROLL-TRIGGERED NPS CALCULATION ENGINE
  * ============================================================================
  * Features:
  *  1. Automated Execution Trigger: Binds to PAYROLL_FINALIZED event by run_id
@@ -15,7 +15,7 @@
  *  6. Structured ValidationIssue & HR Alert Task queue dispatching
  *
  * @version 3.2.0
- * @author Kylrx AI Principal Systems Architect
+ * @author Onn HR Principal Systems Architect
  */
 
 import crypto from 'node:crypto';

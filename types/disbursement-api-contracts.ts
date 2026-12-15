@@ -1,12 +1,12 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PAYROLL DISBURSEMENT API CONTRACTS & OPENAPI ENVELOPES
+ * ONN HR ENTERPRISE HRMS - PAYROLL DISBURSEMENT API CONTRACTS & OPENAPI ENVELOPES
  * ============================================================================
  * Standardized typed API contracts, request/response envelopes, and OpenAPI
- * schemas for the Kylrx AI Payroll Disbursement Microservices.
+ * schemas for the Onn HR Payroll Disbursement Microservices.
  *
  * @version 4.0.0
- * @author Kylrx AI Principal Backend Architect
+ * @author Onn HR Principal Backend Architect
  */
 
 /**

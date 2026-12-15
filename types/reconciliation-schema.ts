@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS — RECONCILIATION DOMAIN SCHEMA
+ * ONN HR ENTERPRISE HRMS — RECONCILIATION DOMAIN SCHEMA
  * ============================================================================
  * Type definitions for:
  *  - Normalised incoming bank clearing rows (multi-format ingestion)
@@ -19,7 +19,7 @@
  *    by nature), but the field is always present and explicitly typed.
  *
  * @version 1.0.0
- * @author  Kylrx AI Lead Backend Architecture Team
+ * @author  Onn HR Lead Backend Architecture Team
  */
 
 /* ============================================================================

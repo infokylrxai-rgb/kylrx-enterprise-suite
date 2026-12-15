@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - PAYROLL DOCUMENT SERVICE
+ * ONN HR ENTERPRISE HRMS - PAYROLL DOCUMENT SERVICE
  * ============================================================================
  * Strict Separation of Concerns (PRD Section 4):
  * Manages payslip generation, tax declarations, compliance vouchers,
@@ -265,7 +265,7 @@ class PayrollDocumentService {
       security: {
         isEncrypted: true,
         encryptionType: 'AES-256',
-        watermark: 'Kylrx AI Enterprise Confidential',
+        watermark: 'Onn HR Enterprise Confidential',
         sha256Fingerprint: secureFingerprint,
         generatedAt: new Date().toISOString(),
         generatedBy: metadata.adminId || 'SYSTEM_ADMIN'
@@ -460,19 +460,19 @@ class PayrollDocumentService {
     // Generates high-fidelity PDF Document String / Printable Buffer
     const pdfContent = `%PDF-1.4
 %KYLRX-AI-ENTERPRISE-PAYROLL-PAYSLIP
-1 0 obj << /Title (${period} Payslip - ${empName}) /Author (Kylrx AI Enterprise) >> endobj
+1 0 obj << /Title (${period} Payslip - ${empName}) /Author (Onn HR Enterprise) >> endobj
 2 0 obj << /Type /Catalog /Pages 3 0 R >> endobj
 3 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
 4 0 obj << /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Contents 5 0 R /Resources << >> >> endobj
 5 0 obj << /Length 380 >> stream
 BT
-/F1 18 Tf 50 800 Td (KYLRX.AI ENTERPRISE HRMS - OFFICIAL PAYSLIP) Tj
+/F1 18 Tf 50 800 Td (ONN HR ENTERPRISE HRMS - OFFICIAL PAYSLIP) Tj
 /F1 12 Tf 0 -30 Td (Pay Period: ${period}) Tj
 /F1 10 Tf 0 -25 Td (Employee ID: ${empCode}  |  Name: ${empName}  |  Dept: ${employeeDoc.department || 'Operations'}) Tj
 /F1 10 Tf 0 -20 Td (Days Worked: ${fin.paidDays || 30}  |  LOP Days: ${fin.lopDays || 0}) Tj
 /F1 11 Tf 0 -30 Td (Gross Earnings: INR ${fin.earnings.grossEarnings}  |  Total Deductions: INR ${fin.deductions.totalDeductions}) Tj
 /F1 14 Tf 0 -35 Td (NET SALARY PAYABLE: INR ${fin.netPayable}) Tj
-/F1 8 Tf 0 -40 Td (Digitally generated & authenticated via Kylrx AI Secure Payroll Engine) Tj
+/F1 8 Tf 0 -40 Td (Digitally generated & authenticated via Onn HR Secure Payroll Engine) Tj
 ET
 endstream
 endobj

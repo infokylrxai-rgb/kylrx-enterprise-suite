@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - RBAC & PERMISSION OVERRIDE PARSER & VALIDATOR ENGINE
+ * ONN HR ENTERPRISE HRMS - RBAC & PERMISSION OVERRIDE PARSER & VALIDATOR ENGINE
  * ============================================================================
  * 
  * Ingests, validates, deduplicates, and normalizes Role-Based Access Control

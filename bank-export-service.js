@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - GENERIC BANK EXPORT PIPELINE & SECURE DATA GRID
+ * ONN HR ENTERPRISE HRMS - GENERIC BANK EXPORT PIPELINE & SECURE DATA GRID
  * ============================================================================
  * Features:
  *  - Formats validated batch data according to standard banking specifications (CSV/TXT for NEFT/RTGS payouts).

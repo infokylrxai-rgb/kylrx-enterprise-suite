@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - EPFO & STATUTORY KYC UI CONTROLLER
+ * ONN HR ENTERPRISE HRMS - EPFO & STATUTORY KYC UI CONTROLLER
  * ============================================================================
  * 
  * Renders the "EPFO & Statutory KYC" status card inside the Employee Profile drawer

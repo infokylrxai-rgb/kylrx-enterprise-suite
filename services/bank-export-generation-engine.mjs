@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - BANK EXPORT GENERATION & IDEMPOTENCY ENGINE
+ * ONN HR ENTERPRISE HRMS - BANK EXPORT GENERATION & IDEMPOTENCY ENGINE
  * ============================================================================
  * Architecture Layer: Bank File Compilation, Cryptographic SHA-256 Checksumming,
  *                     Distributed Locking, Deterministic Instruction Hashing,
@@ -20,7 +20,7 @@
  *     - Allows regeneration strictly through an explicit, auditable reissue/reversal workflow.
  *
  * @version 3.0.0
- * @author Kylrx AI Lead Backend Architecture Team
+ * @author Onn HR Lead Backend Architecture Team
  */
 
 import crypto from 'node:crypto';

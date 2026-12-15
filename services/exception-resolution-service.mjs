@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - EXCEPTION RESOLUTION & DYNAMIC RE-VALIDATION
+ * ONN HR ENTERPRISE HRMS - EXCEPTION RESOLUTION & DYNAMIC RE-VALIDATION
  * ============================================================================
  * Backend Controller & Atomic Database Transaction Handler for Exception Resolution:
  *
@@ -17,7 +17,7 @@
  *     recompute batch totals, and advance the batch state to VALIDATED.
  *
  * @version 2.0.0
- * @author Kylrx AI Principal Backend Engineering Team
+ * @author Onn HR Principal Backend Engineering Team
  */
 
 import crypto from 'node:crypto';

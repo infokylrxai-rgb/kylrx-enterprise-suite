@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PF CHALLAN RECONCILIATION & STATE MACHINE SERVICE
+ * ONN HR ENTERPRISE HRMS - PF CHALLAN RECONCILIATION & STATE MACHINE SERVICE
  * ============================================================================
  * Implements Section 6 of the Visual Compliance Blueprint:
  *
@@ -28,7 +28,7 @@
  *    - Logs immutable audit trail events to compliance_audit_logs via globalComplianceAuditStream
  *
  * @version 6.0.0
- * @author Kylrx AI Lead Compliance Architect
+ * @author Onn HR Lead Compliance Architect
  */
 
 import crypto from 'node:crypto';

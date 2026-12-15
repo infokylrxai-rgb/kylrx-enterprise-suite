@@ -11,9 +11,9 @@ const recruitmentIntegrationService = require('./recruitment-integration-service
 
 /**
  * ==============================================================================
- * KYLRX AI - CONFIGURABLE HR OPERATING SYSTEM (Requirement 20)
+ * ONN HR - CONFIGURABLE HR OPERATING SYSTEM (Requirement 20)
  * ==============================================================================
- * "Build Kylrx AI as a configurable HR operating system where one reusable
+ * "Build Onn HR as a configurable HR operating system where one reusable
  * no-code, event-driven automation engine powers workflows, alerts, approvals,
  * documents, employee assignments and analytics across every HR module.
  * 
@@ -23,7 +23,7 @@ const recruitmentIntegrationService = require('./recruitment-integration-service
 
 class KylrxHROS {
     constructor() {
-        this.name = 'Kylrx AI HR Operating System';
+        this.name = 'Onn HR Operating System';
         this.version = '2.0.0-enterprise';
         this.motto = 'Configure Once → Automate Everything → Track Everything → Preserve History';
 

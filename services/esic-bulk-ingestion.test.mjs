@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - ESIC BULK INGESTION PROCESSOR TEST SUITE
+ * ONN HR ENTERPRISE HRMS - ESIC BULK INGESTION PROCESSOR TEST SUITE
  * ============================================================================
  * Automated Unit & Integration Tests for:
  *  1. CSV Ingestion & Header/Quote Parsing
@@ -10,7 +10,7 @@
  *  5. Exception Pipeline & Staging Isolation
  *
  * @version 3.1.0
- * @author Kylrx AI Principal QA & Systems Architecture Team
+ * @author Onn HR Principal QA & Systems Architecture Team
  */
 
 import { describe, it } from 'node:test';
@@ -22,7 +22,7 @@ import {
   processBulkEsicIngestion,
 } from './esic-bulk-ingestion-processor.mjs';
 
-describe('📦 KYLRX AI ESIC BULK INGESTION & VALIDATION PROCESSOR TEST SUITE', () => {
+describe('📦 ONN HR ESIC BULK INGESTION & VALIDATION PROCESSOR TEST SUITE', () => {
 
   describe('1. CSV Parsing & Helper Utilities', () => {
     it('Should parse valid CSV strings with standard columns', () => {

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI — CASHFREE PAYOUTS PROVIDER
+ * ONN HR — CASHFREE PAYOUTS PROVIDER
  * ============================================================================
  * Real HTTP adapter for Cashfree Payouts. Replaces the previous Decentro stub.
  *

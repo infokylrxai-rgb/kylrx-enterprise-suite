@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - PAYROLL & DECENTRO FABRIC INTEGRATION TEST SUITE
+ * ONN HR ENTERPRISE HRMS - PAYROLL & DECENTRO FABRIC INTEGRATION TEST SUITE
  * ============================================================================
  * Strictly Adhering to PRD Section 4 and Templates.xlsx schema:
  * 
@@ -37,7 +37,7 @@ process.env.NODE_ENV = 'test';
 const { PayrollDocumentService, DEFAULT_PAYROLL_COMPONENTS } = require('../services/payroll/payrollDocumentService.js');
 const { PayrollDisbursementService, MakerCheckerViolationError } = require('../services/payroll/payrollDisbursementService.js');
 
-describe('Kylrx.ai Payroll Management & Cashfree Payouts Integration (PRD §4)', () => {
+describe('Onn HR Payroll Management & Cashfree Payouts Integration (PRD §4)', () => {
 
   // ──────────────────────────────────────────────────────────────────────────
   // 1. STRICT SEPARATION OF CONCERNS (PRD SECTION 4)
@@ -529,7 +529,7 @@ describe('Kylrx.ai Payroll Management & Cashfree Payouts Integration (PRD §4)',
       assert.ok(Buffer.isBuffer(pdfExport.buffer));
       const rawPdf = pdfExport.buffer.toString('utf-8');
       assert.ok(rawPdf.startsWith('%PDF-1.4'));
-      assert.ok(rawPdf.includes('KYLRX.AI ENTERPRISE HRMS - OFFICIAL PAYSLIP'));
+      assert.ok(rawPdf.includes('ONN HR ENTERPRISE HRMS - OFFICIAL PAYSLIP'));
       assert.ok(rawPdf.includes('Prakash Padukone'));
       assert.ok(rawPdf.includes('EMP0001'));
     });

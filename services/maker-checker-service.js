@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - MAKER-CHECKER APPROVAL SERVICE
+ * ONN HR ENTERPRISE HRMS - MAKER-CHECKER APPROVAL SERVICE
  * ============================================================================
  * Module: Payment Batch Lifecycle, 4-Eyes Segregation of Duties & State Isolation
  *
@@ -10,7 +10,7 @@
  *  3. Lifecycle Isolation: 'SALARY' batches are decoupled from 'PF', 'ESIC', 'PT', 'TDS', 'NPS' compliance batches
  *
  * @version 2.4.0
- * @author Kylrx AI Lead Backend Architecture Team
+ * @author Onn HR Lead Backend Architecture Team
  */
 
 export const BatchState = Object.freeze({

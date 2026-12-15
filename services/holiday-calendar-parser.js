@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - HOLIDAY CALENDAR PARSER & VALIDATOR ENGINE
+ * ONN HR ENTERPRISE HRMS - HOLIDAY CALENDAR PARSER & VALIDATOR ENGINE
  * ============================================================================
  * 
  * Ingests, validates, deduplicates, and normalizes Holiday Calendar records

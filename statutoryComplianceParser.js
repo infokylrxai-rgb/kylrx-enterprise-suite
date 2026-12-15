@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - STATUTORY COMPLIANCE PARSER & VALIDATOR ENGINE
+ * ONN HR ENTERPRISE HRMS - STATUTORY COMPLIANCE PARSER & VALIDATOR ENGINE
  * ============================================================================
  * 
  * Ingests, validates, deduplicates, and normalizes Statutory Compliance records

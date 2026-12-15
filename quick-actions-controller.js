@@ -1,5 +1,5 @@
 /**
- * Kylrx AI - Unified Employee Quick Actions Controller (PRD Section 15)
+ * Onn HR - Unified Employee Quick Actions Controller (PRD Section 15)
  * Vanilla ES6 controller managing Quick Action hubs, slide-over document drawer,
  * click delegation, and modal routing across ESS, Manager, and Admin dashboards.
  */
@@ -418,7 +418,7 @@ class QuickActionsControllerClass {
                 <div class="qa-preview-sheet">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--k-border); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
                         <div>
-                            <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-accent-text); text-transform: none; letter-spacing: normal;">Kylrx.ai Enterprise Vault</span>
+                            <span style="font-size: 0.7rem; font-weight: 700; color: var(--k-accent-text); text-transform: none; letter-spacing: normal;">Onn HR Enterprise Vault</span>
                             <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--k-text); margin: 4px 0;">${doc.title}</h2>
                             <p style="font-size: 0.8rem; color: var(--k-muted); margin: 0;">Identifier: ${doc.id} • Category: ${doc.category.toUpperCase()}</p>
                         </div>
@@ -447,7 +447,7 @@ class QuickActionsControllerClass {
                     </div>
 
                     <div style="font-size: 0.75rem; color: var(--k-muted); text-align: center; border-top: 1px dashed var(--k-border); padding-top: 1rem;">
-                        Official document certified by Kylrx Enterprise Suite. This electronic document is legally binding under Section 15 compliance regulations.
+                        Official document certified by Onn HR Enterprise Suite. This electronic document is legally binding under Section 15 compliance regulations.
                     </div>
                 </div>
             `;
@@ -472,7 +472,7 @@ class QuickActionsControllerClass {
         const docTitle = doc.title;
         const certContent = 
 `================================================================================
-KYLRX ENTERPRISE SUITE - CERTIFIED OFFICIAL DOCUMENT REPOSITORY
+ONN HR ENTERPRISE SUITE - CERTIFIED OFFICIAL DOCUMENT REPOSITORY
 ================================================================================
 
 DOCUMENT IDENTIFIER: ${doc.id}
@@ -2078,7 +2078,7 @@ Status:             AUTHENTICATED & DIGITALLY SEALED
                     <div style="background: linear-gradient(135deg, #090d16 0%, #0f172a 100%); color: white; padding: 1.25rem 1.5rem; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                         <div>
                             <div style="display: flex; align-items: center; gap: 8px;">
-                                <span style="font-size: 0.95rem; font-weight: 700; letter-spacing: normal;">Kylrx AI TVC Node // ONLINE</span>
+                                <span style="font-size: 0.95rem; font-weight: 700; letter-spacing: normal;">Onn HR TVC Node // ONLINE</span>
                             </div>
                             <div style="font-size: 0.75rem; color: var(--k-muted); margin-top: 4px;">Node Cluster: TVC-PROD-01 • Latency: 12ms • Protocol: WSS/AES-256 Telemetry</div>
                         </div>

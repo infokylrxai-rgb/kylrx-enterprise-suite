@@ -1,7 +1,7 @@
 /**
  * Self-service organization signup.
  *
- * OFF unless KYLRX_ALLOW_PUBLIC_SIGNUP=true. Kylrx is sold to organizations and their access is
+ * OFF unless KYLRX_ALLOW_PUBLIC_SIGNUP=true. Onn HR is sold to organizations and their access is
  * provisioned, so an open registration form is not a feature here - it is a way for strangers to
  * create tenants on infrastructure you pay for.
  *

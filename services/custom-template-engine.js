@@ -2,7 +2,7 @@ const crypto = require('crypto');
 const logger = require('../utils/logger');
 
 /**
- * Customisable Template Engine (Kylrx Enterprise Suite)
+ * Customisable Template Engine (Onn HR Enterprise Suite)
  * 
  * Requirement 1.2 Customisable Templates:
  * Each applicable module should provide a suitable template structure.

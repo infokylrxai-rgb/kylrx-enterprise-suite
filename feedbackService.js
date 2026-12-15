@@ -1,5 +1,5 @@
 /**
- * Kylrx.ai Enterprise HRMS - Global UI Feedback Service (PRD Section 18)
+ * Onn HR Enterprise HRMS - Global UI Feedback Service (PRD Section 18)
  * Standardizes visual feedback across all 18 PRD modules:
  * - Non-blocking stackable toast notifications (success, error, warning, info)
  * - Animated shimmer loading skeletons (table, cards, form, metric, list)

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - STATUTORY GRATUITY END-TO-END WORKFLOW TEST
+ * ONN HR ENTERPRISE HRMS - STATUTORY GRATUITY END-TO-END WORKFLOW TEST
  * ============================================================================
  * Validates Column 2 of the Visual Compliance Blueprint across the full HTTP & Event API:
  *  1. Profile Master & Nominee modeling (EmployeeGratuityProfile, template download, bulk upload)

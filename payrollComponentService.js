@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - PAYROLL COMPONENT SERVICE & WAGE BASE RESOLVER
+ * ONN HR ENTERPRISE HRMS - PAYROLL COMPONENT SERVICE & WAGE BASE RESOLVER
  * ============================================================================
  * 
  * Component Catalog Management, In-Memory / Cloud Firestore Persistence,

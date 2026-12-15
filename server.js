@@ -1,5 +1,7 @@
 const express = require("express");
 const path = require("path");
+const fs = require("fs");
+const adsense = require('./services/adsense');
 const cors = require("cors");
 const bodyParser = require("body-parser");
 const helmet = require("helmet");
@@ -149,26 +151,27 @@ app.use(cors((req, done) => done(null, {
 
 // Security Middlewares
 // 2. Set Security HTTP Headers with Dev-Friendly CSP
-app.use(helmet({
-    crossOriginOpenerPolicy: false,
-    contentSecurityPolicy: {
-        directives: {
-            "default-src":      ["'self'"],
-            "script-src":       ["'self'", "'unsafe-inline'", "https://www.gstatic.com", "https://cdn.jsdelivr.net", "https://unpkg.com", "https://cdnjs.cloudflare.com", "https://apis.google.com", "https://cdn.tailwindcss.com"],
-            "script-src-attr":  ["'unsafe-inline'"],   // ← allows onclick/onchange attributes (was defaulting to 'none')
-            "style-src":        ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdn.jsdelivr.net", "https://cdnjs.cloudflare.com"],
-            "img-src":          ["'self'", "data:", "https:"],
-            "connect-src":      ["'self'", "https://*.gstatic.com", "https://*.googleapis.com", "https://identitytoolkit.googleapis.com", "https://securetoken.googleapis.com", "https://firestore.googleapis.com", "wss://*.firebaseio.com", "https://*.firebaseapp.com", "http://localhost:*", "http://127.0.0.1:*", "https://unpkg.com", "https://cdn.jsdelivr.net"],
-            // The icon fonts come from the same CDNs the stylesheets are already allowed from.
-            // Without them the browser loaded Font Awesome's CSS but refused its font files,
-            // and every icon on the workflow builder rendered as an empty square.
-            "font-src":         ["'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "data:"],
-            "frame-src":        ["'self'", "https://*.firebaseapp.com", "https://accounts.google.com", "https://apis.google.com"],
-            "object-src":       ["'none'"],
-            "upgrade-insecure-requests": null,
-        },
-    },
-}));
+const cspDirectives = {
+    "default-src":      ["'self'"],
+    "script-src":       ["'self'", "'unsafe-inline'", "https://www.gstatic.com", "https://cdn.jsdelivr.net", "https://unpkg.com", "https://cdnjs.cloudflare.com", "https://apis.google.com", "https://cdn.tailwindcss.com"],
+    "script-src-attr":  ["'unsafe-inline'"],   // ← allows onclick/onchange attributes (was defaulting to 'none')
+    "style-src":        ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdn.jsdelivr.net", "https://cdnjs.cloudflare.com"],
+    "img-src":          ["'self'", "data:", "https:"],
+    "connect-src":      ["'self'", "https://*.gstatic.com", "https://*.googleapis.com", "https://identitytoolkit.googleapis.com", "https://securetoken.googleapis.com", "https://firestore.googleapis.com", "wss://*.firebaseio.com", "https://*.firebaseapp.com", "http://localhost:*", "http://127.0.0.1:*", "https://unpkg.com", "https://cdn.jsdelivr.net"],
+    // The icon fonts come from the same CDNs the stylesheets are already allowed from.
+    // Without them the browser loaded Font Awesome's CSS but refused its font files,
+    // and every icon on the workflow builder rendered as an empty square.
+    "font-src":         ["'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net", "data:"],
+    "frame-src":        ["'self'", "https://*.firebaseapp.com", "https://accounts.google.com", "https://apis.google.com"],
+    "object-src":       ["'none'"],
+    "upgrade-insecure-requests": null,
+};
+const helmetFor = directives => helmet({ crossOriginOpenerPolicy: false, contentSecurityPolicy: { directives } });
+const baseHelmet = helmetFor(cspDirectives);
+// The landing page alone may load Google ads, and only once ADSENSE_CLIENT is set
+const adPageHelmet = helmetFor(adsense.withAdDirectives(cspDirectives));
+app.use((req, res, next) =>
+    (adsense.AD_PAGES.has(req.path) && adsense.adsenseClient() ? adPageHelmet : baseHelmet)(req, res, next));
 
 // 3. Rate Limiting (100 requests per 15 mins for external clients, relaxed for localhost / tests)
 const limiter = rateLimit({
@@ -224,15 +227,29 @@ app.use(morgan('combined', { stream: { write: message => logger.info(message.tri
 // Tenant isolation: every API request only sees its own organization's Firestore data
 app.use('/api', require('./middleware/tenantContext'));
 
+// Google AdSense on the landing page (off until ADSENSE_CLIENT is set; see services/adsense.js)
+function sendLandingPage(res) {
+    const client = adsense.adsenseClient();
+    if (!client) return res.sendFile(path.join(__dirname, 'index.html'));
+    const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+    res.type('html').send(adsense.injectAds(html, client));
+}
+app.get('/index.html', (req, res) => sendLandingPage(res));
+app.get('/ads.txt', (req, res) => {
+    const client = adsense.adsenseClient();
+    if (!client) return res.status(404).type('text').send('Not found\n');
+    res.type('text').send(adsense.adsTxt(client));
+});
+
 // Professional Root Status
 app.get("/", (req, res) => {
     // Browsers get the landing page; API clients still get the JSON status
     if (req.accepts(['json', 'html']) === 'html') {
-        return res.sendFile(path.join(__dirname, 'index.html'));
+        return sendLandingPage(res);
     }
     res.json({
         status: "success",
-        service: "Kylrx AI Backend API",
+        service: "Onn HR Backend API",
         version: "3.0.0 (Enterprise)",
         message: "All services are securely operational",
         timestamp: new Date().toISOString()
@@ -285,7 +302,7 @@ app.get('/reset-browser-data', (req, res) => {
     res.set('Cache-Control', 'no-store');
     res.type('html').send(`<!doctype html><html><head><meta charset="utf-8"><title>Browser data cleared</title></head>
 <body style="font-family:system-ui,sans-serif;max-width:560px;margin:80px auto;padding:0 16px;color:var(--k-text)">
-<h2>Kylrx browser data cleared</h2>
+<h2>Onn HR browser data cleared</h2>
 <p>Saved logins, cached data and any queued (unconfirmed) Firebase saves for this site were removed from this browser.</p>
 <p><a href="/login.html" style="color:var(--k-accent-text);font-weight:600">Go to login</a></p>
 </body></html>`);
@@ -518,8 +535,8 @@ async function startServer() {
 
   // Start Server
   app.listen(PORT, () => {
-    logger.info(`🚀 Secure Kylrx AI Enterprise Backend running on http://localhost:${PORT}`);
-    console.log(`🚀 Secure Kylrx AI Enterprise Backend running on http://localhost:${PORT}`);
+    logger.info(`🚀 Secure Onn HR Enterprise Backend running on http://localhost:${PORT}`);
+    console.log(`🚀 Secure Onn HR Enterprise Backend running on http://localhost:${PORT}`);
     
     // Register HR Module Adapters into Central Automation Engine
     const moduleRegistry = require('./services/automation-module-registry');

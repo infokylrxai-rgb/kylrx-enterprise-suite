@@ -1,7 +1,7 @@
 {
   "name": "kylrx-cloud-functions",
   "version": "1.0.0",
-  "description": "Kylrx.ai Enterprise HRMS Backend Cloud Functions",
+  "description": "Onn HR Enterprise HRMS Backend Cloud Functions",
   "main": "index.js",
   "engines": {
     "node": ">=18"

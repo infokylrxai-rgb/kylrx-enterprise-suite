@@ -114,7 +114,7 @@ console.error = function (...args) {
   if (isQuotaOrBackoffMessage(...args)) {
     if (!_quotaNoticeShown) {
       _quotaNoticeShown = true;
-      _origConsoleWarn.call(console, "⚡ [Kylrx Architecture] Firebase Firestore quota limit reached. Local persistent cache active.");
+      _origConsoleWarn.call(console, "⚡ [Onn HR Architecture] Firebase Firestore quota limit reached. Local persistent cache active.");
     }
     return;
   }
@@ -137,7 +137,7 @@ if (!isFirebaseWebConfigSet()) {
 }
 const firebaseConfig = {
   ...firebaseWebConfig,
-  // On HTTPS the Kylrx server proxies /__/auth to Firebase and is its own authDomain (needed for
+  // On HTTPS the Onn HR server proxies /__/auth to Firebase and is its own authDomain (needed for
   // redirect sign-in). The Firebase SDK always opens https://<authDomain>/__/auth/handler, so on
   // plain-http local development the project's own authDomain (popup sign-in) is used.
   authDomain: (typeof window !== 'undefined' && window.location.protocol === 'https:' && window.location.host)

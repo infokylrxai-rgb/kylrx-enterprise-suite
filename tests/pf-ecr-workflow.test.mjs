@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PF & EPFO ECR WORKFLOW TEST SUITE
+ * ONN HR ENTERPRISE HRMS - PF & EPFO ECR WORKFLOW TEST SUITE
  * ============================================================================
  * Validates Section 4 of the Statutory Compliance Blueprint:
  *
@@ -33,7 +33,7 @@
  * 6. REST API Endpoints & Centralized EventBus Integration
  *
  * @version 4.0.0
- * @author Kylrx AI Lead Compliance Architect
+ * @author Onn HR Lead Compliance Architect
  */
 
 import { describe, it, before, after, beforeEach } from 'node:test';

@@ -1,5 +1,5 @@
 /**
- * Kylrx is sold to organizations and their access is provisioned, but signup.html and
+ * Onn HR is sold to organizations and their access is provisioned, but signup.html and
  * POST /api/auth/register-organization were reachable by anyone on the internet. Beyond strangers
  * creating tenants on infrastructure you pay for, the tenant key is derived from the company name
  * (orgId = 'org_' + slug) and a duplicate is refused with 409 - so whoever registers "Acme" first

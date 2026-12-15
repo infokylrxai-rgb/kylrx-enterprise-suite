@@ -234,7 +234,7 @@ describe('4. Controls, Acceptance and Client Confirmation Suite (PRD §4)', () =
             const cert = controlsAcceptanceService.recordClientApproval({
                 representativeName: 'Marcus Vance',
                 representativeTitle: 'VP of Human Capital',
-                organization: 'Kylrx Global Enterprises',
+                organization: 'Onn HR Global Enterprises',
                 signatureDate: '2026-10-19',
                 clientComments: 'Requirements approved for development sprint scheduling.',
                 signOffScope: 'Full 5-Page PRD Scope'

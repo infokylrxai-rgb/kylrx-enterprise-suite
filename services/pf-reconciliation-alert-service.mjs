@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - CHALLAN RECONCILIATION & OPERATIONAL ALERTS SERVICE
+ * ONN HR ENTERPRISE HRMS - CHALLAN RECONCILIATION & OPERATIONAL ALERTS SERVICE
  * ============================================================================
  * Implements:
  * 1. Multi-Level Reconciliation Engine:
@@ -31,7 +31,7 @@
  *    - Logs immutable event to compliance_audit_logs via globalComplianceAuditStream.
  *
  * @version 6.3.0
- * @author Kylrx AI Lead Compliance Architect & Principal Systems Engineer
+ * @author Onn HR Lead Compliance Architect & Principal Systems Engineer
  */
 
 import crypto from 'node:crypto';

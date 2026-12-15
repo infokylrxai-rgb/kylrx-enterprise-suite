@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - STATUTORY COMPLIANCE UI CONTROLLER
+ * ONN HR ENTERPRISE HRMS - STATUTORY COMPLIANCE UI CONTROLLER
  * ============================================================================
  * 
  * Interactive Admin Settings & Onboarding Console Controller for:

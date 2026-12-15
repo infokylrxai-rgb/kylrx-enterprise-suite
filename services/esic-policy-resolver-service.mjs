@@ -1,12 +1,12 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - ESIC STATUTORY POLICY RESOLVER & ENGINE
+ * ONN HR ENTERPRISE HRMS - ESIC STATUTORY POLICY RESOLVER & ENGINE
  * ============================================================================
  * Effective-Dated Statutory Configuration Engine for ESIC Compliance.
  * Eliminates all hardcoded statutory rates (0.75%, 3.25%) and wage ceilings (21k, 25k).
  *
  * @version 3.0.0
- * @author Kylrx AI Lead Systems Architect
+ * @author Onn HR Lead Systems Architect
  */
 
 /**

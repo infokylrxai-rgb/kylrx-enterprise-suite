@@ -5,7 +5,7 @@
  *
  *   Firebase ID token  -> orgId custom claim, else users/{uid}.orgId
  *   backend JWT        -> users/{id}.orgId
- *   no / dev token     -> DEV_DEFAULT_ORG_ID outside production (the Kylrx AI demo org),
+ *   no / dev token     -> DEV_DEFAULT_ORG_ID outside production (the Onn HR demo org),
  *                         no organization (reads nothing) in production
  */
 const jwt = require('jsonwebtoken');

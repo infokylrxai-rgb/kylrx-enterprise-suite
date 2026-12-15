@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS — TRANSACTION MAPPER
+ * ONN HR ENTERPRISE HRMS — TRANSACTION MAPPER
  * ============================================================================
  * Module: 1:1 Payment Instruction ↔ Bank Clearing Row Resolution Engine
  *
@@ -21,7 +21,7 @@
  *     match is flagged as DUPLICATE_INSTRUCTION_CLAIM before the guards run.
  *
  * @version 1.0.0
- * @author  Kylrx AI Lead Backend Architecture Team
+ * @author  Onn HR Lead Backend Architecture Team
  */
 
 import crypto from 'node:crypto';

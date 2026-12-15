@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - STATUTORY COMPLIANCE TEST SUITE
+ * ONN HR ENTERPRISE HRMS - STATUTORY COMPLIANCE TEST SUITE
  * ============================================================================
  * 
  * Verifies Statutory Compliance schema ingestion, rule parser, dynamic

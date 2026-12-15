@@ -19,7 +19,7 @@ const XLSX = require('../utils/xlsx.full.min.js');
 // 2. Import Template Parser Service (ES module)
 import { parseShiftSheet, ingestTemplatesWorkbook } from '../services/template-parser-service.js';
 
-test('KYLRX SHIFTS & ATTENDANCE SUITE - PRD Sections 1, 13, & 16', async (t) => {
+test('ONN HR SHIFTS & ATTENDANCE SUITE - PRD Sections 1, 13, & 16', async (t) => {
 
     await t.test('1. Exact Schema & Field Mapping (13 Attributes)', () => {
         const rawRow = {

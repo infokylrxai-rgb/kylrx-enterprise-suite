@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI HRMS - BANK RECONCILIATION SERVICE INTEGRATION TESTS
+ * ONN HR - BANK RECONCILIATION SERVICE INTEGRATION TESTS
  * ============================================================================
  */
 
@@ -14,7 +14,7 @@ import {
 
 async function runReconTestSuite() {
   console.log('\n===============================================================');
-  console.log('🧪 RUNNING KYLRX AI BANK RECONCILIATION SERVICE TESTS');
+  console.log('🧪 RUNNING ONN HR BANK RECONCILIATION SERVICE TESTS');
   console.log('===============================================================\n');
 
   const reconService = new BankReconciliationService();

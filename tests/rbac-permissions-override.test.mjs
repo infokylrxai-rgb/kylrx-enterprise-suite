@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - HYBRID RBAC & PERMISSION OVERRIDE TEST SUITE
+ * ONN HR ENTERPRISE HRMS - HYBRID RBAC & PERMISSION OVERRIDE TEST SUITE
  * ============================================================================
  * 
  * Validates PRD Sections 1, 14, 17, & 18:

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - FIREBASE SUPER ADMIN PROVISIONING SCRIPT
+ * ONN HR ENTERPRISE HRMS - FIREBASE SUPER ADMIN PROVISIONING SCRIPT
  * ============================================================================
  * 
  * Purpose:
@@ -376,7 +376,7 @@ async function provisionSuperAdmin(customOptions = {}) {
   SUPERADMIN_CUSTOM_CLAIMS.orgId = resolvedOrgId;
 
   console.log(`==============================================================`);
-  console.log(`🔥 KYLRX AI - FIREBASE SUPER ADMIN PROVISIONING WORKFLOW`);
+  console.log(`🔥 ONN HR - FIREBASE SUPER ADMIN PROVISIONING WORKFLOW`);
   console.log(`==============================================================`);
   console.log(`Target User        : ${options.email}`);
   console.log(`Display Name       : ${options.displayName}`);

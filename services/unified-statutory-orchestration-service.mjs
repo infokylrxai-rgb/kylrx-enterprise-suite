@@ -1,9 +1,9 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - UNIFIED STATUTORY ORCHESTRATION SERVICE
+ * ONN HR ENTERPRISE HRMS - UNIFIED STATUTORY ORCHESTRATION SERVICE
  * ============================================================================
  * Connects all three statutory compliance schemes (ESIC, Gratuity, and NPS)
- * to the Kylrx AI HRMS Firebase backend:
+ * to the Onn HR Firebase backend:
  *
  * 1. Unified Event Listener:
  *    - Master trigger on the `payroll_runs` collection (status: 'FINALIZED') or
@@ -29,7 +29,7 @@
  *      unmasked values for file exports and secure databases.
  *
  * @version 4.0.0
- * @author Kylrx AI Lead Systems Architect & Compliance Team
+ * @author Onn HR Lead Systems Architect & Compliance Team
  */
 
 import crypto from 'node:crypto';

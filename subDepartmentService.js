@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - SUB-DEPARTMENT SERVICE & CASCADING HIERARCHY
+ * ONN HR ENTERPRISE HRMS - SUB-DEPARTMENT SERVICE & CASCADING HIERARCHY
  * ============================================================================
  * 
  * Manages Sub-Department schema, Firestore CRUD persistence, and cascading

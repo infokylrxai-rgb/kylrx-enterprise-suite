@@ -1,12 +1,12 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PAYROLL DISBURSEMENT & STATUTORY COMPLIANCE SCHEMA
+ * ONN HR ENTERPRISE HRMS - PAYROLL DISBURSEMENT & STATUTORY COMPLIANCE SCHEMA
  * ============================================================================
  * Architecture Layer: Domain Model, State Machines, Temporal Policy Engine,
  *                     Maker-Checker Workflows, Firestore Subcollections & Audit Trails.
  *
  * @version 2.4.0
- * @author Kylrx AI Lead Backend Architecture Team
+ * @author Onn HR Lead Backend Architecture Team
  */
 
 // Core schema definitions without external runtime dependencies

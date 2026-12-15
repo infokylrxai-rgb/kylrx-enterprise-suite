@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - WORKFLOW FLOW DESIGNER & VISUAL BUILDER CONTROLLER
+ * ONN HR ENTERPRISE HRMS - WORKFLOW FLOW DESIGNER & VISUAL BUILDER CONTROLLER
  * ============================================================================
  * 
  * Interactive visual canvas controller for multi-step approval workflow chains

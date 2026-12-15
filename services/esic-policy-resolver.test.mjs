@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - ESIC STATUTORY CONFIGURATION ENGINE TEST SUITE
+ * ONN HR ENTERPRISE HRMS - ESIC STATUTORY CONFIGURATION ENGINE TEST SUITE
  * ============================================================================
  * Comprehensive unit and integration tests for:
  *  1. Effective-Dated ESIC Policy Resolution & Error Gating
@@ -10,7 +10,7 @@
  *  5. Full Batch Aggregation & Challan Computation
  *
  * @version 3.0.0
- * @author Kylrx AI Principal QA & Systems Architecture Team
+ * @author Onn HR Principal QA & Systems Architecture Team
  */
 
 import { describe, it } from 'node:test';
@@ -26,7 +26,7 @@ import {
   calculateBatchESIC,
 } from './esic-policy-resolver-service.mjs';
 
-describe('🏛️ KYLRX AI ESIC STATUTORY CONFIGURATION ENGINE TEST SUITE', () => {
+describe('🏛️ ONN HR ESIC STATUTORY CONFIGURATION ENGINE TEST SUITE', () => {
 
   describe('1. Date Normalization & Parsing', () => {
     it('Should normalize YYYY-MM-DD strings', () => {

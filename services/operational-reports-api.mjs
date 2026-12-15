@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS — OPERATIONAL REPORTS API
+ * ONN HR ENTERPRISE HRMS — OPERATIONAL REPORTS API
  * ============================================================================
  * Read-Optimised Aggregation Engine for the 6 Core Disbursement Reports.
  *
@@ -27,7 +27,7 @@
  *   GET /reports/audit-report
  *
  * @version 1.0.0
- * @author  Kylrx AI Principal Database & Backend Architecture Team
+ * @author  Onn HR Principal Database & Backend Architecture Team
  */
 
 import crypto from 'node:crypto';

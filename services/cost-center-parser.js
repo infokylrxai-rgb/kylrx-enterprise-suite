@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - COST CENTER SCHEMA & SHEETJS PARSER
+ * ONN HR ENTERPRISE HRMS - COST CENTER SCHEMA & SHEETJS PARSER
  * ============================================================================
  * 
  * Implements Cost Center schema parsing and validation matching the official

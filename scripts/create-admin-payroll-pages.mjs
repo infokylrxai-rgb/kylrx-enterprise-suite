@@ -5,7 +5,7 @@ const canonicalAdminSidebar = (activePage) => `        <!-- Sidebar Navigation -
         <aside class="sidebar">
             <a href="admin-dashboard.html" class="logo">
                 <img src="logo.jpg" alt="Logo" style="height: 36px; object-fit: contain; border-radius: 8px;">
-                <span class="logo-text">Kylrx <span style="color: var(--primary);">AI</span></span>
+                <span class="logo-text">Onn <span style="color: var(--primary);">HR</span></span>
             </a>
             
             <nav class="nav-menu">
@@ -89,7 +89,7 @@ console.log('Generating admin-payroll-disbursement.html...');
 let prContent = fs.readFileSync('payroll-disbursement.html', 'utf8');
 
 // Replace title
-prContent = prContent.replace('<title>Payroll Disbursement | Kylrx AI HRMS</title>', '<title>Payroll Disbursement | Kylrx AI Super Admin</title>');
+prContent = prContent.replace('<title>Payroll Disbursement | Onn HR</title>', '<title>Payroll Disbursement | Onn HR Super Admin</title>');
 
 // Replace sidebar
 const sidebarRegex = /<!-- ── UNIFIED HRMS STRATEGIC SIDEBAR ── -->[\s\S]*?<\/aside>/;
@@ -124,7 +124,7 @@ console.log('✓ Created admin-payroll-disbursement.html successfully.');
 console.log('Generating admin-statutory-compliance.html...');
 let scContent = fs.readFileSync('statutory-compliance.html', 'utf8');
 
-scContent = scContent.replace('<title>Statutory Compliance Command Hub | Kylrx AI HRMS</title>', '<title>Statutory Compliance Command Hub | Kylrx AI Super Admin</title>');
+scContent = scContent.replace('<title>Statutory Compliance Command Hub | Onn HR</title>', '<title>Statutory Compliance Command Hub | Onn HR Super Admin</title>');
 
 // Replace sidebar
 const scSidebarRegex = /<!-- ── UNIFIED HRMS STRATEGIC SIDEBAR ── -->[\s\S]*?<\/aside>/;

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - GRATUITY STATUTORY UI CONTROLLER
+ * ONN HR ENTERPRISE HRMS - GRATUITY STATUTORY UI CONTROLLER
  * ============================================================================
  * 
  * Renders the "Gratuity & Long-Term Benefits" card inside the Employee Profile drawer

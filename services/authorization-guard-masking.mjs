@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - AUTHORIZATION, VALIDATION GUARD & SECURITY ENGINE
+ * ONN HR ENTERPRISE HRMS - AUTHORIZATION, VALIDATION GUARD & SECURITY ENGINE
  * ============================================================================
  * Architecture Layer: Pre-state-change validation gatekeepers, Maker-Checker
  *                     separation of duties, UI payload & log serialization
@@ -19,7 +19,7 @@
  *                privileged, cryptographically signed export jobs).
  *
  * @version 3.0.0
- * @author Kylrx AI Lead Systems Architect
+ * @author Onn HR Lead Systems Architect
  */
 
 import crypto from 'node:crypto';

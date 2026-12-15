@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PAYROLL FREEZE & BATCH ISOLATION TEST SUITE
+ * ONN HR ENTERPRISE HRMS - PAYROLL FREEZE & BATCH ISOLATION TEST SUITE
  * ============================================================================
  * Tests verifying:
  *   Criteria 1: Payroll Freeze & Immutability Guard
@@ -27,7 +27,7 @@ import {
   createDisbursementApiRouter,
 } from './payroll-disbursement-api.mjs';
 
-test('⚡ KYLRX AI CRITERIA 1 & 4: PAYROLL FREEZE & BATCH STATE ISOLATION TEST SUITE', async (t) => {
+test('⚡ ONN HR CRITERIA 1 & 4: PAYROLL FREEZE & BATCH STATE ISOLATION TEST SUITE', async (t) => {
 
   t.beforeEach(() => {
     resetDisbursementMicroserviceStores();

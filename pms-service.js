@@ -202,7 +202,7 @@ export async function rolloutPMSCycle(cycleId) {
                                 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
                                     <div style="width: 44px; height: 44px; border-radius: 12px; background: #2563eb; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px;">K</div>
                                     <div>
-                                        <h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #0f172a;">Kylrx.ai PMS Engine</h2>
+                                        <h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #0f172a;">Onn HR PMS Engine</h2>
                                         <p style="margin: 0; font-size: 13px; color: #64748b;">Enterprise Performance Management System</p>
                                     </div>
                                 </div>
@@ -229,7 +229,7 @@ export async function rolloutPMSCycle(cycleId) {
                                 </p>
                             </div>
                         `,
-                        text: `Hello ${empName},\n\nA new PMS review cycle "${cycleData.cycleName}" (${cycleData.cycleType}) has been rolled out.\nPeriod: ${cycleData.startDate} to ${cycleData.endDate}.\n\nPlease log in to Kylrx.ai and record your deliverables and tasks.\nAccess portal: ${typeof window !== 'undefined' ? window.location.origin : ''}/employee-appraisal.html`
+                        text: `Hello ${empName},\n\nA new PMS review cycle "${cycleData.cycleName}" (${cycleData.cycleType}) has been rolled out.\nPeriod: ${cycleData.startDate} to ${cycleData.endDate}.\n\nPlease log in to Onn HR and record your deliverables and tasks.\nAccess portal: ${typeof window !== 'undefined' ? window.location.origin : ''}/employee-appraisal.html`
                     };
 
                     await fetch('/api/email/send', {

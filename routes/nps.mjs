@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - CORPORATE NPS AUTOMATION REST API ROUTES
+ * ONN HR ENTERPRISE HRMS - CORPORATE NPS AUTOMATION REST API ROUTES
  * ============================================================================
  * Implements Column 3 of the Visual Compliance Blueprint:
  *
@@ -31,7 +31,7 @@
  *      Layout: [PRAN, Employee Name, Employee Amt, Employer Amt, Total Amount]
  *
  * @version 4.0.0
- * @author Kylrx AI Lead Backend Compliance Engineer
+ * @author Onn HR Lead Backend Compliance Engineer
  */
 
 import { Router } from 'express';

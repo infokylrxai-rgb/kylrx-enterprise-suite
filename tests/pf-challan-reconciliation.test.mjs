@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - SECTION 6: PF CHALLAN RECONCILIATION TEST SUITE
+ * ONN HR ENTERPRISE HRMS - SECTION 6: PF CHALLAN RECONCILIATION TEST SUITE
  * ============================================================================
  * Validates Section 6 of the Visual Compliance Blueprint:
  * 1. Process Flow Stepper (7 Canonical States & Sequential Rules)
@@ -10,7 +10,7 @@
  * 5. REST API Endpoints Integration
  *
  * @version 6.0.0
- * @author Kylrx AI Lead Compliance Architect
+ * @author Onn HR Lead Compliance Architect
  */
 
 import { describe, it, before, after, beforeEach } from 'node:test';

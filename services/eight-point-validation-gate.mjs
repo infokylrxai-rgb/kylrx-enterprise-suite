@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - 8-POINT AUTOMATED BANK FILE VALIDATION SERVICE
+ * ONN HR ENTERPRISE HRMS - 8-POINT AUTOMATED BANK FILE VALIDATION SERVICE
  * ============================================================================
  * Architecture Layer: Pre-Disbursement Regulatory & Integrity Validation Gate
  *
@@ -19,7 +19,7 @@
  *  - Severity: WARNING (Informational: Penny drop verification, tax exemptions)
  *
  * @version 2.4.0
- * @author Kylrx AI Lead Backend Architecture Team
+ * @author Onn HR Lead Backend Architecture Team
  */
 
 export const GateCode = Object.freeze({

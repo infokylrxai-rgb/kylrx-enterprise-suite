@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - EMPLOYEE TYPE / CATEGORY PARSER & VALIDATOR
+ * ONN HR ENTERPRISE HRMS - EMPLOYEE TYPE / CATEGORY PARSER & VALIDATOR
  * ============================================================================
  * 
  * Ingests, validates, and normalizes Employee Type records from the

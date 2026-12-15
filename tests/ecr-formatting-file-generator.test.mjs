@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - SECTION 5: ECR FORMATTING & GENERATOR TESTS
+ * ONN HR ENTERPRISE HRMS - SECTION 5: ECR FORMATTING & GENERATOR TESTS
  * ============================================================================
  * Validates Section 5 of the Visual Compliance Blueprint:
  *
@@ -32,7 +32,7 @@
  * 5. REST API Integration
  *
  * @version 5.0.0
- * @author Kylrx AI Lead Compliance Architect
+ * @author Onn HR Lead Compliance Architect
  */
 
 import { describe, it, before, after, beforeEach } from 'node:test';

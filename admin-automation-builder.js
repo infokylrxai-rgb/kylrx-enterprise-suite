@@ -1,12 +1,12 @@
-// Kylrx Enterprise Suite - One Central Automation Builder Controller
+// Onn HR Enterprise Suite - One Central Automation Builder Controller
 // Implements the 9 standard builder elements:
 // 1. Trigger (When does it start?)
 // 2. Condition (When should it continue?)
 // 3. Branch (What if different cases exist?)
 // 4. Approval (Who must approve?)
-// 5. Wait (How long should Kylrx wait?)
+// 5. Wait (How long should Onn HR wait?)
 // 6. Escalation (What happens if nobody acts?)
-// 7. Action (What should Kylrx do?)
+// 7. Action (What should Onn HR do?)
 // 8. Notification (Who should be informed?)
 // 9. End (When is it complete?)
 
@@ -76,7 +76,7 @@ const ELEMENT_SPECS = {
     wait: {
         type: 'wait',
         label: 'Wait',
-        badge: 'How long should Kylrx wait?',
+        badge: 'How long should Onn HR wait?',
         badgeClass: 'badge-wait',
         icon: 'clock',
         defaultTitle: 'Cooling-Off Wait Window',
@@ -106,7 +106,7 @@ const ELEMENT_SPECS = {
     action: {
         type: 'action',
         label: 'Action',
-        badge: 'What should Kylrx do?',
+        badge: 'What should Onn HR do?',
         badgeClass: 'badge-action',
         icon: 'play-circle',
         defaultTitle: 'Initiate Full & Final Settlement',
@@ -526,9 +526,9 @@ function renderInspectorFields(step, spec) {
                 <option value="condition" ${step.type === 'condition' ? 'selected' : ''}>2. Condition (When should it continue?)</option>
                 <option value="branch" ${step.type === 'branch' ? 'selected' : ''}>3. Branch (What if different cases exist?)</option>
                 <option value="approval" ${step.type === 'approval' ? 'selected' : ''}>4. Approval (Who must approve?)</option>
-                <option value="wait" ${step.type === 'wait' ? 'selected' : ''}>5. Wait (How long should Kylrx wait?)</option>
+                <option value="wait" ${step.type === 'wait' ? 'selected' : ''}>5. Wait (How long should Onn HR wait?)</option>
                 <option value="escalation" ${step.type === 'escalation' ? 'selected' : ''}>6. Escalation (What happens if nobody acts?)</option>
-                <option value="action" ${step.type === 'action' ? 'selected' : ''}>7. Action (What should Kylrx do?)</option>
+                <option value="action" ${step.type === 'action' ? 'selected' : ''}>7. Action (What should Onn HR do?)</option>
                 <option value="notification" ${step.type === 'notification' ? 'selected' : ''}>8. Notification (Who should be informed?)</option>
                 <option value="end" ${step.type === 'end' ? 'selected' : ''}>9. End (When is it complete?)</option>
             </select>
@@ -1216,7 +1216,7 @@ async function runFlowSimulation() {
 
     logsContainer.innerHTML = `
         <div style="color: #38bdf8; font-weight: 700; margin-bottom: 6px;">
-            [${new Date().toLocaleTimeString()}] ⚡ Initializing Kylrx Unified 8-Stage Automation Pipeline...
+            [${new Date().toLocaleTimeString()}] ⚡ Initializing Onn HR Unified 8-Stage Automation Pipeline...
         </div>
         <div style="color: var(--k-muted); margin-bottom: 8px;">
             Target Flow: <strong>${escapeHtml(currentWorkflow.name)}</strong> (${currentWorkflow.steps.length} Steps)

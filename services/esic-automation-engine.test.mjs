@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - ESIC AUTOMATION ENGINE TEST SUITE
+ * ONN HR ENTERPRISE HRMS - ESIC AUTOMATION ENGINE TEST SUITE
  * ============================================================================
  * Validates Column 1 of the visual compliance blueprint across all 5 pillars:
  *
@@ -12,7 +12,7 @@
  * 6. End-to-End REST API Endpoints Integration
  *
  * @version 1.0.0
- * @author Kylrx AI Lead Backend Compliance Engineer
+ * @author Onn HR Lead Backend Compliance Engineer
  */
 
 import { describe, it, beforeEach, before, after } from 'node:test';

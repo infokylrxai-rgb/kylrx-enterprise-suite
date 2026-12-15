@@ -294,7 +294,7 @@ describe('the page speaks to customers, not developers', () => {
     assert.ok(!html.includes('btnFillDemoData'));
     // "e.g. AAACK1234F" in a validation message is a format hint; filling a field with it is not.
     assert.ok(!/manualPan: "/.test(js), 'the form is still filled with an invented PAN');
-    assert.ok(!/manualLegalName: "Kylrx/.test(js));
+    assert.ok(!/manualLegalName: "Onn HR/.test(js));
   });
 
   it('the drop zone can be reached and used from the keyboard', () => {
@@ -330,7 +330,7 @@ describe('business units show only this organisation\'s data', () => {
 
 describe('the public signup page fills nothing in for you', () => {
   /*
-   * Signup had a "Fill Kylrx Demo Setup" button that filled the form with Kylrx's own
+   * Signup had a "Fill Kylrx Demo Setup" button that filled the form with Onn HR's own
    * company, an invented PAN/TAN/GSTIN/CIN and a fixed password, on the page anyone
    * can reach. One click and Submit created an organisation with someone else's
    * identity and a password published in the page source.

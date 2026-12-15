@@ -20,7 +20,7 @@ import {
 } from './gratuity-validation-pipeline.mjs';
 import { DEFAULT_GRATUITY_POLICIES } from './gratuity-policy-resolver-service.mjs';
 
-describe('⚡ KYLRX AI GRATUITY VALIDATION PIPELINE & EXCEPTION INTERCEPTOR TEST SUITE', () => {
+describe('⚡ ONN HR GRATUITY VALIDATION PIPELINE & EXCEPTION INTERCEPTOR TEST SUITE', () => {
 
   const activePolicy = DEFAULT_GRATUITY_POLICIES[1]; // 2018 policy: ₹20L cap, 1825 days min
 

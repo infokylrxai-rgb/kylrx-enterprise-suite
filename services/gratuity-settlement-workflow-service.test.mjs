@@ -21,7 +21,7 @@ import {
 } from './gratuity-settlement-workflow-service.mjs';
 import { executeGratuityCalculationEngine } from './statutory-gratuity-calculation-engine.mjs';
 
-describe('⚡ KYLRX AI GRATUITY SETTLEMENT STATEMENTS & APPROVAL WORKFLOW TEST SUITE', () => {
+describe('⚡ ONN HR GRATUITY SETTLEMENT STATEMENTS & APPROVAL WORKFLOW TEST SUITE', () => {
 
   let service;
 
@@ -74,7 +74,7 @@ describe('⚡ KYLRX AI GRATUITY SETTLEMENT STATEMENTS & APPROVAL WORKFLOW TEST S
   describe('2. Form I Notice Generator', () => {
     it('Should render standard statutory Form I Notice of Claim with pre-populated values', () => {
       const formHtml = renderFormINotice(calculatedSettlement, sampleProfile, {
-        company_name: 'Kylrx Enterprise Suite',
+        company_name: 'Onn HR Enterprise Suite',
         address: 'MG Road, Bengaluru',
       });
 

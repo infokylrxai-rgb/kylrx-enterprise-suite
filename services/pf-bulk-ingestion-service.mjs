@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - EMPLOYEE PF PROFILE BULK INGESTION SERVICE
+ * ONN HR ENTERPRISE HRMS - EMPLOYEE PF PROFILE BULK INGESTION SERVICE
  * ============================================================================
  * High-performance, transactional bulk ingestion and row-level validation engine
  * for Employee_PF_Master.xlsx / CSV imports.
@@ -17,7 +17,7 @@
  *    - Valid rows committed in atomic batch upsert
  *
  * @version 6.1.0
- * @author Kylrx AI Principal Backend Architect
+ * @author Onn HR Principal Backend Architect
  */
 
 import crypto from 'node:crypto';

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - SHIFT CALCULATION & ATTENDANCE SERVICE
+ * ONN HR ENTERPRISE HRMS - SHIFT CALCULATION & ATTENDANCE SERVICE
  * ============================================================================
  * 
  * Manages Shift policies, Firestore persistence, and Dynamic Attendance

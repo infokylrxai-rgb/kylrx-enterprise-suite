@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS — CENTRALIZED COMPLIANCE AUDIT LOGGER TEST SUITE
+ * ONN HR ENTERPRISE HRMS — CENTRALIZED COMPLIANCE AUDIT LOGGER TEST SUITE
  * CRITERION 11: IMMUTABLE EVENT STREAMING, EVENT SCHEMA & AUDIT QUERY API
  * ============================================================================
  */

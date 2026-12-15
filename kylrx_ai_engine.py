@@ -14,9 +14,9 @@ from datetime import datetime
 import time
 
 # ==========================================
-# KYLRX AI - ENTERPRISE ML ENGINE (PYTHON)
+# ONN HR - ENTERPRISE ML ENGINE (PYTHON)
 # ==========================================
-# This script serves as the backend intelligence layer for Kylrx AI.
+# This script serves as the backend intelligence layer for Onn HR.
 # It fetches real-time workforce telemetry and applies behavioral 
 # clustering and productivity regression.
 # ==========================================
@@ -28,7 +28,7 @@ try:
     cred = credentials.Certificate("config/serviceAccountKey.json")
     firebase_admin.initialize_app(cred)
     db = firestore.client()
-    print("🔥 Kylrx AI Engine: Connected to Firebase Firestore Backend")
+    print("🔥 Onn HR Engine: Connected to Firebase Firestore Backend")
 except Exception as e:
     print(f"❌ Error: Service account key not found or invalid. {e}")
     print("💡 Please place 'serviceAccountKey.json' in the 'config' directory to enable the AI Engine.")
@@ -67,7 +67,7 @@ def calculate_ai_insights(session_data):
     }
 
 def run_ai_engine():
-    print("🚀 Kylrx AI Intelligence Stream Started...")
+    print("🚀 Onn HR Intelligence Stream Started...")
     
     # Listen to today's sessions
     today = datetime.now().strftime('%Y-%m-%d')

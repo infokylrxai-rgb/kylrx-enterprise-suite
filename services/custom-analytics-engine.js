@@ -5,7 +5,7 @@ const { firebaseProjectInfo } = require('../config/firebase');
 const { orgDocs } = require('../config/tenant');
 
 /**
- * Custom Analytics Engine for Kylrx Enterprise Suite
+ * Custom Analytics Engine for Onn HR Enterprise Suite
  * 
  * Enables HR Administrators to build multi-dimensional dashboards without developers:
  * Pipeline: Select Data Source → Metrics → Filters → Grouping → Chart → Save Dashboard

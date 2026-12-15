@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - LABOUR WELFARE FUND (LWF) STATUTORY MASTER PARSER
+ * ONN HR ENTERPRISE HRMS - LABOUR WELFARE FUND (LWF) STATUTORY MASTER PARSER
  * ============================================================================
  * 
  * Ingests, validates, deduplicates, and normalizes employee Labour Welfare Fund profiles

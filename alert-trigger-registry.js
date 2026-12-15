@@ -1,5 +1,5 @@
 /**
- * Kylrx.ai - Alert Trigger Registry & Safe AI Simulation Engine (PRD Section 11)
+ * Onn HR - Alert Trigger Registry & Safe AI Simulation Engine (PRD Section 11)
  * Client-Side Controller for Simplified Alert Monitor, Setup Guide, and Sandbox Simulator
  */
 
@@ -475,7 +475,7 @@
                             <h4 style="margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--k-text);">How This Trigger Event Is Emitted</h4>
                         </div>
                         <p style="font-size: 0.82rem; color: var(--k-muted); line-height: 1.5; margin: 0 0 10px 0;">
-                            Emitted via the Kylrx Automation EventBus during automated cron calculations or realtime user mutations. When firing, dispatch an event with key <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; font-weight: bold; color: var(--k-accent-text);">${trigger.eventKey}</code>.
+                            Emitted via the Onn HR Automation EventBus during automated cron calculations or realtime user mutations. When firing, dispatch an event with key <code style="background: var(--k-subtle); padding: 2px 6px; border-radius: 4px; font-weight: bold; color: var(--k-accent-text);">${trigger.eventKey}</code>.
                         </p>
                         <div style="background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 0.78rem; overflow-x: auto;">
 // Sample EventBus Dispatch<br/>

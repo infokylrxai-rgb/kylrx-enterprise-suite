@@ -5,11 +5,10 @@
     <script src="kylrx-theme-init.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kylrx AI HRMS Strategic Dashboard. Access workforce metrics, attendance monitors, payroll documents, and employee lifecycle management.">
+    <meta name="description" content="Onn HR Strategic Dashboard. Access workforce metrics, attendance monitors, payroll documents, and employee lifecycle management.">
     <meta name="robots" content="noindex, nofollow">
-    <title>HRMS Strategic Dashboard | Kylrx AI</title>
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+    <title>HRMS Strategic Dashboard | Onn HR</title>
+    <link rel="icon" type="image/png" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
@@ -722,8 +721,8 @@
         <!-- Sidebar -->
         <aside class="sidebar">
             <a href="hrms-dashboard.html" class="logo">
-                <img src="logo.jpg" alt="Kylrx AI Logo" style="height: 36px; width: 36px; object-fit: contain; border-radius: 10px;">
-                <span class="logo-text">Kylrx AI</span>
+                <img src="logo.png" alt="Onn HR logo" style="height: 36px; width: 36px; object-fit: contain; border-radius: 10px;">
+                <span class="logo-text">Onn HR</span>
             </a>
 
             <nav class="nav-menu">
@@ -779,7 +778,7 @@
             <header class="top-menu-bar">
                 <div class="top-nav-left">
                     <div class="breadcrumbs">
-                        <span class="breadcrumb-item">Kylrx AI</span>
+                        <span class="breadcrumb-item">Onn HR</span>
                         <span class="breadcrumb-sep">/</span>
                         <span class="breadcrumb-item">Strategic</span>
                         <span class="breadcrumb-sep">/</span>
@@ -847,7 +846,7 @@
                 </div>
             </div>
 
-            <!-- Kylrx AI Configurable HR Operating System Banner (Requirement 20) -->
+            <!-- Onn HR Configurable HR Operating System Banner (Requirement 20) -->
             <div class="hr-os-banner k-dark-panel" id="hrOsBanner" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); border-radius: 20px; padding: 1.5rem 2rem; margin-bottom: 2rem; color: white; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25); border: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; gap: 1.5rem;">
                 <div style="max-width: 800px;">
                     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
@@ -2373,7 +2372,7 @@
             const encodedUri = encodeURI(csvContent);
             const link = document.createElement("a");
             link.setAttribute("href", encodedUri);
-            link.setAttribute("download", "Kylrx AI_Bulk_Finance_Template.csv");
+            link.setAttribute("download", "Onn HR AI_Bulk_Finance_Template.csv");
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -2533,7 +2532,7 @@
             if (snapshot.empty) {
                 // Pre-populate with defaults if empty
                 const defaults = [
-                    { name: 'Kylrx AI Global LLC (US)' },
+                    { name: 'Onn HR Global LLC (US)' },
                     { name: 'Kylrx AI India Pvt Ltd (IN)' }
                 ];
                 defaults.forEach(item => addDoc(collection(db, 'legal_entities'), item));
@@ -2895,7 +2894,7 @@
         };
 
         window.addLegalEntityPrompt = async () => {
-            const name = await showCustomPrompt("Add Legal Entity", "Enter the official name of the new Legal Entity:", "e.g. Kylrx AI Europe Ltd");
+            const name = await showCustomPrompt("Add Legal Entity", "Enter the official name of the new Legal Entity:", "e.g. Onn HR Europe Ltd");
             if (!name || name.trim() === '') return;
             try {
                 await addDoc(collection(db, 'legal_entities'), { name: name.trim() });

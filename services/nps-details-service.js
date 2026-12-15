@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - NATIONAL PENSION SYSTEM (NPS) STATUTORY SERVICE
+ * ONN HR ENTERPRISE HRMS - NATIONAL PENSION SYSTEM (NPS) STATUTORY SERVICE
  * (Services Directory Proxy / Mirror)
  * ============================================================================
  */

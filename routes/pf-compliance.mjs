@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PF & EPFO ECR COMPLIANCE ROUTER
+ * ONN HR ENTERPRISE HRMS - PF & EPFO ECR COMPLIANCE ROUTER
  * ============================================================================
  * REST API endpoints for Section 4:
  *   - POST /calculate: Trigger PF & ECR calculation on payroll records
@@ -12,7 +12,7 @@
  *   - GET  /execution-logs/:batch_id: Query calculation audit logs
  *
  * @version 4.0.0
- * @author Kylrx AI Lead Compliance Architect
+ * @author Onn HR Lead Compliance Architect
  */
 
 import express from 'express';

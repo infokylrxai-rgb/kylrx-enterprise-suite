@@ -1,9 +1,9 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PAYROLL DISBURSEMENT MICROSERVICES & ROUTE CONTRACTS
+ * ONN HR ENTERPRISE HRMS - PAYROLL DISBURSEMENT MICROSERVICES & ROUTE CONTRACTS
  * ============================================================================
  * Dedicated microservice boundaries, controllers, typed request/response envelopes,
- * and OpenAPI 3.0 route specifications matching the Kylrx AI Payroll Disbursement architecture.
+ * and OpenAPI 3.0 route specifications matching the Onn HR Payroll Disbursement architecture.
  *
  * Microservices & Endpoints:
  *  1. PayrollService:
@@ -30,7 +30,7 @@
  *     - GET  /audit?entity_type=...&entity_id=...
  *
  * @version 4.0.0
- * @author Kylrx AI Principal Backend Architect
+ * @author Onn HR Principal Backend Architect
  */
 
 import crypto from 'node:crypto';
@@ -1149,7 +1149,7 @@ function _buildStatutoryReturnCsv(batch) {
 
   // Section 1 — metadata header
   const metaLines = [
-    `# KYLRX STATUTORY RETURN — ${batchType}`,
+    `# ONN HR STATUTORY RETURN — ${batchType}`,
     `# Batch ID: ${batch.batch_id}`,
     `# Period: ${periodLabel}`,
     `# Generated At: ${new Date().toISOString()}`,
@@ -2137,7 +2137,7 @@ export class ComplianceEngineService {
       records: payload.records || payload.candidates || [],
       corporate_registration_number: payload.corporate_registration_number || 'CHO12345',
       pao_or_pop_sp_code: payload.pao_or_pop_sp_code || 'POP00987',
-      entity_name: payload.entity_name || 'KYLRX ENTERPRISE AI HRMS',
+      entity_name: payload.entity_name || 'ONN HR ENTERPRISE AI HRMS',
       admin_user: payload.admin_user || 'admin@kylrx.ai',
       options: payload.options || {},
     });

@@ -1,5 +1,5 @@
 /**
- * Kylrx.ai Enterprise HRMS - Cross-Module System Integration Audit (PRD Section 18)
+ * Onn HR Enterprise HRMS - Cross-Module System Integration Audit (PRD Section 18)
  * Verifies end-to-end data integrity, security controls, atomic sequential ID continuity,
  * template compliance, and global feedback services across all 18 PRD modules.
  */

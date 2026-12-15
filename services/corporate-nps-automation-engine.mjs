@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - CORPORATE NPS AUTOMATION SERVICE (COLUMN 3 BLUEPRINT)
+ * ONN HR ENTERPRISE HRMS - CORPORATE NPS AUTOMATION SERVICE (COLUMN 3 BLUEPRINT)
  * ============================================================================
  * Satisfies Column 3 of the Visual Compliance Blueprint:
  *
@@ -31,7 +31,7 @@
  *      Uploaded to NSDL -> Acknowledgement -> Completed.
  *
  * @version 4.0.0
- * @author Kylrx AI Lead Backend Compliance Engineer
+ * @author Onn HR Lead Backend Compliance Engineer
  */
 
 import crypto from 'node:crypto';

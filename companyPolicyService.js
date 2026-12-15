@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - COMPANY POLICY & COMPLIANCE SERVICE
+ * ONN HR ENTERPRISE HRMS - COMPANY POLICY & COMPLIANCE SERVICE
  * ============================================================================
  * Strict Separation of Concerns (PRD Sections 1, 10, 13, 17, & 18):
  * Manages organization-wide policy definitions, targeting scope resolution,

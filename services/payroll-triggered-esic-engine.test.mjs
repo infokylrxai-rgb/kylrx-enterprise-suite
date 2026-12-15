@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PAYROLL-TRIGGERED ESIC ENGINE TEST SUITE
+ * ONN HR ENTERPRISE HRMS - PAYROLL-TRIGGERED ESIC ENGINE TEST SUITE
  * ============================================================================
  * Automated Unit & Integration Tests for:
  *  1. Event Trigger & Eligibility Filtering (esic_applicable, standard vs disabled)
@@ -11,7 +11,7 @@
  *  6. End-to-End EventBus Integration
  *
  * @version 3.2.0
- * @author Kylrx AI Principal QA & Systems Architecture Team
+ * @author Onn HR Principal QA & Systems Architecture Team
  */
 
 import { describe, it } from 'node:test';
@@ -22,7 +22,7 @@ import {
 } from './payroll-triggered-esic-engine.mjs';
 import EventEmitter from 'node:events';
 
-describe('⚡ KYLRX AI PAYROLL-TRIGGERED ESIC CALCULATION ENGINE TEST SUITE', () => {
+describe('⚡ ONN HR PAYROLL-TRIGGERED ESIC CALCULATION ENGINE TEST SUITE', () => {
 
   describe('1. Eligibility Filtering & Applicable Flag Gating', () => {
     it('Should process only records where esic_applicable === true and exclude non-applicable personnel', async () => {

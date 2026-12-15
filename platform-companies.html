@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Companies | Kylrx AI Platform</title>
+<title>Companies | Onn HR Platform</title>
 <style>
   :root {
     --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #64748b;
@@ -66,6 +66,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="kylrx-theme.css">
+  <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
 <div class="wrap">
@@ -407,7 +408,7 @@ $('btnCopy').addEventListener('click', async () => {
   try {
     const me = await api('/api/platform/me');
     if (!me.isOwner) {
-      show('bad', 'This page is only for the platform owner. Sign in with the Kylrx owner account to use it.');
+      show('bad', 'This page is only for the platform owner. Sign in with the Onn HR owner account to use it.');
       return;
     }
     show('ok', 'Signed in as the platform owner.');

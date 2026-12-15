@@ -1,12 +1,12 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - CANONICAL VALIDATION ERROR CATALOG & PIPELINE TYPES
+ * ONN HR ENTERPRISE HRMS - CANONICAL VALIDATION ERROR CATALOG & PIPELINE TYPES
  * ============================================================================
  * Single Shared Vocabulary across UI, API, Services, and Audit Records.
  * Strict TypeScript Models for the 9-Step Deterministic Validation Pipeline.
  *
  * @version 2.0.0
- * @author Kylrx AI Principal Backend Engineering Team
+ * @author Onn HR Principal Backend Engineering Team
  */
 
 export type ErrorSeverityType = 'BLOCK' | 'WARN' | 'INFO';

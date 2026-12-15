@@ -1,5 +1,5 @@
 /**
- * Kylrx.ai - Super Admin & HR L1/L2 Manager Assignment Controller (PRD Section 14)
+ * Onn HR - Super Admin & HR L1/L2 Manager Assignment Controller (PRD Section 14)
  * Strict implementation of manual L1/L2 manager assignment, cycle prevention algorithm,
  * audit history visualization, and real-time DOM reflection across directory & profile views.
  */

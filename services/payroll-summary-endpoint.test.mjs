@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI HRMS - PAYROLL SUMMARY ENDPOINT TESTS
+ * ONN HR - PAYROLL SUMMARY ENDPOINT TESTS
  * ============================================================================
  */
 
@@ -84,7 +84,7 @@ function buildTestApp() {
 
 async function runPayrollSummaryTestSuite() {
   console.log('\n===============================================================');
-  console.log('🧪 RUNNING KYLRX AI PAYROLL SUMMARY API ENDPOINT TESTS');
+  console.log('🧪 RUNNING ONN HR PAYROLL SUMMARY API ENDPOINT TESTS');
   console.log('===============================================================\n');
 
   const app = buildTestApp();

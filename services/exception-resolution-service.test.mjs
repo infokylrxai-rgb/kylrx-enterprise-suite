@@ -8,7 +8,7 @@ import {
 } from './exception-resolution-service.mjs';
 import { DeterministicValidationPipeline, ErrorCatalog, ErrorSeverity } from './deterministic-validation-pipeline.mjs';
 
-test('🔧 KYLRX AI EXCEPTION RESOLUTION & DYNAMIC RE-VALIDATION ENGINE TEST SUITE', async (t) => {
+test('🔧 ONN HR EXCEPTION RESOLUTION & DYNAMIC RE-VALIDATION ENGINE TEST SUITE', async (t) => {
   const makeSampleBatch = (status = 'FAILED') => ({
     batch_id: 'BATCH-SEP2026-001',
     batch_type: 'SALARY',

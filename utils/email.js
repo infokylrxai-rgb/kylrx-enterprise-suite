@@ -60,7 +60,7 @@ const sendEmail = async ({ to, subject, text, html }) => {
                 }
         );
 
-        const senderName = process.env.EMAIL_SENDER_NAME || 'Kylrx AI';
+        const senderName = process.env.EMAIL_SENDER_NAME || 'Onn HR';
         // Gmail can only send as the authenticated user; a real SMTP relay can send as
         // your own domain, so EMAIL_FROM is honoured whenever SMTP_HOST is set.
         const smtpFrom = (process.env.SMTP_HOST && process.env.EMAIL_FROM) || process.env.SMTP_USER;
@@ -75,7 +75,7 @@ const sendEmail = async ({ to, subject, text, html }) => {
                 'X-Priority': '1',
                 'X-MSMail-Priority': 'High',
                 'Importance': 'high',
-                'X-Mailer': 'Kylrx AI Mailer'
+                'X-Mailer': 'Onn HR Mailer'
             }
         };
 
@@ -93,10 +93,10 @@ const sendEmail = async ({ to, subject, text, html }) => {
         // onboarding@resend.dev whatever was configured. That domain is for testing: it
         // cannot carry your branding and Resend limits who it may deliver to, so onboarding
         // invites would look wrong or never arrive. Fall back to it only when nothing is set.
-        const resendSenderName = process.env.EMAIL_SENDER_NAME || 'Kylrx AI';
+        const resendSenderName = process.env.EMAIL_SENDER_NAME || 'Onn HR';
         const fromAddress = process.env.EMAIL_FROM
             ? resendSenderName + ' <' + process.env.EMAIL_FROM + '>'
-            : 'Kylrx AI <onboarding@resend.dev>';
+            : 'Onn HR <onboarding@resend.dev>';
         const { data, error } = await resend.emails.send({
             from: fromAddress,
             to: Array.isArray(to) ? to : [to],

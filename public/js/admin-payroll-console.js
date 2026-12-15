@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - ADMIN PAYROLL CONSOLE CLIENT
+ * ONN HR ENTERPRISE HRMS - ADMIN PAYROLL CONSOLE CLIENT
  * ============================================================================
  * Strictly Adhering to PRD Section 4:
  * Document generation and register exports. This file does not pay anyone: salaries are

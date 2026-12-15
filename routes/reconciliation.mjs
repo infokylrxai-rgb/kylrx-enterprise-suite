@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS — RECONCILIATION REST API ROUTES
+ * ONN HR ENTERPRISE HRMS — RECONCILIATION REST API ROUTES
  * ============================================================================
  * Endpoints:
  *  POST   /api/reconciliation/ingest
@@ -29,7 +29,7 @@
  *         Current reconciliation status of a batch.
  *
  * @version 1.0.0
- * @author  Kylrx AI Lead Backend Architecture Team
+ * @author  Onn HR Lead Backend Architecture Team
  */
 
 import { Router } from 'express';

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - CHALLAN RECONCILIATION & ALERTS TEST SUITE
+ * ONN HR ENTERPRISE HRMS - CHALLAN RECONCILIATION & ALERTS TEST SUITE
  * ============================================================================
  * Validates:
  * 1. Multi-Level Reconciliation Engine (1:1 Verified Clearing):
@@ -20,7 +20,7 @@
  * 4. REST API Endpoints Integration
  *
  * @version 6.3.0
- * @author Kylrx AI Lead Compliance Architect
+ * @author Onn HR Lead Compliance Architect
  */
 
 import { describe, it, before, after, beforeEach } from 'node:test';

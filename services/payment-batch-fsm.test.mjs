@@ -12,7 +12,7 @@ import {
   PaymentBatchEntityRepository,
 } from './payment-batch-fsm.mjs';
 
-test('🧪 KYLRX AI PAYMENT BATCH FINITE STATE MACHINE (FSM) TEST SUITE', async (t) => {
+test('🧪 ONN HR PAYMENT BATCH FINITE STATE MACHINE (FSM) TEST SUITE', async (t) => {
   
   await t.test('1. Full Lifecycle Happy Path: DRAFT -> VALIDATING -> VALIDATED -> PENDING_APPROVAL -> APPROVED -> FILE_GENERATED -> SUBMITTED -> RECONCILING -> PAID', async () => {
     const runner = new PaymentBatchTransitionRunner();

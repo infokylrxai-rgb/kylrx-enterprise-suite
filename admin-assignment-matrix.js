@@ -1,4 +1,4 @@
-// Kylrx Enterprise Suite - Employee Type + BU Assignment Engine Controller
+// Onn HR Enterprise Suite - Employee Type + BU Assignment Engine Controller
 // Handles 7 input dimensions and 10 automatic assignment categories
 import { db, auth, onSnapshot, collection, doc, setDoc, addDoc, serverTimestamp, getDocs, registerListener } from "./firebase-config.js";
 

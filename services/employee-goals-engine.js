@@ -2,7 +2,7 @@ const crypto = require('crypto');
 const logger = require('../utils/logger');
 
 /**
- * Employee Goals Engine (Kylrx Enterprise Suite)
+ * Employee Goals Engine (Onn HR Enterprise Suite)
  * 
  * Requirement 1.1 Employee Goal Management:
  * Employees can create and manage their own goals.

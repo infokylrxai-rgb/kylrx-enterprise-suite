@@ -9,7 +9,7 @@ import {
   computeSha256,
 } from './file-generation-submission-pipeline.mjs';
 
-test('📦 KYLRX AI FILE GENERATION & PRE-SUBMISSION PIPELINE TEST SUITE', async (t) => {
+test('📦 ONN HR FILE GENERATION & PRE-SUBMISSION PIPELINE TEST SUITE', async (t) => {
   const pipeline = new FileGenerationSubmissionPipeline();
 
   await t.test('1. Pre-Condition Checks: Batch Must Be Strictly APPROVED', async () => {

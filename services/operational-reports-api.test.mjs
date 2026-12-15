@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS — OPERATIONAL REPORTS API TEST SUITE
+ * ONN HR ENTERPRISE HRMS — OPERATIONAL REPORTS API TEST SUITE
  * ============================================================================
  * Comprehensive coverage for all 6 read-optimised report handlers:
  *   R1 — Payroll Disbursement Summary
@@ -86,7 +86,7 @@ function seedValidatedBatch(runId, options = {}) {
 
 // ─── Test Suite ───────────────────────────────────────────────────────────────
 
-test('🗂  KYLRX AI OPERATIONAL REPORTS API — FULL TEST SUITE', async (t) => {
+test('🗂  ONN HR OPERATIONAL REPORTS API — FULL TEST SUITE', async (t) => {
 
   t.beforeEach(() => {
     resetDisbursementMicroserviceStores();

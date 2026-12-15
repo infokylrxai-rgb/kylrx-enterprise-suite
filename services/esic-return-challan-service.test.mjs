@@ -26,7 +26,7 @@ import {
   resetComplianceStores,
 } from './esic-return-challan-service.mjs';
 
-describe('⚡ KYLRX AI MONTHLY ESIC RETURN & CHALLAN GENERATION SERVICE', () => {
+describe('⚡ ONN HR MONTHLY ESIC RETURN & CHALLAN GENERATION SERVICE', () => {
 
   beforeEach(() => {
     resetComplianceStores();

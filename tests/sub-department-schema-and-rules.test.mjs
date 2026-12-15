@@ -1,5 +1,5 @@
 /**
- * Kylrx.ai - Sub-Department Schema, Parsing & Dynamic Hierarchy Verification Suite
+ * Onn HR - Sub-Department Schema, Parsing & Dynamic Hierarchy Verification Suite
  * Validates PRD Sections 1, 10, & 13 matching 'Sub-Departments' sheet from Templates.xlsx:
  * 
  * 1. Exact Schema & Field Mapping (Strict 5 Attributes):

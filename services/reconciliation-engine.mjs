@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS — RECONCILIATION ENGINE
+ * ONN HR ENTERPRISE HRMS — RECONCILIATION ENGINE
  * ============================================================================
  * Module: Bank Transaction Mapper + 6-Guard Reconciliation Interceptor
  *
@@ -36,7 +36,7 @@
  *  The batch may NOT advance to SETTLED / PAID until ALL exceptions are cleared.
  *
  * @version 1.0.0
- * @author  Kylrx AI Lead Backend Architecture Team
+ * @author  Onn HR Lead Backend Architecture Team
  */
 
 import crypto from 'node:crypto';

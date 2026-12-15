@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - SUB-DEPARTMENT PARSER & VALIDATOR
+ * ONN HR ENTERPRISE HRMS - SUB-DEPARTMENT PARSER & VALIDATOR
  * ============================================================================
  * 
  * Ingests, validates, and normalizes Sub-Department records from 'Sub-Departments'

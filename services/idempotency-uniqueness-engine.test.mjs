@@ -10,7 +10,7 @@ import {
   InvalidSignatureError,
 } from './idempotency-uniqueness-engine.mjs';
 
-test('🔒 KYLRX AI IDEMPOTENCY & UNIQUENESS ENFORCEMENT ENGINE TEST SUITE', async (t) => {
+test('🔒 ONN HR IDEMPOTENCY & UNIQUENESS ENFORCEMENT ENGINE TEST SUITE', async (t) => {
   const SECRET_KEY = 'TEST_SIGNING_KEY_2026';
 
   await t.test('1. Deterministic Key Generation: Identical Inputs Yield Exactly Identical SHA-256 Keys', () => {

@@ -19,7 +19,7 @@ window.KYLRX_TOURS = (function () {
   // ---- Home page tours, one per portal
   const HOME = {
     employee: [
-      { title: 'Welcome to Kylrx AI', body: ['This short tour shows you where everything is. It takes about a minute.', 'Click **Next** (or press the → key) to move on. You can stop any time with **Skip tour**, and watch it again later with the **Tour** button at the bottom of the screen.'] },
+      { title: 'Welcome to Onn HR', body: ['This short tour shows you where everything is. It takes about a minute.', 'Click **Next** (or press the → key) to move on. You can stop any time with **Skip tour**, and watch it again later with the **Tour** button at the bottom of the screen.'] },
       { sel: ['.sidebar', '#sidebar'], title: 'Your menu', body: ['Every page you need is in this menu on the left. Click a name to open that page. **Home** always brings you back here.'] },
       { sel: ['#kylrxNavFind'], title: 'Find a page', body: ['Type part of a page name here, like **leave** or **pay**, and press **Enter** to open it. Press the **/** key anywhere to jump to this box.'] },
       { sel: ['#punchBtn', '.punch-btn'], title: 'Mark your attendance', body: ['Click **Punch In** when you start work and **Punch Out** when you finish. That is your attendance for the day.', 'Forgot to punch? Tell your manager; they can correct it.'] },
@@ -85,7 +85,7 @@ window.KYLRX_TOURS = (function () {
       ] }
     ],
     admin: [
-      { title: 'Welcome, admin', body: ['You run your company on Kylrx AI. This tour shows where everything is and the order to set things up. It takes about two minutes.', 'Click **Next** (or press →). **Skip tour** stops it; the **Tour** button at the bottom brings it back.'] },
+      { title: 'Welcome, admin', body: ['You run your company on Onn HR. This tour shows where everything is and the order to set things up. It takes about two minutes.', 'Click **Next** (or press →). **Skip tour** stops it; the **Tour** button at the bottom brings it back.'] },
       { sel: ['#layout-sidebar', '.sidebar'], title: 'Your menu', body: ['Every admin page is in this menu, in groups: people, time, money, messages, reports and settings. Click a group name to open or close it.'] },
       { sel: ['#kylrxNavFind'], title: 'Find a page', body: ['Type part of a page name here, like **leave** or **pay**, and press **Enter** to open it. Press the **/** key anywhere to jump to this box.'] },
       { sel: ['.top-search-input', '.search-icon'], title: 'Search', body: ['Type a page name or a person’s name to jump straight there. This is the fastest way around.'] },
@@ -93,7 +93,7 @@ window.KYLRX_TOURS = (function () {
       { menu: true, sel: menu('admin-company-setup.html'), title: 'Step 1: Company setup', body: ['Start here. Choose how employee numbers look (for example ACM-0001) and add your departments.'] },
       { menu: true, sel: menu('admin-onboarding-upload.html'), title: 'Step 2: Smart Onboarding', body: ['Add your company details (PAN, TAN, GSTIN), then your people from the Excel template.', 'Then click **Issue Logins & Invites**: everyone gets a sign-in and a welcome email.'] },
       { menu: true, sel: menu('admin-role-management.html'), title: 'Step 3: Roles & Access', body: ['Choose who is a manager, HR, payroll or admin.', 'Make **a second Super Admin**, so your company is never locked out if one admin leaves.'] },
-      { menu: true, sel: menu('admin-payout-account.html'), title: 'Step 4: Payment Account', body: ['Only if you pay salaries through Kylrx AI: connect your company’s own Cashfree account. Start in **Test** mode.'] },
+      { menu: true, sel: menu('admin-payout-account.html'), title: 'Step 4: Payment Account', body: ['Only if you pay salaries through Onn HR: connect your company’s own Cashfree account. Start in **Test** mode.'] },
       { menu: true, sel: menu('admin-notification-center.html'), title: 'Approvals', body: ['Everything waiting for an admin to say yes or no: leave, changes, payments and more.'] },
       { menu: true, sel: menu('admin-payroll-upload.html'), title: 'Payroll', body: ['Upload the month\u2019s payroll sheet here. Then make payslips and pay salaries in **Payslips & Docs**.', 'By default a second admin must approve each payment, so one person cannot send money alone.'] },
       { menu: true, sel: menu('bulk-trigger-dashboard.html'), title: 'Bulk Triggers', body: ['Send invites, announcements or reminders to many people at once.'] },
@@ -141,7 +141,7 @@ window.KYLRX_TOURS = (function () {
       { sel: ['#freshCard'], optional: true, title: 'Start fresh', body: ['Removes test data so you can begin with real data. It cannot be undone, so click **Download backup** first.'] }
     ],
     'admin-onboarding-upload.html': [
-      { sel: ['#btnDownloadBanner'], title: 'Start from the template', body: ['Download the Kylrx import template. Each tab in it is one kind of information: business units, departments, shifts, holidays, salaries, employees and more.'] },
+      { sel: ['#btnDownloadBanner'], title: 'Start from the template', body: ['Download the Onn HR import template. Each tab in it is one kind of information: business units, departments, shifts, holidays, salaries, employees and more.'] },
       { sel: ['#tabBulk'], title: 'Bulk File Upload', body: ['Upload the filled-in template. The app shows what it read; click **Ingest …** on each part to save it, or **Discard …** to throw it away.'] },
       { sel: ['#tabManual'], title: 'Manual Data Entry Form', body: ['Or type your company details yourself: names, address, **PAN**, **TAN**, **GSTIN** and more. Click **Save Organization**.'] },
       { sel: ['#setupMethodTabs'], title: 'One kind at a time', body: ['These tabs let you type in, or upload, just one kind of information, like **Shifts & Week-offs** or **Holiday Calendars**.'] },

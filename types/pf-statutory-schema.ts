@@ -1,12 +1,12 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - EMPLOYEE PF STATUTORY POLICY & PROFILE SCHEMA
+ * ONN HR ENTERPRISE HRMS - EMPLOYEE PF STATUTORY POLICY & PROFILE SCHEMA
  * ============================================================================
  * TypeScript domain entities, validation constraints, and ingestion models
  * for the Employee Provident Fund (EPFO) & Pension Scheme (EPS) subsystem.
  *
  * @version 6.1.0
- * @author Kylrx AI Principal Backend Architect
+ * @author Onn HR Principal Backend Architect
  */
 
 /**

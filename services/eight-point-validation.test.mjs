@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI HRMS - 8-POINT AUTOMATED VALIDATION GATE TEST SUITE
+ * ONN HR - 8-POINT AUTOMATED VALIDATION GATE TEST SUITE
  * ============================================================================
  */
 
@@ -13,7 +13,7 @@ import {
 
 async function runEightPointTestSuite() {
   console.log('\n===============================================================');
-  console.log('🧪 RUNNING KYLRX AI 8-POINT VALIDATION GATE TEST SUITE');
+  console.log('🧪 RUNNING ONN HR 8-POINT VALIDATION GATE TEST SUITE');
   console.log('===============================================================\n');
 
   const gateService = new EightPointValidationGateService();

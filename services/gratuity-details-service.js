@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - GRATUITY STATUTORY SERVICE & SETTLEMENT ENGINE
+ * ONN HR ENTERPRISE HRMS - GRATUITY STATUTORY SERVICE & SETTLEMENT ENGINE
  * (Services Directory Proxy / Mirror)
  * ============================================================================
  */

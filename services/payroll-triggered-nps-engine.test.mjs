@@ -20,7 +20,7 @@ import {
   registerPayrollFinalizedNpsListener,
 } from './payroll-triggered-nps-engine.mjs';
 
-describe('⚡ KYLRX AI PAYROLL-TRIGGERED NPS CALCULATION ENGINE TEST SUITE', () => {
+describe('⚡ ONN HR PAYROLL-TRIGGERED NPS CALCULATION ENGINE TEST SUITE', () => {
 
   describe('1. Eligibility Filtering & Exit Date Verification', () => {
     it('Should include active employees where nps_applicable === true', () => {

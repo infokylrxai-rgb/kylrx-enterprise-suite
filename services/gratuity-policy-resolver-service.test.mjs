@@ -23,7 +23,7 @@ import {
   normalizeDateToIso,
 } from './gratuity-policy-resolver-service.mjs';
 
-describe('⚡ KYLRX AI GRATUITY POLICY RESOLVER & STATUTORY ENGINE TEST SUITE', () => {
+describe('⚡ ONN HR GRATUITY POLICY RESOLVER & STATUTORY ENGINE TEST SUITE', () => {
 
   describe('1. Effective-Dated Policy Resolver', () => {
     it('Should resolve active 2018 policy (GRAT_POL_2018_V2) for current/future dates with ₹20L cap', () => {

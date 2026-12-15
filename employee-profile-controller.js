@@ -1,5 +1,5 @@
 /**
- * Kylrx.ai - Employee Profile & Official Documents Controller (PRD Section 13)
+ * Onn HR - Employee Profile & Official Documents Controller (PRD Section 13)
  * Handles tabbed navigation, comprehensive job details, managerial hierarchy resolution,
  * statutory compliance fields (PF, ESI, PAN, Aadhaar), and Firebase Storage document uploads/previews.
  */

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - EMPLOYEE FINANCE & STATUTORY SERVICE
+ * ONN HR ENTERPRISE HRMS - EMPLOYEE FINANCE & STATUTORY SERVICE
  * ============================================================================
  * 
  * Manages Employee Finance Records, Core Banking Validation, Decentro Fabric

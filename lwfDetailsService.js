@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - LABOUR WELFARE FUND (LWF) STATUTORY SERVICE MODULE
+ * ONN HR ENTERPRISE HRMS - LABOUR WELFARE FUND (LWF) STATUTORY SERVICE MODULE
  * ============================================================================
  * 
  * Manages Cloud Firestore persistence, dynamic state-specific frequency deduction engine,

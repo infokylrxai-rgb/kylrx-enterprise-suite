@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PF ACCESS CONTROL, DATA MASKING & AUDIT SERVICE
+ * ONN HR ENTERPRISE HRMS - PF ACCESS CONTROL, DATA MASKING & AUDIT SERVICE
  * ============================================================================
  * Implements:
  * 1. UI & Log Masking Serialization Transforms:
@@ -24,7 +24,7 @@
  *      across the payroll-to-payment lifecycle.
  *
  * @version 6.4.0
- * @author Kylrx AI Lead Security & Compliance Architect
+ * @author Onn HR Lead Security & Compliance Architect
  */
 
 import crypto from 'node:crypto';

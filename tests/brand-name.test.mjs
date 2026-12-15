@@ -1,5 +1,5 @@
 /**
- * The product is Kylrx AI. The old name "HRFlow" must not show up anywhere
+ * The product is Onn HR. The old name "HRFlow" must not show up anywhere
  * people can see it: page titles, pop-ups, messages, emails or download names.
  * (netlify_site/ is an old copy that is not served.)
  */
@@ -29,8 +29,8 @@ describe('Brand name', () => {
         assert.deepEqual(offenders.map(f => path.relative(ROOT, f)), []);
     });
 
-    it('the employee welcome pop-up says Kylrx AI', () => {
+    it('the employee welcome pop-up says Onn HR', () => {
         const src = fs.readFileSync(path.join(ROOT, 'employee-dashboard.html'), 'utf8');
-        assert.match(src, /Welcome to Kylrx AI/);
+        assert.match(src, /Welcome to Onn HR/);
     });
 });

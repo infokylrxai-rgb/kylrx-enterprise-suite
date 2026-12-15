@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - ESIC & MEDICAL INSURANCE UI CONTROLLER
+ * ONN HR ENTERPRISE HRMS - ESIC & MEDICAL INSURANCE UI CONTROLLER
  * ============================================================================
  * 
  * Renders the "ESIC & Medical Insurance" status card inside the Employee Profile drawer

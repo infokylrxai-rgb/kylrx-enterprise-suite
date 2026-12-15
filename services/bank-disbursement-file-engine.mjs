@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - BANK DISBURSEMENT FILE GENERATION ENGINE
+ * ONN HR ENTERPRISE HRMS - BANK DISBURSEMENT FILE GENERATION ENGINE
  * ============================================================================
  * Module: Configurable NEFT/RTGS Bank File Formatter, Cryptographic SHA-256
  *         Checksums, Account Masking Guard, and Immutable Disbursement Locking.
@@ -12,7 +12,7 @@
  *  4. Standard RBI Banking CSV
  *
  * @version 2.4.0
- * @author Kylrx AI Lead Backend Architecture Team
+ * @author Onn HR Lead Backend Architecture Team
  */
 
 import crypto from 'node:crypto';

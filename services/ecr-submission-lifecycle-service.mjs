@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - ECR FILE GENERATION & SUBMISSION LIFECYCLE SERVICE
+ * ONN HR ENTERPRISE HRMS - ECR FILE GENERATION & SUBMISSION LIFECYCLE SERVICE
  * ============================================================================
  * Implements ECR File Generation and Submission Lifecycle according to the
  * Statutory Compliance Blueprint:
@@ -39,7 +39,7 @@
  *    - Logs immutable event to `compliance_audit_logs`.
  *
  * @version 6.2.0
- * @author Kylrx AI Principal Backend Architect
+ * @author Onn HR Principal Backend Architect
  */
 
 import crypto from 'node:crypto';

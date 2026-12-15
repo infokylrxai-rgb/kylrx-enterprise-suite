@@ -9,7 +9,7 @@ import {
   InvalidStateActionError,
 } from './authorization-verification-service.mjs';
 
-test('🛡️ KYLRX AI AUTHORIZATION & VERIFICATION SERVICE TEST SUITE', async (t) => {
+test('🛡️ ONN HR AUTHORIZATION & VERIFICATION SERVICE TEST SUITE', async (t) => {
 
   await t.test('1. Role Boundary Enforcement: Payroll Admin, Approver, Operator matrix', () => {
     const adminUser = { user_id: 'ADMIN_NANDAN', role: UserRole.PAYROLL_ADMIN };

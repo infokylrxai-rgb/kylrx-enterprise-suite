@@ -19,7 +19,7 @@ const XLSX = require('../utils/xlsx.full.min.js');
 // 2. Import Template Parser Service (ES module)
 import { parseAttendancePolicySheet, ingestTemplatesWorkbook } from '../services/template-parser-service.js';
 
-test('KYLRX ATTENDANCE RULES & POLICIES SUITE - PRD Sections 1, 15, & 16', async (t) => {
+test('ONN HR ATTENDANCE RULES & POLICIES SUITE - PRD Sections 1, 15, & 16', async (t) => {
 
     await t.test('1. Exact Schema & Field Mapping (Strict 13 Attributes)', () => {
         const rawRow = {

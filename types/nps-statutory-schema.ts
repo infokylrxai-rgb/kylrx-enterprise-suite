@@ -1,13 +1,13 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - CORPORATE NPS STATUTORY POLICY & PROFILE SCHEMA
+ * ONN HR ENTERPRISE HRMS - CORPORATE NPS STATUTORY POLICY & PROFILE SCHEMA
  * ============================================================================
  * Versioned, policy-driven configuration engine models for Corporate NPS
  * (National Pension System - PFRDA & NSDL CRA).
  * Eliminates all hardcoded contribution rates, salary bases, and tax caps.
  *
  * @version 3.1.0
- * @author Kylrx AI Principal Systems Architect
+ * @author Onn HR Principal Systems Architect
  */
 
 export type NPSTierType = 'TIER_1' | 'TIER_2';

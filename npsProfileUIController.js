@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - NATIONAL PENSION SYSTEM (NPS) UI CONTROLLER
+ * ONN HR ENTERPRISE HRMS - NATIONAL PENSION SYSTEM (NPS) UI CONTROLLER
  * ============================================================================
  * 
  * Renders the "NPS & Voluntary Pension" status card inside the Employee Profile drawer

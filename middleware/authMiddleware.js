@@ -152,7 +152,7 @@ const verifyToken = async (req, res, next) => {
             return res.status(403).json({
                 success: false,
                 code: 'org_disabled',
-                error: 'Your company’s access to Kylrx AI is switched off. Contact your company admin or Kylrx support.'
+                error: 'Your company’s access to Onn HR is switched off. Contact your company admin or Onn HR support.'
             });
         }
 

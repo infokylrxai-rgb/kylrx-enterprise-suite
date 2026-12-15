@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - NSDL / CRA SCF GENERATION SERVICE TEST SUITE
+ * ONN HR ENTERPRISE HRMS - NSDL / CRA SCF GENERATION SERVICE TEST SUITE
  * ============================================================================
  * Tests for:
  *  1. FH, BH, SD, and FT structural record mappings with Caret ^ delimiters
@@ -24,7 +24,7 @@ import {
   inMemoryNpsAuditLogs,
 } from './nsdl-cra-scf-generation-service.mjs';
 
-test('⚡ KYLRX AI NSDL / CRA SCF GENERATION & COMPLIANCE RETURN TEST SUITE', async (t) => {
+test('⚡ ONN HR NSDL / CRA SCF GENERATION & COMPLIANCE RETURN TEST SUITE', async (t) => {
 
   t.beforeEach(() => {
     resetNpsComplianceStores();

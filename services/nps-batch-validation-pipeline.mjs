@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - NPS BATCH STAGING VALIDATION PIPELINE & EXCEPTION INTERCEPTOR
+ * ONN HR ENTERPRISE HRMS - NPS BATCH STAGING VALIDATION PIPELINE & EXCEPTION INTERCEPTOR
  * ============================================================================
  * Features:
  *  1. Validation Checks:
@@ -15,7 +15,7 @@
  *     - Excludes failed profiles from upcoming file export while leaving clean records in the batch
  *
  * @version 3.3.0
- * @author Kylrx AI Principal Systems Architect & Lead Backend Engineer
+ * @author Onn HR Principal Systems Architect & Lead Backend Engineer
  */
 
 import crypto from 'node:crypto';

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - STATUTORY COMPLIANCE GENERATORS
+ * ONN HR ENTERPRISE HRMS - STATUTORY COMPLIANCE GENERATORS
  * ============================================================================
  * Module: Official Portal Generators for:
  *  1. ESIC Monthly Return CSV (.csv)
@@ -8,7 +8,7 @@
  *  3. Statutory Gratuity Provisioning Ledger (4.81% basic accrual & Form I Notice)
  *
  * @version 2.4.0
- * @author Kylrx AI Lead Backend Architecture Team
+ * @author Onn HR Lead Backend Architecture Team
  */
 
 import crypto from 'node:crypto';

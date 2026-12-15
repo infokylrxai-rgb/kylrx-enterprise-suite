@@ -1,6 +1,6 @@
 /**
  * Alert Builder Frontend Controller
- * Integrates with Kylrx Common Automation Engine (/api/alerts) & Firebase Cloud Firestore
+ * Integrates with Onn HR Common Automation Engine (/api/alerts) & Firebase Cloud Firestore
  */
 import { db, auth, onSnapshot, collection, doc, setDoc, updateDoc, addDoc, serverTimestamp, getDocs, registerListener } from "./firebase-config.js";
 

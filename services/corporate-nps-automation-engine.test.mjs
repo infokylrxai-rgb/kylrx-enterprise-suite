@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - CORPORATE NPS AUTOMATION ENGINE TEST SUITE
+ * ONN HR ENTERPRISE HRMS - CORPORATE NPS AUTOMATION ENGINE TEST SUITE
  * (COLUMN 3 BLUEPRINT)
  * ============================================================================
  * Validates Column 3 of the visual compliance blueprint across all pillars:
@@ -14,7 +14,7 @@
  * 7. End-to-End REST API Endpoints Integration
  *
  * @version 1.0.0
- * @author Kylrx AI Lead Backend Compliance Engineer
+ * @author Onn HR Lead Backend Compliance Engineer
  */
 
 import { describe, it, beforeEach, before, after } from 'node:test';

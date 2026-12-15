@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - PAYROLL-TRIGGERED ESIC CALCULATION ENGINE
+ * ONN HR ENTERPRISE HRMS - PAYROLL-TRIGGERED ESIC CALCULATION ENGINE
  * ============================================================================
  * Automated Event-Driven ESIC Statutory Compliance & Deduction Engine.
  *
@@ -15,7 +15,7 @@
  *     alerts to the HR task queue, and isolates clean return payloads.
  *
  * @version 3.2.0
- * @author Kylrx AI Lead Systems Architect
+ * @author Onn HR Lead Systems Architect
  */
 
 import crypto from 'node:crypto';

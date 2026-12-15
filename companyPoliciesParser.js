@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - COMPANY POLICIES SHEETJS PARSER & VALIDATOR
+ * ONN HR ENTERPRISE HRMS - COMPANY POLICIES SHEETJS PARSER & VALIDATOR
  * ============================================================================
  * Conforms strictly to 'Company Policies' Sheet from Templates.xlsx and
  * PRD Sections 1, 10, 13, 17, & 18.

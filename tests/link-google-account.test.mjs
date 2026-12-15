@@ -109,11 +109,11 @@ describe('link-google: who is allowed in', () => {
     assert.equal((await call()).statusCode, 401);
   });
 
-  it('403 and DELETES the account when no Kylrx record exists', async () => {
+  it('403 and DELETES the account when no Onn HR record exists', async () => {
     const res = await call();
     assert.equal(res.statusCode, 403);
     assert.deepEqual(S.deleted, ['google-uid-1'], 'the stray Google account must not be left behind');
-    assert.match(res.body.error, /No Kylrx account exists/);
+    assert.match(res.body.error, /No Onn HR account exists/);
   });
 
   it('503 and does NOT delete when the lookup itself failed', async () => {

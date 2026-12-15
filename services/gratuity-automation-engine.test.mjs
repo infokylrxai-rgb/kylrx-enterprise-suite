@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - STATUTORY GRATUITY PROVISIONING & SETTLEMENT ENGINE
+ * ONN HR ENTERPRISE HRMS - STATUTORY GRATUITY PROVISIONING & SETTLEMENT ENGINE
  * TEST SUITE (COLUMN 2 BLUEPRINT)
  * ============================================================================
  * Validates Column 2 of the visual compliance blueprint across all pillars:
@@ -13,7 +13,7 @@
  * 6. End-to-End REST API Endpoints Integration
  *
  * @version 1.0.0
- * @author Kylrx AI Lead Backend Compliance Engineer
+ * @author Onn HR Lead Backend Compliance Engineer
  */
 
 import { describe, it, beforeEach, before, after } from 'node:test';

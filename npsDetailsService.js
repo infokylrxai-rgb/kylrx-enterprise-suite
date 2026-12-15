@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX.AI ENTERPRISE HRMS - NATIONAL PENSION SYSTEM (NPS) STATUTORY SERVICE MODULE
+ * ONN HR ENTERPRISE HRMS - NATIONAL PENSION SYSTEM (NPS) STATUTORY SERVICE MODULE
  * ============================================================================
  * 
  * Manages Cloud Firestore persistence, dynamic Section 80CCD deduction engine,

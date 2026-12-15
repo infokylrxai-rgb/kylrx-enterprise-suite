@@ -58,7 +58,7 @@ function build() {
   const wb = XLSX.utils.book_new();
 
   const readMe = [
-    ['Kylrx import template'],
+    ['Onn HR import template'],
     [],
     ['Fill in the sheets you need and leave the others empty. Empty sheets are skipped.'],
     ['Keep the sheet names and the header row as they are: that is how each sheet is recognised.'],

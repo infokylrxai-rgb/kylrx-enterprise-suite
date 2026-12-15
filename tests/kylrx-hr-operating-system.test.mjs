@@ -13,12 +13,12 @@ import express from 'express';
 import jwt from 'jsonwebtoken';
 import hrOsRouter from '../routes/hr-os.js';
 
-describe('20. The One-Sentence Requirement: Kylrx AI Configurable HR Operating System Suite', () => {
+describe('20. The One-Sentence Requirement: Onn HR Configurable HR Operating System Suite', () => {
 
     test('1. Core Operating System Manifest & 4-Pillar Architecture Definition', () => {
         const manifest = kylrxHROS.getOperatingSystemManifest();
 
-        assert.equal(manifest.system, 'Kylrx AI HR Operating System');
+        assert.equal(manifest.system, 'Onn HR Operating System');
         assert.equal(manifest.motto, 'Configure Once → Automate Everything → Track Everything → Preserve History');
         assert.equal(manifest.status, 'operational');
 
@@ -224,7 +224,7 @@ describe('20. The One-Sentence Requirement: Kylrx AI Configurable HR Operating S
             assert.equal(manifestRes.status, 200);
             const manifestData = await manifestRes.json();
             assert.equal(manifestData.success, true);
-            assert.equal(manifestData.manifest.system, 'Kylrx AI HR Operating System');
+            assert.equal(manifestData.manifest.system, 'Onn HR Operating System');
 
             // 2. GET /api/hr-os/status
             const statusRes = await fetch(`${baseUrl}/api/hr-os/status`, { headers: authHeaders });

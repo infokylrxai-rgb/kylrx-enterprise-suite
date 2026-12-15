@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - MODULAR STATUTORY WORKFLOWS ORCHESTRATOR
+ * ONN HR ENTERPRISE HRMS - MODULAR STATUTORY WORKFLOWS ORCHESTRATOR
  * ============================================================================
  * Satisfies Criteria 8, 9, and 10 using versioned, effective-dated policies:
  *
@@ -26,7 +26,7 @@
  *    clearing all data checks.
  *
  * @version 1.0.0
- * @author Kylrx AI Lead Statutory Compliance Team
+ * @author Onn HR Lead Statutory Compliance Team
  */
 
 import crypto from 'node:crypto';
@@ -745,7 +745,7 @@ export class NpsValidationAndExportEngine {
     records = [],
     corporate_registration_number = 'CHO12345',
     pao_or_pop_sp_code = 'POP00987',
-    entity_name = 'KYLRX ENTERPRISE AI HRMS',
+    entity_name = 'ONN HR ENTERPRISE AI HRMS',
     admin_user = 'admin@kylrx.ai',
     options = {},
   }) {

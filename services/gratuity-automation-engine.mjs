@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - STATUTORY GRATUITY PROVISIONING & SETTLEMENT ENGINE
+ * ONN HR ENTERPRISE HRMS - STATUTORY GRATUITY PROVISIONING & SETTLEMENT ENGINE
  * ============================================================================
  * Satisfies Column 2 of the Visual Compliance Blueprint:
  *
@@ -30,7 +30,7 @@
  *    - Enforces 4-eyes Maker-Checker segregation of duties on HR Approval.
  *
  * @version 4.0.0
- * @author Kylrx AI Lead Backend Compliance Engineer
+ * @author Onn HR Lead Backend Compliance Engineer
  */
 
 import crypto from 'node:crypto';

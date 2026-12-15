@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KYLRX AI ENTERPRISE HRMS - EMPLOYEE PF BULK INGESTION TEST SUITE
+ * ONN HR ENTERPRISE HRMS - EMPLOYEE PF BULK INGESTION TEST SUITE
  * ============================================================================
  * Validates:
  * 1. Domain Entity & Constraints (EmployeePFProfile)
@@ -13,7 +13,7 @@
  * 8. REST API Endpoints Integration
  *
  * @version 6.1.0
- * @author Kylrx AI Principal Backend Architect
+ * @author Onn HR Principal Backend Architect
  */
 
 import { describe, it, before, after, beforeEach } from 'node:test';
