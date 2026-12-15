@@ -24,6 +24,12 @@ const tracked = execFileSync('git', ['ls-files', '*.js', '*.mjs', '*.cjs'], { cw
   // scan in a file on its way out, and reading it throws ENOENT and fails the whole sweep.
   .filter(rel => fs.existsSync(path.join(root, rel)));
 
+// Pages are scanned too: payroll-disbursement.html once shipped the super-admin password
+// pre-filled in its sign-in box, where anyone could read it with View Source.
+const trackedPages = execFileSync('git', ['ls-files', '*.html'], { cwd: root, encoding: 'utf8' })
+  .split('\n').map(s => s.trim()).filter(Boolean)
+  .filter(rel => fs.existsSync(path.join(root, rel)));
+
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 
 // Fixtures that deliberately contain credential-SHAPED text so the guards can be tested.
@@ -39,8 +45,19 @@ describe('no credential literals are committed', () => {
   });
 
   it('the old super-admin default password is gone', () => {
-    const hits = tracked.filter(f => read(f).includes('Kylrx#SuperAdmin' + '2026!Secured'));
+    const hits = [...tracked, ...trackedPages].filter(f => read(f).includes('Kylrx#SuperAdmin' + '2026!Secured'));
     assert.deepEqual(hits, [], 'the committed super-admin password is back');
+  });
+
+  it('no page ships a sign-in box with a password already filled in', () => {
+    assert.ok(trackedPages.length > 50, 'only scanned ' + trackedPages.length + ' pages');
+    const hits = [];
+    for (const f of trackedPages) {
+      for (const tag of read(f).match(/<input\b[^>]*>/gi) || []) {
+        if (/type=["']?password/i.test(tag) && /\svalue=["'][^"']+["']/i.test(tag)) hits.push(f);
+      }
+    }
+    assert.deepEqual(hits, [], 'a password field has a value written into the page');
   });
 
   it('provision-superadmin has no literal password fallback', () => {
